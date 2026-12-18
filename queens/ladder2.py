@@ -3,7 +3,7 @@
 
     python3 ladder2.py check                  сверки построителей и утверждение T0
     python3 ladder2.py torus out.csv
-    python3 ladder2.py exdiag out.csv
+    python3 ladder2.py exdiag out.csv [n] [d]
     python3 ladder2.py between out.csv
     python3 ladder2.py scaling4 out.csv [n]
     python3 ladder2.py probe out.csv
@@ -23,6 +23,7 @@ from cform import Builder, Inst  # noqa: E402
 XC_LIMIT = 2000000
 XC_LIMIT_BIG = 20000000
 CONF_BIG = 2000000
+CONF_EX = 300000       # добавлено после первой попытки exdiag: без лимита прогон не укладывался во время
 
 
 def board2(n, allowed, diag=None, anti=None, torus=False):
@@ -93,23 +94,50 @@ def cadical(inst, budget=None):
     return sat, conf
 
 
+def cpsat(inst, tlimit):
+    """CP-SAT с линейной релаксацией, один поток. -> True | False | None (не успел)."""
+    from ortools.sat.python import cp_model
+    m = cp_model.CpModel()
+    x = [m.NewBoolVar('') for _ in range(inst.m)]
+    for e, lst in enumerate(inst.occ()):
+        if e < inst.np:
+            m.AddExactlyOne([x[i] for i in lst])
+        elif len(lst) > 1:
+            m.AddAtMostOne([x[i] for i in lst])
+    sv = cp_model.CpSolver()
+    sv.parameters.num_workers = 1
+    sv.parameters.linearization_level = 2
+    sv.parameters.max_time_in_seconds = tlimit
+    r = sv.Solve(m)
+    return True if r in (cp_model.OPTIMAL, cp_model.FEASIBLE) else False if r == cp_model.INFEASIBLE else None
+
+
 def measure(job):
+    """Ответ берётся у CaDiCaL; если он упёрся в лимит — у xc; затем у проверок (отказ L1, счёта или
+    чётности доказывает, что решения нет); затем у CP-SAT (20 с).  Источник ответа — в столбце answer_from."""
     mode, rung, n, par, extra, seed = job
     inst = make(job)
     big = mode == 'scaling4'
-    sat, conf = cadical(inst, CONF_BIG if big else None)
+    sat, conf = cadical(inst, {'scaling4': CONF_BIG, 'exdiag': CONF_EX}.get(mode))
+    src = 'cadical'
     l1 = F.l1(inst)[0]
     lp = F.lp(inst)
     par_ok = F.gf2(inst)[0]
     st, _, nodes, _ = F.run_xc(inst, 'first', XC_LIMIT_BIG if big else XC_LIMIT, 0)
-    if sat is None and st != 'LIMIT':
-        sat = st == 'SAT'
     assert st == 'LIMIT' or sat is None or (st == 'SAT') == sat, 'xc и CaDiCaL разошлись'
+    if sat is None and st != 'LIMIT':
+        sat, src = st == 'SAT', 'xc'
+    if sat is None and (l1 == 'dead' or not lp or not par_ok):
+        sat, src = False, 'check'
+    if sat is None:
+        sat, src = cpsat(inst, 20), 'cpsat'
     assert not (sat and (l1 == 'dead' or not lp or not par_ok)), 'проверка отвергла разрешимый экземпляр'
-    return [mode, rung, n, par, extra, seed, '' if sat is None else int(sat), l1, int(lp), int(par_ok), conf, st, nodes]
+    return [mode, rung, n, par, extra, seed, '' if sat is None else int(sat), l1, int(lp), int(par_ok), conf, st, nodes,
+            src if sat is not None else 'none']
 
 
-HEAD = ['mode', 'rung', 'n', 'par', 'extra', 'seed', 'sat', 'L1', 'LP', 'parity_ok', 'cadical_conflicts', 'xc_status', 'xc_nodes']
+HEAD = ['mode', 'rung', 'n', 'par', 'extra', 'seed', 'sat', 'L1', 'LP', 'parity_ok', 'cadical_conflicts', 'xc_status', 'xc_nodes',
+        'answer_from']
 
 
 def run(jobs, out, fn=measure, head=HEAD, chunk=10):
@@ -121,7 +149,7 @@ def run(jobs, out, fn=measure, head=HEAD, chunk=10):
             f.flush()
 
 
-def jobs_for(mode, only_n=None):
+def jobs_for(mode, only_n=None, only_rung=None):
     jobs = []
     if mode == 'torus':
         grid = {'d3t': (0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60),
@@ -134,6 +162,8 @@ def jobs_for(mode, only_n=None):
         grid = {3: (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9), 4: (0.4, 0.6, 0.8, 0.9, 1.0, 1.1, 1.2, 1.4, 1.6)}
         for rung in (3, 4):
             for n in (12, 16, 20):
+                if (only_n and n != only_n) or (only_rung and rung != only_rung):
+                    continue
                 for x in grid[rung]:
                     jobs += [(mode, rung, n, x, 0, s) for s in range(100)]
     elif mode == 'between':
@@ -298,5 +328,5 @@ if __name__ == '__main__':
     if mode == 'probe':
         probe(sys.argv[2])
     else:
-        run(jobs_for(mode, int(sys.argv[3]) if len(sys.argv) > 3 else None), sys.argv[2],
-            chunk=2 if mode == 'scaling4' else 10)
+        run(jobs_for(mode, int(sys.argv[3]) if len(sys.argv) > 3 else None, int(sys.argv[4]) if len(sys.argv) > 4 else None),
+            sys.argv[2], chunk=2 if mode in ('scaling4', 'exdiag') else 10)
