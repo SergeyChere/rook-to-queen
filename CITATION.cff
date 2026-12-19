@@ -6,7 +6,7 @@ authors:
   - given-names: "Sergii"
     family-names: "Cherepanov"
 license: MIT
-version: "2.1"
+version: "2.2"
 date-released: "2026-12-19"
 keywords:
   - n-queens
@@ -27,6 +27,7 @@ abstract: >-
   Version 2.0 restructured the paper (a short main text with figures; the full proofs, the checks and
   the literature review in appendices). Version 2.1 adds the recount of a(23) by a separately written
   program of the same method (Meta AI) and by the author on his own server; all 290 partial sums agree.
+  Version 2.2 adds a short remark on bishops (Section 3.1).
 preferred-citation:
   type: article
   title: "Queens between P and NP-completeness: where the hardness appears. New terms of the sequence A099152"

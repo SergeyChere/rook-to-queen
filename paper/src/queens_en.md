@@ -4,7 +4,7 @@ subtitle: "New terms of the sequence A099152"
 author: "Sergii Cherepanov"
 affiliation: "Independent Researcher, Canada"
 email: "che.sergii@gmail.com"
-version: "Preprint, version 2.1 · 19 December 2026"
+version: "Preprint, version 2.2 · 19 December 2026"
 shorttitle: "Queens between P and NP-completeness"
 lang: en
 abstract-title: "Abstract"
@@ -51,8 +51,8 @@ additional input. We consider two kinds of input (Fig. 2):
 ![**Fig. 2.** Three settings, shown for semi-queens on the $6 \times 6$ board: the empty board, blocked squares, completion.](figures/fig2-tasks-en.pdf){width=82%}
 
 For rooks both problems reduce to finding a perfect matching and are solvable in polynomial time. For
-queens both are NP-complete (Gent, Jefferson, Nightingale, 2017). A queen differs from a rook only in
-its diagonals, so it is natural to ask: **where between the rook and the queen does NP-completeness
+queens both are NP-complete (Gent, Jefferson, Nightingale, 2017). A queen is a rook and a bishop in one piece: it differs
+from a rook only in its diagonals, so it is natural to ask: **where between the rook and the queen does NP-completeness
 appear?** There are two ways from the rook to the queen: adding diagonal directions (rook, semi-queen,
 queen) and lengthening the diagonal ($h = 0, 1, 2, \dots, n - 1$).
 
@@ -189,7 +189,7 @@ input.
 
 # 3. The worst case: where NP-completeness appears
 
-## 3.1. Rooks
+## 3.1. Rooks and bishops
 
 ::: {.thm title="Theorem 1" note="classical"}
 For rooks, Problems B, C and E are solvable in polynomial time.
@@ -199,6 +199,16 @@ The rows form one part of a bipartite graph, the columns the other, and an allow
 A placement of rooks is a perfect matching, and the Hopcroft–Karp algorithm (Hopcroft, Karp, 1973)
 finds it in $O(n^{2.5})$ time. Counting the placements is harder: their number is the permanent of a zero-one
 matrix, and computing it is \#P-complete (Valiant, 1979).
+
+**Bishops.** A bishop attacks only along the diagonals of both directions, and on its own it is as simple
+as a rook. A set of mutually non-attacking bishops is a matching in a bipartite graph whose parts are the
+diagonals of the two directions and whose edges are the squares of the board, for a board of any shape
+(Wahid, 2001). So whether $k$ non-attacking bishops can be placed on allowed squares is decided by the
+same matching algorithm. Completion is decided the same way: the placed bishops simply occupy their
+diagonals. A rook has two directions of lines, and so does a bishop. Hardness appears when their lines
+are joined in one piece: a semi-queen, a rook with half a bishop, has three directions, and the problems
+for it are NP-complete (Theorems 2 and 3). The same boundary, "two line directions — P, three —
+NP-complete", is known in discrete tomography (Section 3.2).
 
 ## 3.2. One whole diagonal
 
@@ -845,6 +855,7 @@ responsibility for its content.
 - Spahn G., Zeilberger D. Counting permutations where the difference between entries located r places apart can never be s (for any given positive integers r and s). Enumerative Combinatorics and Applications 3(2), 2023, article S2R10. arXiv:2211.02550 (according to the abstract).
 - Tauraso R. The dinner table problem: the rectangular case. Integers 6, 2006, article A11. arXiv:math/0507293 (according to the OEIS entry A110128).
 - Valiant L. G. The complexity of computing the permanent. Theoretical Computer Science 8(2), 1979, 189–201.
+- Wahid S. A. On the distribution of non-attacking bishops on a chessboard. Revista de Matemática: Teoría y Aplicaciones 8(1), 2001, 47–62.
 - Wanless I. M. Transversals in Latin squares. Quasigroups and Related Systems 15, 2007, 169–190.
 - Wanless I. M. Transversals in latin squares: a survey. In: Surveys in Combinatorics 2011, Cambridge University Press, 2011, 403–437.
 - Zaker M. Maximum transversal in partial Latin squares and rainbow matchings. Discrete Applied Mathematics 155(4), 2007, 558–565.

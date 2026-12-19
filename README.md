@@ -1,6 +1,6 @@
 # Queens between P and NP-completeness: where the hardness appears
 
-Paper, proofs, programs and data. Preprint, version 2.1 (19 December 2026).
+Paper, proofs, programs and data. Preprint, version 2.2 (19 December 2026).
 
 In version 2.0 the paper was restructured: the main text (17 pages) contains the results, the ideas of
 the proofs, the numbers and the figures; the full proofs, the checks by programs, the details of the
@@ -8,7 +8,8 @@ measurements and the literature review are in Appendices A–F. The statements o
 numbers did not change. Version 2.1 adds the recount of a(23) by a separately written program (Meta AI)
 and the full comparison of the repeated computation of a(23) on the author's server; the section on
 how the work was done is split into stages; Fig. 1 shows all combinations of range and diagonal
-directions.
+directions. Version 2.2 adds a short remark on bishops (Section 3.1): a queen is a rook and a bishop in one
+piece; each of them alone is easy, and the hardness appears when their lines are joined.
 
 - English: [`paper/Queens_P_NP_EN.pdf`](paper/Queens_P_NP_EN.pdf)
 - Russian: [`paper/Queens_P_NP_RU.pdf`](paper/Queens_P_NP_RU.pdf)

@@ -8,7 +8,7 @@
 |---|---|
 | `Queens_P_NP_EN.pdf` | `paper/` |
 | `Queens_P_NP_RU.pdf` | `paper/` |
-| `queens-p-np-2.1.zip` — код, журналы проверок, данные | собрать командой `zenodo/make_bundle.sh` (берётся последний коммит) |
+| `queens-p-np-2.2.zip` — код, журналы проверок, данные | собрать командой `zenodo/make_bundle.sh` (берётся последний коммит) |
 
 Первым в списке файлов стоит поставить английский PDF: Zenodo показывает его в окне просмотра.
 
@@ -20,7 +20,7 @@
 | Title | Queens between P and NP-completeness: where the hardness appears. New terms of the sequence A099152 |
 | Creators | Cherepanov, Sergii — Independent Researcher, Canada (ORCID, если есть) |
 | Publication date | день публикации |
-| Version | 2.1 |
+| Version | 2.2 |
 | Languages | English, Russian |
 | License | Creative Commons Attribution 4.0 International (предложение: так обычно выкладывают препринты; код внутри архива — под MIT, как у ColorSplit) |
 | Keywords | n-queens; NP-completeness; #P-completeness; semi-queens; rooks with bounded diagonal range; permutations with distinct differences; Hertzsprung's problem; exact counting; OEIS A099152; OEIS A396796; discrete tomography; Sidon sets; Lovász local lemma |
