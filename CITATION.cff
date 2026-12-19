@@ -6,7 +6,7 @@ authors:
   - given-names: "Sergii"
     family-names: "Cherepanov"
 license: MIT
-version: "1.2"
+version: "2.0"
 date-released: "2026-12-19"
 keywords:
   - n-queens
@@ -24,9 +24,8 @@ abstract: >-
   random boards, a counting program that gives the new terms a(23) = 2452698322587379741 and
   a(24) = 38599821607389728249 of OEIS A099152, and the exact numbers of placements of rooks with
   diagonal range h for n <= 14 (for h = 2, 3, 4 up to n = 23, 19, 17).
-  Version 1.1 adds the limits of these numbers for a fixed range, an explanation of the 90% observation
-  by counting pairs of squares, and the agreement of A099152 with the growth rate claimed by Oakwood
-  (certXiv:2612.00063).
+  Version 2.0 restructures the paper (a short main text with figures; the full proofs, the checks and
+  the literature review in appendices) and typesets it with LaTeX; the results are those of version 1.2.
 preferred-citation:
   type: article
   title: "Queens between P and NP-completeness: where the hardness appears. New terms of the sequence A099152"

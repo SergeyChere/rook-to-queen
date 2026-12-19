@@ -1,0 +1,174 @@
+% Шаблон статьи для pandoc + XeLaTeX. Переменные вида $$name$$ подставляет pandoc из заголовка
+% исходного файла (paper/src/queens_ru.md, paper/src/queens_en.md) и из paper/build.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,hmargin=27mm,top=25mm,bottom=27mm,headsep=6mm,footskip=10mm]{geometry}
+
+\usepackage{amsmath,mathtools}
+\usepackage{unicode-math}
+\setmainfont{STIXTwoText}[Path=$fontdir$/, Extension=.otf, UprightFont=*-Regular, ItalicFont=*-Italic,
+  BoldFont=*-Bold, BoldItalicFont=*-BoldItalic, Ligatures=TeX]
+\setmathfont{STIXTwoMath-Regular.otf}[Path=$fontdir$/]
+\setmonofont{DejaVu Sans Mono}[Scale=0.78]
+\linespread{1.04}
+
+$if(russian)$
+% Язык переносов russianen (русские шаблоны вместе с английскими) есть только в формате, который
+% собирает paper/build.py из шаблонов paper/tex/hyph.
+\usepackage[english]{babel}
+\babelprovide[import, main, hyphenrules=russianen]{russian}
+\frenchspacing
+% в русском наборе приняты наклонные знаки нестрогих неравенств
+\AtBeginDocument{\let\le\leqslant \let\leq\leqslant \let\ge\geqslant \let\geq\geqslant}
+$else$
+\usepackage[english]{babel}
+$endif$
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{etoolbox}
+\usepackage{enumitem}
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{.07\textheight}
+\usepackage{fancyhdr}
+\usepackage[labelformat=empty,font=small,skip=6pt]{caption}
+\captionsetup[longtable]{width=\linewidth}
+\captionsetup[table]{position=above}
+\usepackage[obeyspaces]{url}
+\def\UrlBreaks{\do\/\do\_}   % имена файлов переносятся только после косой черты и подчёркивания
+\usepackage[hidelinks]{hyperref}
+\usepackage{newunicodechar}
+\tracinglostchars=2   % знаки, которых нет в шрифте, попадают в журнал сборки
+
+% знаки, которых нет в текстовом шрифте, берутся из математического, если встретились вне формулы
+\newunicodechar{≠}{\ensuremath{\ne}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≥}{\ensuremath{\ge}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{≡}{\ensuremath{\equiv}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{∎}{\ensuremath{\QED}}
+
+% --- что нужно выводу pandoc
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen}   % номера разделов набраны в самих заголовках
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+
+% --- абзацы, списки, заголовки
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{0pt plus 0.6pt}
+\setlength{\emergencystretch}{2.5em}
+\clubpenalty=6000 \widowpenalty=6000
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.9em}
+\titleformat{\section}{\fontsize{14}{17}\bfseries\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\fontsize{11.5}{14}\bfseries\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{18pt plus 4pt minus 2pt}{7pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 3pt minus 1pt}{4pt plus 1pt}
+
+% --- таблицы: линейки booktabs, кегль меньше основного, подпись по ширине полосы.
+% Таблицы, которые помещаются на страницу, paper/build.py превращает из longtable в плавающие table.
+\AtBeginEnvironment{longtable}{\small}
+\setlength{\LTpre}{9pt plus 2pt}
+\setlength{\LTpost}{9pt plus 2pt}
+\setlength{\LTcapwidth}{\linewidth}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\heavyrulewidth}{0.7pt}
+\setlength{\lightrulewidth}{0.4pt}
+
+% --- рисунки и плавающие таблицы
+\usepackage{float}
+\floatplacement{figure}{!htbp}
+\floatplacement{table}{!htbp}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+
+% --- утверждения и доказательства (окружения и метки расставляет paper/tex/filter.lua)
+\newenvironment{stmtenv}{\par\addvspace{7pt plus 2pt}\begingroup\itshape}{\par\endgroup\addvspace{7pt plus 2pt}}
+\newenvironment{defnenv}{\par\addvspace{6pt plus 2pt}}{\par\addvspace{6pt plus 2pt}}
+\newenvironment{prfenv}{\par\addvspace{3pt plus 1pt}}{\par\addvspace{7pt plus 2pt}}
+\newcommand{\stmtlabel}[2][]{\noindent{\upshape\bfseries #2\ifstrempty{#1}{}{ \mdseries(#1)}.}\hspace{0.5em}\ignorespaces}
+\newcommand{\prflabel}[1]{\noindent\textit{#1.}\hspace{0.5em}\ignorespaces}
+\newcommand{\qedmark}{\ensuremath{\QED}}
+\newcommand{\prfqed}{\unskip\nobreak\hfill\penalty50\hskip1em\null\nobreak\hfill\qedmark
+  \parfillskip=0pt \finalhyphendemerits=0 \par}
+\newenvironment{refs}{\begingroup\small\emergencystretch=4em
+  \setlist[itemize]{label={},leftmargin=1.7em,itemindent=-1.7em,itemsep=1.5pt,topsep=3pt,parsep=0pt}}{\endgroup}
+\newenvironment{smalltext}{\begingroup\small}{\par\endgroup}
+
+% --- колонтитулы
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\itshape $shorttitle$}
+\fancyhead[R]{\small\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+
+% --- оглавление: одна строка на раздел
+\makeatletter
+\renewcommand{\tableofcontents}{\begingroup\small\@starttoc{toc}\endgroup}
+\renewcommand*{\l@section}{\@dottedtocline{1}{0em}{0em}}
+\renewcommand*{\l@subsection}{\@dottedtocline{2}{1.5em}{0em}}
+\renewcommand{\@pnumwidth}{1.6em}
+\makeatother
+\setcounter{tocdepth}{1}
+
+% слова, которые не переносятся, и переносы в нидерландских словах из одной ссылки (Euler, 1782)
+\AtBeginDocument{\hyphenation{arXiv certXiv CaDiCaL Color-Split Zenodo LinkedIn
+  Ver-han-de-lin-gen Ge-noot-schap We-ten-schap-pen Vlis-sin-gen}}
+
+\hypersetup{pdftitle={$title-meta$}, pdfauthor={$author-meta$}, pdflang={$lang$}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+{\fontsize{18.5}{23}\bfseries $if(titletex)$$titletex$$else$$title$$endif$\par}
+$if(subtitle)$
+\vspace{5pt}
+{\fontsize{13}{16}\selectfont $subtitle$\par}
+$endif$
+\vspace{13pt}
+{\large $author$\par}
+\vspace{2pt}
+{\small $affiliation$ · \texttt{$email$}\par}
+\vspace{5pt}
+{\small $version$\par}
+\end{center}
+
+\vspace{6pt}
+\begin{list}{}{\leftmargin=2.3em \rightmargin=2.3em \topsep=0pt \parsep=3pt \listparindent=0pt}
+\item\small
+\textbf{$abstract-title$.}\hspace{0.4em}$abstract$
+$if(keywords)$
+
+\textbf{$keywords-title$:} $keywords$.
+$endif$
+\end{list}
+
+$if(toc-title)$
+\vspace{10pt}
+\noindent\textbf{$toc-title$}\par\vspace{3pt}
+\tableofcontents
+\vspace{4pt}
+$endif$
+
+$body$
+
+\end{document}

@@ -2,3 +2,4 @@ lib/xc
 __pycache__/
 *.pyc
 zenodo/*.zip
+paper/build/

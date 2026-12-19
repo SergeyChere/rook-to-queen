@@ -1,6 +1,11 @@
 # Queens between P and NP-completeness: where the hardness appears
 
-Paper, proofs, programs and data. Preprint, version 1.2 (19 December 2026).
+Paper, proofs, programs and data. Preprint, version 2.0 (19 December 2026).
+
+In version 2.0 the paper was restructured: the main text (16 pages) contains the results, the ideas of
+the proofs, the numbers and the figures; the full proofs, the checks by programs, the details of the
+measurements and the literature review are in Appendices A–F. The statements of the theorems and the
+numbers did not change.
 
 - English: [`paper/Queens_P_NP_EN.pdf`](paper/Queens_P_NP_EN.pdf)
 - Russian: [`paper/Queens_P_NP_RU.pdf`](paper/Queens_P_NP_RU.pdf)
@@ -27,7 +32,7 @@ For the semi-queen on a *sub-board* with excluded diagonals the hardness is know
 (binary tomography with three directions: Brunetti, Del Lungo, Gritzmann, de Vries, 2008). We did not
 find the whole-board statements in the literature; this does not prove that they are new. After a
 separate search on 19 December 2026 we did not find Theorem 4 either; the closest results are listed in
-Section 5.6 of the paper. The qualitative part of Proposition 2 follows from a known theorem (Coulson,
+Section 3.4 and Appendix F of the paper. The qualitative part of Proposition 2 follows from a known theorem (Coulson,
 Perarnau, 2017); what remains ours there is the explicit constants and the exhaustive search on small
 boards.
 
@@ -37,9 +42,10 @@ boards.
   board): **a(23) = 2,452,698,322,587,379,741** and **a(24) = 38,599,821,607,389,728,249** (a(24) was
   computed by the author on a rented server; it agrees modulo 4 and with the forecast committed before
   the run). The program reproduces all 22 known terms; a recount
-  without the symmetry trick gave the same value and the same 290 partial sums; a check modulo 4 by a
-  separate program agrees. It has not been recomputed by a different method yet, and that should be
-  done before it is submitted to the OEIS. The value agrees with the growth rate 0.65545… claimed in
+  without the symmetry trick gave the same value and the same 290 partial sums; a repeated computation
+  of a(23) on the author's server gave the same value and the same number of states; a check modulo 4
+  by a separate program agrees. The values have not been recomputed by a different method yet, and that
+  should be done before they are submitted to the OEIS. The values agree with the growth rate 0.65545… claimed in
   the preprint of Oakwood (certXiv:2612.00063, December 2026; not refereed): `count/growth_check.txt`.
 - T(n, h), the number of placements of n rooks whose diagonal attack reaches h squares, for all
   n ≤ 14, and for h = 2, 3, 4 up to n = 23, 19, 17 (`count/range_all.txt`). The rows h = 1 and h = n − 1 are known sequences, the row h = 2 with
@@ -59,7 +65,7 @@ becomes comparable with the side of the board.
 
 | path | what it is |
 |---|---|
-| `paper/` | the paper (PDF and DOCX, English and Russian), its source text `src/`, figures and build script |
+| `paper/` | the paper (PDF, English and Russian), its source text `src/`, the typesetting template `tex/`, the fonts `fonts/`, the figures `figures/`, the build script `build.py` and the check of the tables against the data `tables.py` |
 | `code/` | the reductions of Theorems 2–4 and their verification, with logs |
 | `count/` | counting: A099152 (`sqcount.c`, results, partial sums, the forecast recorded before the run) and T(n, h) (`counts_range*.c`, `range_all.txt`); drafts of the OEIS entries; `LOCAL_RUN.md` — how to extend the computations |
 | `queens/` | the measurement ladders: programs, data (CSV), predictions and the report `LADDER.md` |
@@ -73,7 +79,8 @@ The paper is in English and in Russian. The working notes inside the folders (`R
 ## Reproducing
 
 Requirements: gcc; Python 3 with `python-sat`, `numpy`, `scipy`, `ortools` (ladders and checks) and
-`matplotlib` (figures); pandoc and LibreOffice (to rebuild the paper).
+`matplotlib` (figures); pandoc and XeLaTeX from TeX Live (to rebuild the paper; the fonts and the
+Russian hyphenation patterns are in `paper/`).
 
 ```
 python3 code/reduction.py verify              # reductions of Theorems 2 and 3, about 10 s
@@ -88,7 +95,8 @@ gcc -O3 -march=native -o counts_range_dp counts_range_dp.c
 ./counts_range_dp 4 14 2 2 2                  # T(n, 2) with two diagonals, compare with A396796
 cd ..
 
-python3 paper/figures/make_figures.py && python3 paper/build.py
+python3 paper/tables.py                       # Tables 2, 5, 11, 12 of the paper are checked against the data
+python3 paper/figures/make_figures.py && python3 paper/build.py   # the figures and both PDFs
 ```
 
 Details: `count/README.md`, `count/RESULTS.md`, `count/LOCAL_RUN.md`, `queens/LADDER.md`.
@@ -98,33 +106,42 @@ Details: `count/README.md`, `count/RESULTS.md`, `count/LOCAL_RUN.md`, `queens/LA
 - Theorems 2–4: every step of the reductions is implemented and compared with exhaustive search or a
   SAT solver on thousands of small instances (`code/verify.log`, `code/range_verify.log`); no
   discrepancies. The proofs have not been independently refereed.
+- Proposition 2: proof in the text (local lemma); the exhaustive search on small boards
+  (`count/complete_range_*.txt`) agrees with it, and the true bound is much lower than the proved one.
 - Proposition 3: proof in the text; it agrees with the exact terms of A396796 up to n = 24 and with a
   Monte Carlo count on boards up to 400 × 400 (`count/pair_count.txt`, `count/mc_limit.txt`).
 - a(23), a(24): see above; `count/RESULTS.md` lists every check and its outcome.
 - T(n, h): exhaustive search for n ≤ 11, a dynamic program for n = 12–14, cross-checked by a second
-  exhaustive search and against A396796 up to n = 21 (Section 5.4 of the paper).
+  exhaustive search; the row h = 2 with two diagonals agrees with A396796 up to n = 23; the other rows
+  have no check by another method for n ≥ 15 (Appendix D.2 of the paper).
 - Literature: part of the sources was read only as abstracts or through secondary sources; the level
   of verification of every source is marked in `literature/`.
 - Predictions that failed are reported like the ones that held (`queens/LADDER.md`).
+- Open questions: Section 7 of the paper.
 
 ## How this work was done
 
 All of this research was done with the help of Claude, an AI model by Anthropic. The direction and
 the central ideas are the author's: to go from the simple to the hard and find the step where
 NP-completeness appears; to shorten the diagonal to 1, 2, …, n squares; to look at how the number of
-placements depends on the range; to carry the ColorSplit idea over to one diagonal and extend A099152.
+placements depends on the range; to carry ColorSplit over to one diagonal and extend A099152.
 Claude searched the literature, constructed the reductions and proofs, wrote and tested the programs,
-ran the computations up to n = 23 (A099152) and n = 14 (T(n, h)) and drafted the text. The author is
+ran the computations up to n = 23 (A099152) and n = 14 (T(n, h)) and prepared the text. The author
 ran the larger computations — a(24), T(n, h) for n > 14 and a repeated computation of a(23) — on a
 rented server (DigitalOcean). The author pointed out the preprint on the growth rate of
-A099152, which Claude's search had missed. Details are in Section 13 of the paper.
+A099152, which Claude's search had missed. Details are in Section 8.3 of the paper.
 
 ## Related work of the author
 
 ColorSplit: counting n-queens solutions by splitting the board into colors,
 [doi:10.5281/zenodo.23901119](https://doi.org/10.5281/zenodo.23901119). The counting method of
-Section 9 grew out of its board-splitting idea; its programs and values are not used here.
+Section 5 is ColorSplit carried over from queens to one diagonal; the programs and values of that work
+are not used here.
 
 ## License
 
 Code: MIT (see `LICENSE`). Text and figures of the paper: CC BY 4.0.
+
+Third-party files needed only to build the PDFs: the STIX Two fonts in `paper/fonts/` (SIL Open Font
+License 1.1, see `paper/fonts/OFL.txt`) and the Russian hyphenation patterns
+`paper/tex/hyph/hyph-ru.tex` from the hyph-utf8 package (A. I. Lebedev, LPPL 1.2 or later).

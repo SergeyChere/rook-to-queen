@@ -1,0 +1,11 @@
+% Шаблоны переноса для русского текста с английскими словами.
+% В один язык загружаются русские шаблоны hyph-ru.tex (пакет hyph-utf8, А. И. Лебедев, LPPL)
+% и английские шаблоны hyphen.tex (Д. Кнут, входят в любой TeX), чтобы английские фамилии и
+% названия внутри русского абзаца тоже переносились. Файл написан для этой статьи;
+% его подключает paper/build.py при сборке формата build/xelatexruen.fmt.
+\begingroup
+\lccode`\-=`\-
+\message{UTF-8 Russian hyphenation patterns together with English patterns}
+\input hyph-ru.tex
+\input hyphen.tex
+\endgroup
