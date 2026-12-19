@@ -1,9 +1,11 @@
-"""Сборка статьи: python3 build.py  (нужны pandoc и LibreOffice).
+"""Сборка статьи: python3 build.py  (нужны pandoc и LibreOffice; запускать можно из любой папки).
 
-Индексы вида a_i в исходном тексте превращаются в нижние индексы; текст в обратных кавычках не трогается.
-Стили — стандартный шаблон pandoc с поправками: формат A4, чёрные заголовки, рамки у таблиц.
-(До 18.12.2026 шаблоном служил файл прежней статьи, в котором нет стилей таблиц pandoc: в pdf таблицы
-превращались в столбики текста.  Исправлено.)"""
+Исходный текст — src/queens_ru.md и src/queens_en.md, рисунки — figures/ (их строит figures/make_figures.py).
+Индексы вида a_i в исходном тексте превращаются в нижние индексы; текст в обратных кавычках не трогается,
+поэтому в именах файлов рисунков нет подчёркиваний.
+Стили — стандартный шаблон pandoc с поправками: формат A4, чёрные заголовки, рамки у таблиц, шрифт
+Times New Roman."""
+import os
 import re
 import subprocess
 import zipfile
@@ -53,6 +55,7 @@ def polish(path):
 
 
 if __name__ == '__main__':
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     for lang in ("RU", "EN"):
         src = open("src/queens_%s.md" % lang.lower(), encoding="utf-8").read()
         open("/tmp/queens_%s.md" % lang, "w", encoding="utf-8").write(subs(src))

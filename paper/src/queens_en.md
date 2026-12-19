@@ -1,7 +1,7 @@
 ---
 title: "Queens between P and NP-completeness: where the hardness appears. A new term of the sequence A099152"
-subtitle: "Version of 18 December 2026 (second)"
-author: "Sergii Cherepanov"
+subtitle: "Preprint, version 1.0 (18 December 2026)"
+author: "Sergii Cherepanov (Independent Researcher, Canada; che.sergii@gmail.com)"
 lang: en
 ---
 
@@ -30,7 +30,10 @@ whole-board problem itself is polynomial. *Counting.* The number of placements o
 diagonal on the empty board is OEIS A099152, known up to n = 22. Carrying over to one diagonal the
 board-splitting idea of the author's ColorSplit and merging placements with the same sets of rows and
 columns, we reproduced all known terms and obtained the new term
-a(23) = 2,452,698,322,587,379,741 (checked modulo 4 by an independent program and by a recount that does not use the symmetry; there is no independent recount by another method yet). Nothing is claimed about P
+a(23) = 2,452,698,322,587,379,741 (checked modulo 4 by an independent program and by a recount that does not use the symmetry; there is no independent recount by another method yet). For pieces of bounded range we give the exact numbers of placements for n ≤ 14: the
+first square of the diagonal reduces them, in the limit, by a factor of e with one diagonal and of e² with
+two, and 90% of the effect of the whole diagonal is reached at a range between 0.54 and 0.70 of the side of
+the board (n from 9 to 14); five of these sequences were not found in the OEIS. Nothing is claimed about P
 versus NP.
 
 # 1. Introduction
@@ -85,8 +88,8 @@ does so only when the range grows with the board.
 
 "Proved" — proof in the text, checked by code. "From the literature" — source given; the level of
 verification of every source (full text, abstract, secondary source) is given in the reviews
-`RESEARCH_1.md`, `RESEARCH_2.md` and in the report `reports/Проверка литературы по ферзям.md` (in
-Russian). "Measured" — sizes and numbers of instances given.
+`literature/RESEARCH_1.md`, `literature/RESEARCH_2.md` and in the report `literature/literature_check.md`
+(all in Russian). "Measured" — sizes and numbers of instances given.
 
 The statement of Theorem 3 about Problem E is known in other terms (Brunetti et al., 2008, Theorem 1;
 Hulett, Will, Woeginger, 2008). We did not find Theorem 2 and the statement of Theorem 3 about
@@ -97,8 +100,11 @@ only, and their constructions use both diagonal directions.
 We regard as our contribution: (1) the whole-board statements (Theorems 2 and 3), the filling lemma
 and the elementary proof through a Sidon set; (2) Theorem 4 and Proposition 2 on the diagonal of
 bounded range; (3) measurements along three ladders — by directions, by the share of the second
-diagonal and by range; (4) the counting method and a new term of the sequence A099152. For items (2)
-and (4) the literature search was short (Sections 5.6 and 9.1), so we do not claim novelty.
+diagonal and by range; (4) the counting method and a new term of the sequence A099152; (5) the numbers
+of placements for bounded range (Section 5.4), five rows of which were not found in the OEIS. For items
+(2), (4) and (5) the literature search was short (Sections 5.4, 5.6 and 9.1), so we do not claim
+novelty. The proofs were checked by programs on small instances (Sections 4.7 and 5.5) but have not
+been independently refereed.
 
 # 2. Problems
 
@@ -473,33 +479,92 @@ range.
 
 ## 5.4. Number of placements on the empty board
 
-The number of placements T(n, h) on the empty board (`count/counts_range.c`, exhaustive search); "one" and
-"two" is the number of diagonals; the last number in every column is the full range h = n − 1:
+Let T(n, h) be the number of placements of n pieces of range h on the empty n × n board. For h = 0 it
+is n!, and for h ≥ n − 1 it is the number of semi-queen placements A099152(n) (one diagonal) or of queen
+placements A000170(n) (two). The table gives the values for n = 10, 12 and 14; the column headings give
+the number of diagonals ("one" or "two") and n. The values for all n ≤ 14 are in `count/range_all.txt`.
 
-| h | one, n = 8 | one, n = 10 | one, n = 11 | two, n = 8 | two, n = 10 | two, n = 11 |
-|-----|------------|------------|------------|------------|------------|------------|
-| 0 | 40320 | 3628800 | 39916800 | 40320 | 3628800 | 39916800 |
-| 1 | 16687 | 1468457 | 16019531 | 5242 | 479306 | 5296790 |
-| 2 | 7929 | 660232 | 7069407 | 1290 | 93566 | 971256 |
-| 3 | 4446 | 332695 | 3451519 | 612 | 32100 | 285268 |
-| 4 | 2819 | 187514 | 1867270 | 304 | 12000 | 88712 |
-| 5 | 2298 | 123799 | 1140802 | 132 | 3896 | 29512 |
-| 6 | 2144 | 97193 | 820419 | 100 | 1752 | 11304 |
-| 7 | 2113 | 86384 | 677890 | 92 | 1028 | 5592 |
-| 8 | — | 82962 | 619468 | — | 780 | 3464 |
-| 9 | — | 82297 | 599859 | — | 724 | 2808 |
-| 10 | — | — | 596483 | — | — | 2680 |
+| h | one, 10 | one, 12 | one, 14 | two, 10 | two, 12 | two, 14 |
+|----|---------|-----------|--------------|---------|-----------|--------------|
+| 0 | 3628800 | 479001600 | 87178291200 | 3628800 | 479001600 | 87178291200 |
+| 1 | 1468457 | 190899411 | 34361893981 | 479306 | 63779034 | 11661506218 |
+| 2 | 660232 | 82948157 | 14574813942 | 93566 | 11230254 | 1935993604 |
+| 3 | 332695 | 39474991 | 6671940717 | 32100 | 2937150 | 435427406 |
+| 4 | 187514 | 20645594 | 3305519528 | 12000 | 830700 | 108701428 |
+| 5 | 123799 | 11962009 | 1780135798 | 3896 | 274404 | 31486360 |
+| 6 | 97193 | 7921210 | 1049954424 | 1752 | 97324 | 10249676 |
+| 7 | 86384 | 6067013 | 696041450 | 1028 | 44132 | 3883684 |
+| 8 | 82962 | 5214097 | 524053722 | 780 | 24052 | 1753312 |
+| 9 | 82297 | 4845806 | 437451903 | 724 | 16336 | 878584 |
+| 10 | — | 4721800 | 394812979 | — | 14392 | 543612 |
+| 11 | — | 4698655 | 375850368 | — | 14200 | 410972 |
+| 12 | — | — | 369158166 | — | — | 371116 |
+| 13 | — | — | 367854835 | — | — | 365596 |
 
-The row h = 1 consists of known sequences: OEIS A000255 with the index shifted by one
-(permutations without p(i+1) = p(i) + 1) and A002464 (Hertzsprung's problem); the full range gives
-A099152 and A000170. The first step away from the rook removes the most: at n = 11 it leaves 40 % of
-the placements with one direction and 13 % with two (the OEIS entry A002464 gives the limit 1/e²);
-every further step removes less.
+![Fig. 1. The number of placements T(n, h) on the empty board for n = 4, …, 14. Logarithmic scale; the left point of every line is the rooks (n!), the right point is the full range.](figures/fig1-en.png){width=6.4in}
 
-The row h = 2 for two directions is the OEIS sequence A396796 (the "rook-plus-range-2-diagonal" piece,
-D. Ngo, 2026; terms up to n = 24 by M. Fuller); our values agree with it for n ≤ 21 (for n ≥ 15 computed
-by `count/counts_range_dp.c`). The rows h = 2 for one direction and h = 3, 4 for both were not found in
-the OEIS on 18.12.2026 (search by terms); the values for n ≤ 14 are in `count/range_all.txt`.
+*What is seen.* The first square of the diagonal removes the most: at n = 14 the ratio T(n, 0)/T(n, 1)
+is 2.54 for one diagonal and 7.48 for two, and the limits for growing n are e and e². For one diagonal
+this follows from the classical identity T(n, 1) = D(n) + D(n − 1), where D(n) is the number of
+derangements (we checked it for n ≤ 14); for two diagonals the asymptotics n!/e² is given in the OEIS
+entry A002464. Every further square removes less. At n = 14 with one diagonal the number of placements
+drops at successive steps by factors of 2.54, 2.36, 2.18, 2.02, 1.86, 1.70, 1.51, 1.33, 1.20, 1.11,
+1.05, 1.02 and 1.00, and with two diagonals by factors of 7.48, 6.02, 4.45, 4.01, 3.45, 3.07, 2.64,
+2.22, 2.00, 1.62, 1.32, 1.11 and 1.02. The whole diagonal reduces the number of placements 237 times
+with one diagonal and 238 thousand times with two.
+
+Call ln(n!/T(n, h)) the effect of the diagonal. At n = 14, ninety per cent of the effect of the full
+diagonal is reached by h = 8 (one diagonal) and by h = 9 (two), and for n from 9 to 14 at a range
+between 0.54n and 0.70n (Fig. 2). There is no constant number of squares after which the diagonal
+"switches on": the boundary grows with the board. The same scale — the range relative to the side of
+the board — is seen in Proposition 2 and in the measurements of Section 8.4; this is an observation,
+not a proved connection.
+
+![Fig. 2. The share of the effect of the diagonal reached by range h: ln(n!/T(n, h)) as a percentage of its value at full range. The dashed line is 90%.](figures/fig2-en.png){width=6.4in}
+
+*Which rows are known.* Every row of the table for a fixed h is a sequence in n.
+
+| range | one diagonal | two diagonals |
+|--------------|--------------------|--------------------|
+| h = 1 | OEIS A000255 with the index shifted by one | OEIS A002464 (Hertzsprung's problem) |
+| h = 2 | not found | OEIS A396796 (D. Ngo, 2026; terms up to n = 24 by M. Fuller) |
+| h = 3 and h = 4 | not found | not found |
+| h ≥ n − 1 | OEIS A099152 | OEIS A000170 |
+
+The search of the OEIS by terms was done on 18 December 2026; the rows with h ≥ 5 were not checked. The
+OEIS has related sequences in which only the distance exactly k is forbidden: the triangle A333706 for
+two diagonals and A189281–A189284 for one (k from 2 to 5). In our setting all distances from 1 to h are
+forbidden at once.
+
+*How the numbers were obtained and checked.* For n ≤ 11 — exhaustive search (`count/counts_range.c`);
+for n = 12, 13 and 14 — a row-by-row dynamic program (`count/counts_range_dp.c`) whose state is the set
+of occupied columns together with the columns of the last h rows. The dynamic program agrees with the
+exhaustive search for n ≤ 11; the values for n = 12 and 13 are confirmed by a second, separately written
+exhaustive search (`count/time_range.c`). For h = 1 and for the full range the values agree with the
+known sequences, and the row h = 2 for two diagonals agrees with A396796 for n ≤ 21. The comparison
+with A396796 exposed an error in the first version of the dynamic program for n ≥ 16 (the number of
+column 15 coincided with an internal marker); the error is fixed, and it did not affect the values for
+n ≤ 14.
+
+*Work of backtracking.* As a reference point we measured the work of a plain backtracking search that
+counts all placements row by row (`count/time_range.c`; a node is a placed piece).
+
+| | rooks | h = 1 | h = 2 | h = 4 | full range |
+|----------------------------|----------|----------|----------|----------|-------------|
+| one diagonal: nodes at n = 13 | 1.69·10¹⁰ | 7.25·10⁹ | 3.39·10⁹ | 9.76·10⁸ | 2.64·10⁸ |
+| one diagonal: growth from n = 12 to n = 13, times | 13.00 | 12.84 | 12.57 | 11.71 | 8.63 |
+| two diagonals: nodes at n = 13 | 1.69·10¹⁰ | 2.68·10⁹ | 5.60·10⁸ | 5.89·10⁷ | 4.67·10⁶ |
+| two diagonals: growth from n = 12 to n = 13, times | 13.00 | 12.83 | 12.13 | 9.90 | 5.46 |
+
+For rooks the number of nodes grows almost exactly n times from the board n − 1 to the board n. For a
+fixed h the growth factor is close to n, and in the measured range its lag behind n on the whole
+decreases as the board grows (one diagonal, h = 1: 0.22, 0.19, 0.18, 0.16 for n = 10, …, 13; two
+diagonals, h = 4: 3.68, 3.71, 3.39, 3.10). At full range the factor is noticeably smaller than n and
+falls further behind. A diagonal of fixed range shortens the search but leaves the character of its
+growth the same; it changes only when the range grows with the board. This is a measurement of one
+algorithm on the empty board, not a statement about the complexity of the problems of Section 5.1. The
+number of placements itself, for a fixed h, grows by the first-moment heuristic as n!/e^h for one
+diagonal and as n!/e^(2h) for two; for h = 1 this is known, for h ≥ 2 we do not prove it.
 
 ## 5.5. Verification by code
 
@@ -520,8 +585,12 @@ special case is the LinkedIn game Queens): one piece in every row, column and co
 not adjacent even diagonally (Minevich, Cunningham, Karan, Gyllinsky, 2024). This is the two-sided
 case h = 1 with an additional condition on regions, and the proof there is built entirely on the
 regions; the paper does not address the variant without regions and with blocked squares (the text
-was read through an extraction tool). Numbers of placements on the empty board for a rook with an
-added short move are collected by Kotesovec (2013) and in the OEIS. We did not find the statements of
+was read through an extraction tool). The generalization of the sequence A002464 in that paper goes by
+the number of pieces per row and column, not by range (according to the abstract). Numbers of
+placements on the empty board for a rook with an added short move are collected by Kotesovec (2013)
+and in the OEIS; the piece of range 2 with two diagonals appeared in the OEIS in September 2026 as a
+counting problem (A396796, Section 5.4), and the entry says nothing about complexity. We did not find
+the statements of
 Theorem 4 and Proposition 2, but the search was short: six queries on 18 December 2026.
 Proposition 2 is a standard application of the local lemma for permutations. We do not claim novelty.
 
@@ -818,15 +887,48 @@ passing to odd n and 2.3 times when passing to even n), and so do the time and t
    search points to 4)?
 8. The asymptotics of A099152, and confirmation of the new term by an independent method
    (Section 9.5).
+9. The sequences T(n, h) for a fixed h ≥ 2 (Section 5.4): a formula or a recurrence, the asymptotics
+   (by the first-moment heuristic, n!/e^h for one diagonal and n!/e^(2h) for two), and the law by which
+   the range that gives 90% of the effect of the diagonal grows with the board.
 
 # 11. Relation to previous work
 
-Problem CPM and the difference between an obligatory and an optional third coordinate come from the
-author's previous work on the unique selection problem (USP); that work also contains the case where
-the third coordinate is obligatory and occurs at most twice (it is polynomial). That work and its
-data are kept in `archive/CBCS_USP_2026-12-17/`. The counting method of Section 9 grew out of the
+Problem CPM and the difference between an obligatory and an optional third coordinate come from an
+unpublished manuscript of the author on the unique selection problem (USP); that manuscript also
+treats the case where the third coordinate is obligatory and occurs at most twice (it is polynomial).
+The counting method of Section 9 grew out of the
 author's ColorSplit work on the number of queen placements (Cherepanov, 2026); its programs and
 values are not used here, only the splitting idea.
+
+# 12. Code and data
+
+The programs, the logs of the checks and the measurement data accompany the paper as one archive. Paths
+in the text are relative to the root of the archive: `code/` — the reductions of Theorems 2–4 and their
+verification; `count/` — the counting of A099152 and of the numbers T(n, h), the partial sums, and the
+forecast recorded before the runs; `queens/` — the three measurement ladders with the data and the
+predictions; `literature/` — the reviews and the report on the literature check; `lib/` — the shared
+module and the exact cover solver; `paper/` — the source text of the paper, the figures and the build
+script. The working notes in these folders are in Russian.
+
+# 13. Author contributions and use of AI
+
+All of this research was done with the help of Claude, an AI model developed by Anthropic, in December
+2026. In short, the paper reports the author's ideas, checked and implemented with Claude.
+
+- **Ideas.** The author set the goal and the direction of the research and proposed its central ideas:
+  to go from the simple to the hard and find the step at which NP-completeness appears, from rooks
+  through one diagonal to queens; to shorten the diagonal, letting the piece attack 1, 2, …, n squares,
+  in order to see where the diagonal becomes a problem; to look at how the number of placements and the
+  work of backtracking depend on the range on boards of different sizes; and to carry the
+  board-splitting idea of ColorSplit over to one diagonal and extend the sequence A099152.
+- **OEIS search.** The author searched the OEIS for the rows T(n, h).
+- **Proofs, programs and measurements.** Claude searched the literature, constructed the reductions and
+  the proofs of Theorems 2–4 and Propositions 1 and 2, wrote and tested the programs, proposed the
+  counting method of Section 9 (the split by diagonals and the merging of states), ran all computations
+  of this version on a two-core cloud machine, recorded the predictions before the runs and reported
+  which of them failed, and drafted the text and the figures.
+
+The author takes responsibility for the content of the paper.
 
 # References
 
@@ -866,7 +968,7 @@ values are not used here, only the splitting idea.
 - Moorhouse G. E. Bruck nets, codes, and characters of loops. Designs, Codes and Cryptography 1, 1991, 7–29.
 - Nordh G. Perfect Skolem sets. Discrete Mathematics 308, 2008, 1653–1664. arXiv:math/0506155.
 - Nordh G. A note on X-rays of permutations and a problem of Brualdi and Fritscher. arXiv:1707.03928, 2017.
-- OEIS Foundation. The On-Line Encyclopedia of Integer Sequences, sequences A000170, A000255, A002464, A099152. oeis.org.
+- OEIS Foundation. The On-Line Encyclopedia of Integer Sequences, sequences A000170, A000255, A002464, A099152, A189281–A189284, A333706, A396796. oeis.org (accessed 18 December 2026).
 - Pauls. Das Maximalproblem der Damen auf dem Schachbrete. Deutsche Schachzeitung 29, 1874, 129–134, 257–267 (cited after Bell, Stevens, 2009).
 - Pratt K. Closed-form expressions for the n-queens problem and related problems. arXiv:1609.09585, 2016.
 - Rusu I. Maximum weight edge-constrained matchings. Discrete Applied Mathematics 156(5), 2008, 662–672.

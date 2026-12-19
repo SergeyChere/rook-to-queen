@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this work or its results, please cite it as below."
+title: "Queens between P and NP-completeness: where the hardness appears. A new term of the sequence A099152"
+type: software
+authors:
+  - given-names: "Sergii"
+    family-names: "Cherepanov"
+license: MIT
+version: "1.0"
+date-released: "2026-12-18"
+keywords:
+  - n-queens
+  - NP-completeness
+  - semi-queens
+  - OEIS A099152
+  - OEIS A396796
+  - exact counting
+abstract: >-
+  Where between rooks and queens does NP-completeness appear? For a rook that also attacks along the
+  diagonals of one direction, the blocked-squares and completion problems on the whole board are
+  NP-complete; if the diagonal attack is limited to h squares, the blocked-squares problem is
+  NP-complete already for h = 1, while completion is polynomial for every fixed h. The repository
+  contains the paper (English and Russian), the reductions with their verification, measurements on
+  random boards, a counting program that gives the new term a(23) = 2452698322587379741 of OEIS
+  A099152, and the exact numbers of placements of rooks with diagonal range h for n <= 14.
+preferred-citation:
+  type: article
+  title: "Queens between P and NP-completeness: where the hardness appears. A new term of the sequence A099152"
+  authors:
+    - given-names: "Sergii"
+      family-names: "Cherepanov"
+  year: 2026
+  publisher:
+    name: "Zenodo"

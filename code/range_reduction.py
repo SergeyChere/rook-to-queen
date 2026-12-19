@@ -21,7 +21,7 @@ from collections import defaultdict
 from math import gcd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'goals', 'form'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
 import cform as F  # noqa: E402
 from cform import Builder  # noqa: E402
 from reduction import sat_to_cpm, sat_brute, cpm_count, random_cpm  # noqa: E402

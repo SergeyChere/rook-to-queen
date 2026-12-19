@@ -1,7 +1,7 @@
 # Два прогона, которые не поместились в облачную сессию (18.12.2026)
 
-Оба — часы счёта на двух ядрах. Нужны python-sat, scipy, numpy, ortools и собранный `goals/form/xc`
-(`cd goals/form && gcc -O3 -march=native -o xc xc.c`).
+Оба — часы счёта на двух ядрах. Нужны python-sat, scipy, numpy, ortools и решатель `lib/xc`
+(собирается сам при первом запуске; вручную — `gcc -O3 -march=native -o lib/xc lib/xc.c`).
 
 ```
 cd queens

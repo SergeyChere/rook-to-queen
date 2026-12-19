@@ -1,5 +1,5 @@
 """График: во сколько раз диагональ дальности h сокращает число расстановок по сравнению с ладьями, n = 4…14.
-Данные — точные числа T(n, h) (queens_paper/count/counts_range_*.txt и counts_range_dp_*.txt).
+Данные — точные числа T(n, h) (count/counts_range_*.txt и counts_range_dp_*.txt).
     python3 range_counts_plot.py      → range_counts.png, range_share.png, range_solutions.png, range_steps.png"""
 import math
 import os
@@ -10,7 +10,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CNT = os.path.join(HERE, '..', 'queens_paper', 'count')
+CNT = os.path.join(HERE, '..', 'count')
 
 
 def load(dirs):

@@ -1,5 +1,5 @@
 """Как растёт работа перебора с возвратом (подсчёт всех решений) с размером доски n при разной дальности h.
-Данные: queens_paper/count/time_range.txt (программа time_range.c).
+Данные: count/time_range.txt (программа time_range.c).
     python3 range_time_plot.py   → range_time.png, range_growth.png"""
 import os
 from collections import defaultdict
@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = defaultdict(dict)       # (dirs, 'h') -> {n: (nodes, sec)}
-for line in open(os.path.join(HERE, '..', 'queens_paper', 'count', 'time_range.txt')):
+for line in open(os.path.join(HERE, '..', 'count', 'time_range.txt')):
     if line.startswith('#'):
         continue
     d, n, h, nodes, sol, t = line.split()

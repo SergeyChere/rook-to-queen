@@ -1,0 +1,113 @@
+# Queens between P and NP-completeness: where the hardness appears
+
+Paper, proofs, programs and data. Preprint, version 1.0 (18 December 2026).
+
+- English: [`paper/Queens_P_NP_EN.pdf`](paper/Queens_P_NP_EN.pdf)
+- Russian: [`paper/Queens_P_NP_RU.pdf`](paper/Queens_P_NP_RU.pdf)
+- Русское описание репозитория: [`README.ru.md`](README.ru.md)
+
+A queen is a rook plus two diagonal directions. For rooks, placement problems with extra input
+(blocked squares, completion of a partial placement) are easy; for queens they are NP-complete
+(Gent, Jefferson, Nightingale, 2017). The paper asks where between rooks and queens the hardness
+appears, and walks from the rook to the queen in two ways: by adding diagonal directions and by
+lengthening the diagonal. Nothing is claimed about P versus NP.
+
+## Results
+
+**Worst case (proved in the paper, checked by code on small instances).**
+
+| piece | blocked squares | completion |
+|---|---|---|
+| rook | P | P |
+| rook + diagonal of any fixed range h ≥ 1 (one or two directions) | NP-complete (Theorem 4) | P (Proposition 2) |
+| rook + one whole diagonal ("semi-queen") | NP-complete (Theorem 2) | NP-complete (Theorem 3) |
+| queen | NP-complete (Gent et al., 2017) | NP-complete (Gent et al., 2017) |
+
+For the semi-queen on a *sub-board* with excluded diagonals the hardness is known in other terms
+(binary tomography with three directions: Brunetti, Del Lungo, Gritzmann, de Vries, 2008). We did not
+find the whole-board statements in the literature; this does not prove that they are new.
+
+**Counting.**
+
+- A new term of [OEIS A099152](https://oeis.org/A099152) (placements of n semi-queens on the empty
+  board): **a(23) = 2,452,698,322,587,379,741**. The program reproduces all 22 known terms; a recount
+  without the symmetry trick gave the same value and the same 290 partial sums; a check modulo 4 by a
+  separate program agrees. It has not been recomputed by a different method yet, and that should be
+  done before it is submitted to the OEIS.
+- T(n, h), the number of placements of n rooks whose diagonal attack reaches h squares, for all
+  n ≤ 14 (`count/range_all.txt`). The rows h = 1 and h = n − 1 are known sequences, the row h = 2 with
+  two diagonals is [A396796](https://oeis.org/A396796); the rows h = 2, 3, 4 with one diagonal and
+  h = 3, 4 with two were not found in the OEIS on 18 December 2026.
+
+**Measurements on random boards** (three "ladders", predictions recorded before the runs): one diagonal
+stays easy for solvers at every range; with two diagonals hardness builds up gradually as the range
+becomes comparable with the side of the board.
+
+## Layout
+
+| path | what it is |
+|---|---|
+| `paper/` | the paper (PDF and DOCX, English and Russian), its source text `src/`, figures and build script |
+| `code/` | the reductions of Theorems 2–4 and their verification, with logs |
+| `count/` | counting: A099152 (`sqcount.c`, results, partial sums, the forecast recorded before the run) and T(n, h) (`counts_range*.c`, `range_all.txt`); drafts of the OEIS entries; `LOCAL_RUN.md` — how to extend the computations |
+| `queens/` | the measurement ladders: programs, data (CSV), predictions and the report `LADDER.md` |
+| `literature/` | literature reviews and the report of the full literature check |
+| `lib/` | shared module `cform.py` and the exact cover solver `xc.c` |
+| `zenodo/` | metadata for the Zenodo record and the script that builds the archive |
+
+The paper is in English and in Russian. The working notes inside the folders (`README.md`,
+`RESULTS.md`, `LADDER.md`, the literature reports) are in Russian.
+
+## Reproducing
+
+Requirements: gcc; Python 3 with `python-sat`, `numpy`, `scipy`, `ortools` (ladders and checks) and
+`matplotlib` (figures); pandoc and LibreOffice (to rebuild the paper).
+
+```
+python3 code/reduction.py verify              # reductions of Theorems 2 and 3
+python3 code/range_reduction.py verify        # reduction of Theorem 4
+python3 queens/ladder3.py check               # the board builder of the range ladder
+
+cd count
+gcc -O3 -march=native -fopenmp -o sqcount sqcount.c
+./sqcount 20 work20 2                         # A099152(20), about a minute
+./sqcount 23 work23 2 8                       # a(23): about half an hour, 1.1 GB of memory, 10 GB of disk
+gcc -O3 -march=native -o counts_range_dp counts_range_dp.c
+./counts_range_dp 4 14 2 2 2                  # T(n, 2) with two diagonals, compare with A396796
+cd ..
+
+python3 paper/figures/make_figures.py && python3 paper/build.py
+```
+
+Details: `count/README.md`, `count/RESULTS.md`, `count/LOCAL_RUN.md`, `queens/LADDER.md`.
+
+## What is verified and what is not
+
+- Theorems 2–4: every step of the reductions is implemented and compared with exhaustive search or a
+  SAT solver on thousands of small instances (`code/verify.log`, `code/range_verify.log`); no
+  discrepancies. The proofs have not been independently refereed.
+- a(23): see above; `count/RESULTS.md` lists every check and its outcome.
+- T(n, h): exhaustive search for n ≤ 11, a dynamic program for n = 12–14, cross-checked by a second
+  exhaustive search and against A396796 up to n = 21 (Section 5.4 of the paper).
+- Literature: part of the sources was read only as abstracts or through secondary sources; the level
+  of verification of every source is marked in `literature/`.
+- Predictions that failed are reported like the ones that held (`queens/LADDER.md`).
+
+## How this work was done
+
+All of this research was done with the help of Claude, an AI model by Anthropic. The direction and
+the central ideas are the author's: to go from the simple to the hard and find the step where
+NP-completeness appears; to shorten the diagonal to 1, 2, …, n squares; to look at how the number of
+placements depends on the range; to carry the ColorSplit idea over to one diagonal and extend A099152.
+Claude searched the literature, constructed the reductions and proofs, wrote and tested the programs,
+ran the computations of this version and drafted the text. Details are in Section 13 of the paper.
+
+## Related work of the author
+
+ColorSplit: counting n-queens solutions by splitting the board into colors,
+[doi:10.5281/zenodo.23901119](https://doi.org/10.5281/zenodo.23901119). The counting method of
+Section 9 grew out of its board-splitting idea; its programs and values are not used here.
+
+## License
+
+Code: MIT (see `LICENSE`). Text and figures of the paper: CC BY 4.0.

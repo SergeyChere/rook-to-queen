@@ -1,3 +1,4 @@
-goals/form/xc
+lib/xc
 __pycache__/
 *.pyc
+zenodo/*.zip

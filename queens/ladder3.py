@@ -18,7 +18,7 @@ from collections import defaultdict
 from multiprocessing import Pool
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'goals', 'form'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
 import cform as F  # noqa: E402
 from cform import Builder  # noqa: E402
 import ladder2 as L2  # noqa: E402
