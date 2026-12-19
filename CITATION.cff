@@ -6,12 +6,13 @@ authors:
   - given-names: "Sergii"
     family-names: "Cherepanov"
 license: MIT
-version: "2.2"
+version: "3.0"
 date-released: "2026-12-19"
 keywords:
   - n-queens
   - NP-completeness
   - semi-queens
+  - rooks and bishops
   - OEIS A099152
   - OEIS A396796
   - exact counting
@@ -27,7 +28,10 @@ abstract: >-
   Version 2.0 restructured the paper (a short main text with figures; the full proofs, the checks and
   the literature review in appendices). Version 2.1 adds the recount of a(23) by a separately written
   program of the same method (Meta AI) and by the author on his own server; all 290 partial sums agree.
-  Version 2.2 adds a short remark on bishops (Section 3.1).
+  Version 2.2 adds a short remark on bishops (Section 3.1). Version 3.0 adds rooks and bishops on one
+  board as separate pieces (Section 7): the blocked-squares problem for a mixed army is NP-complete,
+  the armies of all compositions are counted for n <= 11, and random boards are measured; this part
+  has not been recomputed by the second AI system or by the author.
 preferred-citation:
   type: article
   title: "Queens between P and NP-completeness: where the hardness appears. New terms of the sequence A099152"

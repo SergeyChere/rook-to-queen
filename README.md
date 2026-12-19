@@ -1,6 +1,6 @@
 # Queens between P and NP-completeness: where the hardness appears
 
-Paper, proofs, programs and data. Preprint, version 2.2 (19 December 2026).
+Paper, proofs, programs and data. Preprint, version 3.0 (19 December 2026).
 
 In version 2.0 the paper was restructured: the main text (17 pages) contains the results, the ideas of
 the proofs, the numbers and the figures; the full proofs, the checks by programs, the details of the
@@ -10,6 +10,8 @@ and the full comparison of the repeated computation of a(23) on the author's ser
 how the work was done is split into stages; Fig. 1 shows all combinations of range and diagonal
 directions. Version 2.2 adds a short remark on bishops (Section 3.1): a queen is a rook and a bishop in one
 piece; each of them alone is easy, and the hardness appears when their lines are joined.
+Version 3.0 adds Section 7 and Appendix G: rooks and bishops on one board as separate pieces (an
+*army*). The former Sections 7 and 8 are now Sections 8 and 9; nothing else changed.
 
 - English: [`paper/Queens_P_NP_EN.pdf`](paper/Queens_P_NP_EN.pdf)
 - Russian: [`paper/Queens_P_NP_RU.pdf`](paper/Queens_P_NP_RU.pdf)
@@ -31,6 +33,7 @@ lengthening the diagonal. Nothing is claimed about P versus NP.
 | rook + diagonal of any fixed range h ≥ 1 (one or two directions) | NP-complete (Theorem 4) | P (Proposition 2) |
 | rook + one whole diagonal ("semi-queen") | NP-complete (Theorem 2) | NP-complete (Theorem 3) |
 | queen | NP-complete (Gent et al., 2017) | NP-complete (Gent et al., 2017) |
+| rooks and bishops on one board as separate pieces (an army, Section 7) | NP-complete (Theorem 5) | open |
 
 For the semi-queen on a *sub-board* with excluded diagonals the hardness is known in other terms
 (binary tomography with three directions: Brunetti, Del Lungo, Gritzmann, de Vries, 2008). We did not
@@ -66,16 +69,40 @@ boards.
 stays easy for solvers at every range; with two diagonals hardness builds up gradually as the range
 becomes comparable with the side of the board.
 
+**Armies of rooks and bishops** (Section 7 and Appendix G; added last, see "What is verified").
+An army is a set of rooks and bishops on one board in which no piece attacks another.
+
+- Worst case: with blocked squares, the question "is there an army of r rooks and b bishops" is
+  NP-complete (Theorem 5, a reduction from 3-SAT), although for rooks alone and for bishops alone it is
+  solved by a matching. It stays NP-complete for bishops that attack along one diagonal direction, and
+  it is polynomial while the pieces of one kind are at most a fixed number (Proposition 4). In the
+  literature we found, mixed armies occur only as problems about the largest number of pieces; we found
+  neither a complexity result nor counts. This does not prove that they are new.
+- Counting on the empty board: the armies of all compositions, split by the colours of the bishops,
+  for n ≤ 11. For 8 × 8 the numbers of armies of 8 − b rooks and b bishops are 40320, 88488, 294296,
+  1001736, 2938536, 7107240, 14086608, 22084888, 22522960. From n = 9 on, one rook and n − 1 bishops
+  give more placements than bishops only. No army has more than 2n − 2 pieces (2 ≤ n ≤ 11). On 8 × 8
+  four rooks and nine bishops fit (56 armies), and the product r·b never exceeds 36.
+- One bishop: an exact formula for the number of armies of n − 1 rooks and one bishop
+  (Proposition 5); its share among the n·n! pairs "placement of n rooks, chosen rook" tends to
+  2/e² ≈ 0.2707.
+- Random boards (n = 12–24, nine compositions, about 94 thousand boards): one bishop changes nothing;
+  the instances that both cheap checks miss occur only for mixed compositions (up to 32% of the
+  unsolvable boards); the work of the SAT solver CaDiCaL peaks at the half-and-half composition, while
+  the solver CP-SAT answers the same boards in tens of conflicts. Two of the predictions recorded
+  before the runs failed; they are reported in Appendix G.6 and in `armies/RESULTS.md`.
+
 ## Layout
 
 | path | what it is |
 |---|---|
 | `paper/` | the paper (PDF, English and Russian), its source text `src/`, the typesetting template `tex/`, the fonts `fonts/`, the figures `figures/`, the build script `build.py` and the check of the tables against the data `tables.py` |
-| `code/` | the reductions of Theorems 2–4 and their verification, with logs |
+| `code/` | the reductions of Theorems 2–5 and their verification, with logs |
 | `count/` | counting: A099152 (`sqcount.c`, results, partial sums, the forecast recorded before the run; the Meta AI recount in `recount_meta_ai/`) and T(n, h) (`counts_range*.c`, `range_all.txt`); drafts of the OEIS entries; `LOCAL_RUN.md` — how to extend the computations |
 | `queens/` | the measurement ladders: programs, data (CSV), predictions and the report `LADDER.md` |
+| `armies/` | armies of rooks and bishops: the counts on the empty board (`count/`), the experiments on random boards (`random/`), the predictions recorded before the runs and the report `RESULTS.md` |
 | `literature/` | literature reviews, the report of the full literature check (18 December) and the separate search for the bounded-range diagonal and the growth of A099152 (`range_search.md`, 19 December) |
-| `lib/` | shared module `cform.py` and the exact cover solver `xc.c` |
+| `lib/` | shared modules `cform.py` and `army.py`, and the exact cover solver `xc.c` |
 | `zenodo/` | metadata for the Zenodo record and the script that builds the archive |
 
 The paper is in English and in Russian. The working notes inside the folders (`README.md`,
@@ -91,6 +118,7 @@ Russian hyphenation patterns are in `paper/`).
 python3 code/reduction.py verify              # reductions of Theorems 2 and 3, about 10 s
 python3 code/range_reduction.py verify        # reduction of Theorem 4, a few seconds
 python3 queens/ladder3.py check               # the board builder of the range ladder, a few seconds
+python3 code/army_reduction.py verify         # reduction of Theorem 5 and Proposition 4, about 20 s
 
 cd count
 gcc -O3 -march=native -fopenmp -o sqcount sqcount.c
@@ -100,11 +128,18 @@ gcc -O3 -march=native -o counts_range_dp counts_range_dp.c
 ./counts_range_dp 4 14 2 2 2                  # T(n, 2) with two diagonals, compare with A396796
 cd ..
 
-python3 paper/tables.py                       # Tables 2, 5, 11, 12 of the paper are checked against the data
+cd armies/count
+gcc -O3 -march=native -fopenmp -o armies armies.c
+./armies 8                                    # all armies on the 8 x 8 board, well under a second
+python3 one_bishop.py                         # the formula for one bishop, about two minutes
+cd ../..
+
+python3 paper/tables.py                       # Tables 2, 5, 11, 12, 18-22 of the paper are checked against the data
 python3 paper/figures/make_figures.py && python3 paper/build.py   # the figures and both PDFs
 ```
 
-Details: `count/README.md`, `count/RESULTS.md`, `count/LOCAL_RUN.md`, `queens/LADDER.md`.
+Details: `count/README.md`, `count/RESULTS.md`, `count/LOCAL_RUN.md`, `queens/LADDER.md`,
+`armies/README.md`, `armies/RESULTS.md`.
 
 ## What is verified and what is not
 
@@ -121,18 +156,26 @@ Details: `count/README.md`, `count/RESULTS.md`, `count/LOCAL_RUN.md`, `queens/LA
   have no check by another method for n ≥ 15 (Appendix D.2 of the paper).
 - Literature: part of the sources was read only as abstracts or through secondary sources; the level
   of verification of every source is marked in `literature/`.
-- Predictions that failed are reported like the ones that held (`queens/LADDER.md`).
-- Open questions: Section 7 of the paper.
+- Armies (Section 7): the reduction of Theorem 5 and the algorithm of Proposition 4 are compared with
+  a SAT solver and with exhaustive search on thousands of small instances (`code/army_verify.log`); no
+  discrepancies. The counts were made by two programs for n ≤ 8 and by one for n = 9–11; the edges
+  agree with OEIS A002465, A274106, A378590 and A187235. This section was written in one day: it was
+  not recomputed by the second AI system or by the author, the proofs have not been independently
+  refereed, and the sequences have not been searched for in the OEIS by their terms.
+- Predictions that failed are reported like the ones that held (`queens/LADDER.md`,
+  `armies/RESULTS.md`).
+- Open questions: Section 8 of the paper.
 
 ## How this work was done
 
-The work went through four stages (details in Section 8.3 of the paper).
+The work went through four stages (details in Section 9.3 of the paper).
 
 1. **Hypotheses** were tested by the author together with Claude, an AI model by Anthropic. The
    direction and the central ideas are the author's: to go from the simple to the hard and find the
    step where NP-completeness appears; to shorten the diagonal to 1, 2, …, n squares; to look at how
    the number of placements depends on the range; to carry ColorSplit over to one diagonal and extend
-   A099152. The literature search, the reductions and the proofs are Claude's.
+   A099152; to put rooks and bishops on one board as separate pieces. The literature search, the
+   reductions and the proofs are Claude's.
 2. **Computations with Claude.** The author decided what to compute; Claude wrote the programs and
    computed A099152 up to n = 23 and T(n, h) up to n = 14 on a cloud machine.
 3. **A separate check by another AI.** Meta AI recomputed a(21)–a(23) with its own program of the same
@@ -141,6 +184,10 @@ The work went through four stages (details in Section 8.3 of the paper).
    for n > 14 and repeated the computation of a(23), comparing all partial sums. The author searched
    the OEIS for the rows T(n, h) himself and himself found the preprint on the growth rate of A099152,
    which Claude's search had missed.
+
+Section 7 on armies was added on 19 December 2026, after these stages. The idea and the setting are
+the author's; Claude did the reduction, the proofs, the programs, the counts and the experiments in one
+day. Stages 3 and 4 were not carried out for this section.
 
 ## Related work of the author
 

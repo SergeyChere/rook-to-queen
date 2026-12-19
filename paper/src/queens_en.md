@@ -4,13 +4,13 @@ subtitle: "New terms of the sequence A099152"
 author: "Sergii Cherepanov"
 affiliation: "Independent Researcher, Canada"
 email: "che.sergii@gmail.com"
-version: "Preprint, version 2.2 · 19 December 2026"
+version: "Preprint, version 3.0 · 19 December 2026"
 shorttitle: "Queens between P and NP-completeness"
 lang: en
 abstract-title: "Abstract"
 keywords-title: "Keywords"
 toc-title: "Contents"
-keywords: "n-queens problem, NP-completeness, #P-completeness, semi-queens, rooks with a diagonal of bounded range, permutations with distinct differences, exact enumeration, OEIS A099152, OEIS A396796"
+keywords: "n-queens problem, NP-completeness, #P-completeness, semi-queens, rooks with a diagonal of bounded range, permutations with distinct differences, rooks and bishops on one board, exact enumeration, OEIS A099152, OEIS A396796"
 abstract: |
   A queen is a rook that also attacks along the diagonals of two directions. For rooks, the problems
   with additional input — blocked squares, or completion of a partial placement — are solvable in
@@ -25,7 +25,10 @@ abstract: |
   placements of rooks with one diagonal on the empty board), $a(23)$ and $a(24)$, and exact numbers
   of placements for pieces of bounded range. Their share among the placements of rooks tends to
   $e^{-h}$ for one diagonal and to $e^{-2h}$ for two, and 90% of the effect of the whole diagonal is
-  reached at about half of its length. The proofs were checked by programs on small instances but
+  reached at about half of its length. Finally, we put rooks and bishops on one board as separate
+  pieces: for rooks alone and for bishops alone the blocked-squares problem is solved by a matching,
+  while for a mixed army it is NP-complete; the armies of all compositions are counted on boards up
+  to $11 \times 11$. The proofs were checked by programs on small instances but
   have not been independently refereed. Nothing is claimed about P versus NP.
 ---
 
@@ -58,7 +61,7 @@ queen) and lengthening the diagonal ($h = 0, 1, 2, \dots, n - 1$).
 
 ## 1.2. The answer
 
-The short answer is collected in Table 1 and in the five items below it.
+The short answer is collected in Table 1 and in the six items below it.
 
 | piece | blocked squares | completion |
 |:-------------------------------------------------|:--------------------------|:--------------------------|
@@ -66,6 +69,7 @@ The short answer is collected in Table 1 and in the five items below it.
 | rook with a diagonal of range $h$; the number $h \ge 1$ is fixed, one direction or two | **NP-complete (Theorem 4)** | **P (Proposition 2)** |
 | semi-queen: the whole diagonal of one direction | **NP-complete (Theorem 2)** | **NP-complete (Theorem 3)** |
 | queen | NP-complete (Gent et al., 2017) | NP-complete (Gent et al., 2017) |
+| rooks and bishops on one board (an army, Section 7) | **NP-complete (Theorem 5)** | open |
 
 : **Table 1.** Complexity of the two problems for pieces from the rook to the queen. The results of this paper are in bold.
 
@@ -89,6 +93,12 @@ The short answer is collected in Table 1 and in the five items below it.
    fixed $h$ their share among the placements of rooks tends to $e^{-h}$ for one diagonal and to
    $e^{-2h}$ for two, and 90% of the effect of the whole diagonal is reached at a range between $0.54$
    and $0.70$ of the side of the board.
+6. **The rook and the bishop as separate pieces.** If both rooks and bishops are put on one board,
+   the blocked-squares problem is NP-complete (Theorem 5), although for rooks alone and for bishops
+   alone it is solved by a matching. While the pieces of one kind are few, it remains polynomial
+   (Proposition 4). On the empty board the armies of all compositions are counted for $n \le 11$, and
+   on random boards the instances invisible to cheap checks occur only for mixed compositions
+   (Section 7).
 
 ## 1.3. What is new and how reliable it is
 
@@ -101,8 +111,8 @@ with the numbers of instances.
 
 We regard as our contribution the whole-board statements (Theorems 2 and 3) with an elementary proof,
 Theorem 4, the explicit constants in Proposition 2, the measurements of Section 6, two new terms of
-A099152, the numbers $T(n, h)$ and the observation about the 90%. Here is what is known in this
-connection and what remains unverified.
+A099152, the numbers $T(n, h)$, the observation about the 90%, Theorem 5 and the numbers of armies
+of rooks and bishops. Here is what is known in this connection and what remains unverified.
 
 - For the semi-queen on a *sub-board* with excluded diagonals, NP-completeness is known in the terms
   of discrete tomography (Brunetti, Del Lungo, Gritzmann, de Vries, 2008) and of numerical
@@ -119,6 +129,10 @@ connection and what remains unverified.
   before this paper and has not been refereed. The new terms agree with it (Section 5.4).
 - The value of $a(23)$ was confirmed by a second, separately written program of the same method,
   while $a(24)$ has so far been computed by one program. There is no recount by another method yet.
+- In the literature we found, armies of rooks and bishops occur only as problems about the largest
+  number of pieces; we found neither Theorem 5 nor counts of armies. Section 7 was added last: its
+  numbers were checked by two programs of the archive for $n \le 8$ and against the OEIS at the
+  edges, but they were not recomputed by the second AI system or by the author on his server.
 
 A literature search does not prove that no such results exist. The proofs have not been independently
 refereed.
@@ -128,10 +142,11 @@ refereed.
 The main text contains the statements, the ideas of the proofs, the numbers and the figures.
 Section 2 gives the definitions. Section 3 is about the worst case: where NP-completeness appears.
 Section 4 is about the number of placements on the empty board. Section 5 presents the new terms of
-A099152. Section 6 reports the measurements on random boards. Section 7 lists open questions.
-Section 8 describes the code, the data and the author's contribution. The full proofs are in
-Appendices A–C, the checks by programs and the details of the counting in Appendix D, the details of
-the measurements in Appendix E, and the literature review in Appendix F.
+A099152. Section 6 reports the measurements on random boards. Section 7 is about armies of rooks and
+bishops. Section 8 lists open questions. Section 9 describes the code, the data and the author's
+contribution. The full proofs are in Appendices A–C, the checks by programs and the details of the
+counting in Appendix D, the details of the measurements in Appendix E, the literature review in
+Appendix F, and everything about armies in Appendix G.
 
 # 2. Problems and notation
 
@@ -444,7 +459,7 @@ at full range for one diagonal and from $1.08$ to $1.38$ for two. In the limit a
 effect equals $0.944n$ for queens (Simkin, 2023), while counting pairs gives $2n/3$; for semi-queens
 it is $0.422n$ by the preprint of Oakwood (2026) against $n/3$. Counting pairs is exact only for a
 fixed range (Proposition 3). The law by which the share of the effect depends on $h/n$ on large
-boards remains open (Section 7, question 9). The same scale — the range relative to the side of the
+boards remains open (Section 8, question 9). The same scale — the range relative to the side of the
 board — is seen in the measurements of Section 6.3; this is an observation, not a proved connection.
 
 ## 4.4. Which sequences are known
@@ -689,7 +704,202 @@ instances are unsolvable and the search detects this at once.
    of the rise of the threshold is reached at $h = 5$ for $n = 12$ and $n = 16$, at $h = 8$ for
    $n = 20$, and only at full range for $n = 24$.
 
-# 7. Open questions
+# 7. The rook and the bishop as separate pieces: armies
+
+A queen is a rook and a bishop in one piece (Section 3.1). So far we strengthened one piece: we added
+diagonals to the rook. There is another way: to keep the rook and the bishop as separate pieces and
+put them on one board. Each of the two pieces alone is easy. The question is the same — where does
+the hardness appear — but now it is asked about the composition: from rooks only to bishops only.
+This section was added in version 3.0; its results have passed fewer checks than the rest
+(Section 9.3).
+
+## 7.1. Setting
+
+An *army* is a set of $r$ rooks and $b$ bishops on the $n \times n$ board in which no piece attacks
+another. A rook attacks along its row and column, a bishop along the diagonals of both directions. A
+piece cannot shield another from an attack: the piece nearest to a rook on its row is already
+attacked. So the condition "no piece attacks another" is equivalent to three conditions:
+
+- two rooks stand in different rows and different columns (they may share a diagonal);
+- two bishops stand on different diagonals of both directions (they may share a row or a column);
+- a rook and a bishop share neither a row, nor a column, nor a diagonal.
+
+A rook and a bishop behave towards each other like two queens, and towards the pieces of their own
+kind each in its own way.
+
+::: {.defn title="Problem A" note="an army on a board with blocked squares"}
+Given $n$, a set $A$ of allowed squares and numbers $r$ and $b$. Is there an army of $r$ rooks and $b$
+bishops all of whose pieces stand in $A$?
+:::
+
+As in Problem B, blocked squares do not shield attacks. For $b = 0$ this is the problem for rooks, for
+$r = 0$ the problem for bishops; both are solved by finding a matching (Section 3.1). Bishops on white
+squares and bishops on black squares never attack each other; they are tied together only by the
+rooks. So in the counts we distinguish how many bishops stand on the squares of each colour.
+
+## 7.2. The worst case: easy at the edges, NP-complete in the middle
+
+::: {.thm title="Theorem 5"}
+Problem A is NP-complete. It remains NP-complete if the bishop attacks along the diagonals of one
+direction only.
+:::
+
+::: {.thm title="Proposition 4"}
+Let the number $k$ be fixed. If $r \le k$ or $b \le k$, Problem A is solvable in polynomial time:
+$O(n^{2k})$ searches for a maximum matching suffice. The same holds for the completion of an army if
+at most $k$ pieces of one of the kinds remain to be added.
+:::
+
+The result is a hill: at the edges, where the pieces of one kind are absent or few, the problem is in
+P, and in the general case, when both numbers grow, it is NP-complete. In the construction of
+Theorem 5 there are as many rooks as the formula has variables, and several times more bishops than
+clauses. Proposition 4 is proved by exhaustive search: the pieces of the kind that is scarce are
+placed in all possible ways, and the others are placed by a matching (Appendix G.2).
+
+**Idea of the proof of Theorem 5.** The reduction is from 3-SAT (Garey, Johnson, 1979; Fig. 5). Every variable gets a column
+with two allowed squares; the rook in this column chooses the value of the variable. Every literal
+gets a row. The rook that chooses the value "true" for $x_i$ stands in the row of the literal
+$\neg x_i$ and attacks the whole row; the rook that chooses "false" stands in the row of the literal
+$x_i$. A clause has one square in the row of each of its literals, and all squares of one clause lie
+on a common diagonal, so at most one bishop can stand on them. A bishop can be put in the row of a
+literal only if no rook attacks the row, that is, if the literal is true. One bishop per clause is
+required. It remains to prevent rooks from standing on the squares of the bishops, and bishops on the
+squares of the rooks. For this purpose one more allowed square is added below every clause square in
+each of three distant rows — the *ballast* — and bishops are required on all ballast squares as well.
+A rook that enters the column of a clause takes three ballast squares away from the bishops and frees
+at most two squares for them in the column of a variable, so the required number of bishops can no
+longer be reached. The full proof is given in Appendix G.1, the check by a program in Appendix G.4.
+
+![**Fig. 5.** The construction of Theorem 5 for the formula $(x_1 \vee x_2) \wedge (\neg x_1 \vee x_2) \wedge (x_1 \vee \neg x_2)$: the top four rows of the $121 \times 121$ board. Blue squares are variable squares, orange squares are clause squares. The rooks (R) set $x_1 = x_2 = 1$; each attacks the row of the literal that became false (lines). The squares of one clause lie on a common diagonal (dashed); the bishop (B) of a clause stands on the square of a true literal, and the squares attacked by the rooks are marked ×.](figures/fig5-army-gadget-en.pdf){width=100%}
+
+For the formula $(x) \wedge (\neg x)$ the result is a $49 \times 49$ board with ten allowed squares,
+one rook and eight bishops. The ballast is necessary: without it the construction yields an army for
+495 of the 692 unsatisfiable formulas of the test set.
+
+**What is known.** Armies of different pieces are an old topic of recreational mathematics, but the
+questions asked there are about the largest number of pieces: the largest product of the numbers of
+pieces of two kinds (Jelliss, 2005), the largest "value" of an army (Nagy, 2003), armies that occupy
+more than half of the board (Chatham, 2024). The related problem of "peaceable armies" of queens of
+two colours (OEIS A250000) is different: there the pieces of one colour may attack each other. The
+number of placements is well studied for pieces of one kind (Kotesovec, 2013; Santos, 2025); in the
+general theory of such counts, pieces with different moves are named as a direction for the future
+(Chaiken, Hanusa, Zaslavsky, 2014). We found in the literature neither complexity results for armies
+of pieces of two kinds nor counts of such armies (Appendix G.7).
+
+## 7.3. The number of armies on the empty board
+
+Let $M(n, b)$ be the number of armies of $n - b$ rooks and $b$ bishops on the empty $n \times n$
+board: $n$ pieces in total, as in the queens problem. At the edges these are known numbers:
+$M(n, 0) = n!$, and $M(n, n)$ is the number of placements of $n$ bishops (OEIS A002465). We counted
+the armies of all compositions $(r, b)$, split by the colours of the bishops, for $n \le 11$
+(Appendix G.5). For the $8 \times 8$ board:
+$$\begin{gathered} M(8, b) = 40{,}320,\ \ 88{,}488,\ \ 294{,}296,\ \ 1{,}001{,}736,\ \ 2{,}938{,}536, \\ 7{,}107{,}240,\ \ 14{,}086{,}608,\ \ 22{,}084{,}888,\ \ 22{,}522{,}960 \end{gathered}$$
+for $b = 0, 1, \dots, 8$. The dependence on the composition for $n$ from 5 to 11 is shown in Fig. 6.
+
+![**Fig. 6.** The number of armies of $n$ pieces on the empty $n \times n$ board as a function of the number of bishops, divided by $n!$ (the number of placements of rooks only). Left: bishops; right: semi-bishops (Section 7.5). The scale is logarithmic.](figures/fig6-army-counts-en.pdf){width=100%}
+
+1. **Every bishop in place of a rook adds placements.** For $n \ge 5$ the number of armies grows with
+   every replacement of a rook by a bishop almost to the end. For $n = 11$ the best composition gives
+   17 thousand times more placements than rooks only.
+2. **On larger boards it pays to keep one rook.** For $n \le 8$ bishops only give the most placements,
+   and for $n = 9$, 10 and 11 the composition of one rook and $n - 1$ bishops does.
+3. **Colours.** On a board of even size the splits of the bishops by colour are symmetric. On an odd
+   board there are more placements where more bishops stand on the squares of the colour of the
+   corners: for $n = 9$ there are 1280 armies of one white and eight black bishops, and 656 armies of
+   eight white bishops and one black (black is the colour of the corners).
+4. **More than $2n - 2$ pieces do not fit.** This is the largest number of bishops on the board. For
+   $2 \le n \le 11$ it remains the largest number of pieces for every mixed composition as well, but
+   an army of $2n - 2$ pieces may contain rooks: up to six for $n = 11$.
+5. **One bishop.** An army of $n - 1$ rooks and one bishop is a placement of $n$ rooks in which one of
+   the rooks has no other rook on its diagonals; this rook is replaced by the bishop.
+
+::: {.thm title="Proposition 5"}
+The number of armies of $n - 1$ rooks and one bishop equals
+$$M(n, 1) = \sum_{(i,\,j)} \sum_{k \ge 0} (-1)^k\, r_k(i, j)\, (n - 1 - k)!,$$
+where the sum is over the squares of the board and $r_k(i, j)$ is the coefficient of $x^k$ in the
+product over $t = 1, 2, \dots$ of the polynomials
+$1 + (a_t + c_t)x + \bigl([a_t = 2] + [c_t = 2]\bigr)x^2$; here $a_t$ and $c_t$ are the numbers of
+squares of the board at distance $t$ from the square $(i, j)$ on its diagonal of one direction and of
+the other. As $n \to \infty$, the share $M(n, 1)/(n \cdot n!)$ tends to $2/e^2 \approx 0.2707$.
+:::
+
+The share $M(n, 1)/(n \cdot n!)$ is the probability that a randomly chosen rook of a random placement
+is alone on its diagonals. For $n$ from 6 to 11 it stays near $0.274$; it equals $0.27114$ for
+$n = 100$ and $0.27072$ for $n = 1000$; the difference from the limit decreases as $0.048/n$. The
+proof is standard (Appendix G.3); we did not check the novelty of the proposition beyond the general
+search.
+
+Four rooks and nine bishops fit on the $8 \times 8$ board (there are 56 such armies), and the product
+$r \cdot b$ never exceeds 36. In the problem of Jelliss (2005) on the largest product of the numbers
+of pieces of two kinds, the result given for rooks and bishops is $5 \times 7 = 35$ (S. Ylikarjula),
+as the best one found; checked against the page of the journal. A short search gave no later results
+on this problem; we do not claim that the number 36 is new.
+
+The counting program enumerates the placements of the rooks and counts the bishops for each of them.
+Most of the work goes into the compositions with about half rooks, and the least into the edges
+(Appendix G.5): this method has the same hill as the worst case.
+
+## 7.4. Random boards
+
+The experiment is arranged as in Section 6. A square of the board is open with probability $p$;
+$n - b$ rooks and $b$ bishops must be placed; $n = 12$, 16, 20 and 24, nine compositions from rooks
+only to bishops only, $47{,}430$ boards in total. For every board the exact answer was found and two
+cheap checks were applied. The *separate check* asks whether the rooks fit without the bishops and
+the bishops without the rooks (two matchings). *Counting* is a linear program in which pieces may be
+placed "in fractions". A board is *invisible* if there is no army and both checks pass it. The results
+are shown in Fig. 7, the numbers are in Appendix G.6.
+
+![**Fig. 7.** Armies on random boards. Left: the threshold (the share of open squares at which half of the boards have an army); centre: the share of invisible boards among the unsolvable ones near the threshold; right: the median number of conflicts of the SAT solver on the boards that passed both checks (logarithmic scale; a zero median is shown as 1). Horizontal axis: the share of bishops in an army of $n$ pieces.](figures/fig7-army-random-en.pdf){width=100%}
+
+1. **One bishop changes nothing.** If there is an army of $n - 1$ rooks and one bishop, there is also
+   a placement of $n$ rooks: the bishop stands in the only square that has no rook in its row and
+   column, and a rook can be put in its place. On random boards the converse is almost always true:
+   among 6060 boards the answers for $b = 0$ and $b = 1$ differed on one. The threshold for $b = 1$ is
+   the same as for rooks ($0.165$ for $n = 24$), and counting rejects all unsolvable boards.
+2. **Bishops need half as many open squares.** For $n = 24$ the threshold falls from $0.165$ for
+   rooks only to $0.084$ for bishops only; the lowest threshold, $0.076$, belongs to the composition
+   with three quarters of bishops.
+3. **Invisible boards occur only for mixed compositions.** At the edges there are none by
+   construction: there the separate check is exact. With one bishop there are none either, and with
+   one or two rooks at most 2.2%. Already with two bishops one fifth of the unsolvable boards is
+   invisible (22–26%), and the largest share, 32%, belongs to the composition with a quarter of
+   bishops ($n = 20$ and 24). For comparison: for queens with blocked squares, 90–93% of the
+   unsolvable boards are invisible (Table 6).
+4. **The solver finds the middle the hardest.** The median number of conflicts of CaDiCaL on the
+   boards that passed both checks is, for $n = 24$, 320 for rooks only, 6574 for the half-and-half
+   composition and 65 for bishops only. For the half-and-half composition it grows by a factor of
+   $2.5$–$3.6$ per four squares of the side: 233, 743, 2651 and 6574 for $n = 12$, 16, 20 and 24; on
+   the additional boards with $n = 28$ and 32 it is $25{,}687$ and $36{,}393$. But this is a
+   difficulty for a resolution solver, not for the problem. The solver CP-SAT, which reasons with
+   counting (a linear relaxation), finds the answer for the same boards in 10–79 conflicts (the
+   medians for $n$ from 12 to 32) and in less than a second. The same is known for rooks
+   (Appendix E).
+
+These are measurements on small boards, not a statement about hardness: the boards near the threshold
+are sparse (for $n = 24$ and the half-and-half composition about 46 squares are open), and the number
+of conflicts depends on the solver and on the encoding.
+
+## 7.5. A weaker bishop: semi-bishops and a short diagonal
+
+Like the rook in Sections 3–6, the bishop can be weakened in two ways.
+
+A **semi-bishop** attacks along the diagonals of one direction. Theorem 5 remains true for it: the
+construction uses only one diagonal direction of the bishops. We counted the armies with semi-bishops
+for $n \le 10$ (Fig. 6, right; Appendix G.5). At the edge $b = n$ this gives the OEIS sequence A187235
+(the number of placements of $n$ semi-bishops), and all its terms up to $n = 10$ agree with ours.
+There are more armies with semi-bishops than with bishops: for $n = 10$, twice as many with one
+bishop and 49 times as many with nine. On random boards the hill for semi-bishops is lower: for the
+half-and-half composition 3–8% of the unsolvable boards are invisible instead of 20–29%, and the
+median number of conflicts of CaDiCaL for $n = 24$ is 617 instead of 6574 (Appendix G.6). As with
+queens (Section 6), noticeable difficulty on random boards is tied to the second diagonal direction.
+
+A **bishop of range $h$** attacks along a diagonal no farther than $h$ squares. For such bishops we
+counted the armies of $n$ pieces for $n \le 8$ (Appendix G.5). On the $8 \times 8$ board there are 17
+times more armies of four rooks and four bishops of range 1 than with ordinary bishops
+($50{,}121{,}686$ against $2{,}938{,}536$), and 45 times more armies of eight bishops. We did not study
+the complexity of Problem A for bishops of bounded range.
+
+# 8. Open questions
 
 1. **Excluded diagonals of one direction on the whole board.** This is the known open problem on
    binary X-rays of permutations (Section 3.5). The conjecture of Bebeacua, Mansour, Postnikov and
@@ -727,10 +937,23 @@ instances are unsolvable and the search detects this at once.
    preprint of Oakwood (2026), $0.422$ for semi-queens. Counting pairs gives the approximation
    $(1 - (1 - \alpha)^3)/3$ per direction; for $n$ from 9 to 14 it correctly predicts the range that
    gives 90% of the effect of one diagonal.
+10. **Armies: the worst case.** What is the complexity of the completion of an army? In the
+    construction of Theorem 5 the rooks are few and the bishops are many; is the problem hard when
+    the bishops are few, and at what growth rate of the smaller of the numbers $r$ and $b$ does the
+    hardness appear? For $\min(r, b) = O(\log n)$ the algorithm of Proposition 4 is
+    quasi-polynomial. Armies with bishops of bounded range have not been studied either.
+11. **Armies: counting.** Is it true for all $n \ge 2$ that an army has at most $2n - 2$ pieces
+    (checked for $n \le 11$)? Are there formulas for $M(n, b)$ with $b \ge 2$, and why, from $n = 9$
+    on, does the composition of one rook and $n - 1$ bishops give more placements than bishops only?
+    The sequences of Section 7.3 have not been searched for in the OEIS by their terms.
+12. **Armies: random boards.** Why does a placement of $n$ rooks on a random board almost always
+    allow one of the rooks to be replaced by a bishop? Are mixed compositions hard on larger boards
+    for solvers that reason with counting? For $n \le 32$ the median number of conflicts of CP-SAT
+    grows slowly: from 10 to 79.
 
-# 8. Code, data and author contributions
+# 9. Code, data and author contributions
 
-## 8.1. Relation to previous work
+## 9.1. Relation to previous work
 
 Problem CPM (matching with conflicting pairs of edges), on which the proofs of Theorems 2–4 are
 built, is classical: its NP-completeness was proved by Itai and Rodeh (1977) and by Itai, Rodeh and
@@ -742,18 +965,20 @@ placements (Cherepanov, 2026). There the board is split into white and black squ
 only through rows and columns; here it is split into the parts above and below the main diagonal,
 which interact in the same way. The programs and values of ColorSplit are not used here.
 
-## 8.2. Code and data
+## 9.2. Code and data
 
 The programs, the logs of the checks and the measurement data accompany the paper as one archive.
 Paths in the text are relative to the root of the archive: `code/` — the reductions of Theorems 2–4
 and their verification; `count/` — the counting of A099152 and of the numbers $T(n, h)$, the partial
 sums, and the forecasts recorded before the runs, with the program and logs of the Meta AI recount and
 our check of them in `count/recount_meta_ai/`; `queens/` — the measurements on random boards with
-the data and the predictions; `literature/` — the reviews and the reports on the literature check;
+the data and the predictions; `armies/` — armies of rooks and bishops: the counts on the empty board,
+the experiments on random boards and the predictions (the reduction of Theorem 5 is
+`code/army_reduction.py`); `literature/` — the reviews and the reports on the literature check;
 `lib/` — the shared module and the exact cover solver; `paper/` — the source text of the paper, the
 figures and the build script. The working notes in these folders are in Russian.
 
-## 8.3. How the work was done: author contributions and use of AI
+## 9.3. How the work was done: author contributions and use of AI
 
 The work was done in December 2026 in four stages. In the first two the author worked together with
 Claude, an AI model developed by Anthropic. In the third the results were checked separately by another
@@ -765,8 +990,9 @@ AI system, and in the fourth the author checked them himself.
    from the simple to the hard and find the step at which NP-completeness appears, from rooks through
    one diagonal to queens; to shorten the diagonal, letting the piece attack 1, 2, …, $n$ squares, in
    order to see where the diagonal becomes a problem; to look at how the number of placements and the
-   work of backtracking depend on the range; and to carry ColorSplit over to one diagonal and extend
-   the sequence A099152. Claude searched the literature, constructed the reductions and the proofs of
+   work of backtracking depend on the range; to carry ColorSplit over to one diagonal and extend
+   the sequence A099152; and to put rooks and bishops on one board as separate pieces and go from
+   rooks only to bishops only, distinguishing bishops on white and on black squares. Claude searched the literature, constructed the reductions and the proofs of
    Theorems 2–4 and Propositions 1–3, and proposed the explanation of the 90% observation by counting
    pairs of squares.
 2. **Computations with Claude.** The author decided what to compute. Claude wrote and tested the
@@ -786,6 +1012,10 @@ AI system, and in the fourth the author checked them himself.
    for $h = 2$, 3 and 4 to $n = 23$, 19 and 17, and repeated the computation of $a(23)$: the value,
    the number of states and all 290 partial sums agree. Claude checked the results of the server: the
    residue modulo 4, the forecasts, and the row $h = 2$ for two diagonals against A396796.
+
+Section 7 on armies was added on 19 December 2026, after these stages. The idea and the setting are
+the author's; Claude did the reduction, the proofs, the programs, the counts and the experiments in
+one day. The third and the fourth stage were not carried out for this section.
 
 The author read the paper as the work went on, pointed out inaccuracies and decided what goes into it.
 Following his remarks, a reference to an unpublished manuscript was removed, as were the statement that
@@ -810,6 +1040,8 @@ responsibility for its content.
 - Buss S., Nordström J. Proof complexity and SAT solving. In: Handbook of Satisfiability, 2nd ed., 2021.
 - Cameron K. Coloured matchings in bipartite graphs. Discrete Mathematics 169, 1997, 205–209.
 - Cavenagh N. J., Wanless I. M. On the number of transversals in Cayley tables of cyclic groups. Discrete Applied Mathematics 158, 2010, 136–146.
+- Chaiken S., Hanusa C. R. H., Zaslavsky T. A $q$-queens problem. I. General theory. Electronic Journal of Combinatorics 21(3), 2014, #P3.33. arXiv:1303.1879 (from the text of the preprint, in part).
+- Chatham D. Arrangements of mutually non-attacking chess pieces of mixed type. Recreational Mathematics Magazine 11(18), 2024, 1–16 (from the abstract).
 - Cherepanov S. ColorSplit: counting n-queens solutions by splitting the board into colors. Zenodo, 2026. doi:10.5281/zenodo.23901119.
 - Claesson A. From Hertzsprung's problem to pattern-rewriting systems. Algebraic Combinatorics 5(6), 2022, 1257–1277 (according to the abstract).
 - Colbourn C. J. The complexity of completing partial Latin squares. Discrete Applied Mathematics 8(1), 1984, 25–30.
@@ -822,7 +1054,7 @@ responsibility for its content.
 - Euler L. Recherches sur une nouvelle espèce de quarrés magiques. Verhandelingen Zeeuwsch Genootschap der Wetenschappen te Vlissingen 9, 1782, 85–239 (cited after Wanless, 2011).
 - Frosini A., Picouleau C., Rinaldi S. Reconstructing binary matrices with neighborhood constraints: an NP-hard problem. In: Discrete Geometry for Computer Imagery (DGCI 2008), LNCS 4992, 2008, 392–400.
 - Gardner R. J., Gritzmann P., Prangenberg D. On the computational complexity of reconstructing lattice sets from their X-rays. Discrete Mathematics 202, 1999, 45–71.
-- Garey M. R., Johnson D. S. Computers and Intractability: A Guide to the Theory of NP-Completeness. 1979 (problem GT55).
+- Garey M. R., Johnson D. S. Computers and Intractability: A Guide to the Theory of NP-Completeness. 1979 (problems GT55 and LO2).
 - Gent I. P., Jefferson C., Nightingale P. Complexity of n-Queens Completion. Journal of Artificial Intelligence Research 59, 2017, 815–848.
 - Glock S., Munhá Correia D., Sudakov B. The n-queens completion problem. Research in the Mathematical Sciences 9(3), 2022, article 41.
 - Hall M., Paige L. J. Complete mappings of finite groups. Pacific Journal of Mathematics 5(4), 1955, 541–549.
@@ -831,6 +1063,7 @@ responsibility for its content.
 - Hulett H., Will T. G., Woeginger G. J. Multigraph realizations of degree sequences: maximization is easy, minimization is hard. Operations Research Letters 36(5), 2008, 594–596 (after secondary sources).
 - Itai A., Rodeh M. Some matching problems. In: Automata, Languages and Programming (ICALP 1977), LNCS 52, 1977, 258–268.
 - Itai A., Rodeh M., Tanimoto S. L. Some matching problems for bipartite graphs. Journal of the ACM 25(4), 1978, 517–525.
+- Jelliss G. P. Chess-piece arrangement problems, part 4: Multiple unguard arrangements. The Games and Puzzles Journal 39, May–June 2005 (online, mayhematics.com/j/gpj39.htm).
 - Kaplansky I. Symbolic solution of certain problems in permutations. Bulletin of the American Mathematical Society 50, 1944, 906–914 (from secondary sources).
 - Kotesovec V. Non-attacking chess pieces, 6th ed., 2013 (electronic book).
 - Kuhl, McGinn, Schroeder. Completing partial transversals of Cayley tables of Abelian groups. Electronic Journal of Combinatorics 28(3), 2021, #P3.60.
@@ -843,14 +1076,16 @@ responsibility for its content.
 - Minevich I., Cunningham G., Karan K. A., Gyllinsky J. V. Parks: a doubly infinite family of NP-complete puzzles and generalizations of A002464. arXiv:2411.02251, 2024.
 - MIT Hardness Group et al. Tetris with few piece types. arXiv:2404.10712, 2024.
 - Moorhouse G. E. Bruck nets, codes, and characters of loops. Designs, Codes and Cryptography 1, 1991, 7–29.
+- Nagy G. Non attacking chess pieces. IBM Research, Ponder This Challenge, August 2003 (the page of the problem: research.ibm.com/blog/ponder-this-august-2003).
 - Nordh G. Perfect Skolem sets. Discrete Mathematics 308, 2008, 1653–1664. arXiv:math/0506155.
 - Nordh G. A note on X-rays of permutations and a problem of Brualdi and Fritscher. arXiv:1707.03928, 2017.
 - Oakwood J. The exponential growth rate of semi-queens on an ordinary board. certXiv:2612.00063, version 1, 12 December 2026 (a preprint produced with the help of AI; not refereed).
-- OEIS Foundation. The On-Line Encyclopedia of Integer Sequences, sequences A000170, A000255, A002464, A099152, A110128, A117574, A189281–A189284, A333706, A396796. oeis.org (accessed 18–19 December 2026).
+- OEIS Foundation. The On-Line Encyclopedia of Integer Sequences, sequences A000170, A000255, A002464, A002465, A099152, A110128, A117574, A187235, A189281–A189284, A250000, A274106, A333706, A378590, A396796. oeis.org (accessed 18–19 December 2026).
 - Pauls. Das Maximalproblem der Damen auf dem Schachbrete. Deutsche Schachzeitung 29, 1874, 129–134, 257–267 (cited after Bell, Stevens, 2009).
 - Piece of DIY. The semi-queen constant. pieceofdiy.com/queens/lab/semi_queen_constant.html, 3 October 2026, updated 16 October 2026 (a web page; a numerical estimate).
 - Pratt K. Closed-form expressions for the n-queens problem and related problems. arXiv:1609.09585, 2016.
 - Rusu I. Maximum weight edge-constrained matchings. Discrete Applied Mathematics 156(5), 2008, 662–672.
+- Santos E. G. Counting nonattacking chess piece placements: bishops and anassas. Journal of Integer Sequences 28, 2025, article 25.8.6. arXiv:2411.16492 (in part).
 - Simkin M. The number of n-queens configurations. Advances in Mathematics 427, 2023, article 109127.
 - Spahn G., Zeilberger D. Counting permutations where the difference between entries located r places apart can never be s (for any given positive integers r and s). Enumerative Combinatorics and Applications 3(2), 2023, article S2R10. arXiv:2211.02550 (according to the abstract).
 - Tauraso R. The dinner table problem: the rectangular case. Integers 6, 2006, article A11. arXiv:math/0507293 (according to the OEIS entry A110128).
@@ -1629,3 +1864,355 @@ only $a(4)$. We did not verify the theorem; Section 5.4 shows only that the know
 terms agree with it.
 
 A literature search does not prove that no such results exist.
+
+# Appendix G. Armies of rooks and bishops
+
+## G.1. Proof of Theorem 5
+
+Let a formula with variables $x_1, \dots, x_v$ and clauses $C_1, \dots, C_m$ be given; every clause
+has from one to three literals of different variables. Put $B = 4v$ and $H = G = B(m + 2)$.
+
+**The board.** The side of the board is $N = 3B(m + 2) + 1$. Squares of three kinds are allowed.
+
+- *Variable squares*: $T_i = (2i - 2,\ i - 1)$ and $F_i = (2i - 1,\ i - 1)$, $i = 1, \dots, v$.
+- *Clause squares*. Call row $2i - 2$ the row of the literal $\neg x_i$ (it contains $T_i$) and row
+  $2i - 1$ the row of the literal $x_i$ (it contains $F_i$). For a clause $C_j$ and each of its
+  literals $\ell$ with row $\rho$, the square $Q_{j,\ell} = (\rho,\ \rho + Bj)$ is allowed. All squares
+  of the clause $C_j$ lie on the diagonal $c - r = Bj$.
+- *Ballast*: for every clause square with column $\kappa$, the three squares $(H + wG,\ \kappa)$,
+  $w = 0, 1, 2$.
+
+Let $K$ be the number of clause squares, that is, the number of occurrences of literals. An army of
+$v$ rooks and $m + 3K$ bishops is required.
+
+::: {.thm title="Lemma 9" note="properties of the board"}
+(a) In column $i - 1$ only the squares $T_i$ and $F_i$ are allowed. The other allowed squares lie in
+columns with numbers at least $B$; every such column contains either no allowed squares or four of
+them: one clause square and three ballast squares. (b) Clause squares lie in rows with numbers less
+than $2v$, the square $Q_{j,\ell}$ in the row of the literal $\ell$; ballast squares lie in rows with
+numbers at least $H$. (c) A clause square or a ballast square does not share a diagonal with a
+variable square. Two clause or ballast squares share a diagonal only if they are squares of one
+clause. Both statements refer to the diagonals of both directions.
+:::
+
+::: {.proof}
+(a), (b). The column of the square $Q_{j,\ell}$ is $\rho + Bj$, where $0 \le \rho \le 2v - 1$. For
+different $j$ these numbers lie in the disjoint intervals $[Bj,\ Bj + 2v - 1]$, and for the same $j$
+and different literals they are different because the rows of the literals are different. So every
+clause square has a column of its own, with number at least $B > v - 1$. The rest is clear from the
+definitions.
+
+(c) A diagonal of one direction is given by the number $c - r$, of the other by the number $r + c$.
+For variable squares $c - r$ lies in the interval $[-v, 0]$ and $r + c$ in $[0, 3v - 2]$. For a clause
+square $(\rho, \rho + Bj)$ we have $c - r = Bj \ge 4v$ and $r + c = 2\rho + Bj \ge 4v$. For a ballast
+square $(H + wG, \kappa)$, where $B \le \kappa \le Bm + 2v - 1$, we have
+$c - r \le Bm + 2v - 1 - H < -v$ and $r + c \ge H + B$, which is greater than $Bm + 4v - 2$, the
+largest value of $r + c$ over the clause squares. So squares of different kinds share no diagonals.
+For two clause squares the equality $2\rho + Bj = 2\rho' + Bj'$ gives $B(j - j') = 2(\rho' - \rho)$; the
+right-hand side is at most $4v - 2 < B$ in absolute value, so $j = j'$ and $\rho = \rho'$, while the
+equality of the numbers $c - r$ means $j = j'$. For two ballast squares the equality of the numbers
+$c - r$ or of the numbers $r + c$ gives $\kappa - \kappa' = \pm(w - w')G$; the left-hand side is less
+than $Bm < G$ in absolute value, so $w = w'$ and $\kappa = \kappa'$.
+:::
+
+::: {.thm title="Lemma 10" note="counting"}
+In every army of $v$ rooks and $m + 3K$ bishops on the allowed squares, all rooks stand on variable
+squares, one in each of the columns $0, \dots, v - 1$; the bishops stand on all ballast squares and
+one on the squares of every clause.
+:::
+
+::: {.proof}
+Let $k$ rooks stand not on variable squares. Each of them stands in a column with number at least $B$,
+and their columns are different. A column that contains a rook contains no bishops, so the bishops
+occupy at most $3K - 3k$ ballast squares (Lemma 9 (a)). At most one bishop stands on the squares of
+one clause: they lie on one diagonal. The other $v - k$ rooks stand on variable squares in $v - k$
+different columns. A bishop on a variable square can stand only in a column without a rook; there are
+$k$ such columns, with $2k$ squares in them. In total there are at most
+$(3K - 3k) + m + 2k = m + 3K - k$ bishops. Hence $k = 0$. Then a rook stands in every variable
+column, there are no bishops on variable squares, and both remaining bounds hold with equality.
+:::
+
+::: {.proof title="Proof of Theorem 5"}
+Membership in NP is clear. Suppose there is an army. By Lemma 10, column $i - 1$ contains exactly one
+rook, on $T_i$ or on $F_i$; let $x_i$ be true if it stands on $T_i$. The clause $C_j$ has a bishop on
+some square $Q_{j,\ell}$, and there is no rook in its row. If $\ell = x_i$, this is the row of the
+square $F_i$: the rook stands on $T_i$, and $x_i$ is true. If $\ell = \neg x_i$, this is the row of the
+square $T_i$: the rook stands on $F_i$, and $x_i$ is false. In both cases the literal $\ell$ is true,
+so the formula is satisfied.
+
+Conversely, let an assignment satisfy the formula. Put a rook on $T_i$ if $x_i$ is true and on $F_i$
+otherwise; put bishops on all ballast squares and, for every clause, on the square of one of its true
+literals. The rooks stand in different rows and different columns. The bishops share no diagonals
+with each other or with the rooks (Lemma 9 (c)). A rook stands in a column with number less than
+$v$, where there are no bishops, and in the row of a false literal, while the bishops stand in the
+rows of true literals and in the ballast rows. So this is an army of $v$ rooks and $m + 3K$ bishops.
+
+The side of the board $N = 12v(m + 2) + 1$ is polynomial. If the bishop attacks only along the
+diagonals $c - r$, the argument does not change: the squares of one clause lie on a common diagonal
+of this direction, and Lemma 9 (c) is needed only as a ban on common diagonals.
+:::
+
+Three ballast squares per column are enough for the simplest count. The check by a program (Table 17)
+shows that with no ballast and with one square the construction is wrong, while with two squares no
+false solutions were found.
+
+## G.2. Proof of Proposition 4
+
+::: {.proof}
+Let $b \le k$. Enumerate the sets of $b$ allowed squares on which the bishops do not attack each
+other; there are at most $n^{2k}$ of them. For each set, remove from $A$ the squares that share a row,
+a column or a diagonal with a chosen bishop. Rooks are tied to each other only by rows and columns,
+so $r$ rooks fit on the remaining squares if and only if the bipartite graph "rows — columns" of these
+squares has a matching of size $r$. If $r \le k$, the sets of rooks are enumerated and the squares
+that share lines with them are removed; bishops on the remaining squares form a matching in the graph
+"diagonals of one direction — diagonals of the other" (Wahid, 2001), and for semi-bishops it suffices
+that the squares lie on $b$ different diagonals. For completion, the squares that share lines with
+the pieces already placed are removed first by the same rules; the sets of squares available to rooks
+and to bishops then differ, but the argument is the same.
+:::
+
+The algorithm is implemented (`lib/army.py`) and compared with the exact solver on 1500 random boards
+with at most two pieces of one kind (Table 17).
+
+## G.3. Proof of Proposition 5
+
+::: {.proof}
+In an army of $n - 1$ rooks and one bishop the rooks occupy all rows and columns except one row $i$
+and one column $j$, and the bishop stands in the square $(i, j)$. Call the other squares of its two
+diagonals the *cross*. The armies with the bishop in the square $(i, j)$ are the bijections of the
+other rows onto the other columns that avoid the squares of the cross. By inclusion–exclusion their
+number is $\sum_k (-1)^k r_k (n - 1 - k)!$, where $r_k$ is the number of ways to choose $k$ squares of
+the cross in different rows and different columns. Two squares of the cross on one diagonal stand in
+different rows and columns. So do squares of different diagonals at different distances $t \ne t'$
+from the bishop: their rows $i \pm t$ and $i \pm t'$ are different, and so are the columns. But two
+squares of different diagonals at the same distance from the bishop share a row or a column. Hence
+the choice at each distance $t$ is independent: nothing, or one of the $a_t + c_t$ squares, or both
+squares of one diagonal. This gives the product of polynomials.
+
+The limit. The share $M(n, 1)/(n \cdot n!)$ is the average over the squares $(i, j)$ of the probability
+$P(i, j)$ that a random bijection avoids the cross. Let the cross have $q$ squares; at most $4n$ pairs
+of squares of the cross share a row or a column, so
+$\binom{q}{k} - 4n\binom{q}{k - 2} \le r_k \le \binom{q}{k}$. Hence for a fixed $k$ the term
+$r_k (n - 1 - k)!/(n - 1)!$ differs from $(q/n)^k/k!$ by $O(1/n)$ uniformly over the squares. By the
+Bonferroni inequalities the partial sums of the series bound $P(i, j)$ alternately from above and
+from below. For a square $(i, j)$ close to $(xn, yn)$ the ratio $q/n$ tends to
+$\lambda(x, y) = (1 - |x - y|) + (1 - |x + y - 1|)$, so $P(i, j)$ tends to $e^{-\lambda(x, y)}$, and the
+average tends to the integral
+$$\int_0^1\!\!\int_0^1 e^{-\lambda(x, y)}\,dx\,dy = 2e^{-2}\int_0^1 s\,e^{s}\,ds = \frac{2}{e^2}$$
+(the substitution $u = x - y$, $w = x + y - 1$ maps the square onto the rhombus $|u| + |w| \le 1$).
+:::
+
+The formula agrees with the numbers of Table 18 for all $n \le 11$ (`armies/count/one_bishop.py`). The
+next values are $M(12, 1) = 1{,}573{,}256{,}664$ and $M(13, 1) = 22{,}139{,}347{,}684$. The share
+$M(n, 1)/(n \cdot n!)$ equals $0.27377$ for $n = 11$, $0.27275$ for $n = 20$, $0.27114$ for $n = 100$,
+$0.27072$ for $n = 1000$ and $0.270695$ for $n = 2000$; $2/e^2 = 0.270671\ldots$
+
+## G.4. Checks by programs
+
+The construction of Theorem 5 is implemented in `code/army_reduction.py`, the log is
+`code/army_verify.log` (Table 17). The exact answer is given by the SAT solver CaDiCaL: variables
+"a rook in the square" and "a bishop in the square", bans on attacks, the conditions "at least $r$
+rooks" and "at least $b$ bishops". The properties of Lemma 9 were checked on every constructed board
+by direct enumeration of pairs of squares.
+
+| what was compared | instances | mismatches |
+|:------------------------------------------------------|:----------------------------|:----------------|
+| the solver and an independent square-by-square search on random boards from $3 \times 3$ to $5 \times 5$ | 3000 | 0 |
+| satisfiability of the formula and existence of an army; the properties of Lemma 9; the army from a satisfying assignment and the assignment from an army | 1500 formulas (810 satisfiable), side of the board up to 529 | 0 |
+| the same for bishops of one direction | 1500 formulas (836 satisfiable) | 0 |
+| the algorithm of Proposition 4 and the solver, at most two pieces of one kind | 1500 boards | 0 |
+| the construction without ballast | 692 unsatisfiable formulas | 495 have an army |
+| the construction with one ballast square per column | 697 unsatisfiable formulas | 279 have an army |
+| the construction with two ballast squares per column | 656 unsatisfiable formulas | 0 |
+
+: **Table 17.** Checks of the construction of Theorem 5 and of the algorithm of Proposition 4. The formulas are random: up to 4 variables and up to 9 clauses.
+
+## G.5. The numbers of armies on the empty board
+
+**Method and checks.** The program `armies/count/armies.c` enumerates the placements of the rooks and
+for each of them counts the bishops on the free squares separately by colour: bishops of different
+colours do not attack each other, so their numbers are multiplied. The number of bishops of one
+colour is counted by dynamic programming over the diagonals of one direction with a mask of the
+occupied diagonals of the other. The armies of all compositions $(r, b)$, split by colour, were
+counted for $n \le 11$. Checks: an independent square-by-square search (`brute.c`) gave the same
+tables in full for $n \le 8$ (319 numbers for $n = 8$); rooks only give $\binom{n}{r}^2 r!$; bishops
+only give OEIS A002465 ($n$ bishops, $n \le 11$), and bishops on white squares only give OEIS A274106;
+for even $n$ the splits by colour are symmetric. The numbers of armies of $n$ pieces are given in
+Table 18.
+
+| $n$ | number of armies for $b = 0, 1, \dots, n$ |
+|:---|:------------------------------------------------------------------------------------------|
+| 2 | 2, 0, 4 |
+| 3 | 6, 4, 4, 26 |
+| 4 | 24, 24, 36, 120, 260 |
+| 5 | 120, 168, 340, 872, 2016, 3368 |
+| 6 | 720, 1184, 2860, 7672, 19004, 39176, 53744 |
+| 7 | 5040, 9668, 27860, 85288, 224280, 491204, 871288, 1022320 |
+| 8 | 40320, 88488, 294296, 1001736, 2938536, 7107240, 14086608, 22084888, 22522960 |
+| 9 | 362880, 894964, 3362084, 12878872, 41738064, 111545960, 245689728, 443856576, 627386436, 565532992 |
+| 10 | 3628800, 9944400, 41552364, 175941088, 629714352, 1860504136, 4548450932, 9218596704, 15307054956, 19700766368, 15915225216 |
+| 11 | 39916800, 120208564, 552565644, 2579120124, 10140877080, 32942543572, 88767086712, 199557385344, 374085842044, 574612107460, 679435499072, 496911749920 |
+
+: **Table 18.** The number of armies of $n - b$ rooks and $b$ bishops on the empty $n \times n$ board.
+
+The largest number of bishops with $r$ rooks on the $8 \times 8$ board is 14, 13, 11, 10, 9, 7, 4, 1
+and 0 for $r = 0, 1, \dots, 8$; on the $11 \times 11$ board it is 20, 19, 18, 17, 16, 15, 14, 12, 9, 4,
+1 and 0. Hence the largest product $r \cdot b$ on the $8 \times 8$ board is $4 \cdot 9 = 36$. An example
+of an army of four rooks and nine bishops: rooks in the squares $(0, 1)$, $(1, 4)$, $(2, 3)$, $(5, 6)$,
+bishops in the squares $(3, 0)$, $(3, 5)$, $(3, 7)$, $(4, 0)$, $(6, 0)$, $(7, 0)$, $(7, 2)$, $(7, 5)$,
+$(7, 7)$.
+
+The running time on two cores is $0.15$ s, 2 s, 30 s and 524 s for $n = 8$, 9, 10 and 11 — a growth by
+a factor of 13–18 per square of the side. For $n = 11$ the program makes $2 \cdot 10^5$ steps for
+bishops only, $8 \cdot 10^{10}$ steps for the compositions with six rooks and $2 \cdot 10^8$ steps for
+the compositions with ten rooks.
+
+**Semi-bishops.** Semi-bishops are tied only by the diagonals of one direction, so for given rooks the
+number of their placements is a product over the diagonals (`armies/count/semi.c`). Checks: a
+square-by-square search for $n \le 6$; at the edge $b = n$, OEIS A187235 for $n \le 10$. The numbers
+are given in Table 19.
+
+| $n$ | number of armies for $b = 0, 1, \dots, n$ |
+|:---|:------------------------------------------------------------------------------------------|
+| 2 | 2, 2, 5 |
+| 3 | 6, 11, 25, 51 |
+| 4 | 24, 54, 166, 468, 769 |
+| 5 | 120, 337, 1304, 4548, 11289, 15345 |
+| 6 | 720, 2398, 11208, 48002, 153152, 329846, 381065 |
+| 7 | 5040, 19455, 106443, 543654, 2116604, 5973203, 11290745, 11323991 |
+| 8 | 40320, 176942, 1109298, 6578274, 30342089, 104953084, 263285994, 442521264, 391861841 |
+| 9 | 362880, 1784261, 12611326, 85213809, 454376197, 1858458235, 5737588010, 12921821764, 19531642737, 15476988033 |
+| 10 | 3628800, 19760358, 155427522, 1178704570, 7135742492, 33673398684, 122945143370, 341969617752, 698148967718, 958378059418, 687029386845 |
+
+: **Table 19.** The number of armies of $n - b$ rooks and $b$ semi-bishops on the empty $n \times n$ board.
+
+**Bishops of bounded range.** The numbers of Table 20 were obtained by a square-by-square search
+(`armies/count/brute_range.c`); at full range they agree with Tables 18 and 19, and they do not
+increase as the range grows.
+
+| | $h$ | number of armies for $b = 0, 1, \dots, 8$ |
+|:----------------|:---|:----------------------------------------------------------------------------|
+| bishops | 1 | 40320, 190080, 1347408, 9261336, 50121686, 202545176, 581848986, 1081459256, 1015335608 |
+| bishops | 2 | 40320, 140832, 754782, 4098432, 18375662, 64820228, 173187798, 322354724, 324093741 |
+| bishops | 3 | 40320, 115984, 506870, 2340688, 9181556, 29360000, 73926576, 135329248, 139723080 |
+| bishops | 4 | 40320, 101864, 392274, 1566348, 5443380, 15882604, 37902272, 68612520, 73144884 |
+| bishops | 5 | 40320, 93504, 328650, 1191376, 3757176, 9958892, 21965412, 38112552, 40651364 |
+| bishops | 6 | 40320, 89548, 301938, 1042776, 3108900, 7679256, 15645192, 25344040, 26492280 |
+| bishops | 7 | 40320, 88488, 294296, 1001736, 2938536, 7107240, 14086608, 22084888, 22522960 |
+| semi-bishops | 1 | 40320, 256320, 2239320, 18086216, 109821899, 476265030, 1399012718, 2510829280, 2096106904 |
+| semi-bishops | 2 | 40320, 219168, 1668990, 11978764, 66144174, 267713356, 755576673, 1345567832, 1154529454 |
+| semi-bishops | 3 | 40320, 197828, 1372700, 9029910, 46151387, 175735578, 477090760, 840250372, 736713771 |
+| semi-bishops | 4 | 40320, 185860, 1218746, 7570224, 36616513, 132755528, 347489282, 602199328, 534866599 |
+| semi-bishops | 5 | 40320, 179856, 1144971, 6898032, 32336096, 113711628, 289851387, 493733704, 439134609 |
+| semi-bishops | 6 | 40320, 177472, 1115919, 6637140, 30704477, 106531426, 268065107, 451887164, 400824205 |
+| semi-bishops | 7 | 40320, 176942, 1109298, 6578274, 30342089, 104953084, 263285994, 442521264, 391861841 |
+
+: **Table 20.** The $8 \times 8$ board: the number of armies of $8 - b$ rooks and $b$ bishops of range $h$ (bishops attack along both diagonal directions, semi-bishops along one).
+
+## G.6. Random boards
+
+**Method.** A square is open independently with probability $p$; the boards for the same $n$, $p$ and
+index are the same for all compositions. For every pair $(n, b)$: a coarse pass over $p$ with step
+$0.02$ (30 boards per point), then a fine pass — at least nine values of $p$ with step $0.005$ around
+the place where half of the boards are solvable (100 boards per point). The threshold $p^*$ is the
+point where the share of solvable boards passes 50%. The shares of invisible boards and the numbers of
+conflicts are computed over the points of the fine grid within $0.01$ of the threshold (400–500
+boards). The counting check is a linear program with the conditions: for every row, every column and
+every square on them, the sum of the rooks on the line plus the bishop in the square is at most 1; for
+every diagonal and every square on it, the sum of the bishops on the diagonal plus the rook in the
+square is at most 1. It is at least as strong as the separate check. The program is
+`armies/random/run.py`; the predictions committed before the runs are in `armies/PREDICTIONS2.md`.
+
+After the first runs the order of the computation was changed. On boards where the rooks lack a
+matching, CaDiCaL spent millions of conflicts (the known difficulty of resolution on matching
+problems), so the solver is called only if both checks pass the board; the answers do not depend on
+this. Six boards exhausted the limit of a million conflicts, and CP-SAT gave the answer for them. The
+results for all sizes are in Table 21, the comparison of bishops and semi-bishops for $n = 24$ in
+Table 22.
+
+| bishops $b$ | $n = 12$: $p^*$ | inv., % | $n = 16$: $p^*$ | inv., % | $n = 20$: $p^*$ | inv., % | $n = 24$: $p^*$ | inv., % |
+|:------|------:|------:|------:|------:|------:|------:|------:|------:|
+| $0$ | 0.270 | 0.0 | 0.222 | 0.0 | 0.185 | 0.0 | 0.165 | 0.0 |
+| $1$ | 0.270 | 0.0 | 0.222 | 0.0 | 0.185 | 0.0 | 0.165 | 0.0 |
+| $2$ | 0.222 | 26.1 | 0.178 | 22.6 | 0.154 | 23.4 | 0.138 | 21.8 |
+| $n/4$ | 0.195 | 25.2 | 0.153 | 19.8 | 0.122 | 31.6 | 0.102 | 31.9 |
+| $n/2$ | 0.160 | 23.1 | 0.118 | 23.6 | 0.098 | 28.6 | 0.080 | 20.2 |
+| $3n/4$ | 0.140 | 5.4 | 0.113 | 5.9 | 0.091 | 11.2 | 0.076 | 9.2 |
+| $n - 2$ | 0.140 | 2.2 | 0.114 | 1.8 | 0.095 | 0.8 | 0.082 | 0.0 |
+| $n - 1$ | 0.153 | 0.5 | 0.121 | 0.5 | 0.103 | 0.0 | 0.084 | 0.0 |
+| $n$ | 0.152 | 0.0 | 0.121 | 0.0 | 0.103 | 0.0 | 0.084 | 0.0 |
+
+: **Table 21.** Armies of $n - b$ rooks and $b$ bishops on random boards: the threshold $p^*$ and the share of invisible boards among the unsolvable ones near the threshold ("inv.").
+
+| bishops $b$ | bishops: threshold | invisible, % | median conflicts | semi-bishops: threshold | invisible, % | median conflicts |
+|:-------|------------:|-----------:|------------:|------------:|-----------:|------------:|
+| 0 | 0.165 | 0.0 | 320 | 0.165 | 0.0 | 320 |
+| 1 | 0.165 | 0.0 | 399.5 | 0.165 | 0.0 | 380.5 |
+| 2 | 0.138 | 21.8 | 717.5 | 0.137 | 19.0 | 514 |
+| 6 | 0.102 | 31.9 | 3198 | 0.096 | 13.6 | 975 |
+| 12 | 0.080 | 20.2 | 6574 | 0.071 | 2.5 | 617 |
+| 18 | 0.076 | 9.2 | 1438 | 0.060 | 0.4 | 169 |
+| 22 | 0.082 | 0.0 | 137 | 0.060 | 0.6 | 44 |
+| 23 | 0.084 | 0.0 | 97.5 | 0.063 | 0.0 | 0 |
+| 24 | 0.084 | 0.0 | 65 | 0.063 | 0.0 | 0 |
+
+: **Table 22.** Random $24 \times 24$ boards, bishops and semi-bishops: the threshold, the share of invisible boards among the unsolvable ones and the median number of conflicts of CaDiCaL on the boards that passed both checks.
+
+**Another solver.** After the main experiment the same boards near the threshold (the half-and-half
+composition, those that passed both checks) were solved by CP-SAT with a linear relaxation. The
+answers agree on all 1025 boards. The median number of conflicts of CP-SAT is 10, 17.5, 29 and 44 for
+$n = 12$, 16, 20 and 24 (for CaDiCaL: 233, 743, 2651 and 6574), and on invisible boards 13, 22, 41 and
+58 (for CaDiCaL: from 869 to $42{,}335$); the longest time per board is less than a second
+(`armies/random/cpsat_compare.txt`). This measurement was made without a prediction.
+
+**Larger boards.** For the edges and the half-and-half composition the sizes $n = 28$ and 32 were
+computed in addition, with 40 boards per point of the fine grid (`armies/random/summary_big.csv`). For
+the half-and-half composition the threshold is $0.069$ and $0.062$, the share of invisible boards 20%
+and 25% (17 of 84 and 19 of 77 unsolvable boards), the median number of conflicts of CaDiCaL
+$25{,}687$ and $36{,}393$, and of CP-SAT 65 and 79; the answers of the two solvers agreed on all 195
+boards. Six more boards (one for $n = 28$ and five for $n = 32$) exhausted the conflict limit of
+CaDiCaL, and CP-SAT gave the answer for them. The plan named the sizes 32 and 40; the size 40 was
+not computed.
+
+**Predictions.** Confirmed: the position of the threshold for rooks ($0.165$ for $n = 24$; expected
+between $0.16$ and $0.18$); one bishop does not make the problem easier; the threshold for bishops
+only is at most $0.6$ of the threshold for rooks (the ratio is between $0.51$ and $0.56$); the share
+of invisible boards for the half-and-half composition is positive; the largest median number of
+conflicts for $n = 24$ belongs to an inner composition; all three predictions about semi-bishops
+(lower thresholds, fewer invisible boards, fewer conflicts than for bishops); the ratio of the numbers
+of placements of eight semi-bishops and eight bishops on the $8 \times 8$ board ($17.4$; expected
+between 5 and 50); the limit of the share for one bishop. Failed: with one bishop and $n = 24$ at
+least 50% of invisible boards were expected, and there are none — counting rejects all unsolvable
+boards; the median number of conflicts was expected to be below 1000 for all compositions, and for
+the half-and-half composition it is 2651 for $n = 20$ and 6574 for $n = 24$. The predictions about the
+counts on the empty board and their outcome are in `armies/PREDICTIONS1.md` and `armies/RESULTS.md`.
+
+## G.7. Literature on armies
+
+The search was made on 19 December 2026 (the OEIS by keywords, arXiv, journals of recreational
+mathematics).
+
+- Jelliss (2005): place pieces of two or more kinds so that none guards another and make the product
+  of the numbers of pieces of each kind as large as possible. For rooks and bishops on the
+  $8 \times 8$ board the result $5 \times 7 = 35$ (S. Ylikarjula) is given; the results are called the
+  best ones obtained, not proved maxima. Checked against the page of the journal.
+- The problem of Nagy (IBM Ponder This, August 2003): the pieces have values (queen and rook 1/8,
+  bishop 1/14, knight 1/32, king 1/16), and the largest total is required. From the page of the
+  problem.
+- Chatham (2024): armies of pieces of different kinds that occupy more than half of the squares of an
+  $m \times n$ board. From the abstract.
+- "Peaceable armies" of queens (OEIS A250000): two colours, pieces of one colour may attack each
+  other. From the OEIS entry.
+- Counts for pieces of one kind: the number of placements of $k$ bishops (OEIS A378590; on white
+  squares A274106; $n$ bishops A002465), of $n$ semi-bishops (A187235). Santos (2025) splits the board
+  into white and black squares and reduces the bishops of each colour to rooks on a separate board —
+  the same split by colour as ours. The book of Kotesovec (2013), by the author's description, is
+  devoted to placements of pieces of one kind; we could not open the book itself. In the theory of
+  Chaiken, Hanusa and Zaslavsky (2014), the number of placements of $q$ identical pieces for a fixed
+  $q$ is a quasipolynomial in $n$; pieces with different moves are named as a direction for the
+  future (Section 7.4 of the preprint).
+
+In the literature we found, mixed armies occur only as problems about the largest number of pieces.
+The search of the OEIS by the terms of the sequences $M(n, 1)$, $M(n, 2)$ and of the number of all
+armies has not been made: automated search by terms is closed on the site. A search does not prove
+that no such results exist.

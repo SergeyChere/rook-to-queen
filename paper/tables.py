@@ -1,10 +1,11 @@
-"""Таблицы статьи, которые считаются из данных: 2, 5, 11 и 12.
+"""Таблицы статьи, которые считаются из данных: 2, 5, 11, 12 и 18–22.
 
     python3 paper/tables.py          проверить, что таблицы в paper/src/queens_{ru,en}.md совпадают с данными
     python3 paper/tables.py print ru напечатать таблицы в разметке исходного текста (ru или en)
 
 Источники: count/range_all.txt (числа T(n, h)) и count/b099152.txt (члены A099152).
 Таблица 5 считается с показателем роста из препринта Oakwood (2026), 26 знаков.
+Таблицы 18–22 (армии из ладей и слонов): armies/count/results*, armies/random/summary*.csv.
 """
 import os
 import re
@@ -96,7 +97,103 @@ def table_12(lang):
     return '\n'.join(out)
 
 
-TABLES = (('2', table_2), ('5', table_5), ('11', table_11), ('12', table_12))
+# ---------- армии из ладей и слонов ----------
+
+ARM = os.path.join(ROOT, 'armies')
+AW = {
+    'ru': {'terms': 'число армий при $b = 0, 1, \\dots, n$', 'two': 'слоны', 'one': 'полуслоны',
+           'comp': 'слонов $b$', 'thr': 'порог', 'inv': 'невидимых, %', 'conf': 'медиана конфликтов',
+           'inv_short': 'нев., %',
+           'b': 'слоны', 's': 'полуслоны'},
+    'en': {'terms': 'number of armies for $b = 0, 1, \\dots, n$', 'two': 'bishops', 'one': 'semi-bishops',
+           'comp': 'bishops $b$', 'thr': 'threshold', 'inv': 'invisible, %', 'conf': 'median conflicts',
+           'inv_short': 'inv., %',
+           'b': 'bishops', 's': 'semi-bishops'},
+}
+
+
+def army_slice(path, n):
+    row = [0] * (n + 1)
+    for line in open(path):
+        p = line.split()
+        if p and p[0] == 'T' and int(p[1]) + int(p[2]) + int(p[3]) == n:
+            row[int(p[2]) + int(p[3])] += int(p[4])
+    return row
+
+
+def table_18(lang):
+    out = ['| $n$ | %s |' % AW[lang]['terms'],
+           '|:---|:------------------------------------------------------------------------------------------|']
+    for n in range(2, 12):
+        row = army_slice(os.path.join(ARM, 'count', 'results', 'armies_%d.txt' % n), n)
+        out.append('| %d | %s |' % (n, ', '.join(map(str, row))))
+    return '\n'.join(out)
+
+
+def table_19(lang):
+    out = ['| $n$ | %s |' % AW[lang]['terms'],
+           '|:---|:------------------------------------------------------------------------------------------|']
+    for n in range(2, 11):
+        row = army_slice(os.path.join(ARM, 'count', 'results_semi', 'semi_%d.txt' % n), n)
+        out.append('| %d | %s |' % (n, ', '.join(map(str, row))))
+    return '\n'.join(out)
+
+
+def table_20(lang):
+    w = AW[lang]
+    out = ['| | $h$ | %s |' % w['terms'].replace('n$', '8$'),
+           '|:----------------|:---|:----------------------------------------------------------------------------|']
+    for d in (2, 1):
+        for h in range(1, 8):
+            row = army_slice(os.path.join(ARM, 'count', 'results_range', 'range_n8_d%d_h%d.txt' % (d, h)), 8)
+            out.append('| %s | %d | %s |' % (w['two'] if d == 2 else w['one'], h, ', '.join(map(str, row))))
+    return '\n'.join(out)
+
+
+def army_random(name):
+    import csv
+    res = {}
+    for r in csv.DictReader(open(os.path.join(ARM, 'random', name))):
+        res[(int(r['n']), int(r['b']))] = r
+    return res
+
+
+COMPS = (('$0$', lambda n: 0), ('$1$', lambda n: 1), ('$2$', lambda n: 2), ('$n/4$', lambda n: n // 4),
+         ('$n/2$', lambda n: n // 2), ('$3n/4$', lambda n: 3 * n // 4), ('$n - 2$', lambda n: n - 2),
+         ('$n - 1$', lambda n: n - 1), ('$n$', lambda n: n))
+
+
+def table_21(lang):
+    w, res = AW[lang], army_random('summary.csv')
+    head = '| %s |' % w['comp'] + ''.join(' $n = %d$: $p^*$ | %s |' % (n, w['inv_short']) for n in (12, 16, 20, 24))
+    out = [head, '|:------|' + '------:|------:|' * 4]
+    for lab, f in COMPS:
+        cells = []
+        for n in (12, 16, 20, 24):
+            r = res[(n, f(n))]
+            cells += [dec(float(r['pstar']), 3, lang), dec(float(r['inv_share']), 1, lang)]
+        out.append('| %s | %s |' % (lab, ' | '.join(cells)))
+    return '\n'.join(out)
+
+
+def table_22(lang):
+    w = AW[lang]
+    a, b = army_random('summary.csv'), army_random('summary_semi.csv')
+    head = '| %s |' % w['comp'] + ''.join(' %s: %s | %s | %s |' % (x, w['thr'], w['inv'], w['conf']) for x in (w['b'], w['s']))
+    out = [head, '|:-------|' + '------------:|-----------:|------------:|' * 2]
+    for lab, f in COMPS:
+        cells = []
+        for res in (a, b):
+            r = res[(24, f(24))]
+            med = float(r['conf_median'])
+            cells += [dec(float(r['pstar']), 3, lang), dec(float(r['inv_share']), 1, lang),
+                      str(int(med)) if med == int(med) else dec(med, 1, lang)]
+        out.append('| %d | %s |' % (f(24), ' | '.join(cells)))
+    return '\n'.join(out)
+
+
+TABLES = (('2', table_2), ('5', table_5), ('11', table_11), ('12', table_12), ('18', table_18),
+          ('19', table_19), ('20', table_20), ('21', table_21), ('22', table_22))
 
 
 def check():
