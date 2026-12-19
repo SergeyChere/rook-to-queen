@@ -1,6 +1,5 @@
 """Независимая сверка чисел из отчёта второго прохода (LADDER.md) прямо по файлам результатов
-(без summarize2.py).  python3 spotcheck.py   (запускать из папки queens)
-Сверка чисел о цепочках из прежней работы убрана 18.12.2026 вместе с её данными."""
+(без summarize2.py).  python3 spotcheck.py   (запускать из папки queens)"""
 import csv
 import statistics as st
 
