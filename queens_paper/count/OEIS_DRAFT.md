@@ -1,0 +1,43 @@
+# Черновик правки записи OEIS A099152 (не отправлено)
+
+Правку вносит автор со своей учётной записи OEIS. До отправки нужен независимый пересчёт новых значений
+другим методом (`RESULTS.md`, раздел «Оговорки»): в OEIS спрашивают, как получены члены, и ошибочный член
+в записи хуже отсутствующего.
+
+На 18.12.2026 в записи 23 члена, n = 0…22; последний, a(22), добавлен 05.12.2026.
+
+## Что вносится
+
+Поле DATA — дописать в конец:
+
+```
+2452698322587379741
+```
+
+Длина строки DATA после правки: 231 (обычный предел OEIS — около 260 знаков).
+
+Поле EXTENSIONS — добавить строку (дата — день отправки):
+
+```
+a(23) from _Sergii Cherepanov_, <Mon DD YYYY>
+```
+
+Поле LINKS — по желанию: ссылка на описание метода и программу. Репозиторий с программой закрытый, для
+ссылки нужен открытый адрес (например, запись на Zenodo, как у ColorSplit).
+
+Ключевое слово `more` остаётся.
+
+## Файл для загрузки
+
+`b099152.txt` — таблица «n a(n)» для n = 0…23 в формате b-файла OEIS.
+
+## Пояснение для редакторов (на английском, можно сократить)
+
+```
+a(23) computed by a transfer over the diagonals c - r = n-1, ..., 1 with merging of the states that have
+the same sets of occupied rows and columns; the board is split into the diagonals above the main one,
+the main diagonal and the diagonals below it, and the two halves are joined on complementary sets.
+The program reproduces a(1)..a(22). Checks: partial sums against exhaustive enumeration for n <= 12;
+a(n) mod 4 obtained independently from the numbers of solutions symmetric under transposition and
+under the half-turn (a(n) == fixT + fixR - 1 mod 4), n <= 23.
+```

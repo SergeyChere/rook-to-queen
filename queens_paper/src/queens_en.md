@@ -767,7 +767,7 @@ three times on average.
 | 22 | 162620408199641115 | 7.51·10⁸ | 266 s | 3.0 GB | 2.3 GB |
 | 23 | **2452698322587379741** | 3.11·10⁹ | 33 min | 1.1 GB | 9.3 GB |
 
-For n = 23 the buckets were split into 8 parts; the time was measured while other computations were running on the same machine. The partial sums for n = 22 and 23 are in `count/results/`. The computation of a(24) has been started; its state is recorded in `count/RESULTS.md`.
+For n = 23 the buckets were split into 8 parts; the time was measured while other computations were running on the same machine. The partial sums for n = 22 and 23 are in `count/results/`. For n = 24 the first rounds of the computation suggest about 9–10 billion states and more than 20 GB of disk; this computation was not completed here (`count/RESULTS.md`).
 
 ## 9.5. Caveats
 
