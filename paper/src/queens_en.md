@@ -893,12 +893,16 @@ passing to odd n and 2.3 times when passing to even n), and so do the time and t
 
 # 11. Relation to previous work
 
-Problem CPM and the difference between an obligatory and an optional third coordinate come from an
-unpublished manuscript of the author on the unique selection problem (USP); that manuscript also
-treats the case where the third coordinate is obligatory and occurs at most twice (it is polynomial).
-The counting method of Section 9 grew out of the
-author's ColorSplit work on the number of queen placements (Cherepanov, 2026); its programs and
-values are not used here, only the splitting idea.
+Problem CPM (matching with conflicting pairs of edges), on which the proofs of Theorems 2–4 are
+built, is classical: its NP-completeness was proved by Itai and Rodeh (1977) and by Itai, Rodeh and
+Tanimoto (1978), see Section 4.2. What is new here is its transfer to the board: conflicting pairs of
+edges become squares on one diagonal.
+
+The counting method of Section 9 grew out of the author's ColorSplit work on the number of queen
+placements (Cherepanov, 2026). There the board is split into white and black squares, which interact
+only through rows and columns; here it is split into the parts above and below the main diagonal,
+which interact in the same way. The programs and values of ColorSplit are not used here, only the
+splitting idea.
 
 # 12. Code and data
 
