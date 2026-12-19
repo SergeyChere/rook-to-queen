@@ -937,14 +937,14 @@ where the outer sum is over all pairs (R, C), the inner one over the r that lie 
 C, and the bar denotes the complement. The first term counts the placements without a piece on the
 main diagonal, the second those with one piece (r, r).
 
-The method differs from ColorSplit in two places. First, the sets are not enumerated one by one: F is
-computed diagonal by diagonal, from the farthest to the nearest,
+As in ColorSplit, the sets of one part are collected in a table indexed by (R, C). Here F is
+conveniently computed diagonal by diagonal, from the farthest to the nearest,
 
 F_d(R, C) = F_{d+1}(R, C) + Σᵣ F_{d+1}(R ∖ {r}, C ∖ {r + d}),   d = n − 1, …, 1,
 
 and sets with the same (R, C) are merged. Every diagonal carries at most one piece, so distinctness
 of the diagonals is ensured by the order of the sweep and the occupied diagonals need not be stored.
-Second, the split "above and below the main diagonal" gives a strong cut. The displacement sum
+The split "above and below the main diagonal" also gives a strong cut. The displacement sum
 s = ΣC − ΣR of the upper part equals that of the lower part, and m pieces on distinct lower diagonals
 give a sum of at least m(m + 1)/2. A state is discarded if no continuation reaches this bound. The
 cut is almost exact: at n = 18 it leaves 7.52 million states in the last layer, of which 7.27 million
@@ -1116,8 +1116,8 @@ All of this research was done with the help of Claude, an AI model developed by 
   with the programs of the repository. Claude checked the results: the residue modulo 4, the forecasts,
   the rounds shared with the cloud run, and the row h = 2 for two diagonals against A396796.
 - **Proofs, programs and measurements.** Claude searched the literature, constructed the reductions and
-  the proofs of Theorems 2–4 and Propositions 1 and 2, wrote and tested the programs, proposed the
-  counting method of Section 9 (the split by diagonals and the merging of states), ran on a two-core
+  the proofs of Theorems 2–4 and Propositions 1 and 2, wrote and tested the programs for the
+  counting method of Section 9 (the method is the author's ColorSplit carried over to one diagonal), ran on a two-core
   cloud machine the computations up to n = 23 for A099152 and up to n = 14 (for h = 2 with two
   diagonals, up to n = 21) for T(n, h), recorded the predictions before the runs and reported
   which of them failed, and drafted the text and the figures.
