@@ -1,6 +1,6 @@
 # Queens between P and NP-completeness: where the hardness appears
 
-Paper, proofs, programs and data. Preprint, version 1.0 (18 December 2026).
+Paper, proofs, programs and data. Preprint, version 1.1 (19 December 2026).
 
 - English: [`paper/Queens_P_NP_EN.pdf`](paper/Queens_P_NP_EN.pdf)
 - Russian: [`paper/Queens_P_NP_RU.pdf`](paper/Queens_P_NP_RU.pdf)
@@ -25,7 +25,11 @@ lengthening the diagonal. Nothing is claimed about P versus NP.
 
 For the semi-queen on a *sub-board* with excluded diagonals the hardness is known in other terms
 (binary tomography with three directions: Brunetti, Del Lungo, Gritzmann, de Vries, 2008). We did not
-find the whole-board statements in the literature; this does not prove that they are new.
+find the whole-board statements in the literature; this does not prove that they are new. After a
+separate search on 19 December 2026 we did not find Theorem 4 either; the closest results are listed in
+Section 5.6 of the paper. The qualitative part of Proposition 2 follows from a known theorem (Coulson,
+Perarnau, 2017); what remains ours there is the explicit constants and the exhaustive search on small
+boards.
 
 **Counting.**
 
@@ -33,11 +37,17 @@ find the whole-board statements in the literature; this does not prove that they
   board): **a(23) = 2,452,698,322,587,379,741**. The program reproduces all 22 known terms; a recount
   without the symmetry trick gave the same value and the same 290 partial sums; a check modulo 4 by a
   separate program agrees. It has not been recomputed by a different method yet, and that should be
-  done before it is submitted to the OEIS.
+  done before it is submitted to the OEIS. The value agrees with the growth rate 0.65545… claimed in
+  the preprint of Oakwood (certXiv:2612.00063, December 2026; not refereed): `count/growth_check.txt`.
 - T(n, h), the number of placements of n rooks whose diagonal attack reaches h squares, for all
   n ≤ 14 (`count/range_all.txt`). The rows h = 1 and h = n − 1 are known sequences, the row h = 2 with
   two diagonals is [A396796](https://oeis.org/A396796); the rows h = 2, 3, 4 with one diagonal and
   h = 3, 4 with two were not found in the OEIS on 18 December 2026.
+- For a fixed range h the share T(n, h)/n! tends to e^(−h) with one diagonal and to e^(−2h) with two
+  (Proposition 3; a standard argument). 90% of the effect of the whole diagonal is reached at a range
+  of 0.54–0.70 of the side of the board; this is explained by counting pairs of squares: 90% of the
+  pairs of squares of one diagonal lie at a distance of at most 0.54 of the side
+  (`count/pair_count.txt`).
 
 **Measurements on random boards** (three "ladders", predictions recorded before the runs): one diagonal
 stays easy for solvers at every range; with two diagonals hardness builds up gradually as the range
@@ -51,7 +61,7 @@ becomes comparable with the side of the board.
 | `code/` | the reductions of Theorems 2–4 and their verification, with logs |
 | `count/` | counting: A099152 (`sqcount.c`, results, partial sums, the forecast recorded before the run) and T(n, h) (`counts_range*.c`, `range_all.txt`); drafts of the OEIS entries; `LOCAL_RUN.md` — how to extend the computations |
 | `queens/` | the measurement ladders: programs, data (CSV), predictions and the report `LADDER.md` |
-| `literature/` | literature reviews and the report of the full literature check |
+| `literature/` | literature reviews, the report of the full literature check (18 December) and the separate search for the bounded-range diagonal and the growth of A099152 (`range_search.md`, 19 December) |
 | `lib/` | shared module `cform.py` and the exact cover solver `xc.c` |
 | `zenodo/` | metadata for the Zenodo record and the script that builds the archive |
 
@@ -86,6 +96,8 @@ Details: `count/README.md`, `count/RESULTS.md`, `count/LOCAL_RUN.md`, `queens/LA
 - Theorems 2–4: every step of the reductions is implemented and compared with exhaustive search or a
   SAT solver on thousands of small instances (`code/verify.log`, `code/range_verify.log`); no
   discrepancies. The proofs have not been independently refereed.
+- Proposition 3: proof in the text; it agrees with the exact terms of A396796 up to n = 24 and with a
+  Monte Carlo count on boards up to 400 × 400 (`count/pair_count.txt`, `count/mc_limit.txt`).
 - a(23): see above; `count/RESULTS.md` lists every check and its outcome.
 - T(n, h): exhaustive search for n ≤ 11, a dynamic program for n = 12–14, cross-checked by a second
   exhaustive search and against A396796 up to n = 21 (Section 5.4 of the paper).
@@ -100,8 +112,10 @@ the central ideas are the author's: to go from the simple to the hard and find t
 NP-completeness appears; to shorten the diagonal to 1, 2, …, n squares; to look at how the number of
 placements depends on the range; to carry the ColorSplit idea over to one diagonal and extend A099152.
 Claude searched the literature, constructed the reductions and proofs, wrote and tested the programs,
-ran the computations up to n = 23 (A099152) and n = 14 (T(n, h)) and drafted the text. The author ran
-the larger computations — a(24) and T(n, h) for n > 14 — on a rented server (DigitalOcean). Details are in Section 13 of the paper.
+ran the computations up to n = 23 (A099152) and n = 14 (T(n, h)) and drafted the text. The author is
+running the larger computations — a(24) and T(n, h) for n > 14 — on a rented server (DigitalOcean);
+their results will go into the next version. The author pointed out the preprint on the growth rate of
+A099152, which Claude's search had missed. Details are in Section 13 of the paper.
 
 ## Related work of the author
 

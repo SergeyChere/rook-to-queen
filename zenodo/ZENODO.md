@@ -8,7 +8,7 @@
 |---|---|
 | `Queens_P_NP_EN.pdf` | `paper/` |
 | `Queens_P_NP_RU.pdf` | `paper/` |
-| `queens-p-np-1.0.zip` — код, журналы проверок, данные | собрать командой `zenodo/make_bundle.sh` (берётся последний коммит) |
+| `queens-p-np-1.1.zip` — код, журналы проверок, данные | собрать командой `zenodo/make_bundle.sh` (берётся последний коммит) |
 
 Первым в списке файлов стоит поставить английский PDF: Zenodo показывает его в окне просмотра.
 
@@ -20,7 +20,7 @@
 | Title | Queens between P and NP-completeness: where the hardness appears. A new term of the sequence A099152 |
 | Creators | Cherepanov, Sergii — Independent Researcher, Canada (ORCID, если есть) |
 | Publication date | день публикации |
-| Version | 1.0 |
+| Version | 1.1 |
 | Languages | English, Russian |
 | License | Creative Commons Attribution 4.0 International (предложение: так обычно выкладывают препринты; код внутри архива — под MIT, как у ColorSplit) |
 | Keywords | n-queens; NP-completeness; #P-completeness; semi-queens; rooks with bounded diagonal range; permutations with distinct differences; Hertzsprung's problem; exact counting; OEIS A099152; OEIS A396796; discrete tomography; Sidon sets; Lovász local lemma |
@@ -38,8 +38,9 @@ Description (английский текст; тот же текст лежит 
 > the whole board are NP-complete and counting is #P-complete (the sub-board version with excluded
 > diagonals is known as binary tomography with three directions). If the diagonal attack is limited to
 > h squares, the blocked-squares problem is NP-complete already for h = 1, while completion is
-> polynomial for every fixed h. All reductions were checked by code on thousands of small instances; the
-> proofs have not been independently refereed.
+> polynomial for every fixed h (the latter also follows from a known theorem on conflict-free
+> matchings). All reductions were checked by code on thousands of small instances; the proofs have not
+> been independently refereed.
 >
 > **Measurements.** On random boards one diagonal stays easy for solvers at every range; with two
 > diagonals hardness builds up gradually as the range becomes comparable with the side of the board.
@@ -48,8 +49,12 @@ Description (английский текст; тот же текст лежит 
 > **Counting.** A new term of OEIS A099152 (placements of n rooks with one diagonal on the empty board):
 > a(23) = 2,452,698,322,587,379,741, obtained by a method that grew out of the author's ColorSplit; the
 > program reproduces all 22 known terms, but the new term has not yet been recomputed by an independent
-> method. Exact numbers of placements of rooks with diagonal range h for all n ≤ 14; five of these
-> sequences were not found in the OEIS.
+> method. The new term agrees with the growth rate 0.65545... claimed in the unrefereed preprint of
+> Oakwood (certXiv:2612.00063, December 2026). Exact numbers of placements of rooks with diagonal range
+> h for all n ≤ 14; five of these sequences were not found in the OEIS. For a fixed range h their share
+> among the rook placements tends to e^(-h) with one diagonal and e^(-2h) with two; 90% of the effect of
+> the whole diagonal is reached at a range of 0.54-0.70 of the side of the board, which is explained by
+> counting pairs of squares.
 >
 > The record contains the paper in English and in Russian and an archive with the programs,
 > verification logs and measurement data. Nothing is claimed about P versus NP. The research was done
@@ -70,8 +75,12 @@ Description (английский текст; тот же текст лежит 
 4. **Строки T(n, h)**: если локальный счёт (`count/LOCAL_RUN.md`) даст значения при n > 14, добавить их
    командой `python3 count/range_tools.py table …` и поправить раздел 5.4.
 5. **Доказательства** не проверял независимый человек. Это сказано в разделе 1.3.
+   **Препринт Oakwood** (certXiv:2612.00063) о показателе роста A099152 в статье процитирован с
+   оговоркой о статусе (раздел 9.1): он создан с помощью ИИ и не рецензирован, мы его не проверяли.
+   Если к выкладке его статус изменится (новая версия, рецензия, опровержение), поправить разделы 9.1
+   и 9.5.
 6. **История репозитория**: файлы прежней работы убраны из дерева, но остаются в старых коммитах. Архив
-   `queens-p-np-1.0.zip` их не содержит. Если репозиторий станет открытым, старые коммиты тоже будут
+   `queens-p-np-1.1.zip` их не содержит. Если репозиторий станет открытым, старые коммиты тоже будут
    видны; чистая история получается только в новом репозитории или после переписывания истории.
 7. **Имя репозитория**: сейчас он называется `test`; перед открытием стоит дать ему содержательное имя.
 

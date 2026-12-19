@@ -27,6 +27,12 @@ a(23) from _Sergii Cherepanov_, <Mon DD YYYY>
 
 Ключевое слово `more` остаётся.
 
+Асимптотика. В записи на 19.12.2026 нет ни формулы, ни асимптотики. 12.12.2026 вышел препринт Oakwood
+(certXiv:2612.00063) с заявленным показателем роста 0,65545318586834…; он не рецензирован. В эту правку
+мы асимптотику не вносим: это чужой и пока не проверенный результат, и добавлять его в запись — дело
+его автора или редакторов. В пояснении для редакторов можно одной фразой сказать, что новый член
+согласуется с этим показателем (`growth_check.txt`).
+
 ## Файл для загрузки
 
 `b099152.txt` — таблица «n a(n)» для n = 0…23 в формате b-файла OEIS.
@@ -39,5 +45,8 @@ the same sets of occupied rows and columns; the board is split into the diagonal
 the main diagonal and the diagonals below it, and the two halves are joined on complementary sets.
 The program reproduces a(1)..a(22). Checks: partial sums against exhaustive enumeration for n <= 12;
 a(n) mod 4 obtained independently from the numbers of solutions symmetric under transposition and
-under the half-turn (a(n) == fixT + fixR - 1 mod 4), n <= 23.
+under the half-turn (a(n) == fixT + fixR - 1 mod 4), n <= 23; a recount without the use of symmetry.
+The ratio a(23)/a(22) = 15.08235 exceeds 23*rho by 0.0069, where rho = 0.6554531858... is the growth
+rate claimed in J. Oakwood's preprint certXiv:2612.00063 (for n = 20, 21, 22 the excess is 0.0083,
+0.0074, 0.0073).
 ```

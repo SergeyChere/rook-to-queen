@@ -1,6 +1,6 @@
 ---
 title: "Queens between P and NP-completeness: where the hardness appears. A new term of the sequence A099152"
-subtitle: "Preprint, version 1.0 (18 December 2026)"
+subtitle: "Preprint, version 1.1 (19 December 2026)"
 author: "Sergii Cherepanov (Independent Researcher, Canada; che.sergii@gmail.com)"
 lang: en
 ---
@@ -30,10 +30,12 @@ whole-board problem itself is polynomial. *Counting.* The number of placements o
 diagonal on the empty board is OEIS A099152, known up to n = 22. Carrying over to one diagonal the
 board-splitting idea of the author's ColorSplit and merging placements with the same sets of rows and
 columns, we reproduced all known terms and obtained the new term
-a(23) = 2,452,698,322,587,379,741 (checked modulo 4 by an independent program and by a recount that does not use the symmetry; there is no independent recount by another method yet). For pieces of bounded range we give the exact numbers of placements for n ≤ 14: the
-first square of the diagonal reduces them, in the limit, by a factor of e with one diagonal and of e² with
-two, and 90% of the effect of the whole diagonal is reached at a range between 0.54 and 0.70 of the side of
-the board (n from 9 to 14); five of these sequences were not found in the OEIS. Nothing is claimed about P
+a(23) = 2,452,698,322,587,379,741 (checked modulo 4 by an independent program and by a recount that does not use the symmetry; there is no independent recount by another method yet). It agrees with the growth rate 0.65545… claimed in the unrefereed preprint of Oakwood (2026). For pieces of bounded range we give the exact numbers of placements for n ≤ 14. For a
+fixed range h their share among the placements of rooks tends to e^(−h) with one diagonal and to
+e^(−2h) with two (Proposition 3, a standard argument). 90% of the effect of the whole diagonal is
+reached at a range between 0.54 and 0.70 of the side of the board (n from 9 to 14); a simple
+explanation is given by counting pairs of squares: 90% of the pairs of squares of one diagonal lie at
+a distance of at most 0.54 of the side. Five of these sequences were not found in the OEIS. Nothing is claimed about P
 versus NP.
 
 # 1. Introduction
@@ -47,6 +49,8 @@ versus NP.
 | Queens: completion, blocked squares, excluded diagonals with prescribed sets of rows and columns | NP-complete and #P-complete | Gent, Jefferson, Nightingale (2017): Theorem 37, Corollary 38 and the remark after the proof of Theorem 37 (Problem 4) |
 | Rows, columns and one diagonal direction; all prescribed line sums are 0 or 1 | NP-complete; with two line directions — P | Brunetti, Del Lungo, Gritzmann, de Vries (2008); Gardner, Gritzmann, Prangenberg (1999) |
 | One piece in every row, column and coloured region; pieces are not adjacent, even diagonally (the Parks puzzle) | NP-complete | Minevich, Cunningham, Karan, Gyllinsky (2024) |
+| m queens on the white squares of a rectangular board; black squares block the lines of attack | NP-complete; remains NP-complete when a queen attacks at most two squares away | Martin (2007) |
+| A largest set of mutually non-attacking queens on a polyomino (pieces do not attack across holes) | NP-complete, counting is #P-complete; for rooks the search is polynomial | Langlois-Rémillard, Müßig (2026); Alpert, Roldán (2021) |
 | Rooks with blocked squares | P (perfect matching) | classical |
 
 The usual n-queens problem cannot be NP-hard unless P = NP: its input is one number and the answer
@@ -101,10 +105,19 @@ We regard as our contribution: (1) the whole-board statements (Theorems 2 and 3)
 and the elementary proof through a Sidon set; (2) Theorem 4 and Proposition 2 on the diagonal of
 bounded range; (3) measurements along three ladders — by directions, by the share of the second
 diagonal and by range; (4) the counting method and a new term of the sequence A099152; (5) the numbers
-of placements for bounded range (Section 5.4), five rows of which were not found in the OEIS. For items
-(2), (4) and (5) the literature search was short (Sections 5.4, 5.6 and 9.1), so we do not claim
-novelty. The proofs were checked by programs on small instances (Sections 4.7 and 5.5) but have not
-been independently refereed.
+of placements for bounded range (Section 5.4), five rows of which were not found in the OEIS.
+
+For items (2), (4) and (5) a separate search was made on 19 December 2026 (report
+`literature/range_search.md`). We did not find Theorem 4; the closest results are listed in
+Section 5.6. The qualitative part of Proposition 2 follows from a known theorem on conflict-free
+matchings (Coulson, Perarnau, 2017); what remains ours is the explicit constants and the exhaustive
+search on small boards. The growth rate of A099152 is claimed in the preprint of Oakwood (2026), which
+appeared a week before this paper; the new term agrees with it (Section 9.5). The limits for the
+numbers T(n, h) (Proposition 3) follow by a standard argument. The search does not prove that no other
+results exist.
+
+The proofs were checked by programs on small instances (Sections 4.7 and 5.5) but have not been
+independently refereed.
 
 # 2. Problems
 
@@ -459,6 +472,16 @@ positive probability no bad event occurs, that is, a completion exists. If m is 
 number of free rows is bounded by a constant, and a completion can be found by exhaustive search in
 time independent of n. ∎
 
+That a completion exists when there are enough free rows also follows from a general theorem on
+conflict-free matchings (Coulson, Perarnau, 2017, Theorem 4): if in a bipartite graph with m vertices
+in each part all degrees are at least (1/2 + ε)m and every edge lies in at most μm conflicting pairs,
+then for m large enough there is a perfect matching without conflicting pairs (μ depends on ε). In
+our case the vertices are the free rows and columns, the edges are the squares not attacked by the
+pieces of P (the degrees are at least m − D), and the conflicting pairs are the pairs of squares that
+attack each other diagonally (every square lies in at most D pairs). That theorem gives no explicit
+constants; applying the local lemma directly to the nearly complete graph gives the bounds 64h + 1 and
+128h + 1.
+
 The constants were not optimised; the true bound is much lower. Exhaustive search over all admissible
 partial placements on small boards (`count/complete_range.c`) gives the largest number of free rows
 for which a non-completable placement still exists:
@@ -507,7 +530,7 @@ the number of diagonals ("one" or "two") and n. The values for all n ≤ 14 are 
 is 2.54 for one diagonal and 7.48 for two, and the limits for growing n are e and e². For one diagonal
 this follows from the classical identity T(n, 1) = D(n) + D(n − 1), where D(n) is the number of
 derangements (we checked it for n ≤ 14); for two diagonals the asymptotics n!/e² is given in the OEIS
-entry A002464. Every further square removes less. At n = 14 with one diagonal the number of placements
+entry A002464; the general case is Proposition 3 below. Every further square removes less. At n = 14 with one diagonal the number of placements
 drops at successive steps by factors of 2.54, 2.36, 2.18, 2.02, 1.86, 1.70, 1.51, 1.33, 1.20, 1.11,
 1.05, 1.02 and 1.00, and with two diagonals by factors of 7.48, 6.02, 4.45, 4.01, 3.45, 3.07, 2.64,
 2.22, 2.00, 1.62, 1.32, 1.11 and 1.02. The whole diagonal reduces the number of placements 237 times
@@ -520,7 +543,69 @@ diagonal "switches on": the boundary grows with the board. The same scale — th
 the board — is seen in Proposition 2 and in the measurements of Section 8.4; this is an observation,
 not a proved connection.
 
-![Fig. 2. The share of the effect of the diagonal reached by range h: ln(n!/T(n, h)) as a percentage of its value at full range. The dashed line is 90%.](figures/fig2-en.png){width=6.4in}
+![Fig. 2. The share of the effect of the diagonal reached by range h: ln(n!/T(n, h)) as a percentage of its value at full range. The horizontal dashed line is 90%. The black dashed curve is the share of the pairs of squares of a diagonal at distance at most h for n = 14.](figures/fig2-en.png){width=6.4in}
+
+*Where the 90% comes from: counting pairs.* There are exactly (n − t)² pairs of squares of one diagonal
+at distance t: distant pairs are few. In a random placement of rooks a given pair of squares is occupied
+with probability 1/(n(n − 1)), so the mean number of pairs of pieces attacking each other diagonally at
+distance at most h is
+
+λ(n, h) = Σ (n − t)²/(n(n − 1)), the sum over t from 1 to h,
+
+for one direction and twice that for two. The share λ(n, h)/λ(n, n − 1) is close to 1 − (1 − h/n)³ and
+reaches 90% at h ≈ 0.54n. For one diagonal the range at which 90% of the effect is reached coincided
+with the range at which 90% of the pairs are reached for every n from 9 to 14 (h = 5, 6, 6, 7, 7, 8). For
+two diagonals it is one square larger for n from 10 to 14 (7, 7, 8, 8, 9 against 6, 6, 7, 7, 8). So half
+of the diagonal is almost as good as the whole because the far half accounts for a small part of the
+possible attacks.
+
+The effect itself is larger than the mean number of pairs. At n = 14 the ratio ln(n!/T(n, h))/λ(n, h)
+grows from 1.00 at h = 1 to 1.22 at full range for one diagonal and from 1.08 to 1.38 for two
+(`count/pair_count.py`). In the limit at full range the effect equals 0.944n for queens (Simkin, 2023;
+counting pairs gives 2n/3) and 0.422n for semi-queens according to the preprint of Oakwood (2026;
+counting pairs gives n/3). Counting pairs is a heuristic. It is exact only for a fixed range
+(Proposition 3), and the law by which the share of the effect depends on h/n on large boards remains
+open (Section 10, question 9).
+
+**Proposition 3.** For a fixed h ≥ 0 and n → ∞ the ratio T(n, h)/n! tends to e^(−h) for one direction
+of the diagonal and to e^(−2h) for two.
+
+*Proof* (standard: sums over sets of events and the Bonferroni inequalities). Let σ be a uniformly
+random permutation, with pieces on the squares (i, σ(i)). An event is "the pieces in rows i and i + t
+attack each other diagonally": σ(i + t) = σ(i) + t, and for the second direction σ(i + t) = σ(i) − t;
+here 1 ≤ t ≤ h. For every t and every direction there are n − t events, each of probability
+(n − t)/(n(n − 1)), so the sum of the probabilities S_1 = λ(n, h) tends to λ = h (one direction) or
+λ = 2h (two). Let S_r be the sum, over all sets of r events, of the probabilities that all the events
+of the set occur. We show that S_r → λ^r/r! for every r.
+
+The number of sets in which the rows of all r events are pairwise distinct is (λn)^r/r!·(1 + O(1/n)),
+and each has probability n^(−r)(1 + O(1/n)): the values of σ in the 2r rows are given by r numbers, and
+almost all such tuples of numbers give 2r distinct values. The contribution of these sets tends to
+λ^r/r!. For the other sets consider the graph whose vertices are the rows and whose edges are the
+events. The rows of a connected component lie in a window of height at most h(v − 1), where v is the
+number of its rows, and all the values of σ in the component are determined by one of them. Hence
+there are O(n^c) sets with a given shape of the graph and each has probability O(n^(c − v)), where c is
+the number of components and v the total number of rows; their contribution is O(n^(2c − v)). If some
+component has more than two rows, then 2c − v ≤ −1. If every component has two rows but there are more
+events than components, then some two events concern the same pair of rows and different directions,
+and they are incompatible. For given r and h there are finitely many shapes, so the contribution of the
+other sets is O(1/n).
+
+By the Bonferroni inequalities the probability that no event occurs is at most the sum Σ (−1)^r S_r
+over r from 0 to R for even R, and at least that sum for odd R. Passing to the limit first in n and
+then in R gives e^(−λ). ∎
+
+For h = 1 the statement is classical: for one diagonal it is the identity with derangements, for two it
+is a result of Kaplansky (1944; from secondary sources). For pieces that attack diagonally only at
+distance exactly k the limits n!/e and n!/e² with corrections are known (Tauraso, 2006; OEIS entries
+A110128, A117574, A189281). We did not find the statement for all distances from 1 to h at once in the
+literature; it follows by the same standard argument, and we do not claim novelty. The convergence is
+slow: for finite n the mean number of pairs is below its limit by about h²/n per direction. For two
+diagonals and h = 2 the ratio T/n! equals 0.0222 at n = 14 and 0.0201 at n = 24 (from A396796), the
+limit being e^(−4) = 0.0183; extrapolating the exact terms of A396796 by a polynomial in 1/n gives
+between 0.0182 and 0.0186. A Monte Carlo count on 100 × 100 and 400 × 400 boards agrees with the limit
+(`count/mc_limit.py`): at n = 400, h = 2 and one diagonal the share is 0.1355 ± 0.0005 against
+e^(−2) = 0.1353.
 
 *Which rows are known.* Every row of the table for a fixed h is a sequence in n.
 
@@ -534,7 +619,10 @@ not a proved connection.
 The search of the OEIS by terms was done on 18 December 2026; the rows with h ≥ 5 were not checked. The
 OEIS has related sequences in which only the distance exactly k is forbidden: the triangle A333706 for
 two diagonals and A189281–A189284 for one (k from 2 to 5). In our setting all distances from 1 to h are
-forbidden at once.
+forbidden at once. For a single forbidden shift there are formulas and a general counting method
+(Tauraso, 2006; Spahn, Zeilberger, 2023). The generalization of Hertzsprung's problem by Claesson
+(2022) concerns adjacent positions and does not extend to distances greater than one (according to the
+abstract).
 
 *How the numbers were obtained and checked.* For n ≤ 11 — exhaustive search (`count/counts_range.c`);
 for n = 12, 13 and 14 — a row-by-row dynamic program (`count/counts_range_dp.c`) whose state is the set
@@ -563,8 +651,8 @@ diagonals, h = 4: 3.68, 3.71, 3.39, 3.10). At full range the factor is noticeabl
 falls further behind. A diagonal of fixed range shortens the search but leaves the character of its
 growth the same; it changes only when the range grows with the board. This is a measurement of one
 algorithm on the empty board, not a statement about the complexity of the problems of Section 5.1. The
-number of placements itself, for a fixed h, grows by the first-moment heuristic as n!/e^h for one
-diagonal and as n!/e^(2h) for two; for h = 1 this is known, for h ≥ 2 we do not prove it.
+number of placements itself, for a fixed h, grows as n!/e^h for one diagonal and as n!/e^(2h) for two
+(Proposition 3).
 
 ## 5.5. Verification by code
 
@@ -580,19 +668,57 @@ The construction of Theorem 4 is implemented in `code/range_reduction.py`; the l
 
 ## 5.6. What is known
 
-The closest result we found is the NP-completeness of the Parks puzzle (also known as Star Battle; a
-special case is the LinkedIn game Queens): one piece in every row, column and coloured region, pieces
-not adjacent even diagonally (Minevich, Cunningham, Karan, Gyllinsky, 2024). This is the two-sided
-case h = 1 with an additional condition on regions, and the proof there is built entirely on the
-regions; the paper does not address the variant without regions and with blocked squares (the text
-was read through an extraction tool). The generalization of the sequence A002464 in that paper goes by
-the number of pieces per row and column, not by range (according to the abstract). Numbers of
-placements on the empty board for a rook with an added short move are collected by Kotesovec (2013)
-and in the OEIS; the piece of range 2 with two diagonals appeared in the OEIS in September 2026 as a
-counting problem (A396796, Section 5.4), and the entry says nothing about complexity. We did not find
-the statements of
-Theorem 4 and Proposition 2, but the search was short: six queries on 18 December 2026.
-Proposition 2 is a standard application of the local lemma for permutations. We do not claim novelty.
+The literature search for this section was made on 19 December 2026; the queries, the sources and the
+level at which each source was checked are in the report `literature/range_search.md`. We did not find
+Theorem 4. The closest results we found:
+
+- *The Parks puzzle* (also known as Star Battle; a special case is the LinkedIn game Queens): one
+  piece in every row, column and coloured region, pieces not adjacent even diagonally. It is
+  NP-complete (Minevich, Cunningham, Karan, Gyllinsky, 2024). This is the two-sided case h = 1 with an
+  additional condition on regions, and the proof there is built entirely on the regions; the paper
+  does not address the variant without regions and with blocked squares (the text was read through an
+  extraction tool). The generalization of the sequence A002464 in that paper goes by the number of
+  pieces per row and column, not by range (according to the abstract).
+- *Queens of bounded range with walls.* Martin (2007): on a rectangular board of white and black
+  squares, place m queens on white squares; black squares block the lines of attack. The problem is
+  NP-complete (by a reduction from planar 3-SAT) and remains NP-complete when a queen attacks at most
+  two squares away in any direction. The differences from Theorem 4: the number of pieces is given by
+  the number m, not by the condition "one in every row and column"; walls interrupt the attack; the
+  range is bounded in all directions, whereas ours is full along the row and the column.
+- *Boards with holes.* Finding a largest set of mutually non-attacking queens on a polyomino is
+  NP-complete, and counting such sets is #P-complete (Langlois-Rémillard, Müßig, 2026); for rooks the
+  search is polynomial (Alpert, Roldán, 2021). There the pieces do not attack across holes, and the
+  hardness comes from the shape of the board.
+- *Tomography with a non-adjacency condition.* Reconstructing a zero-one matrix from its row and
+  column sums under the condition that the ones are not adjacent, for several kinds of adjacency
+  (Costa, Jarray, Picouleau, 2005; Brunetti, Costa, Frosini, Jarray, Picouleau, 2007 — according to
+  the abstracts); with the condition "every one has exactly one neighbour" the problem is NP-complete
+  (Frosini, Picouleau, Rinaldi, 2008); with window constraints the complexity depends on the kind of
+  window (Alpers, Gritzmann, 2017). In these papers the row and column sums are arbitrary and there
+  are no blocked squares; the case "all sums equal 1, some squares blocked", to which Problem B_h
+  corresponds, is not singled out in them. We did not read the full texts of the first two papers.
+- *Matchings with a proximity constraint.* Manurangsi, Segal-Halevi, Suksompong (2023): the vertices
+  of one part of a bipartite graph lie on a line, and the matched vertices of this part must be more
+  than s apart. For every fixed s ≥ 1 it is NP-hard to decide whether there is such a matching that
+  covers the other part. The constraint there concerns one part; ours concerns the row and the column
+  at once.
+
+Theorem 4, like Theorems 2 and 3, is obtained from matching with conflicting pairs of edges
+(Section 4.2); the reductions in the papers listed above are different.
+
+The qualitative part of Proposition 2 follows from the theorem of Coulson and Perarnau (2017), see
+Section 5.3; it is also a standard application of the local lemma for permutations. We regard only the
+explicit constants and the data of the exhaustive search as new. For queens of full range the
+completion problem has been studied separately (Glock, Munhá Correia, Sudakov, 2022).
+
+Numbers of placements on the empty board for a rook with an added short move are collected by
+Kotesovec (2013) and in the OEIS. The piece of range 2 with two diagonals appeared in the OEIS in
+September 2026 as a counting problem (A396796, Section 5.4); the entry has no formula, no asymptotics
+and nothing about complexity. We did not find the observation about the range at which 90% of the
+effect of the diagonal is reached in the literature; its explanation by counting pairs (Section 5.4)
+is elementary.
+
+The search does not prove that no such results exist.
 
 # 6. Queens
 
@@ -760,6 +886,23 @@ Wanless, 2010). The only program in the OEIS entry is a memoised recursion that 
 to n = 12; the formula of Pratt (2016) needs about n·8^n operations. How a(19)–a(22) were obtained we
 could not establish from open sources.
 
+*Asymptotics.* Bowtell and Keevash (2021) remark that their method should give, for the ordinary
+board, the lower bound ((1 + o(1))·n/e²)^n. Kotesovec (2013) fitted the approximation
+1.55·n!·0.656^n to the known terms (from a secondary source). In October 2026 the site Piece of DIY
+published the numerical estimate 1.59·n!·0.6555^n: the rate comes from a limit-shape calculation and
+the multiplier from a Monte Carlo count on boards up to 512 × 512; this is a measurement, not a proof.
+On 12 December 2026 the preprint of Oakwood (certXiv:2612.00063) appeared; it claims the theorem
+a(n) = n!·exp(nV + o(n)), where V is the value of a variational problem and
+ρ = e^V = 0.6554531858683474… The status of this result must be stated. By the preprint's own
+account, the arguments, the programs and the formalization were produced with the help of AI, and
+there was no human refereeing. In Lean 4 the existence of the limit and the bounds −1/2 ≤ V ≤ −0.4085
+are formalized; the decimal digits of ρ come from a separate program in rational arithmetic. The
+preprint's page shows the verification tier TCB-3 instead of the tier TCB-0 declared by the author:
+the automatic replay of the formalization ended with an error. The subexponential factor and the
+convergence of the ratios of consecutive terms are left open in the preprint. Of the known terms of
+the sequence the preprint uses only a(4). We did not verify the theorem; Section 9.5 shows that the
+known terms and the new term agree with it.
+
 ## 9.2. Method
 
 The idea comes from the author's work on counting queen placements (Cherepanov, 2026, ColorSplit):
@@ -829,7 +972,9 @@ three times on average.
    fixR = 861,237,693, hence a(23) ≡ 1 (mod 4), as obtained. The symmetric placements for n = 23 were
    counted while the value of a(23) was not yet known.
 5. The forecast committed before the run (`count/PREDICTIONS.md`): the ratio a(23)/a(22) = 15.08 ± 0.02 (the
-   ratios of consecutive terms grow almost linearly, in steps of about 0.655). Obtained: 15.0824.
+   ratios of consecutive terms grow almost linearly, in steps of about 0.655). Obtained: 15.0824. The
+   step 0.655 coincides with the rate ρ of the preprint of Oakwood (2026), which we did not know of
+   when the forecast was written.
 
 ## 9.4. Results
 
@@ -858,6 +1003,17 @@ The method keeps the states on disk. The number of states grows about 9 times pe
 passing to odd n and 2.3 times when passing to even n), and so do the time and the disk space. The counters are
 64-bit with an overflow check; there was no overflow at n = 23.
 
+*Agreement with the growth rate.* The known terms and the new term agree with the value
+ρ = 0.6554531858… of the preprint of Oakwood (2026). The ratio a(n)/a(n − 1) exceeds nρ by 0.0083,
+0.0074, 0.0073 and 0.0069 for n = 20, 21, 22 and 23, and the quantity n²·(a(n)/(nρ·a(n − 1)) − 1) lies
+between 0.22 and 0.26 for n from 17 to 23. The multiplier C(n) = a(n)/(n!·ρ^n) grows slowly: 1.5661,
+1.5705, 1.5713, 1.5721 and 1.5729 for n = 16, 20, 21, 22 and 23. Extrapolation under the assumption
+C(n) = C + d/n gives, from consecutive pairs, values between 1.587 and 1.590, in agreement with the
+numerical estimate 1.59 (`count/growth_check.py`). This is agreement, not a proof: the rate is taken
+from an unrefereed preprint, and the existence of a constant multiplier has not been proved. From
+these data a forecast was committed in `count/PREDICTIONS.md` on 19 December 2026, before the result
+was obtained: a(24)/a(23) lies between 15.7369 and 15.7383, that is, a(24) ≈ 3.8599·10¹⁹.
+
 # 10. Open questions
 
 1. Excluded diagonals of one direction on the whole board. This is the known open problem on binary
@@ -885,11 +1041,15 @@ passing to odd n and 2.3 times when passing to even n), and so do the time and t
    NP-complete (Theorem 3). At which growth rate of h(n) does hardness appear? And what is the exact
    bound on the number of free rows in Proposition 2 (for h = 1 and one direction the exhaustive
    search points to 4)?
-8. The asymptotics of A099152, and confirmation of the new term by an independent method
-   (Section 9.5).
-9. The sequences T(n, h) for a fixed h ≥ 2 (Section 5.4): a formula or a recurrence, the asymptotics
-   (by the first-moment heuristic, n!/e^h for one diagonal and n!/e^(2h) for two), and the law by which
-   the range that gives 90% of the effect of the diagonal grows with the board.
+8. An independent verification of the growth rate of A099152 claimed in the preprint of Oakwood
+   (2026), and the question of the constant multiplier (about 1.59 from the known terms; Section 9.5).
+   Confirmation of the new term by an independent method.
+9. The sequences T(n, h) for a fixed h ≥ 2 (Section 5.4): a formula or a recurrence, and the
+   corrections to the limit of Proposition 3. A range that grows with the board: does the limit Φ(α) of
+   ln(n!/T(n, αn))/n exist, and what is it? Only its values at α = 1 are known: 0.944 for queens
+   (Simkin, 2023) and, by the preprint of Oakwood (2026), 0.422 for semi-queens. Counting pairs gives
+   the approximation (1 − (1 − α)³)/3 per direction; for n from 9 to 14 it correctly predicts the
+   range that gives 90% of the effect of one diagonal.
 
 # 11. Relation to previous work
 
@@ -925,11 +1085,14 @@ All of this research was done with the help of Claude, an AI model developed by 
   in order to see where the diagonal becomes a problem; to look at how the number of placements and the
   work of backtracking depend on the range on boards of different sizes; and to carry the
   board-splitting idea of ColorSplit over to one diagonal and extend the sequence A099152.
-- **OEIS search.** The author searched the OEIS for the rows T(n, h).
-- **Large computations.** On a rented server (DigitalOcean, 8 vCPUs, 16 GB of memory) the author ran
-  the computation of a(24), of a(24) modulo 4 and of the rows T(n, h) for n > 14; on the rounds shared
-  with the cloud run the partial sums of a(24) were compared with it, and the row h = 2 for two
-  diagonals with A396796.
+- **OEIS search and literature.** The author searched the OEIS for the rows T(n, h). The author
+  pointed out the preprint of Oakwood (2026) on the growth rate of A099152; the search made by Claude
+  had missed it.
+- **Large computations.** On a rented server (DigitalOcean, 8 vCPUs, 16 GB of memory) the author is
+  running the computation of a(24), of a(24) modulo 4 and of the rows T(n, h) for n > 14. By this
+  version the server has returned the row h = 2 for two diagonals for n from 15 to 19 (it agrees with
+  A396796) and the first rounds of the computation of a(24) (the numbers of states agree with the
+  cloud run); the remaining results will go into the next version.
 - **Proofs, programs and measurements.** Claude searched the literature, constructed the reductions and
   the proofs of Theorems 2–4 and Propositions 1 and 2, wrote and tested the programs, proposed the
   counting method of Section 9 (the split by diagonals and the merging of states), ran on a two-core
@@ -941,22 +1104,29 @@ The author takes responsibility for the content of the paper.
 
 # References
 
+- Alpers A., Gritzmann P. Reconstructing binary matrices under window constraints from their row and column sums. Fundamenta Informaticae 155(4), 2017. arXiv:1702.06121.
+- Alpert H., Roldán É. Art gallery problem with rook and queen vision. Graphs and Combinatorics 37(2), 2021. arXiv:1810.10961 (according to the abstract).
 - Bebeacua C., Mansour T., Postnikov A., Severini S. On the X-rays of permutations. Electronic Notes in Discrete Mathematics 20, 2005, 193–203. arXiv:math/0506334.
 - Bell J., Stevens B. A survey of known results and research areas for n-queens. Discrete Mathematics 309(1), 2009, 1–31.
 - Bernhardsson B. Explicit solutions to the N-queens problem for all N. ACM SIGART Bulletin 2(2), 1991, 7.
 - Bowtell C., Keevash P. The n-queens problem. arXiv:2109.08083, 2021.
+- Brunetti S., Costa M.-C., Frosini A., Jarray F., Picouleau C. Reconstruction of binary matrices under adjacency constraints. In: Advances in Discrete Tomography and Its Applications, Birkhäuser, 2007, 125–150 (according to the abstract).
 - Brunetti S., Del Lungo A., Gritzmann P., de Vries S. On the reconstruction of binary and permutation matrices under (binary) tomographic constraints. Theoretical Computer Science 406(1–2), 2008, 63–71.
 - Brunner J., Demaine E. D., Gomez T., Hecher M., Zhang M. (MIT Hardness Group). ETH lower bounds for n-queens: time waits for nobody. IWOCA 2025, LNCS 15885, 287–301.
 - Buss S., Nordström J. Proof complexity and SAT solving. In: Handbook of Satisfiability, 2nd ed., 2021.
 - Cameron K. Coloured matchings in bipartite graphs. Discrete Mathematics 169, 1997, 205–209.
 - Cavenagh N. J., Wanless I. M. On the number of transversals in Cayley tables of cyclic groups. Discrete Applied Mathematics 158, 2010, 136–146.
 - Cherepanov S. ColorSplit: counting n-queens solutions by splitting the board into colors. Zenodo, 2026. doi:10.5281/zenodo.23901119.
+- Claesson A. From Hertzsprung's problem to pattern-rewriting systems. Algebraic Combinatorics 5(6), 2022, 1257–1277 (according to the abstract).
 - Colbourn C. J. The complexity of completing partial Latin squares. Discrete Applied Mathematics 8(1), 1984, 25–30.
+- Costa M.-C., Jarray F., Picouleau C. Reconstruction of binary matrices under adjacency constraints. Electronic Notes in Discrete Mathematics 20, 2005, 281–297 (according to the abstract).
+- Coulson M., Perarnau G. Rainbow matchings in Dirac bipartite graphs. arXiv:1711.02916, 2017.
 - Darmann A., Pferschy U., Schauer J., Woeginger G. J. Paths, trees and matchings under disjunctive constraints. Discrete Applied Mathematics 159(16), 2011, 1726–1735.
 - Eberhard S., Manners F., Mrazović R. Additive triples of bijections, or the toroidal semiqueens problem. Journal of the European Mathematical Society 21(2), 2019, 441–463.
 - Erdős P., Spencer J. Lopsided Lovász local lemma and Latin transversals. Discrete Applied Mathematics 30(2–3), 1991, 151–154.
 - Erdős P., Turán P. On a problem of Sidon in additive number theory, and on some related problems. Journal of the London Mathematical Society 16(4), 1941, 212–215.
 - Euler L. Recherches sur une nouvelle espèce de quarrés magiques. Verhandelingen Zeeuwsch Genootschap der Wetenschappen te Vlissingen 9, 1782, 85–239 (cited after Wanless, 2011).
+- Frosini A., Picouleau C., Rinaldi S. Reconstructing binary matrices with neighborhood constraints: an NP-hard problem. In: Discrete Geometry for Computer Imagery (DGCI 2008), LNCS 4992, 2008, 392–400.
 - Gardner R. J., Gritzmann P., Prangenberg D. On the computational complexity of reconstructing lattice sets from their X-rays. Discrete Mathematics 202, 1999, 45–71.
 - Garey M. R., Johnson D. S. Computers and Intractability: A Guide to the Theory of NP-Completeness. 1979 (problem GT55).
 - Gent I. P., Jefferson C., Nightingale P. Complexity of n-Queens Completion. Journal of Artificial Intelligence Research 59, 2017, 815–848.
@@ -967,21 +1137,29 @@ The author takes responsibility for the content of the paper.
 - Hulett H., Will T. G., Woeginger G. J. Multigraph realizations of degree sequences: maximization is easy, minimization is hard. Operations Research Letters 36(5), 2008, 594–596 (after secondary sources).
 - Itai A., Rodeh M. Some matching problems. In: Automata, Languages and Programming (ICALP 1977), LNCS 52, 1977, 258–268.
 - Itai A., Rodeh M., Tanimoto S. L. Some matching problems for bipartite graphs. Journal of the ACM 25(4), 1978, 517–525.
+- Kaplansky I. Symbolic solution of certain problems in permutations. Bulletin of the American Mathematical Society 50, 1944, 906–914 (from secondary sources).
 - Kotesovec V. Non-attacking chess pieces, 6th ed., 2013 (electronic book).
 - Kuhl, McGinn, Schroeder. Completing partial transversals of Cayley tables of Abelian groups. Electronic Journal of Combinatorics 28(3), 2021, #P3.60.
+- Langlois-Rémillard A., Müßig M. Maximum independent queen set on polyominoes is NP-complete. arXiv:2607.24668, 2026.
 - Le V. B., Pfender F. Complexity results for rainbow matchings. Theoretical Computer Science 524, 2014, 27–33.
 - Li B., Liu Y., Yao Y. Binary X-rays of doubly stochastic matrices. arXiv:2608.01442, 2026.
 - Lu L., Székely L. Using Lovász local lemma in the space of random injections. Electronic Journal of Combinatorics 14, 2007, #R63.
+- Manurangsi P., Segal-Halevi E., Suksompong W. On maximum bipartite matching with separation. arXiv:2303.02283, 2023 (according to the abstract).
+- Martin B. On the complexity of a derivative chess problem. arXiv:cs/0701049, 2007.
 - Minevich I., Cunningham G., Karan K. A., Gyllinsky J. V. Parks: a doubly infinite family of NP-complete puzzles and generalizations of A002464. arXiv:2411.02251, 2024.
 - MIT Hardness Group et al. Tetris with few piece types. arXiv:2404.10712, 2024.
 - Moorhouse G. E. Bruck nets, codes, and characters of loops. Designs, Codes and Cryptography 1, 1991, 7–29.
 - Nordh G. Perfect Skolem sets. Discrete Mathematics 308, 2008, 1653–1664. arXiv:math/0506155.
 - Nordh G. A note on X-rays of permutations and a problem of Brualdi and Fritscher. arXiv:1707.03928, 2017.
-- OEIS Foundation. The On-Line Encyclopedia of Integer Sequences, sequences A000170, A000255, A002464, A099152, A189281–A189284, A333706, A396796. oeis.org (accessed 18 December 2026).
+- Oakwood J. The exponential growth rate of semi-queens on an ordinary board. certXiv:2612.00063, version 1, 12 December 2026 (a preprint produced with the help of AI; not refereed).
+- OEIS Foundation. The On-Line Encyclopedia of Integer Sequences, sequences A000170, A000255, A002464, A099152, A110128, A117574, A189281–A189284, A333706, A396796. oeis.org (accessed 18–19 December 2026).
 - Pauls. Das Maximalproblem der Damen auf dem Schachbrete. Deutsche Schachzeitung 29, 1874, 129–134, 257–267 (cited after Bell, Stevens, 2009).
+- Piece of DIY. The semi-queen constant. pieceofdiy.com/queens/lab/semi_queen_constant.html, 3 October 2026, updated 16 October 2026 (a web page; a numerical estimate).
 - Pratt K. Closed-form expressions for the n-queens problem and related problems. arXiv:1609.09585, 2016.
 - Rusu I. Maximum weight edge-constrained matchings. Discrete Applied Mathematics 156(5), 2008, 662–672.
 - Simkin M. The number of n-queens configurations. Advances in Mathematics 427, 2023, article 109127.
+- Spahn G., Zeilberger D. Counting permutations where the difference between entries located r places apart can never be s (for any given positive integers r and s). Enumerative Combinatorics and Applications 3(2), 2023, article S2R10. arXiv:2211.02550 (according to the abstract).
+- Tauraso R. The dinner table problem: the rectangular case. Integers 6, 2006, article A11. arXiv:math/0507293 (according to the OEIS entry A110128).
 - Valiant L. G. The complexity of computing the permanent. Theoretical Computer Science 8(2), 1979, 189–201.
 - Wanless I. M. Transversals in Latin squares. Quasigroups and Related Systems 15, 2007, 169–190.
 - Wanless I. M. Transversals in latin squares: a survey. In: Surveys in Combinatorics 2011, Cambridge University Press, 2011, 403–437.

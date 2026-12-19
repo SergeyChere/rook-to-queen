@@ -3,7 +3,8 @@
     python3 make_figures.py        ->  fig1-ru.png, fig1-en.png, fig2-ru.png, fig2-en.png
 
 Рис. 1: число расстановок T(n, h) на пустой доске, n = 4..14 (логарифмическая шкала).
-Рис. 2: доля эффекта диагонали, набранная к дальности h: ln(n!/T(n, h)) / ln(n!/T(n, n-1)), в процентах.
+Рис. 2: доля эффекта диагонали, набранная к дальности h: ln(n!/T(n, h)) / ln(n!/T(n, n-1)), в процентах;
+        чёрный пунктир — доля пар клеток диагонали на расстоянии не больше h при n = 14 (подсчёт пар).
 В именах файлов нет подчёркиваний: сборка статьи (build.py) превращает a_i в нижние индексы.
 """
 import math
@@ -27,9 +28,11 @@ RAMP = ['#84b9f3', '#6aabf1', '#519ced', '#338ced', '#257de0', '#2370cd', '#1b64
 INK, MUTED, GRID = '#1f1f1f', '#6b6b6b', '#e6e6e6'
 TXT = {
     'ru': {'one': 'одна диагональ', 'two': 'две диагонали', 'x': 'дальность диагонали h, клеток',
-           'y1': 'число расстановок T(n, h)', 'y2': '% эффекта полной диагонали', 'p90': '90 %'},
+           'y1': 'число расстановок T(n, h)', 'y2': '% эффекта полной диагонали', 'p90': '90 %',
+           'pairs': 'доля пар клеток,\nn = 14'},
     'en': {'one': 'one diagonal', 'two': 'two diagonals', 'x': 'diagonal range h, squares',
-           'y1': 'number of placements T(n, h)', 'y2': '% of the effect of the full diagonal', 'p90': '90%'},
+           'y1': 'number of placements T(n, h)', 'y2': '% of the effect of the full diagonal', 'p90': '90%',
+           'pairs': 'share of cell pairs,\nn = 14'},
 }
 
 
@@ -81,6 +84,13 @@ def fig2(lang):
             if d == 1:
                 handles.append(ln)
         ax.axhline(90, color=MUTED, linewidth=0.9, linestyle=(0, (4, 3)), zorder=2)
+        # подсчёт пар при n = 14: доля пар клеток одной диагонали на расстоянии не больше h
+        n = 14
+        tot = sum((n - t) ** 2 for t in range(1, n))
+        pair = [100 * sum((n - t) ** 2 for t in range(1, h + 1)) / tot for h in range(n)]
+        ax.plot(range(n), pair, color=INK, linewidth=1.3, linestyle=(0, (2, 2)), zorder=4)
+        ax.annotate(t['pairs'], xy=(3, pair[3]), xytext=(6.6, 30), fontsize=7.5, color=INK, va='center',
+                    arrowprops=dict(arrowstyle='-', color=MUTED, linewidth=0.6, shrinkA=2, shrinkB=2))
         ax.text(13.3, 85.5, t['p90'], fontsize=7.5, color=MUTED, ha='right')
         ax.set_ylim(0, 104)
         ax.set_xlim(-0.3, 13.5)
