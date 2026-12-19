@@ -1,0 +1,5 @@
+# semi n=1 threads=2
+T 0 0 0 1
+T 0 0 1 1
+T 1 0 0 1
+# time 0.00 s
