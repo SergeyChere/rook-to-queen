@@ -2,7 +2,7 @@
 
 Paper, proofs, programs and data. Preprint, version 2.1 (19 December 2026).
 
-In version 2.0 the paper was restructured: the main text (16 pages) contains the results, the ideas of
+In version 2.0 the paper was restructured: the main text (17 pages) contains the results, the ideas of
 the proofs, the numbers and the figures; the full proofs, the checks by programs, the details of the
 measurements and the literature review are in Appendices A–F. The statements of the theorems and the
 numbers did not change. Version 2.1 adds the recount of a(23) by a separately written program (Meta AI)
