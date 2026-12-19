@@ -63,9 +63,9 @@
 `matplotlib` (рисунки); pandoc и LibreOffice (чтобы пересобрать статью).
 
 ```
-python3 code/reduction.py verify              # сведения теорем 2 и 3
-python3 code/range_reduction.py verify        # сведение теоремы 4
-python3 queens/ladder3.py check               # построитель досок лестницы по дальности
+python3 code/reduction.py verify              # сведения теорем 2 и 3, около 10 с
+python3 code/range_reduction.py verify        # сведение теоремы 4, несколько секунд
+python3 queens/ladder3.py check               # построитель досок лестницы по дальности, несколько секунд
 
 cd count
 gcc -O3 -march=native -fopenmp -o sqcount sqcount.c

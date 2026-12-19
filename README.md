@@ -64,9 +64,9 @@ Requirements: gcc; Python 3 with `python-sat`, `numpy`, `scipy`, `ortools` (ladd
 `matplotlib` (figures); pandoc and LibreOffice (to rebuild the paper).
 
 ```
-python3 code/reduction.py verify              # reductions of Theorems 2 and 3
-python3 code/range_reduction.py verify        # reduction of Theorem 4
-python3 queens/ladder3.py check               # the board builder of the range ladder
+python3 code/reduction.py verify              # reductions of Theorems 2 and 3, about 10 s
+python3 code/range_reduction.py verify        # reduction of Theorem 4, a few seconds
+python3 queens/ladder3.py check               # the board builder of the range ladder, a few seconds
 
 cd count
 gcc -O3 -march=native -fopenmp -o sqcount sqcount.c

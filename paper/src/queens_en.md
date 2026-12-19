@@ -515,8 +515,8 @@ with one diagonal and 238 thousand times with two.
 
 Call ln(n!/T(n, h)) the effect of the diagonal. At n = 14, ninety per cent of the effect of the full
 diagonal is reached by h = 8 (one diagonal) and by h = 9 (two), and for n from 9 to 14 at a range
-between 0.54n and 0.70n (Fig. 2). There is no constant number of squares after which the diagonal
-"switches on": the boundary grows with the board. The same scale — the range relative to the side of
+between 0.54n and 0.70n (Fig. 2). In this range there is no constant number of squares after which the
+diagonal "switches on": the boundary grows with the board. The same scale — the range relative to the side of
 the board — is seen in Proposition 2 and in the measurements of Section 8.4; this is an observation,
 not a proved connection.
 
@@ -539,8 +539,8 @@ forbidden at once.
 *How the numbers were obtained and checked.* For n ≤ 11 — exhaustive search (`count/counts_range.c`);
 for n = 12, 13 and 14 — a row-by-row dynamic program (`count/counts_range_dp.c`) whose state is the set
 of occupied columns together with the columns of the last h rows. The dynamic program agrees with the
-exhaustive search for n ≤ 11; the values for n = 12 and 13 are confirmed by a second, separately written
-exhaustive search (`count/time_range.c`). For h = 1 and for the full range the values agree with the
+exhaustive search for n ≤ 11; the values for n = 12, 13 and 14 are confirmed by a second, separately
+written exhaustive search (`count/time_range.c`). For h = 1 and for the full range the values agree with the
 known sequences, and the row h = 2 for two diagonals agrees with A396796 for n ≤ 21. The comparison
 with A396796 exposed an error in the first version of the dynamic program for n ≥ 16 (the number of
 column 15 coincided with an internal marker); the error is fixed, and it did not affect the values for

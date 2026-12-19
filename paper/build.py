@@ -23,6 +23,22 @@ def subs(text):
     return "`".join(parts)
 
 
+def keep_small_tables(x, max_rows=8):
+    """Короткие таблицы не разрываются между страницами: абзацам всех строк, кроме последней,
+    ставится «не отрывать от следующего»."""
+    def fix(m):
+        tbl = m.group(0)
+        rows = re.findall(r'<w:tr>.*?</w:tr>', tbl, flags=re.S)
+        if len(rows) > max_rows:
+            return tbl
+        for r in rows[:-1]:
+            r2 = re.sub(r'<w:pPr>(<w:pStyle [^>]*/>)?', lambda mm: '<w:pPr>' + (mm.group(1) or '') + '<w:keepNext/>', r)
+            r2 = re.sub(r'<w:p>(?!<w:pPr>)', '<w:p><w:pPr><w:keepNext/></w:pPr>', r2)
+            tbl = tbl.replace(r, r2, 1)
+        return tbl
+    return re.sub(r'<w:tbl>.*?</w:tbl>', fix, x, flags=re.S)
+
+
 def polish(path):
     """Рамки у таблиц, формат A4, чёрные заголовки, основной шрифт Times New Roman."""
     zin = zipfile.ZipFile(path)
@@ -37,6 +53,7 @@ def polish(path):
             x = re.sub(r'<w:tr>(?!<w:trPr>)', '<w:tr><w:trPr><w:cantSplit/></w:trPr>', x)
             x = x.replace('<w:tr><w:trPr><w:tblHeader', '<w:tr><w:trPr><w:cantSplit/><w:tblHeader')
             x = x.replace('<w:tr><w:trPr><w:cnfStyle', '<w:tr><w:trPr><w:cantSplit/><w:cnfStyle')
+            x = keep_small_tables(x)
             page = ('<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" '
                     'w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>')
             x = re.sub(r'<w:sectPr\s*/>|<w:sectPr>.*?</w:sectPr>', page, x, flags=re.S)
