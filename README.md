@@ -100,7 +100,8 @@ the central ideas are the author's: to go from the simple to the hard and find t
 NP-completeness appears; to shorten the diagonal to 1, 2, …, n squares; to look at how the number of
 placements depends on the range; to carry the ColorSplit idea over to one diagonal and extend A099152.
 Claude searched the literature, constructed the reductions and proofs, wrote and tested the programs,
-ran the computations of this version and drafted the text. Details are in Section 13 of the paper.
+ran the computations up to n = 23 (A099152) and n = 14 (T(n, h)) and drafted the text. The author ran
+the larger computations — a(24) and T(n, h) for n > 14 — on a rented server (DigitalOcean). Details are in Section 13 of the paper.
 
 ## Related work of the author
 

@@ -926,10 +926,15 @@ All of this research was done with the help of Claude, an AI model developed by 
   work of backtracking depend on the range on boards of different sizes; and to carry the
   board-splitting idea of ColorSplit over to one diagonal and extend the sequence A099152.
 - **OEIS search.** The author searched the OEIS for the rows T(n, h).
+- **Large computations.** On a rented server (DigitalOcean, 8 vCPUs, 16 GB of memory) the author ran
+  the computation of a(24), of a(24) modulo 4 and of the rows T(n, h) for n > 14; on the rounds shared
+  with the cloud run the partial sums of a(24) were compared with it, and the row h = 2 for two
+  diagonals with A396796.
 - **Proofs, programs and measurements.** Claude searched the literature, constructed the reductions and
   the proofs of Theorems 2–4 and Propositions 1 and 2, wrote and tested the programs, proposed the
-  counting method of Section 9 (the split by diagonals and the merging of states), ran all computations
-  of this version on a two-core cloud machine, recorded the predictions before the runs and reported
+  counting method of Section 9 (the split by diagonals and the merging of states), ran on a two-core
+  cloud machine the computations up to n = 23 for A099152 and up to n = 14 (for h = 2 with two
+  diagonals, up to n = 21) for T(n, h), recorded the predictions before the runs and reported
   which of them failed, and drafted the text and the figures.
 
 The author takes responsibility for the content of the paper.
