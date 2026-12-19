@@ -5,3 +5,8 @@ experiments/diag_dp
 experiments/diag_dp_t
 experiments/dp2
 experiments/sigcount
+out_range/
+oeis_range/
+counts_range_dp
+sqcount
+sym_mod4

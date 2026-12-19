@@ -496,6 +496,11 @@ A099152 and A000170. The first step away from the rook removes the most: at n = 
 the placements with one direction and 13 % with two (the OEIS entry A002464 gives the limit 1/e²);
 every further step removes less.
 
+The row h = 2 for two directions is the OEIS sequence A396796 (the "rook-plus-range-2-diagonal" piece,
+D. Ngo, 2026; terms up to n = 24 by M. Fuller); our values agree with it for n ≤ 21 (for n ≥ 15 computed
+by `count/counts_range_dp.c`). The rows h = 2 for one direction and h = 3, 4 for both were not found in
+the OEIS on 18.12.2026 (search by terms); the values for n ≤ 14 are in `count/range_all.txt`.
+
 ## 5.5. Verification by code
 
 The construction of Theorem 4 is implemented in `code/range_reduction.py`; the log is
