@@ -30,7 +30,7 @@ whole-board problem itself is polynomial. *Counting.* The number of placements o
 diagonal on the empty board is OEIS A099152, known up to n = 22. Carrying over to one diagonal the
 board-splitting idea of the author's ColorSplit and merging placements with the same sets of rows and
 columns, we reproduced all known terms and obtained the new term
-a(23) = 2,452,698,322,587,379,741 (checked modulo 4 by an independent program; there is no independent recount by another method yet). Nothing is claimed about P
+a(23) = 2,452,698,322,587,379,741 (checked modulo 4 by an independent program and by a recount that does not use the symmetry; there is no independent recount by another method yet). Nothing is claimed about P
 versus NP.
 
 # 1. Introduction
@@ -773,7 +773,7 @@ For n = 23 the buckets were split into 8 parts; the time was measured while othe
 
 The value of a(23) comes from a single program. It is supported by the reproduction of the 22 known terms, by the
 agreement of the partial sums with exhaustive enumeration for small n, by the check modulo 4 with a separate
-program, and by the forecast. A recount for n = 23 with the build that does not use the symmetry (the `-DNOSYM` switch; for n ≤ 16 it gives the same partial sums) has been started but was not finished at the time of this version.
+program, and by the forecast. A recount with the build that does not use the symmetry (all states are stored, twice as many; the `-DNOSYM` switch) gave the same value of a(23) and the same 290 partial sums.
 There is no independent recount by another method and another program yet, and one is needed before a submission
 to the OEIS. A natural way is the direct transfer of ColorSplit to one diagonal on a GPU: a different algorithm and
 different code. By the measurements of the prototype it is much more expensive than counting queens: at n = 14 it
