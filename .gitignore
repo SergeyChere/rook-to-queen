@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 zenodo/*.zip
 paper/build/
+armies/recheck/
+armies/count/armies
+armies/count/brute
+armies/count/semi
+armies/count/brute_range

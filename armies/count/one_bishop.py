@@ -15,7 +15,7 @@
 
     M(n, 1) = сумма по клеткам (i, j) от числа таких перестановок.
 
-  python3 one_bishop.py            # проверка по таблицам шага 1 и доли при больших n
+  python3 one_bishop.py [папка]    # проверка по таблицам шага 1 (по умолчанию results/) и доли при больших n
 """
 import math
 import os
@@ -108,16 +108,17 @@ def share(n, kmax=90):
 
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
+    res = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, 'results')
     known = {}
     for n in range(1, 12):
-        path = os.path.join(here, 'results', f'armies_{n}.txt')
+        path = os.path.join(res, f'armies_{n}.txt')
         if os.path.exists(path):
             known[n] = sum(int(p[4]) for p in (l.split() for l in open(path))
                            if p[0] == 'T' and int(p[1]) == n - 1 and int(p[2]) + int(p[3]) == 1)
     ok = all(exact(n) == known[n] for n in known if n >= 2)
     print('формула против таблиц шага 1 при n = 2…11:', 'совпало' if ok else 'РАСХОЖДЕНИЕ')
     print('M(n, 1) при n = 12…20:', ', '.join(str(exact(n)) for n in range(12, 21)))
-    for n in (12, 20, 30):
+    for n in (11, 12, 20, 30):
         e = Fraction(exact(n), n * math.factorial(n))
         print(f'n = {n}: доля точно {float(e):.8f}, в плавающей точке {share(n):.8f}')
     lim = 2 / math.e ** 2

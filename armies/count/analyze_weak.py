@@ -1,13 +1,15 @@
 """Слабые слоны: полуслоны (results_semi) и слоны ограниченной дальности (results_range).
 
-  python3 analyze_weak.py
+  python3 analyze_weak.py [папка]       # в папке — results/, results_semi/, results_range/ (по умолчанию эта)
 Проверки и главные срезы; печатает отчёт (markdown).
 """
 import math
 import os
 import re
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+BASE = sys.argv[1] if len(sys.argv) > 1 else HERE
 # OEIS A187235 (проверено 19.12.2026): n полуслонов на доске n×n, n = 1…12
 A187235 = [1, 5, 51, 769, 15345, 381065, 11323991, 391861841, 15476988033, 687029386845, 33861652925595,
            1834814222811361]
@@ -28,11 +30,11 @@ def slice_(T, n):
 
 fails = []
 semi = {}
-for f in sorted(os.listdir(os.path.join(HERE, 'results_semi'))):
+for f in sorted(os.listdir(os.path.join(BASE, 'results_semi'))):
     m = re.match(r'semi_(\d+)\.txt$', f)
     if m:
-        semi[int(m.group(1))] = load(os.path.join(HERE, 'results_semi', f))
-full = {int(m.group(1)): load(os.path.join(HERE, 'results', f)) for f in os.listdir(os.path.join(HERE, 'results'))
+        semi[int(m.group(1))] = load(os.path.join(BASE, 'results_semi', f))
+full = {int(m.group(1)): load(os.path.join(BASE, 'results', f)) for f in os.listdir(os.path.join(BASE, 'results'))
         for m in [re.match(r'armies_(\d+)\.txt$', f)] if m}
 for n, T in semi.items():
     if sum(v for (r, x, y), v in T.items() if r == 0 and x + y == n) != A187235[n - 1]:
@@ -45,11 +47,11 @@ for n, T in semi.items():
             fails.append(f'полуслоны < слоны n={n} {key}')
 
 rng = {}
-for f in sorted(os.listdir(os.path.join(HERE, 'results_range'))):
+for f in sorted(os.listdir(os.path.join(BASE, 'results_range'))):
     m = re.match(r'range_n(\d+)_d(\d)_h(\d+)\.txt$', f)
-    if m and os.path.getsize(os.path.join(HERE, 'results_range', f)) > 0:
+    if m and os.path.getsize(os.path.join(BASE, 'results_range', f)) > 0:
         n, d, h = map(int, m.groups())
-        rng[(n, d, h)] = slice_(load(os.path.join(HERE, 'results_range', f)), n)
+        rng[(n, d, h)] = slice_(load(os.path.join(BASE, 'results_range', f)), n)
 for (n, d, h), row in rng.items():
     if row[0] != math.factorial(n):
         fails.append(f'дальность: ладьи n={n}')

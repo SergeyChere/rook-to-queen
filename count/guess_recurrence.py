@@ -6,10 +6,12 @@
 имеющемся числе членов рекурсии порядка до 6 со степенью коэффициентов до 5 не находит.
 Отсутствие находки ничего не доказывает: для рекурсии большего размера не хватает членов.
 """
+import os
 import sympy as sp, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 def load(d,h):
     T={}
-    for l in open('/home/claude/test/count/range_all.txt'):
+    for l in open(os.path.join(HERE, 'range_all.txt')):
         if l.startswith('#') or not l.strip(): continue
         dd,n,hh,v=map(int,l.split()[:4])
         if dd==d and hh==h: T[n]=v

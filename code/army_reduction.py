@@ -11,6 +11,7 @@ r ладей и b слонов на разрешённые клетки так, 
   нужно поставить r = v ладей и b = m + 3K слонов; сторона доски 3B(m + 2) + 1.
 
   python3 army_reduction.py verify     # все проверки (журнал — army_verify.log)
+  python3 army_reduction.py verify ПУТЬ # то же, журнал в другой файл (так делает armies/recompute.py)
   python3 army_reduction.py example    # пример для формулы (x) ∧ (¬x)
 """
 import itertools
@@ -224,7 +225,8 @@ if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else 'verify'
     here = os.path.dirname(os.path.abspath(__file__))
     if mode == 'verify':
-        with open(os.path.join(here, 'army_verify.log'), 'w', encoding='utf-8') as f:
+        log = sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, 'army_verify.log')
+        with open(log, 'w', encoding='utf-8') as f:
             verify(f)
     elif mode == 'example':
         inst = build(1, [[1], [-1]])

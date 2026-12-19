@@ -1,6 +1,6 @@
 """Разбор таблиц armies.c: проверки, главный срез, что помещается, сверка с предсказаниями шага 1.
 
-  python3 analyze.py results            # папка с файлами armies_N.txt
+  python3 analyze.py results            # папка с файлами armies_N.txt (и brute_N.txt, если есть)
 Пишет отчёт в stdout (markdown).
 """
 import math, os, re, sys
@@ -54,9 +54,23 @@ for n in ns:
         check(all(T.get((r, y, x), 0) == v for (r, x, y), v in T.items()), f'n={n}: симметрия цветов')
 if 8 in data:
     check(sum(v for (r, x, y), v in data[8][0].items() if r == 5 and x + y == 7) > 0, 'n=8: 5 ладей + 7 слонов')
+brute_ns = []                                              # вторая программа: перебор по клеткам
+for n in ns:
+    path = os.path.join(D, f'brute_{n}.txt')
+    if os.path.exists(path):
+        B = {}
+        for line in open(path):
+            p = line.split()
+            if p and p[0] == 'T':
+                B[(int(p[1]), int(p[2]), int(p[3]))] = int(p[4])
+        same = {k: v for k, v in B.items() if v} == {k: v for k, v in data[n][0].items() if v}
+        check(same, f'n={n}: armies.c и brute.c расходятся')
+        brute_ns.append(n)
 
 print('## Проверки\n')
 print('Все проверки прошли.' if not fails else 'НЕ ПРОШЛИ: ' + '; '.join(fails))
+if brute_ns:
+    print(f'Таблицы armies.c и brute.c сравнены целиком при n = {min(brute_ns)}…{max(brute_ns)}.')
 
 
 def M(n, r, b):
