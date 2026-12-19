@@ -115,7 +115,8 @@ NP-completeness appears; to shorten the diagonal to 1, 2, …, n squares; to loo
 placements depends on the range; to carry the ColorSplit idea over to one diagonal and extend A099152.
 Claude searched the literature, constructed the reductions and proofs, wrote and tested the programs,
 ran the computations up to n = 23 (A099152) and n = 14 (T(n, h)) and drafted the text. The author is
-ran the larger computations — a(24) and T(n, h) for n > 14 — on a rented server (DigitalOcean). The author pointed out the preprint on the growth rate of
+ran the larger computations — a(24), T(n, h) for n > 14 and a repeated computation of a(23) — on a
+rented server (DigitalOcean). The author pointed out the preprint on the growth rate of
 A099152, which Claude's search had missed. Details are in Section 13 of the paper.
 
 ## Related work of the author

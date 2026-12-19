@@ -1114,16 +1114,23 @@ All of this research was done with the help of Claude, an AI model developed by 
 - **OEIS search and literature.** The author searched the OEIS for the rows T(n, h). The author
   pointed out the preprint of Oakwood (2026) on the growth rate of A099152; the search made by Claude
   had missed it.
-- **Large computations.** On a rented server (DigitalOcean, 8 vCPUs, 16 GB of memory) the author ran
-  the computation of a(24) (93 minutes), of a(24) modulo 4 and of the rows T(n, h) for n from 15 to 23
-  with the programs of the repository. Claude checked the results: the residue modulo 4, the forecasts,
-  the rounds shared with the cloud run, and the row h = 2 for two diagonals against A396796.
-- **Proofs, programs and measurements.** Claude searched the literature, constructed the reductions and
-  the proofs of Theorems 2–4 and Propositions 1 and 2, wrote and tested the programs for the
-  counting method of Section 9 (the method is the author's ColorSplit carried over to one diagonal), ran on a two-core
-  cloud machine the computations up to n = 23 for A099152 and up to n = 14 (for h = 2 with two
-  diagonals, up to n = 21) for T(n, h), recorded the predictions before the runs and reported
-  which of them failed, and drafted the text and the figures.
+- **Large computations.** On a rented server (DigitalOcean, 8 vCPUs, 16 GB of memory) the author ran,
+  with the programs of the repository, the computation of a(24) (93 minutes) and of a(24) modulo 4; the
+  rows T(n, h) for n from 15 to 23; and a repeated computation of a(23), which gave the same value and
+  the same number of states as the cloud run. Claude checked these results: the residue modulo 4, the
+  forecasts, the rounds shared with the cloud run, and the row h = 2 for two diagonals against A396796.
+- **Checking the text.** The author read the paper as the work went on, pointed out inaccuracies and
+  decided what goes into it. Following his remarks, a reference to an unpublished manuscript was
+  removed, as were the statement that Claude proposed the counting method (the method is the author's
+  ColorSplit) and the description of computations as finished before they had finished. The author
+  decided to release the work as a preprint.
+- **Proofs, programs and measurements.** Claude searched the literature (including a separate search
+  for Section 5), constructed the reductions and the proofs of Theorems 2–4 and Propositions 1–3,
+  proposed the explanation of the 90% observation by counting pairs of squares, wrote and tested the
+  programs for the counting method of Section 9, ran on a two-core cloud machine the computations up to
+  n = 23 for A099152 and up to n = 14 (for h = 2 with two diagonals, up to n = 21) for T(n, h), compared
+  the terms of A099152 with the growth rate of the preprint of Oakwood, recorded the predictions before
+  the runs and reported which of them failed, and drafted the text and the figures.
 
 The author takes responsibility for the content of the paper.
 
