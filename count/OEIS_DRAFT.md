@@ -1,8 +1,9 @@
 # Черновик правки записи OEIS A099152 (не отправлено)
 
-Правку вносит автор со своей учётной записи OEIS. До отправки нужен независимый пересчёт новых значений
-другим методом (`RESULTS.md`, раздел «Оговорки»): в OEIS спрашивают, как получены члены, и ошибочный член
-в записи хуже отсутствующего.
+Правку вносит автор со своей учётной записи OEIS. Что проверено и чего не хватает — `RESULTS.md`, раздел
+«Оговорки»: a(23) подтверждён второй, отдельно написанной программой того же метода (`recount_meta_ai/`),
+a(24) пока посчитан одной программой, пересчёта другим методом нет. В OEIS спрашивают, как получены
+члены, и ошибочный член в записи хуже отсутствующего.
 
 На 18.12.2026 в записи 23 члена, n = 0…22; последний, a(22), добавлен 05.12.2026.
 
@@ -46,7 +47,8 @@ the main diagonal and the diagonals below it, and the two halves are joined on c
 The program reproduces a(1)..a(22). Checks: partial sums against exhaustive enumeration for n <= 12;
 a(n) mod 4 obtained independently from the numbers of solutions symmetric under transposition and
 under the half-turn (a(n) == fixT + fixR - 1 mod 4), n <= 24; for a(23) a recount without the use of
-symmetry. The ratios a(23)/a(22) = 15.08235 and a(24)/a(23) = 15.73770 exceed n*rho by 0.0069 and
+symmetry and a recount by a separately written program of the same method (sorted arrays instead of
+hash tables, no symmetry), which agreed with ours in all 290 partial sums. The ratios a(23)/a(22) = 15.08235 and a(24)/a(23) = 15.73770 exceed n*rho by 0.0069 and
 0.0068, where rho = 0.6554531858... is the growth rate claimed in J. Oakwood's preprint
 certXiv:2612.00063; the value of a(24) fell within an interval forecast from this before the run.
 ```

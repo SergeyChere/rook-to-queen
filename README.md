@@ -1,11 +1,14 @@
 # Queens between P and NP-completeness: where the hardness appears
 
-Paper, proofs, programs and data. Preprint, version 2.0 (19 December 2026).
+Paper, proofs, programs and data. Preprint, version 2.1 (19 December 2026).
 
 In version 2.0 the paper was restructured: the main text (16 pages) contains the results, the ideas of
 the proofs, the numbers and the figures; the full proofs, the checks by programs, the details of the
 measurements and the literature review are in Appendices A–F. The statements of the theorems and the
-numbers did not change.
+numbers did not change. Version 2.1 adds the recount of a(23) by a separately written program (Meta AI)
+and the full comparison of the repeated computation of a(23) on the author's server; the section on
+how the work was done is split into stages; Fig. 1 shows all combinations of range and diagonal
+directions.
 
 - English: [`paper/Queens_P_NP_EN.pdf`](paper/Queens_P_NP_EN.pdf)
 - Russian: [`paper/Queens_P_NP_RU.pdf`](paper/Queens_P_NP_RU.pdf)
@@ -41,11 +44,12 @@ boards.
 - New terms of [OEIS A099152](https://oeis.org/A099152) (placements of n semi-queens on the empty
   board): **a(23) = 2,452,698,322,587,379,741** and **a(24) = 38,599,821,607,389,728,249** (a(24) was
   computed by the author on a rented server; it agrees modulo 4 and with the forecast committed before
-  the run). The program reproduces all 22 known terms; a recount
-  without the symmetry trick gave the same value and the same 290 partial sums; a repeated computation
-  of a(23) on the author's server gave the same value and the same number of states; a check modulo 4
-  by a separate program agrees. The values have not been recomputed by a different method yet, and that
-  should be done before they are submitted to the OEIS. The values agree with the growth rate 0.65545… claimed in
+  the run). The program reproduces all 22 known terms. a(23) was confirmed by a separately written
+  program of the same method, written and run by Meta AI (`count/recount_meta_ai/`): all 290 partial
+  sums agree with ours. The same 290 partial sums came out of the repeated computation of a(23) on the
+  author's server and of a recount without the symmetry trick; a check modulo 4 by a separate program
+  agrees for both terms. a(24) has so far been computed by one program, and neither value has been
+  recomputed by a different method yet. The values agree with the growth rate 0.65545… claimed in
   the preprint of Oakwood (certXiv:2612.00063, December 2026; not refereed): `count/growth_check.txt`.
 - T(n, h), the number of placements of n rooks whose diagonal attack reaches h squares, for all
   n ≤ 14, and for h = 2, 3, 4 up to n = 23, 19, 17 (`count/range_all.txt`). The rows h = 1 and h = n − 1 are known sequences, the row h = 2 with
@@ -67,7 +71,7 @@ becomes comparable with the side of the board.
 |---|---|
 | `paper/` | the paper (PDF, English and Russian), its source text `src/`, the typesetting template `tex/`, the fonts `fonts/`, the figures `figures/`, the build script `build.py` and the check of the tables against the data `tables.py` |
 | `code/` | the reductions of Theorems 2–4 and their verification, with logs |
-| `count/` | counting: A099152 (`sqcount.c`, results, partial sums, the forecast recorded before the run) and T(n, h) (`counts_range*.c`, `range_all.txt`); drafts of the OEIS entries; `LOCAL_RUN.md` — how to extend the computations |
+| `count/` | counting: A099152 (`sqcount.c`, results, partial sums, the forecast recorded before the run; the Meta AI recount in `recount_meta_ai/`) and T(n, h) (`counts_range*.c`, `range_all.txt`); drafts of the OEIS entries; `LOCAL_RUN.md` — how to extend the computations |
 | `queens/` | the measurement ladders: programs, data (CSV), predictions and the report `LADDER.md` |
 | `literature/` | literature reviews, the report of the full literature check (18 December) and the separate search for the bounded-range diagonal and the growth of A099152 (`range_search.md`, 19 December) |
 | `lib/` | shared module `cform.py` and the exact cover solver `xc.c` |
@@ -121,15 +125,21 @@ Details: `count/README.md`, `count/RESULTS.md`, `count/LOCAL_RUN.md`, `queens/LA
 
 ## How this work was done
 
-All of this research was done with the help of Claude, an AI model by Anthropic. The direction and
-the central ideas are the author's: to go from the simple to the hard and find the step where
-NP-completeness appears; to shorten the diagonal to 1, 2, …, n squares; to look at how the number of
-placements depends on the range; to carry ColorSplit over to one diagonal and extend A099152.
-Claude searched the literature, constructed the reductions and proofs, wrote and tested the programs,
-ran the computations up to n = 23 (A099152) and n = 14 (T(n, h)) and prepared the text. The author
-ran the larger computations — a(24), T(n, h) for n > 14 and a repeated computation of a(23) — on a
-rented server (DigitalOcean). The author pointed out the preprint on the growth rate of
-A099152, which Claude's search had missed. Details are in Section 8.3 of the paper.
+The work went through four stages (details in Section 8.3 of the paper).
+
+1. **Hypotheses** were tested by the author together with Claude, an AI model by Anthropic. The
+   direction and the central ideas are the author's: to go from the simple to the hard and find the
+   step where NP-completeness appears; to shorten the diagonal to 1, 2, …, n squares; to look at how
+   the number of placements depends on the range; to carry ColorSplit over to one diagonal and extend
+   A099152. The literature search, the reductions and the proofs are Claude's.
+2. **Computations with Claude.** The author decided what to compute; Claude wrote the programs and
+   computed A099152 up to n = 23 and T(n, h) up to n = 14 on a cloud machine.
+3. **A separate check by another AI.** Meta AI recomputed a(21)–a(23) with its own program of the same
+   method; all partial sums agree (`count/recount_meta_ai/`).
+4. **The author's own check.** On a rented server (DigitalOcean) the author computed a(24) and T(n, h)
+   for n > 14 and repeated the computation of a(23), comparing all partial sums. The author searched
+   the OEIS for the rows T(n, h) himself and himself found the preprint on the growth rate of A099152,
+   which Claude's search had missed.
 
 ## Related work of the author
 

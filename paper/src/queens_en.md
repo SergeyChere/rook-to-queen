@@ -4,7 +4,7 @@ subtitle: "New terms of the sequence A099152"
 author: "Sergii Cherepanov"
 affiliation: "Independent Researcher, Canada"
 email: "che.sergii@gmail.com"
-version: "Preprint, version 2.0 · 19 December 2026"
+version: "Preprint, version 2.1 · 19 December 2026"
 shorttitle: "Queens between P and NP-completeness"
 lang: en
 abstract-title: "Abstract"
@@ -34,11 +34,11 @@ abstract: |
 ## 1.1. The question
 
 A rook attacks along its row and its column. A queen does the same and also attacks along the
-diagonals of two directions. There are intermediate pieces between them (Fig. 1): a rook that attacks
-only $h$ squares along the diagonal, and the *semi-queen*, a rook that attacks along all diagonals of
-one direction.
+diagonals of two directions. There are intermediate pieces between them (Fig. 1). A rook may attack
+only $h$ squares along the diagonal, in one direction or in two. The *semi-queen* is a rook that
+attacks along the whole diagonal of one direction.
 
-![**Fig. 1.** From the rook to the queen: five pieces and the squares they attack. The number $h$ is the range along the diagonal.](figures/fig1-pieces-en.pdf){width=100%}
+![**Fig. 1.** From the rook to the queen. In the top row the piece attacks along the diagonal of one direction, in the bottom row along both; $h$ is the range along the diagonal. On the left the rook ($h = 0$), on the right the whole diagonal: the semi-queen and the queen.](figures/fig1-pieces-en.pdf){width=100%}
 
 Placing $n$ mutually non-attacking pieces on the empty $n \times n$ board is easy. For rooks any
 permutation works, and for queens with $n \ge 4$ a placement is given by an explicit formula (Pauls,
@@ -117,8 +117,8 @@ connection and what remains unverified.
   novelty.
 - The growth rate of A099152 is claimed in the preprint of Oakwood (2026), which appeared a week
   before this paper and has not been refereed. The new terms agree with it (Section 5.4).
-- The values of $a(23)$ and $a(24)$ were obtained by a single program. There is no independent recount
-  by another method yet.
+- The value of $a(23)$ was confirmed by a second, separately written program of the same method,
+  while $a(24)$ has so far been computed by one program. There is no recount by another method yet.
 
 A literature search does not prove that no such results exist. The proofs have not been independently
 refereed.
@@ -529,18 +529,25 @@ Checks:
    both new ones: for $n = 23$ and for $n = 24$ the residue is 1.
 4. A recount of $a(23)$ that does not use the symmetry (all states are stored, twice as many) gave
    the same value and the same 290 partial sums.
-5. A recount of $a(23)$ with the same program on another machine, with a different number of threads
-   and a different split of the data, gave the same value and the same number of states. This checks
-   reproducibility; it is not an independent recount.
-6. *Forecasts committed before the computation.* For the ratio $a(23)/a(22)$ the forecast was
+5. A recount of $a(23)$ with the same program on the author's server, with a different number of
+   threads and a different split of the data, gave the same value, the same number of states and the
+   same 290 partial sums. This checks reproducibility; it is not an independent recount.
+6. *Another program.* At the author's request, an agent of Meta AI wrote its own program of the same
+   method and computed $a(21)$, $a(22)$ and $a(23)$ with it. The program is built differently: the
+   states are kept in sorted arrays rather than in hash tables, and the symmetry is not used. All 290
+   partial sums for $n = 23$ agree with ours. We checked that the logs were produced by this program
+   (Appendix D.4).
+7. *Forecasts committed before the computation.* For the ratio $a(23)/a(22)$ the forecast was
    $15.08 \pm 0.02$; obtained: $15.0824$. For $a(24)/a(23)$ the forecast was between $15.7369$ and
    $15.7383$; obtained: $15.73770$.
 
-**Caveat.** Both new values were obtained by a single program. There is no independent recount by
-another method and another program yet, and one is needed before a submission to the OEIS. A natural
-way is a direct transfer of ColorSplit to one diagonal on a GPU: it is a different algorithm and
-different code, but it is much more expensive (Appendix D.3). The full list of checks with the
-numbers is given in Appendix D.4.
+**Caveat.** The value of $a(23)$ was computed by two separately written programs of one method, and
+$a(24)$ by one. Agreement of two programs checks the implementation but not the method itself: an
+error in the method would be common to both. The method is justified in Section 5.2 and checked on all
+known terms. There is no recount by another method yet. A natural way is a direct transfer of
+ColorSplit to one diagonal on a GPU: it is a different algorithm and different code, but it is much
+more expensive (Appendix D.3). Before a submission to the OEIS, $a(24)$ should be recomputed by a
+second program. The full list of checks with the numbers is given in Appendix D.4.
 
 ## 5.4. Growth of the sequence
 
@@ -578,7 +585,7 @@ between $1.587$ and $1.590$, in agreement with the numerical estimate $1.59$.
 
 This is agreement, not a proof: the rate is taken from an unrefereed preprint, and the existence of a
 constant multiplier has not been proved. From these data a forecast for $a(24)$ was committed before
-the result was obtained (Section 5.3, check 6). The same method gives a forecast for the next term:
+the result was obtained (Section 5.3, check 7). The same method gives a forecast for the next term:
 the ratio $a(25)/a(24)$ lies between $16.3921$ and $16.3934$, that is,
 $a(25) \approx 6.3276 \cdot 10^{20}$.
 
@@ -730,46 +737,53 @@ which interact in the same way. The programs and values of ColorSplit are not us
 The programs, the logs of the checks and the measurement data accompany the paper as one archive.
 Paths in the text are relative to the root of the archive: `code/` — the reductions of Theorems 2–4
 and their verification; `count/` — the counting of A099152 and of the numbers $T(n, h)$, the partial
-sums, and the forecasts recorded before the runs; `queens/` — the measurements on random boards with
+sums, and the forecasts recorded before the runs, with the program and logs of the Meta AI recount and
+our check of them in `count/recount_meta_ai/`; `queens/` — the measurements on random boards with
 the data and the predictions; `literature/` — the reviews and the reports on the literature check;
 `lib/` — the shared module and the exact cover solver; `paper/` — the source text of the paper, the
 figures and the build script. The working notes in these folders are in Russian.
 
-## 8.3. Author contributions and use of AI
+## 8.3. How the work was done: author contributions and use of AI
 
-All of this research was done with the help of Claude, an AI model developed by Anthropic, in
-December 2026. In short, the paper reports the author's ideas, checked and implemented with Claude.
+The work was done in December 2026 in four stages. In the first two the author worked together with
+Claude, an AI model developed by Anthropic. In the third the results were checked separately by another
+AI system, and in the fourth the author checked them himself.
 
-- **Ideas.** The author set the goal and the direction of the research and proposed its central
-  ideas: to go from the simple to the hard and find the step at which NP-completeness appears, from
-  rooks through one diagonal to queens; to shorten the diagonal, letting the piece attack 1, 2, …,
-  $n$ squares, in order to see where the diagonal becomes a problem; to look at how the number of
-  placements and the work of backtracking depend on the range on boards of different sizes; and to
-  carry ColorSplit over to one diagonal and extend the sequence A099152.
-- **OEIS search and literature.** The author searched the OEIS for the rows $T(n, h)$. The author
-  pointed out the preprint of Oakwood (2026) on the growth rate of A099152; the search made by Claude
-  had missed it.
-- **Large computations.** On a rented server (DigitalOcean, 8 vCPUs, 16 GB of memory) the author
-  ran, with the programs of the archive, the computation of $a(24)$ (93 minutes) and of $a(24)$
-  modulo 4; the rows $T(n, h)$ for $n$ from 15 to 23; and a repeated computation of $a(23)$, which
-  gave the same value and the same number of states as the cloud run. Claude checked these results:
-  the residue modulo 4, the forecasts, the rounds shared with the cloud run, and the row $h = 2$ for
-  two diagonals against A396796.
-- **Checking the text.** The author read the paper as the work went on, pointed out inaccuracies and
-  decided what goes into it. Following his remarks, a reference to an unpublished manuscript was
-  removed, as were the statement that Claude proposed the counting method (the method is the author's
-  ColorSplit) and the description of computations as finished before they had finished. At his
-  request the paper was restructured: the main text was shortened, and the proofs were moved to
-  appendices. The author decided to release the work as a preprint.
-- **Proofs, programs and measurements.** Claude searched the literature, constructed the reductions
-  and the proofs of Theorems 2–4 and Propositions 1–3, proposed the explanation of the 90%
-  observation by counting pairs of squares, wrote and tested the programs for the counting method of
-  Section 5, ran on a two-core cloud machine the computations up to $n = 23$ for A099152 and up to
-  $n = 14$ (for $h = 2$ with two diagonals, up to $n = 21$) for $T(n, h)$, compared the terms of
-  A099152 with the growth rate of the preprint of Oakwood, recorded the predictions before the runs
-  and reported which of them failed, and prepared the text, the figures and the typesetting.
+1. **Hypotheses.** The author set the goal and the direction of the research and, together with
+   Claude, tested hypotheses about where between the rook and the queen the hardness appears: what of
+   it is known, what can be proved and what does not hold. The central ideas are the author's: to go
+   from the simple to the hard and find the step at which NP-completeness appears, from rooks through
+   one diagonal to queens; to shorten the diagonal, letting the piece attack 1, 2, …, $n$ squares, in
+   order to see where the diagonal becomes a problem; to look at how the number of placements and the
+   work of backtracking depend on the range; and to carry ColorSplit over to one diagonal and extend
+   the sequence A099152. Claude searched the literature, constructed the reductions and the proofs of
+   Theorems 2–4 and Propositions 1–3, and proposed the explanation of the 90% observation by counting
+   pairs of squares.
+2. **Computations with Claude.** The author decided what to compute. Claude wrote and tested the
+   programs: the verification of the reductions, the counting of A099152 by the method of Section 5,
+   the counting of the numbers $T(n, h)$ and the measurements on random boards. On a two-core cloud
+   machine Claude computed $a(23)$ and $T(n, h)$ up to $n = 14$ (for $h = 2$ with two diagonals, up to
+   $n = 21$), compared the terms of A099152 with the growth rate of the preprint of Oakwood, recorded
+   the predictions before the runs and reported which of them failed.
+3. **A separate check by another AI.** At the author's request, an agent of Meta AI wrote its own
+   program of the same method and recomputed $a(21)$, $a(22)$ and $a(23)$ on its own virtual machine;
+   all partial sums agree with ours (Section 5.3). Claude checked this program and its logs
+   (Appendix D.4).
+4. **The author's own check.** The author searched the OEIS for the rows $T(n, h)$ himself and himself
+   found the preprint of Oakwood (2026) on the growth rate of A099152, which Claude's search had
+   missed. On a rented server (DigitalOcean, 8 vCPUs, 16 GB of memory) the author used the programs of
+   the archive to compute $a(24)$ (93 minutes) and its residue modulo 4, extended the rows $T(n, h)$
+   for $h = 2$, 3 and 4 to $n = 23$, 19 and 17, and repeated the computation of $a(23)$: the value,
+   the number of states and all 290 partial sums agree. Claude checked the results of the server: the
+   residue modulo 4, the forecasts, and the row $h = 2$ for two diagonals against A396796.
 
-The author takes responsibility for the content of the paper.
+The author read the paper as the work went on, pointed out inaccuracies and decided what goes into it.
+Following his remarks, a reference to an unpublished manuscript was removed, as were the statement that
+Claude proposed the counting method (the method is the author's ColorSplit) and the description of
+computations as finished before they had finished. At his request the paper was restructured: the
+main text was shortened, and the proofs were moved to appendices. Claude prepared the text, the
+figures and the typesetting. The author decided to release the work as a preprint and takes
+responsibility for its content.
 
 # References
 
@@ -1406,21 +1420,33 @@ same prototype for queens (8 times at $n = 12$), and the ratio grows with $n$.
 5. A recount of $a(23)$ with the build that does not use the symmetry (all states are stored, twice
    as many; the `-DNOSYM` switch) gave the same value and the same 290 partial sums.
 6. A recount of $a(23)$ with the same program on the author's server (8 threads, 16 bucket parts)
-   gave the same value, the same number of states ($3{,}111{,}473{,}537$) and the same largest
-   bucket. This checks reproducibility on another machine; it is not an independent recount.
-7. For $n = 24$ the first rounds ($s$ from 78 to 81) of the computation on the author's server and of
+   gave the same value, the same number of states ($3{,}111{,}473{,}537$), the same largest bucket
+   and the same 290 partial sums: the result files agree line by line. This checks reproducibility on
+   another machine; it is not an independent recount.
+7. *A separately written program.* At the author's request, an agent of Meta AI wrote its own program
+   of the same method (`count/recount_meta_ai/sqcount_indep.c`) and ran it on its own virtual machine
+   for $n = 21$, 22 and 23; the logs are in the same folder. The program is built differently: the
+   states are kept in sorted arrays and merged rather than kept in hash tables; the symmetry is not
+   used, so there are about twice as many states; the cut by the displacement sum and the checkpoints
+   are its own. The values $a(21)$, $a(22)$ and $a(23)$ agree with the known ones, and all 252 partial
+   sums for $n = 22$ and all 290 for $n = 23$ agree with ours. The logs were produced by this program:
+   for $n \le 17$ it gives the known terms, our run for $n = 22$ reproduced its log in every number,
+   and for $n = 23$ we reproduced the first 20 of the 22 layers (up to $935{,}587{,}281$ states). We
+   did not repeat the last two layers and the final join for $n = 23$: they need about 75 GB of disk.
+   The comparison is `count/recount_meta_ai/compare.py`.
+8. For $n = 24$ the first rounds ($s$ from 78 to 81) of the computation on the author's server and of
    the cloud run gave the same numbers of states and the same largest bucket.
-8. The forecast committed before the run (`count/PREDICTIONS.md`): the ratio
+9. The forecast committed before the run (`count/PREDICTIONS.md`): the ratio
    $a(23)/a(22) = 15.08 \pm 0.02$ (the ratios of consecutive terms grow almost linearly, in steps of
    about $0.655$). Obtained: $15.0824$. The step $0.655$ coincides with the rate $\rho$ of the
    preprint of Oakwood (2026), which we did not know of when the forecast was written.
-9. The forecasts for $a(24)$ committed before the result was obtained: the ratio
+10. The forecasts for $a(24)$ committed before the result was obtained: the ratio
    $a(24)/a(23) = 15.74 \pm 0.04$ (18 December 2026) and, from the rate $\rho$, between $15.7369$
    and $15.7383$ (19 December 2026). Obtained: $15.73770$; both forecasts held.
 
-The value of $a(23)$ is supported by checks 1–6 and 8, and the value of $a(24)$ by checks 1–4, 7 and
-9; there was no recount of $a(24)$ without the symmetry. Both values were obtained by a single
-program. There is no independent recount by another method and another program yet.
+The value of $a(23)$ is supported by checks 1–7 and 9, and the value of $a(24)$ by checks 1–4, 8 and
+10; there was no recount of $a(24)$ without the symmetry or by a second program. There is no recount by
+another method yet.
 
 # Appendix E. Details of the measurements
 

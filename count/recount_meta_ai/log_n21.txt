@@ -1,0 +1,721 @@
+n=21 base=run_n21 threads=4
+initialized layer_20
+layer d=20 done: 2 buckets, 2 states, 0.0s
+layer d=19 done: 4 buckets, 4 states, 0.0s
+layer d=18 done: 6 buckets, 10 states, 0.0s
+layer d=17 done: 11 buckets, 25 states, 0.0s
+layer d=16 done: 17 buckets, 69 states, 0.0s
+layer d=15 done: 26 buckets, 192 states, 0.0s
+layer d=14 done: 38 buckets, 568 states, 0.0s
+layer d=13 done: 53 buckets, 1696 states, 0.0s
+layer d=12 done: 72 buckets, 5227 states, 0.0s
+layer d=11 done: 96 buckets, 16278 states, 0.0s
+layer d=10 done: 122 buckets, 51564 states, 0.1s
+layer d=9 done: 144 buckets, 164752 states, 0.1s
+layer d=8 done: 161 buckets, 530499 states, 0.1s
+layer d=7 done: 180 buckets, 1697919 states, 0.2s
+layer d=6 done: 195 buckets, 5290879 states, 0.5s
+layer d=5 done: 206 buckets, 15531553 states, 2.4s
+layer d=4 done: 217 buckets, 41342822 states, 7.9s
+  d=3 bucket j=8 s=52 states=6142718 0.9s
+  d=3 bucket j=8 s=53 states=5780808 1.0s
+  d=3 bucket j=8 s=54 states=5883476 0.9s
+  d=3 bucket j=8 s=55 states=5564376 1.0s
+  d=3 bucket j=8 s=56 states=5113302 1.0s
+  d=3 bucket j=8 s=57 states=4649162 0.8s
+  d=3 bucket j=8 s=58 states=4176630 0.7s
+  d=3 bucket j=8 s=59 states=3720084 0.7s
+  d=3 bucket j=8 s=60 states=3285640 0.8s
+  d=3 bucket j=8 s=61 states=2877066 0.6s
+  d=3 bucket j=8 s=62 states=2500821 0.5s
+  d=3 bucket j=8 s=63 states=2158532 0.5s
+  d=3 bucket j=9 s=63 states=3700460 0.8s
+  d=3 bucket j=9 s=64 states=3318577 0.6s
+  d=3 bucket j=9 s=65 states=2955148 0.6s
+  d=3 bucket j=9 s=66 states=2593933 0.5s
+  d=3 bucket j=9 s=67 states=2249696 0.6s
+layer d=3 done: 226 buckets, 95886715 states, 20.6s
+  d=2 bucket j=9 s=54 states=16180774 19.7s
+  d=2 bucket j=9 s=55 states=14968072 3.7s
+  d=2 bucket j=9 s=56 states=13982271 3.0s
+  d=2 bucket j=9 s=57 states=12716268 2.5s
+  d=2 bucket j=9 s=58 states=11397370 2.2s
+  d=2 bucket j=9 s=59 states=10131550 2.6s
+  d=2 bucket j=9 s=60 states=8939168 1.7s
+  d=2 bucket j=9 s=61 states=7832344 1.7s
+  d=2 bucket j=9 s=62 states=6818094 1.2s
+  d=2 bucket j=9 s=63 states=5899398 1.3s
+  d=2 bucket j=9 s=64 states=5072766 1.4s
+  d=2 bucket j=9 s=65 states=4336002 1.7s
+  d=2 bucket j=9 s=66 states=3684865 0.9s
+  d=2 bucket j=9 s=67 states=3113402 0.8s
+  d=2 bucket j=9 s=68 states=2615570 0.9s
+  d=2 bucket j=9 s=69 states=2184672 0.6s
+  d=2 bucket j=10 s=65 states=5515478 1.8s
+  d=2 bucket j=10 s=66 states=4799901 1.0s
+  d=2 bucket j=10 s=67 states=4139556 0.9s
+  d=2 bucket j=10 s=68 states=3542459 0.8s
+  d=2 bucket j=10 s=69 states=3009332 0.8s
+  d=2 bucket j=10 s=70 states=2539922 0.6s
+  d=2 bucket j=10 s=71 states=2129822 0.5s
+layer d=2 done: 230 buckets, 187428517 states, 62.7s
+  d=1 bucket j=9 s=66 states=4603382 0.9s
+  d=1 bucket j=9 s=67 states=3834634 0.7s
+  d=1 bucket j=9 s=68 states=3178276 0.6s
+  d=1 bucket j=9 s=69 states=2620858 0.5s
+  d=1 bucket j=9 s=70 states=2150065 0.4s
+ERROR: transition cap exceeded; increase partitioning
+n=21 base=run_n21 threads=4
+resuming from layer_1
+  d=1 bucket j=9 s=66 states=4603382 1.3s
+  d=1 bucket j=9 s=67 states=3834634 0.9s
+  d=1 bucket j=9 s=68 states=3178276 0.8s
+  d=1 bucket j=9 s=69 states=2620858 0.7s
+  d=1 bucket j=9 s=70 states=2150065 0.5s
+  d=1 bucket j=10 s=55 states=31503648 10.1s
+  d=1 bucket j=10 s=56 states=28379867 8.8s
+  d=1 bucket j=10 s=57 states=25386916 7.9s
+  d=1 bucket j=10 s=58 states=22489926 7.4s
+  d=1 bucket j=10 s=59 states=19762450 6.0s
+  d=1 bucket j=10 s=60 states=17258379 5.9s
+  d=1 bucket j=10 s=61 states=14987498 4.8s
+  d=1 bucket j=10 s=62 states=12940843 3.3s
+  d=1 bucket j=10 s=63 states=11114968 3.0s
+  d=1 bucket j=10 s=64 states=9496058 3.0s
+  d=1 bucket j=10 s=65 states=8071740 2.8s
+  d=1 bucket j=10 s=66 states=6825437 2.2s
+  d=1 bucket j=10 s=67 states=5741920 1.5s
+  d=1 bucket j=10 s=68 states=4805933 1.6s
+  d=1 bucket j=10 s=69 states=4001708 1.1s
+  d=1 bucket j=10 s=70 states=3315069 0.9s
+  d=1 bucket j=10 s=71 states=2731706 0.8s
+  d=1 bucket j=10 s=72 states=2239254 0.7s
+  d=1 bucket j=11 s=66 states=6136268 1.9s
+  d=1 bucket j=11 s=67 states=5205110 1.8s
+  d=1 bucket j=11 s=68 states=4388520 1.3s
+  d=1 bucket j=11 s=69 states=3677708 1.0s
+  d=1 bucket j=11 s=70 states=3063929 0.9s
+  d=1 bucket j=11 s=71 states=2538148 0.7s
+  d=1 bucket j=11 s=72 states=2090499 0.7s
+layer d=1 done: 234 buckets, 302220275 states, 93.3s
+DP done in 93.8s; joining...
+join j=7 s=91 partial=8263451696 0.0s
+join j=7 s=92 partial=4766772768 0.0s
+join j=7 s=93 partial=5064848768 0.0s
+join j=7 s=94 partial=3903721720 0.0s
+join j=7 s=95 partial=2942759104 0.0s
+join j=7 s=96 partial=1781932240 0.0s
+join j=7 s=97 partial=934945872 0.0s
+join j=7 s=98 partial=507043800 0.0s
+join j=8 s=78 partial=1567834204512 0.1s
+join j=8 s=79 partial=1317529726112 0.0s
+join j=8 s=80 partial=2170763194752 0.0s
+join j=8 s=81 partial=2608229232832 0.0s
+join j=8 s=82 partial=3434449263008 0.0s
+join j=8 s=83 partial=3698660532176 0.0s
+join j=8 s=84 partial=4411626313920 0.0s
+join j=8 s=85 partial=4444185892016 0.0s
+join j=8 s=86 partial=4752125711264 0.0s
+join j=8 s=87 partial=4591733524656 0.0s
+join j=8 s=88 partial=4530341338672 0.0s
+join j=8 s=89 partial=4141928249896 0.0s
+join j=8 s=90 partial=3873355100728 0.0s
+join j=8 s=91 partial=3363612009048 0.0s
+join j=8 s=92 partial=2882089354976 0.0s
+join j=8 s=93 partial=2347173880960 0.0s
+join j=8 s=94 partial=1889499603240 0.0s
+join j=8 s=95 partial=1427714241264 0.0s
+join j=8 s=96 partial=1067213458620 0.0s
+join j=8 s=97 partial=740530636024 0.0s
+join j=8 s=98 partial=508731011992 0.0s
+join j=8 s=99 partial=316462554240 0.0s
+join j=8 s=100 partial=198879992880 0.0s
+join j=8 s=101 partial=106708300256 0.0s
+join j=8 s=102 partial=57718263984 0.0s
+join j=8 s=103 partial=23482260480 0.0s
+join j=8 s=104 partial=11736345776 0.0s
+join j=9 s=66 partial=1936232211648 1.7s
+join j=9 s=67 partial=2015502110064 1.4s
+join j=9 s=68 partial=4085195031648 1.2s
+join j=9 s=69 partial=6129818310464 0.9s
+join j=9 s=70 partial=9978650749408 0.8s
+join j=9 s=71 partial=13472192486864 0.6s
+join j=9 s=72 partial=20043931098880 0.5s
+join j=9 s=73 partial=25502068817840 0.5s
+join j=9 s=74 partial=34300603507048 0.3s
+join j=9 s=75 partial=42353668837664 0.2s
+join j=9 s=76 partial=52729530374912 0.1s
+join j=9 s=77 partial=62011465113472 0.2s
+join j=9 s=78 partial=74210437021744 0.1s
+join j=9 s=79 partial=82285502291152 0.1s
+join j=9 s=80 partial=92433031851256 0.1s
+join j=9 s=81 partial=99591326730912 0.0s
+join j=9 s=82 partial=106362753988400 0.0s
+join j=9 s=83 partial=109363042296124 0.0s
+join j=9 s=84 partial=112057446659568 0.0s
+join j=9 s=85 partial=110342759067212 0.0s
+join j=9 s=86 partial=108040952028536 0.0s
+join j=9 s=87 partial=102346465920292 0.0s
+join j=9 s=88 partial=95749110457496 0.0s
+join j=9 s=89 partial=86851076611312 0.0s
+join j=9 s=90 partial=77999083858184 0.0s
+join j=9 s=91 partial=67522443742216 0.0s
+join j=9 s=92 partial=57732819736176 0.0s
+join j=9 s=93 partial=47898958787104 0.0s
+join j=9 s=94 partial=38965527954522 0.0s
+join j=9 s=95 partial=30670628263680 0.0s
+join j=9 s=96 partial=23721433165544 0.0s
+join j=9 s=97 partial=17634060279268 0.0s
+join j=9 s=98 partial=12852197458740 0.0s
+join j=9 s=99 partial=8980425887524 0.0s
+join j=9 s=100 partial=6107552137992 0.0s
+join j=9 s=101 partial=3937451735212 0.0s
+join j=9 s=102 partial=2488206117750 0.0s
+join j=9 s=103 partial=1440115822492 0.0s
+join j=9 s=104 partial=822403125444 0.0s
+join j=9 s=105 partial=411369466936 0.0s
+join j=9 s=106 partial=203930830288 0.0s
+join j=9 s=107 partial=78407370944 0.0s
+join j=9 s=108 partial=37093312992 0.0s
+join j=10 s=55 partial=14409526080 44.9s
+join j=10 s=56 partial=13957443072 41.2s
+join j=10 s=57 partial=52755794752 16.7s
+join j=10 s=58 partial=109414785520 21.7s
+join j=10 s=59 partial=275864865920 18.0s
+join j=10 s=60 partial=482272782416 7.8s
+join j=10 s=61 partial=1052063499008 6.9s
+join j=10 s=62 partial=1702490101232 5.7s
+join j=10 s=63 partial=3161893307328 3.9s
+join j=10 s=64 partial=5009199738960 3.6s
+join j=10 s=65 partial=8299169626896 2.7s
+join j=10 s=66 partial=12088798489280 3.2s
+join j=10 s=67 partial=18646682647368 2.1s
+join j=10 s=68 partial=25811814890112 1.7s
+join j=10 s=69 partial=36840432489688 1.9s
+join j=10 s=70 partial=49176563241472 1.6s
+join j=10 s=71 partial=66123884451568 1.0s
+join j=10 s=72 partial=83751757125168 1.0s
+join j=10 s=73 partial=107384176740392 0.8s
+join j=10 s=74 partial=130240985697504 0.9s
+join j=10 s=75 partial=158913611428096 0.5s
+join j=10 s=76 partial=185560308745540 0.4s
+join j=10 s=77 partial=216202914020320 0.3s
+join j=10 s=78 partial=242355006055612 0.3s
+join j=10 s=79 partial=271507361536408 0.2s
+join j=10 s=80 partial=293032205198188 0.2s
+join j=10 s=81 partial=314625693684152 0.2s
+join j=10 s=82 partial=327557562200824 0.1s
+join j=10 s=83 partial=338341111376032 0.1s
+join j=10 s=84 partial=338912456970096 0.1s
+join j=10 s=85 partial=337289562681272 0.1s
+join j=10 s=86 partial=325383573126576 0.1s
+join j=10 s=87 partial=311165340971624 0.1s
+join j=10 s=88 partial=289427885987520 0.1s
+join j=10 s=89 partial=266006849151832 0.1s
+join j=10 s=90 partial=237821161430864 0.1s
+join j=10 s=91 partial=210104954055630 0.0s
+join j=10 s=92 partial=180304322611484 0.0s
+join j=10 s=93 partial=152577064099776 0.0s
+join j=10 s=94 partial=125468784230112 0.0s
+join j=10 s=95 partial=101555925326746 0.0s
+join j=10 s=96 partial=79666955737076 0.0s
+join j=10 s=97 partial=61363887751384 0.0s
+join j=10 s=98 partial=45754089778948 0.0s
+join j=10 s=99 partial=33333777281550 0.0s
+join j=10 s=100 partial=23480119625988 0.0s
+join j=10 s=101 partial=16037103491056 0.0s
+join j=10 s=102 partial=10558958227720 0.0s
+join j=10 s=103 partial=6665343354562 0.0s
+join j=10 s=104 partial=4057229504344 0.0s
+join j=10 s=105 partial=2306499708432 0.0s
+join j=10 s=106 partial=1268513002784 0.0s
+join j=10 s=107 partial=621659726466 0.0s
+join j=10 s=108 partial=294723088876 0.0s
+join j=10 s=109 partial=109665612760 0.0s
+join j=10 s=110 partial=49088761451 0.0s
+join j=11 s=66 partial=2157937212992 2.2s
+join j=11 s=67 partial=2285465461344 2.1s
+join j=11 s=68 partial=4695475569536 1.7s
+join j=11 s=69 partial=7171049722736 1.3s
+join j=11 s=70 partial=11868500409472 0.9s
+join j=11 s=71 partial=16342294399296 0.9s
+join j=11 s=72 partial=24745768894224 0.9s
+join j=11 s=73 partial=32188692775392 0.6s
+join j=11 s=74 partial=44158826538200 0.5s
+join j=11 s=75 partial=55822590510208 0.4s
+join j=11 s=76 partial=71076837492304 0.3s
+join j=11 s=77 partial=85737490945408 0.2s
+join j=11 s=78 partial=103076513158112 0.2s
+join j=11 s=79 partial=118039357167408 0.2s
+join j=11 s=80 partial=134888031324200 0.2s
+join j=11 s=81 partial=148940130171432 0.1s
+join j=11 s=82 partial=162127183095160 0.1s
+join j=11 s=83 partial=171284754133860 0.1s
+join j=11 s=84 partial=178799359673184 0.1s
+join j=11 s=85 partial=181283283798660 0.1s
+join j=11 s=86 partial=181328886472048 0.1s
+join j=11 s=87 partial=176796891885772 0.1s
+join j=11 s=88 partial=169428473569200 0.0s
+join j=11 s=89 partial=158408286381960 0.1s
+join j=11 s=90 partial=145600577288208 0.0s
+join j=11 s=91 partial=130605344637392 0.0s
+join j=11 s=92 partial=114836659062184 0.0s
+join j=11 s=93 partial=98705412052256 0.0s
+join j=11 s=94 partial=82928908141022 0.0s
+join j=11 s=95 partial=68038205414292 0.0s
+join j=11 s=96 partial=54508604426560 0.0s
+join j=11 s=97 partial=42532102091292 0.0s
+join j=11 s=98 partial=32317243937504 0.0s
+join j=11 s=99 partial=23857477028132 0.0s
+join j=11 s=100 partial=17086147687828 0.0s
+join j=11 s=101 partial=11821894312724 0.0s
+join j=11 s=102 partial=7915573323934 0.0s
+join j=11 s=103 partial=5058120897696 0.0s
+join j=11 s=104 partial=3129472797872 0.0s
+join j=11 s=105 partial=1800300246304 0.0s
+join j=11 s=106 partial=1007445536532 0.0s
+join j=11 s=107 partial=501964364804 0.0s
+join j=11 s=108 partial=240912983576 0.0s
+join j=11 s=109 partial=92139948560 0.0s
+join j=11 s=110 partial=42315965242 0.0s
+join j=12 s=78 partial=3041335692272 0.1s
+join j=12 s=79 partial=2674714170592 0.1s
+join j=12 s=80 partial=4607142365360 0.1s
+join j=12 s=81 partial=5821481525536 0.1s
+join j=12 s=82 partial=8043738159648 0.0s
+join j=12 s=83 partial=9147191812416 0.0s
+join j=12 s=84 partial=11505780434032 0.0s
+join j=12 s=85 partial=12299046783904 0.0s
+join j=12 s=86 partial=13938101646800 0.0s
+join j=12 s=87 partial=14390633547848 0.0s
+join j=12 s=88 partial=15126701841448 0.0s
+join j=12 s=89 partial=14878457656064 0.0s
+join j=12 s=90 partial=14945181281480 0.0s
+join j=12 s=91 partial=13710388939128 0.0s
+join j=12 s=92 partial=12790058425400 0.0s
+join j=12 s=93 partial=11311254692728 0.0s
+join j=12 s=94 partial=9910008700704 0.0s
+join j=12 s=95 partial=8243530586056 0.0s
+join j=12 s=96 partial=6821609953940 0.0s
+join j=12 s=97 partial=5326828317072 0.0s
+join j=12 s=98 partial=4128180818036 0.0s
+join j=12 s=99 partial=3024984517840 0.0s
+join j=12 s=100 partial=2178819321968 0.0s
+join j=12 s=101 partial=1469713703976 0.0s
+join j=12 s=102 partial=981149130132 0.0s
+join j=12 s=103 partial=593236013304 0.0s
+join j=12 s=104 partial=354883009092 0.0s
+join j=12 s=105 partial=187898492600 0.0s
+join j=12 s=106 partial=97857502404 0.0s
+join j=12 s=107 partial=39325997816 0.0s
+join j=12 s=108 partial=19418470656 0.0s
+join j=13 s=91 partial=100460289552 0.0s
+join j=13 s=92 partial=68896632992 0.0s
+join j=13 s=93 partial=89733157264 0.0s
+join j=13 s=94 partial=85596154928 0.0s
+join j=13 s=95 partial=86470035360 0.0s
+join j=13 s=96 partial=71684925672 0.0s
+join j=13 s=97 partial=62605400896 0.0s
+join j=13 s=98 partial=46587817360 0.0s
+join j=13 s=99 partial=34166288480 0.0s
+join j=13 s=100 partial=23530542728 0.0s
+join j=13 s=101 partial=14395239456 0.0s
+join j=13 s=102 partial=8438003640 0.0s
+join j=13 s=103 partial=3902160192 0.0s
+join j=13 s=104 partial=2117462656 0.0s
+RESULT n=21 a(n)=11271715349614463  total_time=307.8s
+n=21 base=run_n21 threads=4
+resuming from layer_0
+DP done in 0.0s; joining...
+join j=7 s=91 partial=8263451696 0.0s
+join j=7 s=92 partial=4766772768 0.0s
+join j=7 s=93 partial=5064848768 0.0s
+join j=7 s=94 partial=3903721720 0.0s
+join j=7 s=95 partial=2942759104 0.0s
+join j=7 s=96 partial=1781932240 0.0s
+join j=7 s=97 partial=934945872 0.0s
+join j=7 s=98 partial=507043800 0.0s
+join j=8 s=78 partial=1567834204512 0.2s
+join j=8 s=79 partial=1317529726112 0.1s
+join j=8 s=80 partial=2170763194752 0.1s
+join j=8 s=81 partial=2608229232832 0.1s
+join j=8 s=82 partial=3434449263008 0.1s
+join j=8 s=83 partial=3698660532176 0.0s
+join j=8 s=84 partial=4411626313920 0.0s
+join j=8 s=85 partial=4444185892016 0.0s
+join j=8 s=86 partial=4752125711264 0.0s
+join j=8 s=87 partial=4591733524656 0.0s
+join j=8 s=88 partial=4530341338672 0.0s
+join j=8 s=89 partial=4141928249896 0.0s
+join j=8 s=90 partial=3873355100728 0.0s
+join j=8 s=91 partial=3363612009048 0.0s
+join j=8 s=92 partial=2882089354976 0.0s
+join j=8 s=93 partial=2347173880960 0.0s
+join j=8 s=94 partial=1889499603240 0.0s
+join j=8 s=95 partial=1427714241264 0.0s
+join j=8 s=96 partial=1067213458620 0.0s
+join j=8 s=97 partial=740530636024 0.0s
+join j=8 s=98 partial=508731011992 0.0s
+join j=8 s=99 partial=316462554240 0.0s
+join j=8 s=100 partial=198879992880 0.0s
+join j=8 s=101 partial=106708300256 0.0s
+join j=8 s=102 partial=57718263984 0.0s
+join j=8 s=103 partial=23482260480 0.0s
+join j=8 s=104 partial=11736345776 0.0s
+join j=9 s=66 partial=1936232211648 2.4s
+join j=9 s=67 partial=2015502110064 1.7s
+join j=9 s=68 partial=4085195031648 1.4s
+join j=9 s=69 partial=6129818310464 1.2s
+join j=9 s=70 partial=9978650749408 0.9s
+join j=9 s=71 partial=13472192486864 0.8s
+join j=9 s=72 partial=20043931098880 0.6s
+join j=9 s=73 partial=25502068817840 0.4s
+join j=9 s=74 partial=34300603507048 0.3s
+join j=9 s=75 partial=42353668837664 0.3s
+join j=9 s=76 partial=52729530374912 0.2s
+join j=9 s=77 partial=62011465113472 0.2s
+join j=9 s=78 partial=74210437021744 0.3s
+join j=9 s=79 partial=82285502291152 0.2s
+join j=9 s=80 partial=92433031851256 0.2s
+join j=9 s=81 partial=99591326730912 0.1s
+join j=9 s=82 partial=106362753988400 0.1s
+join j=9 s=83 partial=109363042296124 0.1s
+join j=9 s=84 partial=112057446659568 0.1s
+join j=9 s=85 partial=110342759067212 0.1s
+join j=9 s=86 partial=108040952028536 0.1s
+join j=9 s=87 partial=102346465920292 0.1s
+join j=9 s=88 partial=95749110457496 0.0s
+join j=9 s=89 partial=86851076611312 0.0s
+join j=9 s=90 partial=77999083858184 0.0s
+join j=9 s=91 partial=67522443742216 0.0s
+join j=9 s=92 partial=57732819736176 0.0s
+join j=9 s=93 partial=47898958787104 0.0s
+join j=9 s=94 partial=38965527954522 0.0s
+join j=9 s=95 partial=30670628263680 0.0s
+join j=9 s=96 partial=23721433165544 0.0s
+join j=9 s=97 partial=17634060279268 0.0s
+join j=9 s=98 partial=12852197458740 0.0s
+join j=9 s=99 partial=8980425887524 0.0s
+join j=9 s=100 partial=6107552137992 0.0s
+join j=9 s=101 partial=3937451735212 0.0s
+join j=9 s=102 partial=2488206117750 0.0s
+join j=9 s=103 partial=1440115822492 0.0s
+join j=9 s=104 partial=822403125444 0.0s
+join j=9 s=105 partial=411369466936 0.0s
+join j=9 s=106 partial=203930830288 0.0s
+join j=9 s=107 partial=78407370944 0.0s
+join j=9 s=108 partial=37093312992 0.0s
+n=21 base=run_n21 threads=4
+resuming from layer_0
+DP done in 0.0s; joining...
+join j=7 s=91 partial=8263451696 0.0s
+join j=7 s=92 partial=4766772768 0.0s
+join j=7 s=93 partial=5064848768 0.0s
+join j=7 s=94 partial=3903721720 0.0s
+join j=7 s=95 partial=2942759104 0.0s
+join j=7 s=96 partial=1781932240 0.0s
+join j=7 s=97 partial=934945872 0.0s
+join j=7 s=98 partial=507043800 0.0s
+join j=8 s=78 partial=1567834204512 0.2s
+join j=8 s=79 partial=1317529726112 0.1s
+join j=8 s=80 partial=2170763194752 0.1s
+join j=8 s=81 partial=2608229232832 0.1s
+join j=8 s=82 partial=3434449263008 0.1s
+join j=8 s=83 partial=3698660532176 0.1s
+join j=8 s=84 partial=4411626313920 0.0s
+join j=8 s=85 partial=4444185892016 0.0s
+join j=8 s=86 partial=4752125711264 0.0s
+join j=8 s=87 partial=4591733524656 0.0s
+join j=8 s=88 partial=4530341338672 0.0s
+join j=8 s=89 partial=4141928249896 0.0s
+join j=8 s=90 partial=3873355100728 0.0s
+join j=8 s=91 partial=3363612009048 0.0s
+join j=8 s=92 partial=2882089354976 0.0s
+join j=8 s=93 partial=2347173880960 0.0s
+join j=8 s=94 partial=1889499603240 0.0s
+join j=8 s=95 partial=1427714241264 0.0s
+join j=8 s=96 partial=1067213458620 0.0s
+join j=8 s=97 partial=740530636024 0.0s
+join j=8 s=98 partial=508731011992 0.0s
+join j=8 s=99 partial=316462554240 0.0s
+join j=8 s=100 partial=198879992880 0.0s
+join j=8 s=101 partial=106708300256 0.0s
+join j=8 s=102 partial=57718263984 0.0s
+join j=8 s=103 partial=23482260480 0.0s
+join j=8 s=104 partial=11736345776 0.0s
+join j=9 s=66 partial=1936232211648 2.7s
+join j=9 s=67 partial=2015502110064 1.6s
+join j=9 s=68 partial=4085195031648 1.3s
+join j=9 s=69 partial=6129818310464 1.2s
+join j=9 s=70 partial=9978650749408 0.8s
+join j=9 s=71 partial=13472192486864 0.8s
+join j=9 s=72 partial=20043931098880 0.6s
+join j=9 s=73 partial=25502068817840 0.6s
+join j=9 s=74 partial=34300603507048 0.4s
+join j=9 s=75 partial=42353668837664 0.3s
+join j=9 s=76 partial=52729530374912 0.3s
+join j=9 s=77 partial=62011465113472 0.2s
+join j=9 s=78 partial=74210437021744 0.3s
+join j=9 s=79 partial=82285502291152 0.2s
+join j=9 s=80 partial=92433031851256 0.2s
+join j=9 s=81 partial=99591326730912 0.2s
+join j=9 s=82 partial=106362753988400 0.1s
+join j=9 s=83 partial=109363042296124 0.1s
+join j=9 s=84 partial=112057446659568 0.1s
+join j=9 s=85 partial=110342759067212 0.1s
+join j=9 s=86 partial=108040952028536 0.1s
+join j=9 s=87 partial=102346465920292 0.1s
+join j=9 s=88 partial=95749110457496 0.0s
+join j=9 s=89 partial=86851076611312 0.0s
+join j=9 s=90 partial=77999083858184 0.0s
+join j=9 s=91 partial=67522443742216 0.0s
+join j=9 s=92 partial=57732819736176 0.0s
+join j=9 s=93 partial=47898958787104 0.0s
+join j=9 s=94 partial=38965527954522 0.0s
+join j=9 s=95 partial=30670628263680 0.0s
+join j=9 s=96 partial=23721433165544 0.0s
+join j=9 s=97 partial=17634060279268 0.0s
+join j=9 s=98 partial=12852197458740 0.0s
+join j=9 s=99 partial=8980425887524 0.0s
+join j=9 s=100 partial=6107552137992 0.0s
+join j=9 s=101 partial=3937451735212 0.0s
+join j=9 s=102 partial=2488206117750 0.0s
+join j=9 s=103 partial=1440115822492 0.0s
+join j=9 s=104 partial=822403125444 0.0s
+join j=9 s=105 partial=411369466936 0.0s
+join j=9 s=106 partial=203930830288 0.0s
+join j=9 s=107 partial=78407370944 0.0s
+join j=9 s=108 partial=37093312992 0.0s
+n=21 base=run_n21 threads=4
+resuming from layer_0
+DP done in 0.0s; joining...
+join j=7 s=91 partial=8263451696 0.0s
+join j=7 s=92 partial=4766772768 0.0s
+join j=7 s=93 partial=5064848768 0.0s
+join j=7 s=94 partial=3903721720 0.0s
+join j=7 s=95 partial=2942759104 0.0s
+join j=7 s=96 partial=1781932240 0.0s
+join j=7 s=97 partial=934945872 0.0s
+join j=7 s=98 partial=507043800 0.0s
+join j=8 s=78 partial=1567834204512 0.1s
+join j=8 s=79 partial=1317529726112 0.0s
+join j=8 s=80 partial=2170763194752 0.0s
+join j=8 s=81 partial=2608229232832 0.0s
+join j=8 s=82 partial=3434449263008 0.0s
+join j=8 s=83 partial=3698660532176 0.0s
+join j=8 s=84 partial=4411626313920 0.0s
+join j=8 s=85 partial=4444185892016 0.0s
+join j=8 s=86 partial=4752125711264 0.0s
+join j=8 s=87 partial=4591733524656 0.0s
+join j=8 s=88 partial=4530341338672 0.0s
+join j=8 s=89 partial=4141928249896 0.0s
+join j=8 s=90 partial=3873355100728 0.0s
+join j=8 s=91 partial=3363612009048 0.0s
+join j=8 s=92 partial=2882089354976 0.0s
+join j=8 s=93 partial=2347173880960 0.0s
+join j=8 s=94 partial=1889499603240 0.0s
+join j=8 s=95 partial=1427714241264 0.0s
+join j=8 s=96 partial=1067213458620 0.0s
+join j=8 s=97 partial=740530636024 0.0s
+join j=8 s=98 partial=508731011992 0.0s
+join j=8 s=99 partial=316462554240 0.0s
+join j=8 s=100 partial=198879992880 0.0s
+join j=8 s=101 partial=106708300256 0.0s
+join j=8 s=102 partial=57718263984 0.0s
+join j=8 s=103 partial=23482260480 0.0s
+join j=8 s=104 partial=11736345776 0.0s
+join j=9 s=66 partial=1936232211648 1.6s
+join j=9 s=67 partial=2015502110064 1.3s
+join j=9 s=68 partial=4085195031648 1.1s
+join j=9 s=69 partial=6129818310464 0.9s
+join j=9 s=70 partial=9978650749408 0.7s
+join j=9 s=71 partial=13472192486864 0.6s
+join j=9 s=72 partial=20043931098880 0.5s
+join j=9 s=73 partial=25502068817840 0.5s
+join j=9 s=74 partial=34300603507048 0.4s
+join j=9 s=75 partial=42353668837664 0.3s
+join j=9 s=76 partial=52729530374912 0.2s
+join j=9 s=77 partial=62011465113472 0.2s
+join j=9 s=78 partial=74210437021744 0.3s
+join j=9 s=79 partial=82285502291152 0.2s
+join j=9 s=80 partial=92433031851256 0.2s
+join j=9 s=81 partial=99591326730912 0.1s
+join j=9 s=82 partial=106362753988400 0.1s
+join j=9 s=83 partial=109363042296124 0.1s
+join j=9 s=84 partial=112057446659568 0.1s
+join j=9 s=85 partial=110342759067212 0.1s
+join j=9 s=86 partial=108040952028536 0.1s
+join j=9 s=87 partial=102346465920292 0.1s
+join j=9 s=88 partial=95749110457496 0.1s
+join j=9 s=89 partial=86851076611312 0.0s
+join j=9 s=90 partial=77999083858184 0.0s
+join j=9 s=91 partial=67522443742216 0.0s
+join j=9 s=92 partial=57732819736176 0.0s
+join j=9 s=93 partial=47898958787104 0.0s
+join j=9 s=94 partial=38965527954522 0.0s
+join j=9 s=95 partial=30670628263680 0.0s
+join j=9 s=96 partial=23721433165544 0.0s
+join j=9 s=97 partial=17634060279268 0.0s
+join j=9 s=98 partial=12852197458740 0.0s
+join j=9 s=99 partial=8980425887524 0.0s
+join j=9 s=100 partial=6107552137992 0.0s
+join j=9 s=101 partial=3937451735212 0.0s
+join j=9 s=102 partial=2488206117750 0.0s
+join j=9 s=103 partial=1440115822492 0.0s
+join j=9 s=104 partial=822403125444 0.0s
+join j=9 s=105 partial=411369466936 0.0s
+join j=9 s=106 partial=203930830288 0.0s
+join j=9 s=107 partial=78407370944 0.0s
+join j=9 s=108 partial=37093312992 0.0s
+join j=10 s=55 partial=14409526080 8.1s
+join j=10 s=56 partial=13957443072 10.3s
+join j=10 s=57 partial=52755794752 8.4s
+join j=10 s=58 partial=109414785520 4.8s
+join j=10 s=59 partial=275864865920 5.0s
+join j=10 s=60 partial=482272782416 3.6s
+join j=10 s=61 partial=1052063499008 3.2s
+join j=10 s=62 partial=1702490101232 2.6s
+join j=10 s=63 partial=3161893307328 2.7s
+join j=10 s=64 partial=5009199738960 2.0s
+join j=10 s=65 partial=8299169626896 1.8s
+join j=10 s=66 partial=12088798489280 2.1s
+join j=10 s=67 partial=18646682647368 1.5s
+join j=10 s=68 partial=25811814890112 1.7s
+join j=10 s=69 partial=36840432489688 1.4s
+join j=10 s=70 partial=49176563241472 1.1s
+join j=10 s=71 partial=66123884451568 0.9s
+join j=10 s=72 partial=83751757125168 0.7s
+join j=10 s=73 partial=107384176740392 0.7s
+join j=10 s=74 partial=130240985697504 0.5s
+join j=10 s=75 partial=158913611428096 0.5s
+join j=10 s=76 partial=185560308745540 0.4s
+join j=10 s=77 partial=216202914020320 0.4s
+join j=10 s=78 partial=242355006055612 0.3s
+join j=10 s=79 partial=271507361536408 0.2s
+join j=10 s=80 partial=293032205198188 0.2s
+join j=10 s=81 partial=314625693684152 0.2s
+join j=10 s=82 partial=327557562200824 0.1s
+join j=10 s=83 partial=338341111376032 0.1s
+join j=10 s=84 partial=338912456970096 0.1s
+join j=10 s=85 partial=337289562681272 0.1s
+join j=10 s=86 partial=325383573126576 0.1s
+join j=10 s=87 partial=311165340971624 0.0s
+join j=10 s=88 partial=289427885987520 0.0s
+join j=10 s=89 partial=266006849151832 0.0s
+join j=10 s=90 partial=237821161430864 0.0s
+join j=10 s=91 partial=210104954055630 0.0s
+join j=10 s=92 partial=180304322611484 0.0s
+join j=10 s=93 partial=152577064099776 0.0s
+join j=10 s=94 partial=125468784230112 0.0s
+join j=10 s=95 partial=101555925326746 0.0s
+join j=10 s=96 partial=79666955737076 0.0s
+join j=10 s=97 partial=61363887751384 0.0s
+join j=10 s=98 partial=45754089778948 0.0s
+join j=10 s=99 partial=33333777281550 0.0s
+join j=10 s=100 partial=23480119625988 0.0s
+join j=10 s=101 partial=16037103491056 0.0s
+join j=10 s=102 partial=10558958227720 0.0s
+join j=10 s=103 partial=6665343354562 0.0s
+join j=10 s=104 partial=4057229504344 0.0s
+join j=10 s=105 partial=2306499708432 0.0s
+join j=10 s=106 partial=1268513002784 0.0s
+join j=10 s=107 partial=621659726466 0.0s
+join j=10 s=108 partial=294723088876 0.0s
+join j=10 s=109 partial=109665612760 0.0s
+join j=10 s=110 partial=49088761451 0.0s
+join j=11 s=66 partial=2157937212992 1.8s
+join j=11 s=67 partial=2285465461344 1.5s
+join j=11 s=68 partial=4695475569536 1.3s
+join j=11 s=69 partial=7171049722736 1.2s
+join j=11 s=70 partial=11868500409472 1.0s
+join j=11 s=71 partial=16342294399296 0.9s
+join j=11 s=72 partial=24745768894224 0.7s
+join j=11 s=73 partial=32188692775392 0.6s
+join j=11 s=74 partial=44158826538200 0.5s
+join j=11 s=75 partial=55822590510208 0.4s
+join j=11 s=76 partial=71076837492304 0.4s
+join j=11 s=77 partial=85737490945408 0.3s
+join j=11 s=78 partial=103076513158112 0.3s
+join j=11 s=79 partial=118039357167408 0.2s
+join j=11 s=80 partial=134888031324200 0.2s
+join j=11 s=81 partial=148940130171432 0.1s
+join j=11 s=82 partial=162127183095160 0.1s
+join j=11 s=83 partial=171284754133860 0.1s
+join j=11 s=84 partial=178799359673184 0.1s
+join j=11 s=85 partial=181283283798660 0.1s
+join j=11 s=86 partial=181328886472048 0.1s
+join j=11 s=87 partial=176796891885772 0.1s
+join j=11 s=88 partial=169428473569200 0.1s
+join j=11 s=89 partial=158408286381960 0.0s
+join j=11 s=90 partial=145600577288208 0.0s
+join j=11 s=91 partial=130605344637392 0.0s
+join j=11 s=92 partial=114836659062184 0.0s
+join j=11 s=93 partial=98705412052256 0.0s
+join j=11 s=94 partial=82928908141022 0.0s
+join j=11 s=95 partial=68038205414292 0.0s
+join j=11 s=96 partial=54508604426560 0.0s
+join j=11 s=97 partial=42532102091292 0.0s
+join j=11 s=98 partial=32317243937504 0.0s
+join j=11 s=99 partial=23857477028132 0.0s
+join j=11 s=100 partial=17086147687828 0.0s
+join j=11 s=101 partial=11821894312724 0.0s
+join j=11 s=102 partial=7915573323934 0.0s
+join j=11 s=103 partial=5058120897696 0.0s
+join j=11 s=104 partial=3129472797872 0.0s
+join j=11 s=105 partial=1800300246304 0.0s
+join j=11 s=106 partial=1007445536532 0.0s
+join j=11 s=107 partial=501964364804 0.0s
+join j=11 s=108 partial=240912983576 0.0s
+join j=11 s=109 partial=92139948560 0.0s
+join j=11 s=110 partial=42315965242 0.0s
+join j=12 s=78 partial=3041335692272 0.1s
+join j=12 s=79 partial=2674714170592 0.1s
+join j=12 s=80 partial=4607142365360 0.1s
+join j=12 s=81 partial=5821481525536 0.1s
+join j=12 s=82 partial=8043738159648 0.0s
+join j=12 s=83 partial=9147191812416 0.0s
+join j=12 s=84 partial=11505780434032 0.0s
+join j=12 s=85 partial=12299046783904 0.0s
+join j=12 s=86 partial=13938101646800 0.0s
+join j=12 s=87 partial=14390633547848 0.0s
+join j=12 s=88 partial=15126701841448 0.0s
+join j=12 s=89 partial=14878457656064 0.0s
+join j=12 s=90 partial=14945181281480 0.0s
+join j=12 s=91 partial=13710388939128 0.0s
+join j=12 s=92 partial=12790058425400 0.0s
+join j=12 s=93 partial=11311254692728 0.0s
+join j=12 s=94 partial=9910008700704 0.0s
+join j=12 s=95 partial=8243530586056 0.0s
+join j=12 s=96 partial=6821609953940 0.0s
+join j=12 s=97 partial=5326828317072 0.0s
+join j=12 s=98 partial=4128180818036 0.0s
+join j=12 s=99 partial=3024984517840 0.0s
+join j=12 s=100 partial=2178819321968 0.0s
+join j=12 s=101 partial=1469713703976 0.0s
+join j=12 s=102 partial=981149130132 0.0s
+join j=12 s=103 partial=593236013304 0.0s
+join j=12 s=104 partial=354883009092 0.0s
+join j=12 s=105 partial=187898492600 0.0s
+join j=12 s=106 partial=97857502404 0.0s
+join j=12 s=107 partial=39325997816 0.0s
+join j=12 s=108 partial=19418470656 0.0s
+join j=13 s=91 partial=100460289552 0.0s
+join j=13 s=92 partial=68896632992 0.0s
+join j=13 s=93 partial=89733157264 0.0s
+join j=13 s=94 partial=85596154928 0.0s
+join j=13 s=95 partial=86470035360 0.0s
+join j=13 s=96 partial=71684925672 0.0s
+join j=13 s=97 partial=62605400896 0.0s
+join j=13 s=98 partial=46587817360 0.0s
+join j=13 s=99 partial=34166288480 0.0s
+join j=13 s=100 partial=23530542728 0.0s
+join j=13 s=101 partial=14395239456 0.0s
+join j=13 s=102 partial=8438003640 0.0s
+join j=13 s=103 partial=3902160192 0.0s
+join j=13 s=104 partial=2117462656 0.0s
+RESULT n=21 a(n)=11271715349614463  total_time=89.1s
+n=21 base=run_n21 threads=4
+resuming from layer_0
+DP done in 0.0s; joining...
+join resume: 224 buckets already done
+RESULT n=21 a(n)=11271715349614463  total_time=0.0s

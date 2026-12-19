@@ -1,0 +1,414 @@
+n=22 base=n22 threads=2
+initialized layer_21
+layer d=21 done: 2 buckets, 2 states, 0.0s
+layer d=20 done: 4 buckets, 4 states, 0.0s
+layer d=19 done: 6 buckets, 10 states, 0.0s
+layer d=18 done: 11 buckets, 25 states, 0.0s
+layer d=17 done: 17 buckets, 69 states, 0.0s
+layer d=16 done: 26 buckets, 192 states, 0.0s
+layer d=15 done: 38 buckets, 568 states, 0.0s
+layer d=14 done: 53 buckets, 1696 states, 0.0s
+layer d=13 done: 72 buckets, 5227 states, 0.0s
+layer d=12 done: 96 buckets, 16278 states, 0.0s
+layer d=11 done: 122 buckets, 51564 states, 0.0s
+layer d=10 done: 145 buckets, 164753 states, 0.0s
+layer d=9 done: 171 buckets, 530834 states, 0.0s
+layer d=8 done: 190 buckets, 1706565 states, 0.1s
+layer d=7 done: 206 buckets, 5394948 states, 0.3s
+layer d=6 done: 225 buckets, 16315858 states, 1.0s
+layer d=5 done: 236 buckets, 45528286 states, 3.0s
+  d=4 bucket j=7 s=60 states=2830212 0.2s
+  d=4 bucket j=7 s=61 states=2513210 0.2s
+  d=4 bucket j=7 s=62 states=2214838 0.1s
+  d=4 bucket j=8 s=60 states=6142718 0.4s
+  d=4 bucket j=8 s=61 states=5780808 0.3s
+  d=4 bucket j=8 s=62 states=5883476 0.4s
+  d=4 bucket j=8 s=63 states=5564376 0.5s
+  d=4 bucket j=8 s=64 states=5113302 0.4s
+  d=4 bucket j=8 s=65 states=4649162 0.4s
+  d=4 bucket j=8 s=66 states=4176630 0.3s
+  d=4 bucket j=8 s=67 states=3720084 0.3s
+  d=4 bucket j=8 s=68 states=3285640 0.3s
+  d=4 bucket j=8 s=69 states=2877066 0.3s
+  d=4 bucket j=8 s=70 states=2500821 0.2s
+  d=4 bucket j=8 s=71 states=2158532 0.2s
+  d=4 bucket j=9 s=72 states=3700460 0.3s
+  d=4 bucket j=9 s=73 states=3318577 0.3s
+  d=4 bucket j=9 s=74 states=2955148 0.2s
+  d=4 bucket j=9 s=75 states=2593933 0.2s
+  d=4 bucket j=9 s=76 states=2249696 0.2s
+layer d=4 done: 246 buckets, 112667290 states, 8.5s
+  d=3 bucket j=8 s=63 states=8837500 0.8s
+  d=3 bucket j=8 s=64 states=7793592 0.7s
+  d=3 bucket j=8 s=65 states=6832310 0.5s
+  d=3 bucket j=8 s=66 states=5955216 0.5s
+  d=3 bucket j=8 s=67 states=5161120 0.4s
+  d=3 bucket j=8 s=68 states=4447833 0.4s
+  d=3 bucket j=8 s=69 states=3811680 0.3s
+  d=3 bucket j=8 s=70 states=3248507 0.3s
+  d=3 bucket j=8 s=71 states=2753010 0.2s
+  d=3 bucket j=8 s=72 states=2320189 0.2s
+  d=3 bucket j=9 s=63 states=16180774 1.5s
+  d=3 bucket j=9 s=64 states=14968072 1.3s
+  d=3 bucket j=9 s=65 states=13982271 1.3s
+  d=3 bucket j=9 s=66 states=12716268 1.1s
+  d=3 bucket j=9 s=67 states=11397370 1.0s
+  d=3 bucket j=9 s=68 states=10131550 1.0s
+  d=3 bucket j=9 s=69 states=8939168 0.9s
+  d=3 bucket j=9 s=70 states=7832344 0.9s
+  d=3 bucket j=9 s=71 states=6818094 0.8s
+  d=3 bucket j=9 s=72 states=5899398 0.6s
+  d=3 bucket j=9 s=73 states=5072766 0.5s
+  d=3 bucket j=9 s=74 states=4336002 0.4s
+  d=3 bucket j=9 s=75 states=3684865 0.3s
+  d=3 bucket j=9 s=76 states=3113402 0.3s
+  d=3 bucket j=9 s=77 states=2615570 0.3s
+  d=3 bucket j=9 s=78 states=2184672 0.2s
+  d=3 bucket j=10 s=75 states=5515478 0.7s
+  d=3 bucket j=10 s=76 states=4799901 0.6s
+  d=3 bucket j=10 s=77 states=4139556 0.5s
+  d=3 bucket j=10 s=78 states=3542459 0.4s
+  d=3 bucket j=10 s=79 states=3009332 0.4s
+  d=3 bucket j=10 s=80 states=2539922 0.3s
+  d=3 bucket j=10 s=81 states=2129822 0.3s
+layer d=3 done: 257 buckets, 239631467 states, 23.3s
+  d=2 bucket j=9 s=65 states=21854320 2.3s
+  d=2 bucket j=9 s=66 states=19119552 2.0s
+  d=2 bucket j=9 s=67 states=16643286 1.8s
+  d=2 bucket j=9 s=68 states=14416674 1.7s
+  d=2 bucket j=9 s=69 states=12427228 1.4s
+  d=2 bucket j=9 s=70 states=10660138 1.1s
+  d=2 bucket j=9 s=71 states=9100246 1.0s
+  d=2 bucket j=9 s=72 states=7731040 1.0s
+  d=2 bucket j=9 s=73 states=6535984 0.8s
+  d=2 bucket j=9 s=74 states=5498718 0.7s
+  d=2 bucket j=9 s=75 states=4603382 0.4s
+  d=2 bucket j=9 s=76 states=3834634 0.3s
+  d=2 bucket j=9 s=77 states=3178276 0.3s
+  d=2 bucket j=9 s=78 states=2620858 0.2s
+  d=2 bucket j=9 s=79 states=2150065 0.2s
+  d=2 bucket j=10 s=65 states=31503648 3.2s
+  d=2 bucket j=10 s=66 states=28379867 2.8s
+  d=2 bucket j=10 s=67 states=25386916 2.8s
+  d=2 bucket j=10 s=68 states=22489926 2.6s
+  d=2 bucket j=10 s=69 states=19762450 2.1s
+  d=2 bucket j=10 s=70 states=17258379 2.0s
+  d=2 bucket j=10 s=71 states=14987498 1.8s
+  d=2 bucket j=10 s=72 states=12940843 1.4s
+  d=2 bucket j=10 s=73 states=11114968 1.2s
+  d=2 bucket j=10 s=74 states=9496058 1.2s
+  d=2 bucket j=10 s=75 states=8071740 1.1s
+  d=2 bucket j=10 s=76 states=6825437 0.9s
+  d=2 bucket j=10 s=77 states=5741920 0.8s
+  d=2 bucket j=10 s=78 states=4805933 0.6s
+  d=2 bucket j=10 s=79 states=4001708 0.5s
+  d=2 bucket j=10 s=80 states=3315069 0.4s
+  d=2 bucket j=10 s=81 states=2731706 0.4s
+  d=2 bucket j=10 s=82 states=2239254 0.3s
+  d=2 bucket j=11 s=77 states=6136268 0.8s
+  d=2 bucket j=11 s=78 states=5205110 0.7s
+  d=2 bucket j=11 s=79 states=4388520 0.6s
+  d=2 bucket j=11 s=80 states=3677708 0.5s
+  d=2 bucket j=11 s=81 states=3063929 0.4s
+  d=2 bucket j=11 s=82 states=2538148 0.4s
+  d=2 bucket j=11 s=83 states=2090499 0.7s
+layer d=2 done: 261 buckets, 430549518 states, 49.0s
+  d=1 bucket j=9 s=78 states=2967668 0.3s
+  d=1 bucket j=9 s=79 states=2414176 0.2s
+  d=1 bucket j=10 s=66 states=43110376 5.3s
+  d=1 bucket j=10 s=67 states=37384252 4.8s
+  d=1 bucket j=10 s=68 states=32279133 3.9s
+  d=1 bucket j=10 s=69 states=27751170 3.1s
+  d=1 bucket j=10 s=70 states=23756836 2.7s
+  d=1 bucket j=10 s=71 states=20249748 2.3s
+  d=1 bucket j=10 s=72 states=17186718 2.1s
+  d=1 bucket j=10 s=73 states=14524028 1.9s
+  d=1 bucket j=10 s=74 states=12220931 1.6s
+  d=1 bucket j=10 s=75 states=10237972 1.2s
+  d=1 bucket j=10 s=76 states=8539169 1.3s
+  d=1 bucket j=10 s=77 states=7090266 1.0s
+  d=1 bucket j=10 s=78 states=5860781 0.8s
+  d=1 bucket j=10 s=79 states=4822178 0.6s
+  d=1 bucket j=10 s=80 states=3949301 0.5s
+  d=1 bucket j=10 s=81 states=3219000 0.4s
+  d=1 bucket j=10 s=82 states=2611224 0.3s
+  d=1 bucket j=10 s=83 states=2107690 0.2s
+  d=1 bucket j=11 s=66 states=46524532 5.6s
+  d=1 bucket j=11 s=67 states=40899723 5.0s
+  d=1 bucket j=11 s=68 states=35719178 4.2s
+  d=1 bucket j=11 s=69 states=31017344 3.8s
+  d=1 bucket j=11 s=70 states=26789778 3.1s
+  d=1 bucket j=11 s=71 states=23025938 2.8s
+  d=1 bucket j=11 s=72 states=19695212 2.2s
+  d=1 bucket j=11 s=73 states=16766610 1.9s
+  d=1 bucket j=11 s=74 states=14206886 1.7s
+  d=1 bucket j=11 s=75 states=11982687 1.7s
+  d=1 bucket j=11 s=76 states=10059742 1.2s
+  d=1 bucket j=11 s=77 states=8406351 1.2s
+  d=1 bucket j=11 s=78 states=6991982 1.1s
+  d=1 bucket j=11 s=79 states=5788466 0.8s
+  d=1 bucket j=11 s=80 states=4769344 0.6s
+  d=1 bucket j=11 s=81 states=3910978 0.5s
+  d=1 bucket j=11 s=82 states=3191372 0.5s
+  d=1 bucket j=11 s=83 states=2591471 0.4s
+  d=1 bucket j=11 s=84 states=2093698 0.3s
+  d=1 bucket j=12 s=78 states=5104036 0.8s
+  d=1 bucket j=12 s=79 states=4235270 0.6s
+  d=1 bucket j=12 s=80 states=3495874 0.5s
+  d=1 bucket j=12 s=81 states=2870496 0.4s
+  d=1 bucket j=12 s=82 states=2344511 0.3s
+layer d=1 done: 264 buckets, 649424286 states, 79.4s
+DP done in 167.1s; joining...
+join j=12 s=99 partial=808380016655228 0.0s
+join j=9 s=100 partial=278406974155496 0.0s
+join j=12 s=107 partial=210820125974432 0.0s
+join j=10 s=97 partial=2643192183496368 0.0s
+join j=9 s=78 partial=26685887947904 0.7s
+join j=12 s=118 partial=1314792239256 0.0s
+join j=13 s=105 partial=17274763108512 0.0s
+join j=11 s=119 partial=2114002292592 0.0s
+join j=11 s=113 partial=78478230741888 0.0s
+join j=11 s=112 partial=120248303229268 0.0s
+join j=14 s=111 partial=4856136768 0.0s
+join j=11 s=69 partial=14691206473376 6.5s
+join j=12 s=95 partial=953174600320596 0.0s
+join j=12 s=83 partial=184087670357616 0.3s
+join j=9 s=87 partial=286370378156704 0.1s
+join j=9 s=92 partial=445548546919920 0.0s
+join j=11 s=89 partial=3655061427235444 0.1s
+join j=10 s=73 partial=101261067182544 3.3s
+join j=11 s=108 partial=490265790614172 0.0s
+join j=11 s=97 partial=3482130970417996 0.0s
+join j=11 s=101 partial=2244510258819484 0.0s
+join j=13 s=98 partial=29235404062104 0.0s
+join j=10 s=90 partial=3159325930129680 0.1s
+join j=10 s=106 partial=564317318008372 0.0s
+join j=12 s=98 partial=872532532613392 0.0s
+join j=11 s=76 partial=334351370164712 2.4s
+join j=10 s=84 partial=1863305438788760 0.4s
+join j=9 s=106 partial=74928500429056 0.0s
+join j=12 s=82 partial=143674864755520 0.4s
+join j=11 s=88 partial=3415856770255344 0.2s
+join j=10 s=111 partial=107017152913328 0.0s
+join j=11 s=70 partial=27421557379168 6.4s
+join j=9 s=94 partial=451819082962896 0.0s
+join j=12 s=79 partial=34515293136272 0.6s
+join j=11 s=115 partial=29558830595080 0.0s
+join j=11 s=74 partial=164274851371712 2.7s
+join j=8 s=92 partial=3054053158368 0.0s
+join j=9 s=80 partial=47468635827200 0.5s
+join j=13 s=102 partial=25757927884064 0.0s
+join j=11 s=86 partial=2815120522776216 0.2s
+join j=10 s=87 partial=2620309370461904 0.2s
+join j=9 s=101 partial=237323352150136 0.0s
+join j=11 s=77 partial=451394828440368 1.6s
+join j=11 s=78 partial=609856654512928 1.2s
+join j=12 s=86 partial=407426614156200 0.1s
+join j=14 s=107 partial=25867439360 0.0s
+join j=8 s=110 partial=151821027840 0.0s
+join j=10 s=83 partial=1590597028304288 0.5s
+join j=14 s=108 partial=20179928456 0.0s
+join j=12 s=87 partial=482210708996064 0.1s
+join j=11 s=118 partial=4437881771044 0.0s
+join j=12 s=116 partial=5275170871412 0.0s
+join j=8 s=108 partial=488447749416 0.0s
+join j=13 s=110 partial=4305262993272 0.0s
+join j=14 s=105 partial=42609278272 0.0s
+join j=8 s=97 partial=6409584685616 0.0s
+join j=11 s=72 partial=72649238247008 3.9s
+join j=11 s=99 partial=2898713848409740 0.0s
+join j=12 s=101 partial=658345650714576 0.0s
+join j=10 s=92 partial=3269561071671168 0.1s
+join j=11 s=75 partial=233823057858368 2.3s
+join j=9 s=83 partial=122832317387056 0.2s
+join j=10 s=95 partial=3030143901165184 0.0s
+join j=9 s=108 partial=38757658018112 0.0s
+join j=10 s=115 partial=15125172417632 0.0s
+join j=12 s=90 partial=754635950221160 0.0s
+join j=12 s=105 partial=338606826447336 0.0s
+join j=7 s=105 partial=267150960 0.0s
+join j=10 s=75 partial=217443698211680 1.8s
+join j=12 s=109 partial=118367384313588 0.0s
+join j=8 s=96 partial=5960511263696 0.0s
+join j=9 s=97 partial=389540124107416 0.0s
+join j=13 s=114 partial=619243208520 0.0s
+join j=10 s=71 partial=41225267975184 4.3s
+join j=10 s=108 partial=315526011984412 0.0s
+join j=11 s=107 partial=651159608523068 0.0s
+join j=12 s=81 partial=93100210053920 0.5s
+join j=12 s=115 partial=9275349935312 0.0s
+join j=11 s=83 partial=1829428320660384 0.6s
+join j=12 s=110 partial=85247020107736 0.0s
+join j=8 s=106 partial=1145105277488 0.0s
+join j=12 s=84 partial=260654727386088 0.3s
+join j=8 s=107 partial=756247522112 0.0s
+join j=11 s=121 partial=355791969289 0.0s
+join j=11 s=71 partial=42749805912592 5.4s
+join j=10 s=80 partial=899059641022712 1.1s
+join j=9 s=91 partial=426997929854448 0.0s
+join j=9 s=85 partial=199728625470048 0.1s
+join j=11 s=96 partial=3722739979908128 0.0s
+join j=11 s=91 partial=3999611580386172 0.1s
+join j=9 s=98 partial=356771314027440 0.0s
+join j=13 s=103 partial=23721526272720 0.0s
+join j=13 s=115 partial=332912254992 0.0s
+join j=10 s=118 partial=1956602044054 0.0s
+join j=12 s=96 partial=950203663601104 0.0s
+join j=11 s=81 partial=1251281504602304 0.8s
+join j=9 s=86 partial=249686513399736 0.1s
+join j=11 s=80 partial=1007879270264720 1.1s
+join j=9 s=117 partial=187379392056 0.0s
+join j=11 s=116 partial=16584432905572 0.0s
+join j=12 s=120 partial=241184196832 0.0s
+join j=11 s=93 partial=4087561160975156 0.0s
+join j=13 s=109 partial=6200853977172 0.0s
+join j=11 s=85 partial=2478534817446384 0.3s
+join j=9 s=115 partial=983818323992 0.0s
+join j=13 s=94 partial=18493519759144 0.0s
+join j=12 s=85 partial=316608727947456 0.2s
+join j=8 s=95 partial=6040608610048 0.0s
+join j=11 s=117 partial=9118018836880 0.0s
+join j=12 s=88 partial=577237613579544 0.1s
+join j=13 s=95 partial=23785926259568 0.0s
+join j=10 s=103 partial=1131878032993428 0.0s
+join j=11 s=90 partial=3864922871056608 0.1s
+join j=10 s=114 partial=26766124843524 0.0s
+join j=10 s=81 partial=1106747698936064 0.9s
+join j=11 s=82 partial=1536154657585584 0.7s
+join j=12 s=78 partial=35370697350944 0.9s
+join j=10 s=82 partial=1348006686101520 0.6s
+join j=9 s=99 partial=318163927043144 0.0s
+join j=10 s=77 partial=410628023522176 1.4s
+join j=12 s=112 partial=39838298183972 0.0s
+join j=10 s=107 partial=426955065018052 0.0s
+join j=14 s=112 partial=2645391480 0.0s
+join j=9 s=116 partial=388935256696 0.0s
+join j=10 s=76 partial=307034507382624 1.7s
+join j=8 s=102 partial=3514636890536 0.0s
+join j=9 s=110 partial=17364447765256 0.0s
+join j=9 s=102 partial=198830282215600 0.0s
+join j=11 s=103 partial=1612739104272156 0.0s
+join j=10 s=119 partial=739010136040 0.0s
+join j=11 s=106 partial=844124857287416 0.0s
+join j=13 s=113 partial=1136315639200 0.0s
+join j=9 s=111 partial=11061706278064 0.0s
+join j=12 s=102 partial=579245198131856 0.0s
+join j=8 s=99 partial=5630985918592 0.0s
+join j=10 s=93 partial=3241546354380044 0.0s
+join j=11 s=120 partial=782637121380 0.0s
+join j=14 s=110 partial=9271326384 0.0s
+join j=8 s=104 partial=2191819858056 0.0s
+join j=12 s=114 partial=16014524875070 0.0s
+join j=10 s=88 partial=2841378500628704 0.1s
+join j=9 s=84 partial=169353499472952 0.2s
+join j=8 s=112 partial=32817763680 0.0s
+join j=11 s=98 partial=3206794645478792 0.0s
+join j=9 s=79 partial=25437337851808 0.7s
+join j=10 s=66 partial=2947809030208 9.9s
+join j=13 s=101 partial=28424258150248 0.0s
+join j=13 s=104 partial=20446280307432 0.0s
+join j=11 s=102 partial=1921970143648852 0.0s
+join j=10 s=79 partial=705347621526800 1.1s
+join j=9 s=88 partial=332131004616368 0.1s
+join j=12 s=104 partial=414319935250840 0.0s
+join j=8 s=98 partial=5883913313880 0.0s
+join j=11 s=105 partial=1069890969266300 0.0s
+join j=11 s=111 partial=179107178828552 0.0s
+join j=13 s=116 partial=138126974720 0.0s
+join j=10 s=72 partial=69290275542592 3.4s
+join j=10 s=113 partial=43935411671668 0.0s
+join j=13 s=100 partial=29303753157720 0.0s
+join j=11 s=110 partial=257386778464140 0.0s
+join j=10 s=105 partial=727718437962812 0.0s
+join j=14 s=109 partial=14999206208 0.0s
+join j=10 s=68 partial=8279511015008 7.0s
+join j=10 s=117 partial=4106022544296 0.0s
+join j=8 s=101 partial=4290860357040 0.0s
+join j=10 s=112 partial=70188006515312 0.0s
+join j=10 s=101 partial=1620731249651868 0.0s
+join j=8 s=94 partial=5055725853344 0.0s
+join j=11 s=95 partial=3902739029219740 0.0s
+join j=9 s=112 partial=6532402999136 0.0s
+join j=11 s=92 partial=4082686889184736 0.1s
+join j=13 s=96 partial=25206502507944 0.0s
+join j=12 s=119 partial=512227928960 0.0s
+join j=10 s=96 partial=2858413000983520 0.0s
+join j=12 s=80 partial=65880198173152 0.6s
+join j=13 s=111 partial=2936094805240 0.0s
+join j=10 s=98 partial=2405695224651488 0.0s
+join j=9 s=95 partial=437449671322000 0.0s
+join j=12 s=103 partial=493307089695656 0.0s
+join j=14 s=106 partial=24671641872 0.0s
+join j=10 s=94 partial=3164537515255272 0.0s
+join j=10 s=69 partial=14353432819424 5.9s
+join j=11 s=79 partial=784652432872064 1.0s
+join j=10 s=85 partial=2118167195533168 0.3s
+join j=11 s=100 partial=2575101153787216 0.0s
+join j=13 s=97 partial=29423170147552 0.0s
+join j=9 s=96 partial=419506963949952 0.0s
+join j=12 s=113 partial=25548013225460 0.0s
+join j=10 s=120 partial=337596449084 0.0s
+join j=12 s=91 partial=809044907624224 0.0s
+join j=9 s=90 partial=405786325068312 0.0s
+join j=12 s=106 partial=271173153217978 0.0s
+join j=9 s=89 partial=363635959756096 0.1s
+join j=11 s=114 partial=48800855364212 0.0s
+join j=9 s=114 partial=1949383239032 0.0s
+join j=9 s=103 partial=161725581220584 0.0s
+join j=8 s=100 partial=4922646035264 0.0s
+join j=13 s=106 partial=13996483822480 0.0s
+join j=10 s=104 partial=917432326917592 0.0s
+join j=13 s=112 partial=1831705921048 0.0s
+join j=9 s=104 partial=128680502827760 0.0s
+join j=13 s=117 partial=70301433264 0.0s
+join j=10 s=109 partial=226462513743512 0.0s
+join j=12 s=100 partial=740104835645824 0.0s
+join j=9 s=113 partial=3768423182816 0.0s
+join j=8 s=105 partial=1629829952256 0.0s
+join j=11 s=73 partial=106744726025408 3.3s
+join j=11 s=66 partial=2990222200896 10.1s
+join j=8 s=111 partial=64456560000 0.0s
+join j=11 s=84 partial=2159681643668352 0.4s
+join j=11 s=94 partial=4032836073579544 0.0s
+join j=13 s=107 partial=11128914883560 0.0s
+join j=10 s=99 partial=2148081163003128 0.0s
+join j=12 s=92 partial=879425633442928 0.0s
+join j=10 s=67 partial=3614718414656 8.2s
+join j=11 s=67 partial=3656681821824 10.0s
+join j=13 s=91 partial=11898270965056 0.0s
+join j=13 s=93 partial=15692040862032 0.0s
+join j=12 s=108 partial=160739541740664 0.0s
+join j=10 s=110 partial=158457824478118 0.0s
+join j=13 s=108 partial=8394907404880 0.0s
+join j=10 s=100 partial=1884437851902392 0.0s
+join j=11 s=68 partial=8440035136640 7.9s
+join j=10 s=102 partial=1369294085073278 0.0s
+join j=10 s=89 partial=3012841547939052 0.1s
+join j=10 s=116 partial=8355586201360 0.0s
+join j=8 s=93 partial=4580427514560 0.0s
+join j=12 s=89 partial=653766963691200 0.1s
+join j=10 s=74 partial=154009119173856 2.6s
+join j=12 s=94 partial=952692789410456 0.0s
+join j=12 s=97 partial=913251103451676 0.0s
+join j=11 s=87 partial=3120818777605036 0.2s
+join j=13 s=99 partial=30691357852160 0.0s
+join j=10 s=70 partial=26559309726784 5.8s
+join j=12 s=111 partial=59066717995612 0.0s
+join j=9 s=82 partial=98504050797984 0.3s
+join j=11 s=104 partial=1327308799230928 0.0s
+join j=13 s=92 partial=9778982828416 0.0s
+join j=11 s=109 partial=360342122461348 0.0s
+join j=9 s=105 partial=99602965962952 0.0s
+join j=10 s=91 partial=3234610274746260 0.1s
+join j=8 s=103 partial=2858082527840 0.0s
+join j=9 s=81 partial=65438724427984 0.5s
+join j=10 s=86 partial=2385042484325872 0.3s
+join j=9 s=93 partial=451477137607680 0.0s
+join j=8 s=91 partial=3944908229552 0.0s
+join j=10 s=78 partial=555588148357144 1.7s
+join j=9 s=109 partial=26539989728500 0.0s
+join j=8 s=109 partial=275341139840 0.0s
+join j=12 s=117 partial=2648196073984 0.0s
+join j=12 s=93 partial=918599121480736 0.0s
+join j=9 s=107 partial=54783783157936 0.0s
+RESULT n=22 a(n)=162620408199641115  total_time=308.2s

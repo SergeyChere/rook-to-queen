@@ -1,6 +1,7 @@
 """Рисунки статьи. Запуск: python3 make_figures.py  → файлы fig1…fig4 (-ru и -en, PDF) в этой папке.
 
-Рис. 1 (fig1-pieces): пять фигур от ладьи до ферзя и клетки, которые они бьют.
+Рис. 1 (fig1-pieces): фигуры от ладьи до ферзя — дальность h = 0, 1, 2 и вся диагональ, в одном и в двух
+                      направлениях — и клетки, которые они бьют.
 Рис. 2 (fig2-tasks):  три постановки на примере полуферзя: пустая доска, запрещённые клетки, достройка.
 Рис. 3 (fig3-counts): число расстановок T(n, h) на пустой доске, n = 4..14 (логарифмическая шкала).
 Рис. 4 (fig4-share):  доля эффекта диагонали, набранная к дальности h: ln(n!/T(n, h)) / ln(n!/T(n, n-1));
@@ -41,16 +42,16 @@ TXT = {
     'ru': {'one': 'одна диагональ', 'two': 'две диагонали', 'x': 'дальность диагонали $h$, клеток',
            'y1': 'число расстановок $T(n, h)$', 'y2': '% эффекта полной диагонали', 'p90': '90 %',
            'pairs': 'доля пар клеток,\n$n = 14$',
-           'pieces': ['ладья\n($h = 0$)', 'дальность $h = 1$,\nодна диагональ', 'дальность $h = 2$,\nдве диагонали',
-                      'полуферзь: вся\nдиагональ, одно\nнаправление', 'ферзь: диагонали\nобоих направлений'],
+           'cols': ['$h = 0$', '$h = 1$', '$h = 2$', 'вся диагональ'], 'rows': ['одна\nдиагональ', 'две\nдиагонали'],
+           'names': [{0: 'ладья', 3: 'полуферзь'}, {0: 'ладья', 3: 'ферзь'}],
            'rook': 'бьёт по строке и столбцу', 'diag': 'бьёт по диагонали',
            'tasks': ['пустая доска', 'запрещённые клетки', 'достройка'],
            'blocked': 'запрещённая клетка', 'given': 'фигура дана во входе', 'found': 'фигура из ответа'},
     'en': {'one': 'one diagonal', 'two': 'two diagonals', 'x': 'diagonal range $h$, squares',
            'y1': 'number of placements $T(n, h)$', 'y2': '% of the effect of the full diagonal', 'p90': '90%',
            'pairs': 'share of pairs of squares,\n$n = 14$',
-           'pieces': ['rook\n($h = 0$)', 'range $h = 1$,\none diagonal', 'range $h = 2$,\ntwo diagonals',
-                      'semi-queen: one\nwhole diagonal\ndirection', 'queen: both\ndiagonal directions'],
+           'cols': ['$h = 0$', '$h = 1$', '$h = 2$', 'whole diagonal'], 'rows': ['one\ndiagonal', 'two\ndiagonals'],
+           'names': [{0: 'rook', 3: 'semi-queen'}, {0: 'rook', 3: 'queen'}],
            'rook': 'attacks along the row and the column', 'diag': 'attacks along the diagonal',
            'tasks': ['empty board', 'blocked squares', 'completion'],
            'blocked': 'blocked square', 'given': 'piece given in the input', 'found': 'piece of the answer'},
@@ -85,30 +86,52 @@ def piece(ax, r, c, hollow=False):
                         edgecolor=INK, linewidth=1.1, zorder=4))
 
 
+def piece_board(ax, n, h, dirs):
+    """Фигура в центре доски n × n: строка и столбец, по диагонали — h клеток в каждую сторону
+    (dirs = 1: только диагональ c − r, dirs = 2: и диагональ r + c)."""
+    r0 = c0 = n // 2
+    board(ax, n)
+    for k in range(n):
+        if k != c0:
+            fill(ax, r0, k, BLUE_FILL)
+        if k != r0:
+            fill(ax, k, c0, BLUE_FILL)
+    for s in range(1, h + 1):
+        for dr, dc in ((s, s), (-s, -s)) + (((s, -s), (-s, s)) if dirs == 2 else ()):
+            r, c = r0 + dr, c0 + dc
+            if 0 <= r < n and 0 <= c < n:
+                fill(ax, r, c, ORANGE_FILL)
+    piece(ax, r0, c0)
+
+
 def fig_pieces(lang):
+    """Сетка 2 × 4: строки — одно и два направления диагонали, столбцы — h = 0, 1, 2 и вся диагональ."""
     t = TXT[lang]
-    n, r0, c0 = 7, 3, 3
-    specs = [(0, 0), (1, 1), (2, 2), (n, 1), (n, 2)]          # (дальность, число направлений)
-    fig, axes = plt.subplots(1, 5, figsize=(6.3, 2.12))
-    for ax, (h, dirs), label in zip(axes, specs, t['pieces']):
-        board(ax, n)
-        for k in range(n):
-            if k != c0:
-                fill(ax, r0, k, BLUE_FILL)
-            if k != r0:
-                fill(ax, k, c0, BLUE_FILL)
-        for s in range(1, h + 1):
-            for dr, dc in ((s, s), (-s, -s)) + (((s, -s), (-s, s)) if dirs == 2 else ()):
-                r, c = r0 + dr, c0 + dc
-                if 0 <= r < n and 0 <= c < n:
-                    fill(ax, r, c, ORANGE_FILL)
-        piece(ax, r0, c0)
-        ax.text(n / 2, n + 0.5, label, ha='center', va='top', fontsize=8.6, color=INK, linespacing=1.15)
+    n = 7                                   # на доске 7 × 7 из центра вся диагональ — это 3 клетки в каждую сторону
+    W, H = 6.3, 3.42                        # размеры в дюймах; положения ниже тоже в дюймах
+    lab_w, bw, gap = 0.98, 1.13, 0.22       # столбец подписей строк, сторона доски, промежуток
+    head, name_h, row_gap = 0.30, 0.24, 0.08
+    x0 = W - 0.05 - 4 * bw - 3 * gap
+    fig = plt.figure(figsize=(W, H))
+    tops = [H - head, H - head - bw - name_h - row_gap]
+    for row, dirs in enumerate((1, 2)):
+        ybot = tops[row] - bw
+        for col, h in enumerate((0, 1, 2, n)):
+            x = x0 + col * (bw + gap)
+            ax = fig.add_axes([x / W, ybot / H, bw / W, bw / H])
+            piece_board(ax, n, h, dirs)
+            if row == 0:
+                fig.text((x + bw / 2) / W, (tops[0] + 0.07) / H, t['cols'][col], ha='center', va='bottom',
+                         fontsize=9.5, color=INK)
+            if col in t['names'][row]:
+                fig.text((x + bw / 2) / W, (ybot - 0.05) / H, t['names'][row][col], ha='center', va='top',
+                         fontsize=9, color=INK, style='italic')
+        fig.text((x0 - lab_w) / W, (ybot + bw / 2) / H, t['rows'][row], ha='left', va='center', fontsize=9.5,
+                 color=INK, linespacing=1.15)
     fig.legend(handles=[Patch(facecolor=BLUE_FILL, edgecolor='#8a8a8a', linewidth=0.4, label=t['rook']),
                         Patch(facecolor=ORANGE_FILL, edgecolor='#8a8a8a', linewidth=0.4, label=t['diag'])],
                loc='lower center', ncol=2, frameon=False, fontsize=9, labelcolor=INK, handlelength=1.1,
-               handleheight=1.0, columnspacing=2.2, bbox_to_anchor=(0.5, -0.03))
-    fig.subplots_adjust(left=0.01, right=0.99, top=0.995, bottom=0.37, wspace=0.16)
+               handleheight=1.0, columnspacing=2.2, bbox_to_anchor=((x0 + (4 * bw + 3 * gap) / 2) / W, -0.01))
     save(fig, 'fig1-pieces', lang)
 
 

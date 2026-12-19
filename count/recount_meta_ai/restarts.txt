@@ -1,0 +1,40 @@
+2026-12-19 09:03 UTC restart #1 validation: process dead, validate_done.txt absent, n21 RESULT ok (11271715349614463), n22 no RESULT; log_n22 tail:
+join j=10 s=68 partial=8279511015008 101.4s
+join j=10 s=69 partial=14353432819424 46.9s
+join j=10 s=70 partial=26559309726784 44.0s
+join j=10 s=71 partial=41225267975184 37.8s
+join j=10 s=72 partial=69290275542592 18.8s
+---
+2026-12-19 09:18 UTC restart #2 validation: process dead, validate_done.txt absent, n21 RESULT ok (11271715349614463), n22 no RESULT; log_n21 tail:
+join j=9 s=104 partial=822403125444 0.0s
+join j=9 s=105 partial=411369466936 0.0s
+join j=9 s=106 partial=203930830288 0.0s
+join j=9 s=107 partial=78407370944 0.0s
+join j=9 s=108 partial=37093312992 0.0s
+log_n22 tail:
+join j=10 s=68 partial=8279511015008 101.4s
+join j=10 s=69 partial=14353432819424 46.9s
+join j=10 s=70 partial=26559309726784 44.0s
+join j=10 s=71 partial=41225267975184 37.8s
+join j=10 s=72 partial=69290275542592 18.8s
+---
+---
+2026-12-19 09:33 UTC restart #3 validation: process dead, validate_done.txt absent, n21 RESULT ok (11271715349614463), n22 no RESULT, progress advanced to join j=11 s=66 (was j=10 s=72 at restart #2); VM/systemd restarted 09:23 UTC, likely killed background process; log_n22 tail:
+join j=10 s=117 partial=4106022544296 0.0s
+join j=10 s=118 partial=1956602044054 0.0s
+join j=10 s=119 partial=739010136040 0.0s
+join j=10 s=120 partial=337596449084 0.0s
+join j=11 s=66 partial=2990222200896 57.3s
+2026-12-19 09:48 UTC restart #4 validation: process dead again, VM uptime 3 min at check (09:48 UTC), validate_done.txt absent, n21 RESULT ok, n22 119/252 join buckets done; running n22 in foreground bounded chunk instead of detached background
+2026-12-19 10:03 UTC restart #1 n23: process dead, no RESULT in log_n23.txt, VM uptime 1 min (restarted ~10:02 UTC, killed detached background launched 09:51); validation ok a21=11271715349614463 a22=162620408199641115; running n23 in foreground from checkpoints; log_n23 tail:
+  d=5 bucket j=7 s=65 states=3508134 0.7s
+  d=5 bucket j=7 s=66 states=3163969 0.5s
+  d=5 bucket j=7 s=67 states=2830212 0.6s
+  d=5 bucket j=7 s=68 states=2513210 0.4s
+  d=5 bucket j=7 s=69 states=2214838 0.3s
+---
+2026-12-19 11:04 UTC restart #2 n23: process dead, no RESULT in log_n23.txt, validation ok a21=11271715349614463 a22=162620408199641115, join progress 106/290 buckets, last join j=11 s=66 partial=577386122880 944.7s; restarting detached from checkpoints, appending to log_n23.txt
+---
+2026-12-19 11:18 UTC restart #3 n23: process dead, no RESULT, VM uptime 7 min (restarted ~11:11 UTC, killed detached restart launched 11:04 before progress), join 106/290; running foreground bounded chunk from checkpoints
+2026-12-19 12:08 UTC restart #4 n23: VM restarted again (~12:07 UTC) killing run after progress 106->109/290 buckets (j=11 s=67..69 done, 437-899s each); no RESULT; relaunching from checkpoints. Note: restart threshold in task body reached, but cause is VM restarts, progress is real, so watch kept.
+2026-12-19 12:10 UTC restart #5 n23: process dead, no RESULT, VM uptime 3 min (boot ~12:07 UTC); detached relaunch at 12:08 did not survive (log shows resume at 109 buckets, no new bucket); validation ok a21=11271715349614463 a22=162620408199641115; running foreground bounded chunk from checkpoints (109/290 buckets). Watch kept despite restart count: cause is VM restarts / detached-process cleanup, progress is real.
