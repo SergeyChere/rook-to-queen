@@ -11,15 +11,15 @@
 Поле DATA — дописать в конец:
 
 ```
-2452698322587379741
+2452698322587379741, 38599821607389728249
 ```
 
-Длина строки DATA после правки: 231 (обычный предел OEIS — около 260 знаков).
+Длина строки DATA после правки: 253 (обычный предел OEIS — около 260 знаков).
 
 Поле EXTENSIONS — добавить строку (дата — день отправки):
 
 ```
-a(23) from _Sergii Cherepanov_, <Mon DD YYYY>
+a(23)-a(24) from _Sergii Cherepanov_, <Mon DD YYYY>
 ```
 
 Поле LINKS — по желанию: ссылка на описание метода и программу. Репозиторий с программой закрытый, для
@@ -35,18 +35,18 @@ a(23) from _Sergii Cherepanov_, <Mon DD YYYY>
 
 ## Файл для загрузки
 
-`b099152.txt` — таблица «n a(n)» для n = 0…23 в формате b-файла OEIS.
+`b099152.txt` — таблица «n a(n)» для n = 0…24 в формате b-файла OEIS.
 
 ## Пояснение для редакторов (на английском, можно сократить)
 
 ```
-a(23) computed by a transfer over the diagonals c - r = n-1, ..., 1 with merging of the states that have
+a(23) and a(24) computed by a transfer over the diagonals c - r = n-1, ..., 1 with merging of the states that have
 the same sets of occupied rows and columns; the board is split into the diagonals above the main one,
 the main diagonal and the diagonals below it, and the two halves are joined on complementary sets.
 The program reproduces a(1)..a(22). Checks: partial sums against exhaustive enumeration for n <= 12;
 a(n) mod 4 obtained independently from the numbers of solutions symmetric under transposition and
-under the half-turn (a(n) == fixT + fixR - 1 mod 4), n <= 23; a recount without the use of symmetry.
-The ratio a(23)/a(22) = 15.08235 exceeds 23*rho by 0.0069, where rho = 0.6554531858... is the growth
-rate claimed in J. Oakwood's preprint certXiv:2612.00063 (for n = 20, 21, 22 the excess is 0.0083,
-0.0074, 0.0073).
+under the half-turn (a(n) == fixT + fixR - 1 mod 4), n <= 24; for a(23) a recount without the use of
+symmetry. The ratios a(23)/a(22) = 15.08235 and a(24)/a(23) = 15.73770 exceed n*rho by 0.0069 and
+0.0068, where rho = 0.6554531858... is the growth rate claimed in J. Oakwood's preprint
+certXiv:2612.00063; the value of a(24) fell within an interval forecast from this before the run.
 ```

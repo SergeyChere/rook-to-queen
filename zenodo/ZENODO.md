@@ -8,7 +8,7 @@
 |---|---|
 | `Queens_P_NP_EN.pdf` | `paper/` |
 | `Queens_P_NP_RU.pdf` | `paper/` |
-| `queens-p-np-1.1.zip` — код, журналы проверок, данные | собрать командой `zenodo/make_bundle.sh` (берётся последний коммит) |
+| `queens-p-np-1.2.zip` — код, журналы проверок, данные | собрать командой `zenodo/make_bundle.sh` (берётся последний коммит) |
 
 Первым в списке файлов стоит поставить английский PDF: Zenodo показывает его в окне просмотра.
 
@@ -17,10 +17,10 @@
 | поле | значение |
 |---|---|
 | Resource type | Publication → Preprint |
-| Title | Queens between P and NP-completeness: where the hardness appears. A new term of the sequence A099152 |
+| Title | Queens between P and NP-completeness: where the hardness appears. New terms of the sequence A099152 |
 | Creators | Cherepanov, Sergii — Independent Researcher, Canada (ORCID, если есть) |
 | Publication date | день публикации |
-| Version | 1.1 |
+| Version | 1.2 |
 | Languages | English, Russian |
 | License | Creative Commons Attribution 4.0 International (предложение: так обычно выкладывают препринты; код внутри архива — под MIT, как у ColorSplit) |
 | Keywords | n-queens; NP-completeness; #P-completeness; semi-queens; rooks with bounded diagonal range; permutations with distinct differences; Hertzsprung's problem; exact counting; OEIS A099152; OEIS A396796; discrete tomography; Sidon sets; Lovász local lemma |
@@ -46,8 +46,8 @@ Description (английский текст; тот же текст лежит 
 > diagonals hardness builds up gradually as the range becomes comparable with the side of the board.
 > Predictions were recorded before the runs, and the failed ones are reported.
 >
-> **Counting.** A new term of OEIS A099152 (placements of n rooks with one diagonal on the empty board):
-> a(23) = 2,452,698,322,587,379,741, obtained by a method that grew out of the author's ColorSplit; the
+> **Counting.** New terms of OEIS A099152 (placements of n rooks with one diagonal on the empty board):
+> a(23) = 2,452,698,322,587,379,741 and a(24) = 38,599,821,607,389,728,249, obtained by a method that grew out of the author's ColorSplit; the
 > program reproduces all 22 known terms, but the new term has not yet been recomputed by an independent
 > method. The new term agrees with the growth rate 0.65545... claimed in the unrefereed preprint of
 > Oakwood (certXiv:2612.00063, December 2026). Exact numbers of placements of rooks with diagonal range
@@ -69,7 +69,7 @@ Description (английский текст; тот же текст лежит 
    по образцу статьи ColorSplit. Распределение идей и формулировку про ответственность должен
    подтвердить автор.
 2. **Лицензии**: MIT для кода (`LICENSE`), CC BY 4.0 для текста — предложение, а не решение.
-3. **a(23)** получен одним методом. В статье это сказано прямо (раздел 9.5). Если до выкладки будет
+3. **a(23) и a(24)** получены одним методом. В статье это сказано прямо (раздел 9.5). Если до выкладки будет
    независимый пересчёт или появится a(24), поправить: аннотацию, разделы 9.4 и 9.5 в обоих файлах
    `paper/src/`, `count/RESULTS.md`, `count/OEIS_DRAFT.md`, затем `python3 paper/build.py`.
 4. **Строки T(n, h)**: если локальный счёт (`count/LOCAL_RUN.md`) даст значения при n > 14, добавить их
@@ -80,7 +80,7 @@ Description (английский текст; тот же текст лежит 
    Если к выкладке его статус изменится (новая версия, рецензия, опровержение), поправить разделы 9.1
    и 9.5.
 6. **История репозитория**: файлы прежней работы убраны из дерева, но остаются в старых коммитах. Архив
-   `queens-p-np-1.1.zip` их не содержит. Если репозиторий станет открытым, старые коммиты тоже будут
+   `queens-p-np-1.2.zip` их не содержит. Если репозиторий станет открытым, старые коммиты тоже будут
    видны; чистая история получается только в новом репозитории или после переписывания истории.
 7. **Имя репозитория**: сейчас он называется `test`; перед открытием стоит дать ему содержательное имя.
 

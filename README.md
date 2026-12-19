@@ -1,6 +1,6 @@
 # Queens between P and NP-completeness: where the hardness appears
 
-Paper, proofs, programs and data. Preprint, version 1.1 (19 December 2026).
+Paper, proofs, programs and data. Preprint, version 1.2 (19 December 2026).
 
 - English: [`paper/Queens_P_NP_EN.pdf`](paper/Queens_P_NP_EN.pdf)
 - Russian: [`paper/Queens_P_NP_RU.pdf`](paper/Queens_P_NP_RU.pdf)
@@ -33,14 +33,16 @@ boards.
 
 **Counting.**
 
-- A new term of [OEIS A099152](https://oeis.org/A099152) (placements of n semi-queens on the empty
-  board): **a(23) = 2,452,698,322,587,379,741**. The program reproduces all 22 known terms; a recount
+- New terms of [OEIS A099152](https://oeis.org/A099152) (placements of n semi-queens on the empty
+  board): **a(23) = 2,452,698,322,587,379,741** and **a(24) = 38,599,821,607,389,728,249** (a(24) was
+  computed by the author on a rented server; it agrees modulo 4 and with the forecast committed before
+  the run). The program reproduces all 22 known terms; a recount
   without the symmetry trick gave the same value and the same 290 partial sums; a check modulo 4 by a
   separate program agrees. It has not been recomputed by a different method yet, and that should be
   done before it is submitted to the OEIS. The value agrees with the growth rate 0.65545… claimed in
   the preprint of Oakwood (certXiv:2612.00063, December 2026; not refereed): `count/growth_check.txt`.
 - T(n, h), the number of placements of n rooks whose diagonal attack reaches h squares, for all
-  n ≤ 14 (`count/range_all.txt`). The rows h = 1 and h = n − 1 are known sequences, the row h = 2 with
+  n ≤ 14, and for h = 2, 3, 4 up to n = 23, 19, 17 (`count/range_all.txt`). The rows h = 1 and h = n − 1 are known sequences, the row h = 2 with
   two diagonals is [A396796](https://oeis.org/A396796); the rows h = 2, 3, 4 with one diagonal and
   h = 3, 4 with two were not found in the OEIS on 18 December 2026.
 - For a fixed range h the share T(n, h)/n! tends to e^(−h) with one diagonal and to e^(−2h) with two
@@ -98,7 +100,7 @@ Details: `count/README.md`, `count/RESULTS.md`, `count/LOCAL_RUN.md`, `queens/LA
   discrepancies. The proofs have not been independently refereed.
 - Proposition 3: proof in the text; it agrees with the exact terms of A396796 up to n = 24 and with a
   Monte Carlo count on boards up to 400 × 400 (`count/pair_count.txt`, `count/mc_limit.txt`).
-- a(23): see above; `count/RESULTS.md` lists every check and its outcome.
+- a(23), a(24): see above; `count/RESULTS.md` lists every check and its outcome.
 - T(n, h): exhaustive search for n ≤ 11, a dynamic program for n = 12–14, cross-checked by a second
   exhaustive search and against A396796 up to n = 21 (Section 5.4 of the paper).
 - Literature: part of the sources was read only as abstracts or through secondary sources; the level
@@ -113,8 +115,7 @@ NP-completeness appears; to shorten the diagonal to 1, 2, …, n squares; to loo
 placements depends on the range; to carry the ColorSplit idea over to one diagonal and extend A099152.
 Claude searched the literature, constructed the reductions and proofs, wrote and tested the programs,
 ran the computations up to n = 23 (A099152) and n = 14 (T(n, h)) and drafted the text. The author is
-running the larger computations — a(24) and T(n, h) for n > 14 — on a rented server (DigitalOcean);
-their results will go into the next version. The author pointed out the preprint on the growth rate of
+ran the larger computations — a(24) and T(n, h) for n > 14 — on a rented server (DigitalOcean). The author pointed out the preprint on the growth rate of
 A099152, which Claude's search had missed. Details are in Section 13 of the paper.
 
 ## Related work of the author

@@ -1,6 +1,6 @@
 ---
-title: "Queens between P and NP-completeness: where the hardness appears. A new term of the sequence A099152"
-subtitle: "Preprint, version 1.1 (19 December 2026)"
+title: "Queens between P and NP-completeness: where the hardness appears. New terms of the sequence A099152"
+subtitle: "Preprint, version 1.2 (19 December 2026)"
 author: "Sergii Cherepanov (Independent Researcher, Canada; che.sergii@gmail.com)"
 lang: en
 ---
@@ -29,8 +29,13 @@ solver, although under the conjecture on binary X-rays of permutations (verified
 whole-board problem itself is polynomial. *Counting.* The number of placements of rooks with one
 diagonal on the empty board is OEIS A099152, known up to n = 22. Carrying over to one diagonal the
 board-splitting idea of the author's ColorSplit and merging placements with the same sets of rows and
-columns, we reproduced all known terms and obtained the new term
-a(23) = 2,452,698,322,587,379,741 (checked modulo 4 by an independent program and by a recount that does not use the symmetry; there is no independent recount by another method yet). It agrees with the growth rate 0.65545… claimed in the unrefereed preprint of Oakwood (2026). For pieces of bounded range we give the exact numbers of placements for n ≤ 14. For a
+columns, we reproduced all known terms and obtained two new ones:
+a(23) = 2,452,698,322,587,379,741 and a(24) = 38,599,821,607,389,728,249 (both checked modulo 4 by an
+independent program, a(23) also by a recount that does not use the symmetry; there is no independent
+recount by another method yet). They agree with the growth rate 0.65545… claimed in the unrefereed
+preprint of Oakwood (2026); the value of a(24) fell within the forecast committed before the
+computation. For pieces of bounded range we give the exact numbers of placements for n ≤ 14, and for
+h = 2, 3, 4 up to n = 23, 19, 17. For a
 fixed range h their share among the placements of rooks tends to e^(−h) with one diagonal and to
 e^(−2h) with two (Proposition 3, a standard argument). 90% of the effect of the whole diagonal is
 reached at a range between 0.54 and 0.70 of the side of the board (n from 9 to 14); a simple
@@ -104,7 +109,7 @@ only, and their constructions use both diagonal directions.
 We regard as our contribution: (1) the whole-board statements (Theorems 2 and 3), the filling lemma
 and the elementary proof through a Sidon set; (2) Theorem 4 and Proposition 2 on the diagonal of
 bounded range; (3) measurements along three ladders — by directions, by the share of the second
-diagonal and by range; (4) the counting method and a new term of the sequence A099152; (5) the numbers
+diagonal and by range; (4) the counting method and new terms of the sequence A099152; (5) the numbers
 of placements for bounded range (Section 5.4), five rows of which were not found in the OEIS.
 
 For items (2), (4) and (5) a separate search was made on 19 December 2026 (report
@@ -112,7 +117,7 @@ For items (2), (4) and (5) a separate search was made on 19 December 2026 (repor
 Section 5.6. The qualitative part of Proposition 2 follows from a known theorem on conflict-free
 matchings (Coulson, Perarnau, 2017); what remains ours is the explicit constants and the exhaustive
 search on small boards. The growth rate of A099152 is claimed in the preprint of Oakwood (2026), which
-appeared a week before this paper; the new term agrees with it (Section 9.5). The limits for the
+appeared a week before this paper; the new terms agree with it (Section 9.5). The limits for the
 numbers T(n, h) (Proposition 3) follow by a standard argument. The search does not prove that no other
 results exist.
 
@@ -505,7 +510,7 @@ range.
 Let T(n, h) be the number of placements of n pieces of range h on the empty n × n board. For h = 0 it
 is n!, and for h ≥ n − 1 it is the number of semi-queen placements A099152(n) (one diagonal) or of queen
 placements A000170(n) (two). The table gives the values for n = 10, 12 and 14; the column headings give
-the number of diagonals ("one" or "two") and n. The values for all n ≤ 14 are in `count/range_all.txt`.
+the number of diagonals ("one" or "two") and n. The values for all n ≤ 14, and the rows h = 2 (up to n = 23), h = 3 (up to n = 19) and h = 4 (up to n = 17), are in `count/range_all.txt`.
 
 | h | one, 10 | one, 12 | one, 14 | two, 10 | two, 12 | two, 14 |
 |----|---------|-----------|--------------|---------|-----------|--------------|
@@ -629,10 +634,19 @@ for n = 12, 13 and 14 — a row-by-row dynamic program (`count/counts_range_dp.c
 of occupied columns together with the columns of the last h rows. The dynamic program agrees with the
 exhaustive search for n ≤ 11; the values for n = 12, 13 and 14 are confirmed by a second, separately
 written exhaustive search (`count/time_range.c`). For h = 1 and for the full range the values agree with the
-known sequences, and the row h = 2 for two diagonals agrees with A396796 for n ≤ 21. The comparison
+known sequences, and the row h = 2 for two diagonals agrees with A396796 for n ≤ 23. The comparison
 with A396796 exposed an error in the first version of the dynamic program for n ≥ 16 (the number of
 column 15 coincided with an internal marker); the error is fixed, and it did not affect the values for
 n ≤ 14.
+
+*Extending the rows.* On the author's server the same dynamic program extended the rows h = 2 to
+n = 23, h = 3 to n = 19 and h = 4 to n = 17 for both numbers of diagonals
+(`count/results/range_droplet/`); the largest computation, h = 2 at n = 23, took 36 to 40 minutes and
+about 12 GB of memory. For two diagonals and h = 2 all 9 new values agree with A396796; for the other
+rows there is no check by another method for n ≥ 15, apart from internal consistency (T decreases as h
+grows). The ratio of T(n, h)/n! to the limit of Proposition 3 at the largest n is 1.14 (one diagonal,
+h = 2), 1.37 (h = 3), 1.81 (h = 4); 1.10, 1.55 and 2.72 for two diagonals. It decreases with n in all
+six rows, but slowly.
 
 *Work of backtracking.* As a reference point we measured the work of a plain backtracking search that
 counts all placements row by row (`count/time_range.c`; a node is a placed piece).
@@ -873,7 +887,7 @@ the rise fell at h = 8 (3–6 was expected); at n = 12 the shift of the threshol
 0.021 (at most 0.02 was expected); with one diagonal of full range at n = 20, 13 % are invisible (at
 most 8 % was expected). The comparison is in `queens/range_eval.txt`.
 
-# 9. Number of placements: a new term of A099152
+# 9. Number of placements: new terms of A099152
 
 ## 9.1. What is known
 
@@ -901,7 +915,7 @@ preprint's page shows the verification tier TCB-3 instead of the tier TCB-0 decl
 the automatic replay of the formalization ended with an error. The subexponential factor and the
 convergence of the ratios of consecutive terms are left open in the preprint. Of the known terms of
 the sequence the preprint uses only a(4). We did not verify the theorem; Section 9.5 shows that the
-known terms and the new term agree with it.
+known terms and the new terms agree with it.
 
 ## 9.2. Method
 
@@ -970,27 +984,34 @@ three times on average.
    T and under the rotation. They are counted by a separate program (`count/sym_mod4.c`). The
    formula agrees with all known terms (n from 1 to 22) and with the new one: fixT = 4,815,002,197,
    fixR = 861,237,693, hence a(23) ≡ 1 (mod 4), as obtained. The symmetric placements for n = 23 were
-   counted while the value of a(23) was not yet known.
+   counted while the value of a(23) was not yet known. For n = 24 (the author's server):
+   fixT = 2,430,145,085, fixR = 9,106,121,793, hence a(24) ≡ 1 (mod 4), as obtained.
 5. The forecast committed before the run (`count/PREDICTIONS.md`): the ratio a(23)/a(22) = 15.08 ± 0.02 (the
    ratios of consecutive terms grow almost linearly, in steps of about 0.655). Obtained: 15.0824. The
    step 0.655 coincides with the rate ρ of the preprint of Oakwood (2026), which we did not know of
    when the forecast was written.
+6. The forecasts for a(24) committed before the result: the ratio a(24)/a(23) = 15.74 ± 0.04 (18
+   December) and, from the rate ρ, between 15.7369 and 15.7383 (19 December, commit c58f238). Obtained:
+   15.73770; both held.
+7. For n = 24 the first rounds (s from 78 to 81) of the computation on the author's server and of the
+   cloud run gave the same numbers of states and the same largest bucket.
 
 ## 9.4. Results
 
-**New term: a(23) = 2,452,698,322,587,379,741.**
+**New terms: a(23) = 2,452,698,322,587,379,741 and a(24) = 38,599,821,607,389,728,249.**
 
 | n | a(n) | states | time on two cores | memory | disk |
 |----|------------------------|----------|----------------|----------|--------|
 | 21 | 11271715349614463 | 3.25·10⁸ | 174 s (first version) | 1.1 GB | 2.5 GB |
 | 22 | 162620408199641115 | 7.51·10⁸ | 266 s | 3.0 GB | 2.3 GB |
 | 23 | **2452698322587379741** | 3.11·10⁹ | 33 min | 1.1 GB | 9.3 GB |
+| 24 | **38599821607389728249** | 7.20·10⁹ | 93 min (author's server, two threads) | up to 2.2 GB | 20.9 GB |
 
-For n = 23 the buckets were split into 8 parts; the time was measured while other computations were running on the same machine. The partial sums for n = 22 and 23 are in `count/results/`. For n = 24 the first rounds of the computation suggest about 9–10 billion states and more than 20 GB of disk; this computation was not completed here (`count/RESULTS.md`).
+For n = 23 the buckets were split into 8 parts, for n = 24 into 16; the time for n = 23 was measured while other computations were running on the same machine. The partial sums for n = 22 and 23 and the log of rounds for n = 24 are in `count/results/`.
 
 ## 9.5. Caveats
 
-The value of a(23) comes from a single program. It is supported by the reproduction of the 22 known terms, by the
+The values of a(23) and a(24) come from a single program. a(23) is supported by the reproduction of the 22 known terms, by the
 agreement of the partial sums with exhaustive enumeration for small n, by the check modulo 4 with a separate
 program, and by the forecast. A recount with the build that does not use the symmetry (all states are stored, twice as many; the `-DNOSYM` switch) gave the same value of a(23) and the same 290 partial sums.
 There is no independent recount by another method and another program yet, and one is needed before a submission
@@ -1001,9 +1022,10 @@ with n.
 
 The method keeps the states on disk. The number of states grows about 9 times per two steps of n (4 times when
 passing to odd n and 2.3 times when passing to even n), and so do the time and the disk space. The counters are
-64-bit with an overflow check; there was no overflow at n = 23.
+64-bit with an overflow check; there was no overflow at n = 23 and 24. For a(24) the checks are the same except the recount without
+the symmetry: the check modulo 4 and the forecast.
 
-*Agreement with the growth rate.* The known terms and the new term agree with the value
+*Agreement with the growth rate.* The known terms and the new terms agree with the value
 ρ = 0.6554531858… of the preprint of Oakwood (2026). The ratio a(n)/a(n − 1) exceeds nρ by 0.0083,
 0.0074, 0.0073 and 0.0069 for n = 20, 21, 22 and 23, and the quantity n²·(a(n)/(nρ·a(n − 1)) − 1) lies
 between 0.22 and 0.26 for n from 17 to 23. The multiplier C(n) = a(n)/(n!·ρ^n) grows slowly: 1.5661,
@@ -1012,7 +1034,8 @@ C(n) = C + d/n gives, from consecutive pairs, values between 1.587 and 1.590, in
 numerical estimate 1.59 (`count/growth_check.py`). This is agreement, not a proof: the rate is taken
 from an unrefereed preprint, and the existence of a constant multiplier has not been proved. From
 these data a forecast was committed in `count/PREDICTIONS.md` on 19 December 2026, before the result
-was obtained: a(24)/a(23) lies between 15.7369 and 15.7383, that is, a(24) ≈ 3.8599·10¹⁹.
+was obtained: a(24)/a(23) lies between 15.7369 and 15.7383. Obtained: 15.73770; at n = 24 the quantity
+n²·(a(n)/(nρ·a(n − 1)) − 1) equals 0.250, and C(24) = 1.5736.
 
 # 10. Open questions
 
@@ -1043,7 +1066,7 @@ was obtained: a(24)/a(23) lies between 15.7369 and 15.7383, that is, a(24) ≈ 3
    search points to 4)?
 8. An independent verification of the growth rate of A099152 claimed in the preprint of Oakwood
    (2026), and the question of the constant multiplier (about 1.59 from the known terms; Section 9.5).
-   Confirmation of the new term by an independent method.
+   Confirmation of the new terms by an independent method.
 9. The sequences T(n, h) for a fixed h ≥ 2 (Section 5.4): a formula or a recurrence, and the
    corrections to the limit of Proposition 3. A range that grows with the board: does the limit Φ(α) of
    ln(n!/T(n, αn))/n exist, and what is it? Only its values at α = 1 are known: 0.944 for queens
@@ -1088,11 +1111,10 @@ All of this research was done with the help of Claude, an AI model developed by 
 - **OEIS search and literature.** The author searched the OEIS for the rows T(n, h). The author
   pointed out the preprint of Oakwood (2026) on the growth rate of A099152; the search made by Claude
   had missed it.
-- **Large computations.** On a rented server (DigitalOcean, 8 vCPUs, 16 GB of memory) the author is
-  running the computation of a(24), of a(24) modulo 4 and of the rows T(n, h) for n > 14. By this
-  version the server has returned the row h = 2 for two diagonals for n from 15 to 19 (it agrees with
-  A396796) and the first rounds of the computation of a(24) (the numbers of states agree with the
-  cloud run); the remaining results will go into the next version.
+- **Large computations.** On a rented server (DigitalOcean, 8 vCPUs, 16 GB of memory) the author ran
+  the computation of a(24) (93 minutes), of a(24) modulo 4 and of the rows T(n, h) for n from 15 to 23
+  with the programs of the repository. Claude checked the results: the residue modulo 4, the forecasts,
+  the rounds shared with the cloud run, and the row h = 2 for two diagonals against A396796.
 - **Proofs, programs and measurements.** Claude searched the literature, constructed the reductions and
   the proofs of Theorems 2–4 and Propositions 1 and 2, wrote and tested the programs, proposed the
   counting method of Section 9 (the split by diagonals and the merging of states), ran on a two-core
