@@ -45,7 +45,13 @@ static uint8_t rev8[256];
 static void die(const char *m) { fprintf(stderr, "ОШИБКА: %s\n", m); exit(2); }
 static inline uint32_t revn(uint32_t x) { uint32_t y = ((uint32_t)rev8[x & 255] << 24) | ((uint32_t)rev8[(x >> 8) & 255] << 16) | ((uint32_t)rev8[(x >> 16) & 255] << 8) | rev8[x >> 24]; return y >> (32 - n); }
 static inline uint64_t pack(uint32_t R, uint32_t C) { return (uint64_t)R | ((uint64_t)C << 32); }
+/* С ключом компиляции -DNOSYM симметрия не используется: хранятся все состояния.  Это отдельный путь
+   вычисления для перекрёстной проверки (вдвое больше состояний, тот же ответ и те же частичные суммы). */
+#ifdef NOSYM
+static inline uint64_t canon(uint64_t key) { return key; }
+#else
 static inline uint64_t canon(uint64_t key) { uint64_t a = pack(revn((uint32_t)(key >> 32)), revn((uint32_t)key)); return a < key ? a : key; }
+#endif
 static inline uint64_t hsh(uint64_t x) { x ^= x >> 33; x *= 0xff51afd7ed558ccdULL; x ^= x >> 33; x *= 0xc4ceb9fe1a85ec53ULL; x ^= x >> 33; return x; }
 static void minit(map *m, uint64_t cap) { uint64_t c = 64; while (c < cap) c <<= 1; m->cap = c; m->cnt = 0; m->t = calloc(c, sizeof(ent)); if (!m->t) die("не хватает памяти"); }
 static void madd_h(map *m, uint64_t key, uint64_t v, uint64_t h);
@@ -99,6 +105,12 @@ static void pw_close(pwriter *w, int final) {
     free(w->f); free(w->buf); free(w->fill);
 }
 /* потомки состояния по диагонали d; emit(ключ, значение) */
+#ifdef NOSYM
+#define SUCC(R, C, v, d, rowmask, EMIT) do { \
+    uint32_t av_ = ~(R) & ~((C) >> (d)) & (rowmask); \
+    while (av_) { int r_ = __builtin_ctz(av_); av_ &= av_ - 1; \
+        uint64_t y_ = pack((R) | (1u << r_), (C) | (1u << (r_ + (d)))); EMIT(y_, (v)); } } while (0)
+#else
 #define SUCC(R, C, v, d, rowmask, EMIT) do { \
     int self_ = (revn(C) == (R)); uint32_t av_ = ~(R) & ~((C) >> (d)) & (rowmask); \
     while (av_) { int r_ = __builtin_ctz(av_); av_ &= av_ - 1; \
@@ -107,6 +119,7 @@ static void pw_close(pwriter *w, int final) {
         if (self_) { if (y_ <= ay_) { EMIT(y_, (v)); } } \
         else if (y_ == ay_) { uint64_t v2_; if (__builtin_add_overflow((v), (v), &v2_)) die("переполнение"); EMIT(y_, v2_); } \
         else { uint64_t z_ = y_ < ay_ ? y_ : ay_; EMIT(z_, (v)); } } } while (0)
+#endif
 static void load_into(map *M, ring *g, const char *path, ent *buf) {
     FILE *f = fopen(path, "rb"); if (!f) return; size_t got;
     while ((got = fread(buf, sizeof(ent), BUF, f)) > 0) for (size_t i = 0; i < got; i++) rpush(M, g, buf[i].k, buf[i].v, hsh(buf[i].k));
@@ -184,7 +197,12 @@ static void joinb(int j, int s, u128 *S1, u128 *S2) {
                 bname(path, 1, j, s, q); FILE *f = fopen(path, "rb"); if (!f) continue;
                 while ((got = fread(buf, sizeof(ent), BUF, f)) > 0) for (size_t i = 0; i < got; i++) {
                     uint32_t R = (uint32_t)buf[i].k, C = (uint32_t)(buf[i].k >> 32); uint64_t v = buf[i].v;
-                    uint32_t Rb = full & ~R, Cb = full & ~C; unsigned w = (revn(C) == R) ? 1 : 2;
+                    uint32_t Rb = full & ~R, Cb = full & ~C;
+#ifdef NOSYM
+                    unsigned w = 1;
+#else
+                    unsigned w = (revn(C) == R) ? 1 : 2;
+#endif
                     if (pass == 0) PROBE(pack(Cb, Rb), v, w);
                     else { uint32_t fp = Rb & Cb; while (fp) { uint32_t b = fp & -fp; fp ^= b; PROBE(pack(Cb ^ b, Rb ^ b), v, w); } }
                 }
