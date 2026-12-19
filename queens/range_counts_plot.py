@@ -68,7 +68,7 @@ def figure(kind, out):
                 ys = [100 * math.log(fact / v) / full for v in row]
             ax.plot(hs, ys, color=RAMP[i], linewidth=2, marker='o', markersize=4,
                     markeredgecolor='white', markeredgewidth=0.8, label='n = %d' % n, zorder=3)
-            if n in LABELED and kind in ('ratio', 'count') and not (dirs == 2 and n == 4 and kind == 'ratio'):
+            if (kind == 'count' and not (dirs == 2 and n == 5)) or (n in LABELED and kind == 'ratio' and not (dirs == 2 and n == 4)):
                 ax.annotate('n = %d' % n, (hs[-1], ys[-1]), xytext=(5, 0), textcoords='offset points',
                             fontsize=9, color=INK, va='center')
         ax.set_title(title, fontsize=11.5, color=INK, loc='left', pad=8)
@@ -93,7 +93,7 @@ def figure(kind, out):
             ax.axhline(90, color=MUTED, linewidth=1, linestyle=(0, (4, 3)), zorder=2)
             ax.text(13.4, 91.5, '90 %', fontsize=9, color=MUTED, ha='right')
             ax.set_xlim(-0.3, 13.5)
-        if True:
+        if kind != 'count':
             ax.legend(fontsize=8.5, ncol=4 if kind not in ('ratio', 'count') else 2, frameon=False,
                       loc='upper right' if kind == 'step' else 'lower right',
                       labelcolor=INK)
