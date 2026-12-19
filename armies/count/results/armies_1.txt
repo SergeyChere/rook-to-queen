@@ -1,0 +1,7 @@
+# armies n=1 threads=2
+T 0 0 0 1
+T 0 0 1 1
+T 1 0 0 1
+W 0 1 2
+W 1 1 0
+# time 0.00 s
