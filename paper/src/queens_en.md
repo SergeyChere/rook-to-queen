@@ -993,7 +993,10 @@ three times on average.
 6. The forecasts for a(24) committed before the result: the ratio a(24)/a(23) = 15.74 ± 0.04 (18
    December) and, from the rate ρ, between 15.7369 and 15.7383 (19 December, commit c58f238). Obtained:
    15.73770; both held.
-7. For n = 24 the first rounds (s from 78 to 81) of the computation on the author's server and of the
+7. A recount of a(23) with the same program on the author's server (8 threads, 16 bucket parts) gave
+   the same value, the same number of states (3,111,473,537) and the same largest bucket. This checks
+   reproducibility on another machine; it is not an independent recount.
+8. For n = 24 the first rounds (s from 78 to 81) of the computation on the author's server and of the
    cloud run gave the same numbers of states and the same largest bucket.
 
 ## 9.4. Results
