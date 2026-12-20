@@ -1,11 +1,12 @@
-"""Таблицы статьи, которые считаются из данных: 2, 5, 11, 12 и 18–22.
+"""Таблицы, которые считаются из данных: таблица 2 статьи и таблицы S6, S7, S10, S14–S18 дополнительных
+материалов (до версии 3.1 — таблицы 2, 11, 12, 5 и 18–22 статьи).
 
-    python3 paper/tables.py          проверить, что таблицы в paper/src/queens_{ru,en}.md совпадают с данными
+    python3 paper/tables.py          проверить, что таблицы в paper/src/{queens,supplement}_{ru,en}.md совпадают с данными
     python3 paper/tables.py print ru напечатать таблицы в разметке исходного текста (ru или en)
 
 Источники: count/range_all.txt (числа T(n, h)) и count/b099152.txt (члены A099152).
-Таблица 5 считается с показателем роста из препринта Oakwood (2026), 26 знаков.
-Таблицы 18–22 (армии из ладей и слонов): armies/count/results*, armies/random/summary*.csv.
+Таблица S10 считается с показателем роста из препринта Oakwood (2026), 26 знаков.
+Таблицы S14–S18 (армии из ладей и слонов): armies/count/results*, armies/random/summary*.csv.
 """
 import os
 import re
@@ -192,18 +193,19 @@ def table_22(lang):
     return '\n'.join(out)
 
 
-TABLES = (('2', table_2), ('5', table_5), ('11', table_11), ('12', table_12), ('18', table_18),
-          ('19', table_19), ('20', table_20), ('21', table_21), ('22', table_22))
+TABLES = (('2', table_2), ('S10', table_5), ('S6', table_11), ('S7', table_12), ('S14', table_18),
+          ('S15', table_19), ('S16', table_20), ('S17', table_21), ('S18', table_22))
 
 
 def check():
     bad = 0
     for lang in ('ru', 'en'):
-        text = open(os.path.join(ROOT, 'paper', 'src', 'queens_%s.md' % lang), encoding='utf-8').read()
+        text = ''.join(open(os.path.join(ROOT, 'paper', 'src', '%s_%s.md' % (doc, lang)), encoding='utf-8').read()
+                       for doc in ('queens', 'supplement'))
         for name, fn in TABLES:
             ok = fn(lang) in text
             bad += not ok
-            print('%s, таблица %-2s %s' % (lang, name, 'совпадает с данными' if ok else 'НЕ СОВПАДАЕТ'))
+            print('%s, таблица %-3s %s' % (lang, name, 'совпадает с данными' if ok else 'НЕ СОВПАДАЕТ'))
     # те же пять строк в черновике для OEIS
     draft = os.path.join(ROOT, 'count', 'OEIS_RANGE_DRAFT.md')
     if os.path.exists(draft):

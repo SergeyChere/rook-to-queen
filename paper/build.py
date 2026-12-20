@@ -1,7 +1,8 @@
-"""Сборка статьи: src/queens_ru.md, src/queens_en.md → Queens_P_NP_RU.pdf, Queens_P_NP_EN.pdf.
+"""Сборка статьи и дополнительных материалов: src/{queens,supplement}_{ru,en}.md → PDF.
 
-    python3 paper/build.py            обе версии
-    python3 paper/build.py ru         только русская (или en)
+    python3 paper/build.py            всё: статья и дополнительные материалы на двух языках
+    python3 paper/build.py ru         только русские (или en)
+    python3 paper/build.py queens_ru  один документ (queens_ru, queens_en, supplement_ru, supplement_en)
 
 Нужны pandoc (проверено с 3.1.3) и XeLaTeX из TeX Live с пакетами fontspec, unicode-math, babel,
 microtype, booktabs, longtable, titlesec, fancyhdr, caption, enumitem, url, float, newunicodechar.
@@ -25,9 +26,12 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.path.join(HERE, 'build')
-OUT = {'ru': 'Queens_P_NP_RU.pdf', 'en': 'Queens_P_NP_EN.pdf'}
-TITLE = {'ru': 'Ферзи между P и NP-полнотой:\\\\ где появляется трудность',
-         'en': 'Queens between P and NP-completeness:\\\\ where the hardness appears'}
+OUT = {'queens_ru': 'Queens_P_NP_RU.pdf', 'queens_en': 'Queens_P_NP_EN.pdf',
+       'supplement_ru': 'Queens_P_NP_Supplement_RU.pdf', 'supplement_en': 'Queens_P_NP_Supplement_EN.pdf'}
+TITLE = {'queens_ru': 'Ферзи между P и NP-полнотой:\\\\ где появляется трудность',
+         'queens_en': 'Queens between P and NP-completeness:\\\\ where the hardness appears',
+         'supplement_ru': 'Ферзи между P и NP-полнотой:\\\\ дополнительные материалы',
+         'supplement_en': 'Queens between P and NP-completeness:\\\\ supplementary material'}
 
 
 def run(cmd, log=None, **kw):
@@ -111,11 +115,12 @@ def float_tables(tex):
     return ''.join(out), done, kept
 
 
-def build(lang):
-    tex = os.path.join('build', 'queens_%s.tex' % lang)
-    cmd = ['pandoc', os.path.join('src', 'queens_%s.md' % lang), '-f', 'markdown', '-t', 'latex',
+def build(doc):
+    lang = doc[-2:]
+    tex = os.path.join('build', '%s.tex' % doc)
+    cmd = ['pandoc', os.path.join('src', '%s.md' % doc), '-f', 'markdown', '-t', 'latex',
            '--template', os.path.join('tex', 'template.tex'), '--lua-filter', os.path.join('tex', 'filter.lua'),
-           '-V', 'fontdir=fonts', '-V', 'titletex=' + TITLE[lang], '-o', tex]
+           '-V', 'fontdir=fonts', '-V', 'titletex=' + TITLE[doc], '-o', tex]
     if lang == 'ru':
         cmd += ['-V', 'russian=true']
     res = run(cmd)
@@ -128,26 +133,28 @@ def build(lang):
     fmt = russian_format() if lang == 'ru' else None
     if fmt:
         engine.insert(1, '-fmt=' + fmt[:-4])
-    toc = os.path.join(BUILD, 'queens_%s.toc' % lang)
+    toc = os.path.join(BUILD, '%s.toc' % doc)
     before = None
     for i in (1, 2, 3):
-        res = run(engine + [tex], log='queens_%s.run%d.log' % (lang, i))
+        res = run(engine + [tex], log='%s.run%d.log' % (doc, i))
         if res.returncode:
-            sys.exit('XeLaTeX остановился с ошибкой, см. build/queens_%s.run%d.log\n%s' % (lang, i, res.stdout[-1500:]))
+            sys.exit('XeLaTeX остановился с ошибкой, см. build/%s.run%d.log\n%s' % (doc, i, res.stdout[-1500:]))
         now = open(toc, encoding='utf-8').read()
         if i == 3 and now != before:
             sys.exit('оглавление не установилось за три прохода')
         before = now
     log = res.stdout
-    shutil.copy(os.path.join(BUILD, 'queens_%s.pdf' % lang), os.path.join(HERE, OUT[lang]))
+    shutil.copy(os.path.join(BUILD, '%s.pdf' % doc), os.path.join(HERE, OUT[doc]))
     pages = [l for l in log.splitlines() if l.startswith('Output written')]
     warn = sum(1 for l in log.splitlines() if l.startswith('Overfull \\hbox'))
     missing = sum(1 for l in log.splitlines() if 'Missing character' in l)
     print('%s: %s; таблиц: %d плавающих, %d прежних; переполненных строк: %d; знаков без глифа: %d'
-          % (OUT[lang], pages[-1] if pages else '?', done, kept, warn, missing))
+          % (OUT[doc], pages[-1] if pages else '?', done, kept, warn, missing))
 
 
 if __name__ == '__main__':
     os.makedirs(BUILD, exist_ok=True)
-    for lang in (sys.argv[1:] or ['ru', 'en']):
-        build(lang)
+    args = sys.argv[1:] or ['ru', 'en']
+    for a in args:
+        for doc in ([a] if a in OUT else ['queens_' + a, 'supplement_' + a]):
+            build(doc)

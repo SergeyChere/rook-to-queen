@@ -8,3 +8,4 @@ armies/count/armies
 armies/count/brute
 armies/count/semi
 armies/count/brute_range
+.venv/

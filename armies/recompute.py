@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Пересчёт всех чисел раздела 7 и приложения G статьи (армии из ладей и слонов) и сверка с репозиторием.
+"""Пересчёт всех чисел раздела 7 статьи и разделов S1.2, S6 дополнительных материалов (армии из ладей
+и слонов) и сверка с репозиторием.
 
 Запуск из корня репозитория (или из любой папки, путь к скрипту — любой):
 
@@ -209,7 +210,10 @@ def compare_boards(what, newdir, refdir):
 
 EXACT_S = ('pstar', 'boards', 'unsolvable', 'by_sep', 'by_lp', 'invisible', 'inv_share', 'solver_runs',
            'open_median', 'boards_total')
-SOLVER_S = ('conf_median', 'conf_max', 'conf_median_unsolvable', 'limit')
+# Столбец limit сводки не сверяется: в парах (20, 1) и (24, 2) архива решатель вызывался и на досках, которые
+# отвергает счёт (они посчитаны до второго изменения порядка проверок, см. run.py), и там лимит исчерпали
+# 6 досок; сейчас решатель на них не вызывается. Лимит на сравнимых досках сверяет compare_boards.
+SOLVER_S = ('conf_median', 'conf_max', 'conf_median_unsolvable')
 
 
 def compare_summary(what, new, ref):
@@ -235,7 +239,7 @@ def step_reduction():
         run([PY, os.path.join(ROOT, 'code', 'army_reduction.py'), 'verify', log], out=os.path.join(OUT, 'army_verify.stdout'))
     if os.path.exists(log):
         ok, d = same_text(log, os.path.join(ROOT, 'code', 'army_verify.log'))
-        note('ok' if ok else 'diff', 'журнал проверки сведения (таблица 17)', d)
+        note('ok' if ok else 'diff', 'журнал проверки сведения (таблица S3)', d)
     else:
         note('skip', 'журнал проверки сведения')
 
@@ -349,7 +353,7 @@ def stage_quick():
         run([PY, os.path.join(ROOT, 'paper', 'tables.py')], out=t)
     if os.path.exists(t):
         ok = 'расхождений: 0' in open(t, encoding='utf-8').read()
-        note('ok' if ok else 'diff', 'таблицы 2, 5, 11, 12, 18–22 статьи совпадают с данными', '' if ok else 'см. ' + rel(t))
+        note('ok' if ok else 'diff', 'таблица 2 статьи и таблицы S6, S7, S10, S14–S18 совпадают с данными', '' if ok else 'см. ' + rel(t))
 
 
 def stage_counts():

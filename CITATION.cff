@@ -6,7 +6,7 @@ authors:
   - given-names: "Sergii"
     family-names: "Cherepanov"
 license: MIT
-version: "3.0"
+version: "3.1"
 date-released: "2026-12-19"
 keywords:
   - n-queens
@@ -31,7 +31,9 @@ abstract: >-
   Version 2.2 adds a short remark on bishops (Section 3.1). Version 3.0 adds rooks and bishops on one
   board as separate pieces (Section 7): the blocked-squares problem for a mixed army is NP-complete,
   the armies of all compositions are counted for n <= 11, and random boards are measured; this part
-  has not been recomputed by the second AI system or by the author.
+  has not been recomputed by the second AI system or by the author. Version 3.1 shortens the paper to
+  24 pages with a main conclusion (Section 8): the worst case and typical boards diverge. The checks,
+  details, full tables and the literature review are in a separate Supplement.
 preferred-citation:
   type: article
   title: "Queens between P and NP-completeness: where the hardness appears. New terms of the sequence A099152"
