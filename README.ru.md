@@ -85,7 +85,8 @@ python3 paper/tables.py                                     # таблицы с�
 python3 paper/figures/make_figures.py && python3 paper/build.py   # рисунки и четыре PDF
 ```
 
-Пустой вывод `diff` значит, что прогон совпал с сохранённым журналом. Более долгие проверки описаны в
+Пустой вывод `diff` значит, что прогон совпал с сохранённым журналом; для `army_reduction.py` то же
+значит пустой вывод `git diff worst_case/army_verify.log`. Более долгие проверки описаны в
 README папок.
 
 ## Что установлено и что нет

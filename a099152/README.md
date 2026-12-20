@@ -24,8 +24,8 @@ python3 a099152/check.py
 In about 40 seconds on two cores it builds the programs, recomputes a(1), …, a(20) and compares them
 with the OEIS terms, compares partial sums with an exhaustive enumeration, recomputes a(n) mod 4 by an
 independent method, and checks the stored results of the long runs and of the second program. Every
-check prints PASS or FAIL. `python3 a099152/check.py 22` runs the program up to n = 22 (several
-minutes more and about 3 GB of memory).
+check prints PASS or FAIL. `python3 a099152/check.py 22` runs the programs up to n = 22 (about
+10 minutes in all on two cores, up to 3 GB of memory and 2.3 GB of disk).
 
 ## How the values were checked
 

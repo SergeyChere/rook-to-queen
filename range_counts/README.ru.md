@@ -63,7 +63,7 @@ cd range_counts
 gcc -O3 -march=native -o counts_range_dp counts_range_dp.c
 ./counts_range_dp 4 14 2 2 2              # две диагонали, h = 2, n = 4..14: сравнить с A396796
 ./run_range_local.sh 1 2 15 17            # одна диагональ, h = 2, n = 15..17, в папку out_range/
-python3 range_tools.py check out_range/*.txt
+python3 range_tools.py check out_range/*.txt   # сверка с OEIS и с range_all.txt
 python3 recheck/check_range.py small      # вторая проверка при n <= 14: около 9 минут
 python3 recheck/check_dense.py            # строка h = 2 до n = 23: около 4 минут, 3,2 ГБ памяти
 ```
@@ -87,7 +87,7 @@ python3 recheck/check_dense.py            # строка h = 2 до n = 23: ок
 | `run_range_local.sh` | счёт одной строки для ряда n (так считались n ≥ 15) |
 | `results/range_droplet/` | строки при n ≥ 15 с сервера автора, с журналами |
 | `results/range_d2_h2_n15-21.txt` | более ранний счёт строки A396796 при n = 15–21 |
-| `range_tools.py` | сверка вывода с OEIS, сборка `range_all.txt`, строки DATA и b-файлы |
+| `range_tools.py` | сверка вывода с OEIS и с `range_all.txt`, сборка `range_all.txt`, строки DATA и b-файлы |
 | `recheck/` | вторая проверка заново написанными программами, с журналами |
 | `pair_count.py`, `pair_count.txt` | эффект диагонали и подсчёт пар клеток, на которых держится наблюдение о 90 % |
 | `mc_limit.py`, `mc_limit.txt` | проверка пределов T(n, h)/n! → e^(−h) и e^(−2h) методом Монте-Карло (утверждение 3) |

@@ -2,7 +2,7 @@
 """Quick check of the A099152 program and of the stored results (about 40 seconds on two cores).
 
     python3 a099152/check.py          the program is run for n <= 20
-    python3 a099152/check.py 22       ... for n <= 22 (several minutes more, about 3 GB of memory)
+    python3 a099152/check.py 22       ... for n <= 22 (about 10 minutes on two cores, up to 3 GB of memory)
 
 Every check prints PASS or FAIL; the exit code is 0 when all of them pass.
   1. sqcount.c reproduces the terms a(1)..a(N) of b099152.txt (the OEIS entry has a(0)..a(22));

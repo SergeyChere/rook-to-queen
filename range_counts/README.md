@@ -63,7 +63,7 @@ cd range_counts
 gcc -O3 -march=native -o counts_range_dp counts_range_dp.c
 ./counts_range_dp 4 14 2 2 2              # two diagonals, h = 2, n = 4..14: compare with A396796
 ./run_range_local.sh 1 2 15 17            # one diagonal, h = 2, n = 15..17, into out_range/
-python3 range_tools.py check out_range/*.txt
+python3 range_tools.py check out_range/*.txt   # compare with the OEIS and with range_all.txt
 python3 recheck/check_range.py small      # the second check for n <= 14: about 9 minutes
 python3 recheck/check_dense.py            # the row h = 2 up to n = 23: about 4 minutes, 3.2 GB of memory
 ```
@@ -87,7 +87,7 @@ n = 23 in a minute with 3.2 GB, n = 24 with about 6.5 GB.
 | `run_range_local.sh` | runs one row for a range of n (used for n ≥ 15) |
 | `results/range_droplet/` | the rows for n ≥ 15 from the author's server, with logs |
 | `results/range_d2_h2_n15-21.txt` | an earlier run of the row A396796 for n = 15–21 |
-| `range_tools.py` | compares output with the OEIS, collects `range_all.txt`, prints DATA lines and b-files |
+| `range_tools.py` | compares output with the OEIS and with `range_all.txt`, collects `range_all.txt`, prints DATA lines and b-files |
 | `recheck/` | the second check by newly written programs, with logs (notes in Russian) |
 | `pair_count.py`, `pair_count.txt` | the effect of the diagonal and the count of pairs of squares behind the 90% observation |
 | `mc_limit.py`, `mc_limit.txt` | a Monte Carlo check of the limits T(n, h)/n! → e^(−h) and e^(−2h) (Proposition 3) |

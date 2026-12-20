@@ -1,6 +1,7 @@
 """Проверка и оформление результатов counts_range_dp для OEIS.
 
     python3 range_tools.py check  ФАЙЛ...        сверить вывод программы с известными последовательностями
+                                                 и с сохранёнными значениями range_all.txt
     python3 range_tools.py table  ФАЙЛ...        собрать все значения T(n, h) в одну таблицу (range_all.txt)
     python3 range_tools.py oeis                  для каждой строки (dirs, h) из range_all.txt напечатать DATA и b-файл
 
@@ -73,8 +74,25 @@ def check(files):
         else:
             bad += 1
             print('РАСХОЖДЕНИЕ: dirs=%d n=%d h=%d: у нас %d, в %s %d' % (d, n, h, v, ref[0], ref[1]))
-    print('сверено %d значений, расхождений %d' % (ok + bad, bad))
-    return bad == 0
+    print('сверено с OEIS %d значений, расхождений %d' % (ok + bad, bad))
+    # сохранённые значения: всё, что посчитано раньше (range_all.txt, строки «dirs n h T»)
+    stored = {}
+    path = os.path.join(HERE, 'range_all.txt')
+    if os.path.exists(path):
+        for line in open(path):
+            p = line.split()
+            if len(p) == 4 and not line.startswith('#'):
+                stored[(int(p[0]), int(p[1]), int(p[2]))] = int(p[3])
+    same = diff = 0
+    for key, v in sorted(T.items()):
+        if key in stored:
+            if stored[key] == v:
+                same += 1
+            else:
+                diff += 1
+                print('ОТЛИЧАЕТСЯ от range_all.txt: dirs=%d n=%d h=%d: сейчас %d, сохранено %d' % (key + (v, stored[key])))
+    print('сверено с range_all.txt %d значений, отличий %d' % (same + diff, diff))
+    return bad == 0 and diff == 0
 
 
 def table(files):

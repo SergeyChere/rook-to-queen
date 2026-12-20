@@ -86,7 +86,8 @@ python3 paper/tables.py                                     # the tables of the 
 python3 paper/figures/make_figures.py && python3 paper/build.py   # the figures and the four PDFs
 ```
 
-An empty output of `diff` means the run agrees with the stored log. Longer checks are described in the
+An empty output of `diff` means the run agrees with the stored log; for `army_reduction.py`, an empty
+`git diff worst_case/army_verify.log` means the same. Longer checks are described in the
 folder READMEs.
 
 ## What is established and what is not
