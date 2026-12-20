@@ -79,6 +79,16 @@ def run(cmd, out=None, env=None):
     return dt
 
 
+def parallel(jobs):
+    """Выполнить независимые однопоточные команды (команда, файл вывода) на всех ядрах сразу."""
+    from concurrent.futures import ThreadPoolExecutor
+    if not jobs:
+        return
+    with ThreadPoolExecutor(max_workers=THREADS) as ex:
+        for f in [ex.submit(run, cmd, out) for cmd, out in jobs]:
+            f.result()
+
+
 def need(path):
     """Нужно ли считать файл: да, если его нет и мы не в режиме compare."""
     if os.path.exists(path):
@@ -266,14 +276,15 @@ def step_counts(nmax_armies, nmax_brute, nmax_semi, range_ns, analyze):
         files.append((n, p))
     compare_tables('таблицы semi.c', files, os.path.join(CNT, 'results_semi'), kinds=('T',))
     say(f'\nСлоны дальности h, главный срез при n = {", ".join(map(str, range_ns))} (brute_range.c)')
-    files = []
+    files, jobs = [], []
     for n in range_ns:
         for d in (1, 2):
             for h in range(1, n):
                 p = os.path.join(rng, f'range_n{n}_d{d}_h{h}.txt')
                 if need(p):
-                    run([os.path.join(b, 'brute_range'), str(n), str(d), str(h), '1'], out=p)
+                    jobs.append(([os.path.join(b, 'brute_range'), str(n), str(d), str(h), '1'], p))
                 files.append((f'n{n} d{d} h{h}', p))
+    parallel(jobs)                     # программа однопоточная: запуски идут на всех ядрах сразу
     compare_tables('таблицы brute_range.c', files, os.path.join(CNT, 'results_range'), kinds=('T',))
     if not analyze:
         return
