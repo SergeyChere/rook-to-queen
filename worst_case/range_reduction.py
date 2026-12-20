@@ -1,18 +1,18 @@
-"""Диагональ ограниченной дальности: сведение и его проверка.
+"""A diagonal of bounded range: the reduction and its checks.
 
-Фигура: ладья, которая дополнительно бьёт по диагонали не дальше чем на h клеток.
-  mode = 1: только диагональ направления c - r;   mode = 2: обе диагонали.
-h = 0 — ладья; h >= n - 1 — ладья с одной диагональю (mode 1) или ферзь (mode 2).
+The piece: a rook that also attacks along a diagonal at distance at most h.
+  mode = 1: only the diagonal of direction c - r;   mode = 2: both diagonals.
+h = 0 is a rook; h >= n - 1 is a rook with one diagonal (mode 1) or a queen (mode 2).
 
-Задача З_h (запрещённые клетки): дана доска N x N и множество запрещённых клеток; можно ли поставить
-N фигур на разрешённые клетки так, чтобы никакие две не били друг друга?
+Problem B_h (blocked squares): given an N x N board and a set of blocked squares, can N pieces be placed
+on the allowed squares so that no two attack each other?
 
-Сведение: совершенное паросочетание с конфликтными парами (CPM) -> строгая нормальная форма ->
-доска, на которой две разрешённые клетки бьют друг друга по диагонали тогда и только тогда,
-когда они образуют конфликтную пару.
+The reduction: perfect matching with conflict pairs (CPM) -> strict normal form ->
+a board on which two allowed squares attack each other along a diagonal if and only if
+they form a conflict pair.
 
-    python3 range_reduction.py verify     все проверки
-    python3 range_reduction.py example    наименьший пример: формула (x) и (не x), h = 1
+    python3 range_reduction.py verify     all checks
+    python3 range_reduction.py example    the smallest example: the formula (x) and (not x), h = 1
 """
 import os
 import random
@@ -27,17 +27,17 @@ from cform import Builder  # noqa: E402
 from reduction import sat_to_cpm, sat_brute, cpm_count, random_cpm  # noqa: E402
 
 
-# ---------- строгая нормальная форма ----------
+# ---------- strict normal form ----------
 
 def normalize_strict(k, edges, pairs):
-    """Ребро (x, y), входящее в p пар, заменяется путём с 2p новыми строками и 2p новыми столбцами
-    (новая вершина номер t — это и строка t, и столбец t):
+    """An edge (x, y) that lies in p pairs is replaced by a path with 2p new rows and 2p new columns
+    (the new vertex number t is both row t and column t):
         A1 = (x, n0), B1 = (n0, n0), A2 = (n0, n1), B2 = (n1, n1), ..., A(2p) = (n(2p-2), n(2p-1)),
         B(2p) = (n(2p-1), n(2p-1)), A(2p+1) = (n(2p-1), y).
-    В любом совершенном паросочетании взяты либо все A, либо все B.  q-я пара ребра переносится на
-    клетку A(2q).  Её строка n(2q-2) и столбец n(2q-1) имеют степень 2, а вторые клетки этой строки и
-    этого столбца лежат в столбце и строке, не несущих конфликтов.
-    Пары рёбер с общей вершиной отбрасываются.  -> (s, клетки, конфликты [(клетка, клетка)])."""
+    Every perfect matching takes either all A or all B.  The q-th pair of the edge moves to
+    the square A(2q).  Its row n(2q-2) and its column n(2q-1) have degree 2, and the other squares of this row and
+    this column lie in a column and a row that carry no conflicts.
+    Pairs of edges with a common vertex are dropped.  -> (s, squares, conflicts [(square, square)])."""
     pairs = sorted({(min(a, b), max(a, b)) for a, b in pairs
                     if a != b and edges[a][0] != edges[b][0] and edges[a][1] != edges[b][1]})
     deg = defaultdict(int)
@@ -73,16 +73,16 @@ def normalize_strict(k, edges, pairs):
 
 
 def check_strict(s, cells, conflicts):
-    """Свойства строгой нормальной формы."""
+    """Properties of the strict normal form."""
     rowdeg, coldeg = defaultdict(list), defaultdict(list)
     for i, (x, y) in enumerate(cells):
         rowdeg[x].append(i)
         coldeg[y].append(i)
     car = [c for pr in conflicts for c in pr]
-    assert len(car) == len(set(car)), 'клетка в двух парах'
+    assert len(car) == len(set(car)), 'a square in two pairs'
     crow = {cells[c][0] for c in car}
     ccol = {cells[c][1] for c in car}
-    assert len(crow) == len(car) and len(ccol) == len(car), 'у несущих клеток общая строка или столбец'
+    assert len(crow) == len(car) and len(ccol) == len(car), 'carrier squares share a row or a column'
     for c in car:
         x, y = cells[c]
         assert len(rowdeg[x]) == 2 and len(coldeg[y]) == 2
@@ -92,12 +92,12 @@ def check_strict(s, cells, conflicts):
     return True
 
 
-# ---------- размещение на доске ----------
+# ---------- placement on the board ----------
 
 def layout_range(s, cells, conflicts, h):
-    """Строки и столбцы графа получают номера на доске.  Блок имеет ширину M = h + 2.
-    Пара номер j: строки её клеток — M*j и M*j + 1, столбцы — M*j и M*j + 1 (клетки соседние по диагонали).
-    Остальные строки и столбцы — по одной на блок.  -> (rho, gamma, W, g)."""
+    """The rows and columns of the graph get numbers on the board.  A block has width M = h + 2.
+    Pair number j: the rows of its squares are M*j and M*j + 1, the columns M*j and M*j + 1 (diagonally adjacent squares).
+    The other rows and columns get one per block.  -> (rho, gamma, W, g)."""
     M = h + 2
     rho, gamma = {}, {}
     for j, (a, b) in enumerate(conflicts):
@@ -111,14 +111,14 @@ def layout_range(s, cells, conflicts, h):
         rho[x] = M * (m + t)
     for t, y in enumerate(rest_c):
         gamma[y] = M * (m + t)
-    W = M * (s - m) + h + 1                    # запас: последние h + 1 линий зоны свободны
+    W = M * (s - m) + h + 1                    # margin: the last h + 1 lines of the zone are free
     while (W - s) < (h + 1) ** 2 + h + 1 or gcd(W - s, h + 1) != 1:
         W += 1
     return rho, gamma, W, W - s
 
 
 def board_range(s, cells, conflicts, h):
-    """Доска задачи З_h.  -> (N, разрешённые клетки, клетки графа на доске, вынужденные клетки)."""
+    """The board of problem B_h.  -> (N, allowed squares, the squares of the graph on the board, forced squares)."""
     rho, gamma, W, g = layout_range(s, cells, conflicts, h)
     real = [(rho[x], gamma[y]) for x, y in cells]
     used_r, used_c = set(rho.values()), set(gamma.values())
@@ -133,7 +133,7 @@ def board_range(s, cells, conflicts, h):
 
 
 def attacks(a, b, h, mode):
-    """Бьют ли друг друга по диагонали клетки a и b (дальность h, mode 1 или 2)."""
+    """Do the squares a and b attack each other along a diagonal (range h, mode 1 or 2)."""
     dr, dc = b[0] - a[0], b[1] - a[1]
     if dr == 0 or abs(dr) > h:
         return False
@@ -141,8 +141,8 @@ def attacks(a, b, h, mode):
 
 
 def check_board(N, allowed, real, forced, conflicts, h, mode):
-    """Свойства доски: (1) вынужденные клетки — единственные разрешённые в своих строках и столбцах;
-    (2) две разрешённые клетки бьют друг друга по диагонали тогда и только тогда, когда это конфликтная пара."""
+    """Properties of the board: (1) the forced squares are the only allowed ones in their rows and columns;
+    (2) two allowed squares attack each other along a diagonal if and only if they form a conflict pair."""
     assert len(set(allowed)) == len(allowed)
     rows, cols = defaultdict(int), defaultdict(int)
     for r, c in allowed:
@@ -151,7 +151,7 @@ def check_board(N, allowed, real, forced, conflicts, h, mode):
         cols[c] += 1
     for r, c in forced:
         assert rows[r] == 1 and cols[c] == 1
-    # строка или столбец без разрешённых клеток бывает только у вершины графа без рёбер (тогда ответ «нет»)
+    # a row or a column without allowed squares occurs only for a vertex of the graph without edges (then the answer is "no")
     want = {frozenset((real[a], real[b])) for a, b in conflicts}
     by_d = defaultdict(list)
     for cell in allowed:
@@ -171,14 +171,14 @@ def check_board(N, allowed, real, forced, conflicts, h, mode):
                 for j in range(i + 1, len(lst)):
                     if attacks(lst[i], lst[j], h, 2):
                         got.add(frozenset((lst[i], lst[j])))
-    assert got == want, 'диагональные атаки не совпали с конфликтными парами'
+    assert got == want, 'the diagonal attacks differ from the conflict pairs'
     return True
 
 
-# ---------- доска как экземпляр «кандидаты-элементы» ----------
+# ---------- the board as a candidate-element instance ----------
 
 def inst_range(N, allowed, h, mode):
-    """Строки и столбцы обязательны; на любых h + 1 соседних клетках диагонали не больше одной фигуры."""
+    """Rows and columns are required; any h + 1 adjacent squares of a diagonal hold at most one piece."""
     b = Builder()
     for r in range(N):
         b.e(('R', r))
@@ -186,7 +186,7 @@ def inst_range(N, allowed, h, mode):
         b.e(('C', c))
     for r, c in sorted(allowed):
         els = [b.e(('R', r)), b.e(('C', c))]
-        # клетка на диагонали d = c - r имеет номер по диагонали r - max(0, -d); окна длины h + 1
+        # a square on the diagonal d = c - r has the number r - max(0, -d) along the diagonal; windows of length h + 1
         d = c - r
         length = N - abs(d)
         pos = r - max(0, -d)
@@ -203,8 +203,8 @@ def inst_range(N, allowed, h, mode):
 
 
 def count_cells(N, allowed, h, mode):
-    """Независимый перебор по строкам: по одной фигуре в каждой из N строк и в каждом из N столбцов,
-    без диагональных атак."""
+    """An independent search over rows: one piece in each of the N rows and in each of the N columns,
+    without diagonal attacks."""
     by_r = defaultdict(list)
     for r, c in allowed:
         by_r[r].append(c)
@@ -238,11 +238,11 @@ def cadical_sat(inst):
     return r
 
 
-# ---------- проверки ----------
+# ---------- checks ----------
 
 def verify():
     rng = random.Random(20261218)
-    # А. Строгая нормальная форма сохраняет число решений
+    # A. The strict normal form preserves the number of solutions
     bad = tot = with_pairs = solvable = 0
     for _ in range(2000):
         k = rng.randint(2, 5)
@@ -255,10 +255,10 @@ def verify():
         with_pairs += bool(conflicts)
         solvable += want > 0
         bad += want != got
-    print('А. Строгая нормальная форма: экземпляров %d (с конфликтными парами %d, разрешимых %d), '
-          'расхождений в числе решений: %d' % (tot, with_pairs, solvable, bad))
+    print('A. Strict normal form: %d instances (%d with conflict pairs, %d solvable), '
+          'discrepancies in the number of solutions: %d' % (tot, with_pairs, solvable, bad))
     assert bad == 0
-    # Б. Свойства доски и число расстановок, h = 1..4, одно и два направления
+    # B. Properties of the board and the number of placements, h = 1..4, one and two directions
     for mode in (1, 2):
         for h in (1, 2, 3, 4):
             bad = tot = solv = maxn = multi = 0
@@ -275,10 +275,10 @@ def verify():
                 multi += want > 1
                 maxn = max(maxn, N)
                 bad += want != got
-            print('Б. направлений %d, дальность %d: досок %d (разрешимых %d, с несколькими решениями %d), '
-                  'наибольшая сторона %d, расхождений: %d' % (mode, h, tot, solv, multi, maxn, bad))
+            print('B. directions %d, range %d: %d boards (%d solvable, %d with several solutions), '
+                  'largest side %d, discrepancies: %d' % (mode, h, tot, solv, multi, maxn, bad))
             assert bad == 0
-    # В. Та же доска через общий решатель (окна «не больше одной фигуры на h + 1 соседних клетках диагонали»)
+    # C. The same board through a general solver (windows "at most one piece on h + 1 adjacent squares of a diagonal")
     bad = tot = 0
     for mode in (1, 2):
         for h in (1, 2, 3):
@@ -291,9 +291,9 @@ def verify():
                 inst = inst_range(N, allowed, h, mode)
                 tot += 1
                 bad += cadical_sat(inst) != (want > 0)
-    print('В. Полная доска через CaDiCaL: досок %d, расхождений с перебором исходного экземпляра: %d' % (tot, bad))
+    print('C. Full board through CaDiCaL: %d boards, discrepancies with the search of the original instance: %d' % (tot, bad))
     assert bad == 0
-    # Г. От формулы до доски
+    # D. From a formula to the board
     bad = tot = sat = 0
     for mode in (1, 2):
         for _ in range(120):
@@ -311,9 +311,9 @@ def verify():
             tot += 1
             sat += bool(want)
             bad += bool(want) != bool(got)
-    print('Г. Формула -> доска: формул %d (выполнимых %d), расхождений: %d' % (tot, sat, bad))
+    print('D. Formula -> board: %d formulas (%d satisfiable), discrepancies: %d' % (tot, sat, bad))
     assert bad == 0
-    print('ИТОГ: все проверки сошлись')
+    print('TOTAL: all checks agree')
 
 
 def example():
@@ -323,14 +323,14 @@ def example():
         s, cells, conflicts = normalize_strict(k, edges, pairs)
         N, allowed, real, forced = board_range(s, cells, conflicts, h)
         check_board(N, allowed, real, forced, conflicts, h, 2)
-        print('формула (x) и (не x), дальность %d: вершин на долю s = %d, сторона доски N = %d, '
-              'разрешённых клеток %d, расстановок (одно направление) %d, (два направления) %d'
+        print('formula (x) and (not x), range %d: vertices per share s = %d, board side N = %d, '
+              'allowed squares %d, placements (one direction) %d, (two directions) %d'
               % (h, s, N, len(allowed), count_cells(N, allowed, h, 1), count_cells(N, allowed, h, 2)))
     clauses = [[1, 2], [-1]]
     k, edges, pairs = sat_to_cpm(clauses)
     s, cells, conflicts = normalize_strict(k, edges, pairs)
     N, allowed, real, forced = board_range(s, cells, conflicts, 1)
-    print('формула (x или y) и (не x), дальность 1: s = %d, N = %d, расстановок %d'
+    print('formula (x or y) and (not x), range 1: s = %d, N = %d, placements %d'
           % (s, N, count_cells(N, allowed, 1, 1)))
 
 

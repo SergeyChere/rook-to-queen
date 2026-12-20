@@ -1,4 +1,4 @@
-# dirs n h T(n,h)  — число расстановок n ладей с диагональю дальности h на пустой доске n x n
+# dirs n h T(n,h)  - the number of placements of n rooks with a diagonal of range h on the empty n x n board
 1 1 0 1
 1 2 0 2
 1 2 1 1

@@ -1,6 +1,6 @@
-/* Число расстановок n ладей, бьющих по диагонали не дальше чем на h клеток, на пустой доске n x n.
-   dirs = 1: одна диагональ (c - r); dirs = 2: обе.  Перебор по строкам.
-   Запуск: ./counts_range nmax dirs     Печатает таблицу T(n, h), h = 0..n-1. */
+/* The number of placements of n rooks that attack along a diagonal at distance at most h, on the empty n x n board.
+   dirs = 1: one diagonal (c - r); dirs = 2: both.  Search over rows.
+   Usage: ./counts_range nmax dirs     Prints the table T(n, h), h = 0..n-1. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>

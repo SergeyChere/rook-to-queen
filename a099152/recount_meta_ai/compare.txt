@@ -1,19 +1,19 @@
-Часть 1. Журналы Meta AI против a099152/results/result_n.txt
-n = 21: корзин 224, повторов с разными значениями 0; сумма частичных равна a(21); RESULT в журнале [11271715349614463]
-        наших частичных сумм для n = 21 в репозитории нет
-n = 22: корзин 252, повторов с разными значениями 0; сумма частичных равна a(22); RESULT в журнале [162620408199641115]
-        наших ненулевых частичных сумм 252, их 252; совпали 252, различаются или есть только у одной стороны 0
-n = 23: корзин 290, повторов с разными значениями 0; сумма частичных равна a(23); RESULT в журнале [2452698322587379741]
-        наших ненулевых частичных сумм 290, их 290; совпали 290, различаются или есть только у одной стороны 0
+Part 1. The Meta AI logs against a099152/results/result_n.txt
+n = 21: buckets 224, repeats with different values 0; the partial sums add up to a(21); RESULT in the log [11271715349614463]
+        our partial sums for n = 21 are not in the repository
+n = 22: buckets 252, repeats with different values 0; the partial sums add up to a(22); RESULT in the log [162620408199641115]
+        our nonzero partial sums 252, theirs 252; equal 252, different or present on one side only 0
+n = 23: buckets 290, repeats with different values 0; the partial sums add up to a(23); RESULT in the log [2452698322587379741]
+        our nonzero partial sums 290, theirs 290; equal 290, different or present on one side only 0
 
-Часть 2. Наши прогоны программы sqcount_indep.c против её журналов
-n = 22, строки слоёв: в нашем прогоне 21, все есть в журнале Meta AI: да
-n = 22, крупные корзины: в нашем прогоне 137, все есть в журнале Meta AI: да
-n = 22, частичные суммы: в нашем прогоне 252, все есть в журнале Meta AI: да
-n = 22: итог нашего прогона 162620408199641115 равен a(22)
-n = 23, строки слоёв: в нашем прогоне 20, все есть в журнале Meta AI: да
-n = 23, крупные корзины: в нашем прогоне 147, все есть в журнале Meta AI: да
-n = 23, частичные суммы: в нашем прогоне 0, все есть в журнале Meta AI: да
-n = 23: прогон остановлен по времени; последний законченный слой: layer d=3 done: 292 buckets, 935587281 states
+Part 2. Our runs of the program sqcount_indep.c against its logs
+n = 22, layer lines: in our run 21, all present in the Meta AI log: yes
+n = 22, large buckets: in our run 137, all present in the Meta AI log: yes
+n = 22, partial sums: in our run 252, all present in the Meta AI log: yes
+n = 22: total of our run 162620408199641115 equals a(22)
+n = 23, layer lines: in our run 20, all present in the Meta AI log: yes
+n = 23, large buckets: in our run 147, all present in the Meta AI log: yes
+n = 23, partial sums: in our run 0, all present in the Meta AI log: yes
+n = 23: run stopped on time; last finished layer: layer d=3 done: 292 buckets, 935587281 states
 
-расхождений: 0
+discrepancies: 0

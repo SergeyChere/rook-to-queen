@@ -5,7 +5,7 @@ Supplement. Each instance is taken at the *threshold*, the share of allowed squa
 of the instances have a solution. Its exact answer is found and three cheap checks are run, each of
 which can prove that there is no solution; an *invisible* instance is an unsolvable one that none of
 them rejects. The main report is `LADDER.md`; the predictions were recorded before the runs
-(`PREDICTIONS*.md`). These notes and reports are in Russian.
+(`PREDICTIONS*.md`).
 
 | series | what varies | program | data and summaries | in the paper |
 |---|---|---|---|---|

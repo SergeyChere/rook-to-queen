@@ -77,7 +77,8 @@ If the record is created through a GitHub release instead of by hand, Zenodo tak
 7. **Repository name**: on 20 Dec 2026 the repository was renamed from `test` to `rook-to-queen`
    (https://github.com/SergeyChere/rook-to-queen); the address was updated in `armies/LOCAL_RUN.md` and in
    both OEIS drafts. GitHub redirects the old links. The same day the Russian versions of the paper, the
-   Supplement and the folder descriptions were removed (they remain in the git history).
+   Supplement and the folder descriptions were removed (they remain in the git history), and the rest of
+   the text of the repository was translated into English.
 8. **Section 7 on armies of rooks and bishops** (version 3.0) was written in one day. The second AI system
    and the author have not recomputed its numbers; the paper says so in Sections 1.3 and 10.3. Everything
    can be recomputed with one command (`armies/LOCAL_RUN.md`). Before publication it is worth searching

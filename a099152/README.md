@@ -106,12 +106,12 @@ kept in 128 bits. By our estimate a(25) would need about four times as much: som
 | `brute_sums.c` | exhaustive enumeration printing the same partial sums (n ≤ 13) |
 | `sym_mod4.c`, `sym_mod4.txt` | the residue mod 4 from symmetric placements, n ≤ 24 |
 | `recount_meta_ai/` | the second program (Meta AI): its source and logs as received, and our comparison |
-| `PREDICTIONS.md` | the forecasts recorded before the runs (in Russian) |
+| `PREDICTIONS.md` | the forecasts recorded before the runs (translated from the Russian original, which is in the git history) |
 | `growth_check.py`, `growth_check.txt` | agreement with the growth rate claimed in the preprint of J. Oakwood (certXiv:2612.00063, December 2026, not refereed) |
 | `experiments/` | earlier experiments that led to the method |
 | `droplet_run.sh` | the script that ran a(24), its residue mod 4 and the rows T(n, h) on the author's server |
-| `RESULTS.md` | the full record of results, costs and checks (in Russian) |
-| `OEIS_DRAFT.md` | the draft of the OEIS edit (in Russian, with the English text for the editors) |
+| `RESULTS.md` | the full record of results, costs and checks |
+| `OEIS_DRAFT.md` | the draft of the OEIS edit: notes for the author and the text for the editors |
 
 Paper: Section 6 of [`../paper/Queens_P_NP_EN.pdf`](../paper/Queens_P_NP_EN.pdf); details in Section S4 of
 [`../paper/Queens_P_NP_Supplement_EN.pdf`](../paper/Queens_P_NP_Supplement_EN.pdf).

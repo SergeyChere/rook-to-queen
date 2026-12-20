@@ -47,7 +47,7 @@ def report(name, ok, detail=''):
 
 
 def table(text):
-    """{(n, h): value} from the output «n=…: v0 v1 …» of counts_range and counts_range_dp («?» skipped)."""
+    """{(n, h): value} from the output "n=…: v0 v1 …" of counts_range and counts_range_dp ("?" skipped)."""
     out = {}
     for n, rest in re.findall(r'^n=(\d+):(.*)$', text, re.M):
         for h, v in enumerate(rest.split()):
@@ -125,9 +125,9 @@ for d, h in ((1, 2), (1, 3), (1, 4), (2, 3), (2, 4)):
            'two diagonals', h, len(seq) - 1), ', '.join(map(str, seq)) in draft)
 
 # 5. the stored logs of the second check
-for log, pat, count in (('check_small.log', r'ИТОГ small: совпало (\d+), расхождений (\d+)', 210),
-                        ('check_big.log', r'ИТОГ big: совпало (\d+), расхождений (\d+)', 32),
-                        ('check_dense.log', r'ИТОГ: совпало (\d+), расхождений (\d+)', 42)):
+for log, pat, count in (('check_small.log', r'TOTAL small: agree (\d+), discrepancies (\d+)', 210),
+                        ('check_big.log', r'TOTAL big: agree (\d+), discrepancies (\d+)', 32),
+                        ('check_dense.log', r'TOTAL: agree (\d+), discrepancies (\d+)', 42)):
     m = re.search(pat, open(os.path.join(HERE, 'recheck', log), encoding='utf-8').read())
     report('recheck/%s: %s values agree, %s discrepancies' % (log, m.group(1) if m else '?', m.group(2) if m else '?'),
            m is not None and int(m.group(1)) == count and m.group(2) == '0')

@@ -1,105 +1,116 @@
-# Ферзи между P и NP-полнотой: обзор литературы, шаг 2 (18.12.2026)
+# Queens between P and NP-completeness: literature review, step 2 (18 Dec 2026)
 
-> **Поправки от 18.12.2026.** Этот обзор написан до полной проверки литературы. Часть его формулировок
-> уточнена или исправлена: перечень — в конце файла (раздел «Поправки по полной проверке литературы»),
-> обоснования — в отчёте `literature_check.md`. Основной текст ниже оставлен как был,
-> чтобы история проверки сохранилась; при расхождении верна поправка.
+> **Corrections of 18 Dec 2026.** This review was written before the full literature check. Part of its wording
+> was refined or corrected: the list is at the end of this file (the section "Corrections after the full
+> literature check"), the reasons are in the report `literature_check.md`. The main text below is left as it
+> was, so that the history of the check is kept; where they differ, the correction is right.
+>
+> Translated into English on 20 Dec 2026; the Russian original is in the git history of this file.
 
 
-Продолжение `RESEARCH_1.md`. Статусы: «текст» — открытая статья прочитана в пересказе инструмента
-чтения, дословно не сверена; «аннотация» — только аннотация или выдержка из поиска; «по памяти» — не
-проверено поиском в этой работе.
+A continuation of `RESEARCH_1.md`. Statuses: "text": an open paper read as retold by the reading tool, not checked
+word for word; "abstract": only the abstract or an excerpt from a search; "from memory": not checked by a search in
+this work.
 
-## 1. Обычная задача о ферзях
+## 1. The ordinary queens problem
 
-| что | источник | статус |
+| what | source | status |
 |---|---|---|
-| Расстановка есть при всех n ≥ 4, явные построения за линейное время | Hoffman, Loessi, Moore (1969); Bernhardsson (1991); обзор Bell, Stevens (2009) | аннотация |
-| Вопрос «есть ли расстановка» NP-труден только при P = NP; задачу часто ошибочно называют NP-трудной | Gent, Jefferson, Nightingale (2017), введение | текст |
-| Число расстановок: Q(n)^(1/n)/n → e^(−α), 1,94 < α < 1,9449 | Simkin (arXiv 2107.13460) | аннотация |
-| Нижняя оценка ((1 − o(1))·n·e^(−3))^n | Luria, Simkin (arXiv 2105.11431) | аннотация |
+| A placement exists for all n ≥ 4, explicit constructions in linear time | Hoffman, Loessi, Moore (1969); Bernhardsson (1991); survey Bell, Stevens (2009) | abstract |
+| The question "is there a placement" is NP-hard only if P = NP; the problem is often wrongly called NP-hard | Gent, Jefferson, Nightingale (2017), introduction | text |
+| The number of placements: Q(n)^(1/n)/n → e^(−α), 1.94 < α < 1.9449 | Simkin (arXiv 2107.13460) | abstract |
+| The lower bound ((1 − o(1))·n·e^(−3))^n | Luria, Simkin (arXiv 2105.11431) | abstract |
 
-## 2. Сложность вариантов с дополнительным входом
+## 2. Complexity of the variants with additional input
 
-| что | источник | статус |
+| what | source | status |
 |---|---|---|
-| Достройка ферзей NP-полна и #P-полна (Теорема 37). Цепочка: ограниченный 1-in-3-SAT → задача 5 → задача 4 (исключённые диагонали ⟨n, C, R, D−, D+⟩) → задача 3 → достройка (Теоремы 36, 23, 19, 13); все шаги сохраняют число решений | Gent и др. (2017) | текст |
-| В гаджетах той же работы участвуют оба направления диагоналей: исключения по разностным диагоналям внутри гаджета клаузы, взаимодействие гаджетов — через суммарные диагонали. О фигурах слабее ферзя (ладьи, одна диагональ) и о том, какое ограничение создаёт трудность, в работе ничего нет | там же | текст |
-| Запрещённые клетки: NP-полна и #P-полна (Следствие 38) | там же | текст |
-| Случайные экземпляры: у запрещённых клеток и исключённых диагоналей есть порог с трудными экземплярами; у достройки естественный генератор трудных не даёт | там же | текст |
-| До n/60 расставленных ферзей достраиваются всегда; есть недостраиваемые наборы примерно из n/4 | Glock, Munhá Correia, Sudakov (arXiv 2111.11402) | аннотация |
-| Вариант с клетками, останавливающими удар, NP-полон (другая задача) | Martin (arXiv cs/0701049) | аннотация |
-| Наибольшее число ферзей на полимино — NP-полна; задачи доминирования для ладей и ферзей на поликубах | Langlois-Rémillard, Müßig (arXiv 2607.24668); Langlois-Rémillard, Müßig, Roldán (arXiv 2211.05651) | аннотация |
+| Queens completion is NP-complete and #P-complete (Theorem 37). The chain: restricted 1-in-3-SAT → Problem 5 → Problem 4 (excluded diagonals ⟨n, C, R, D−, D+⟩) → Problem 3 → completion (Theorems 36, 23, 19, 13); all steps preserve the number of solutions | Gent et al. (2017) | text |
+| The gadgets of the same work involve both directions of diagonals: exclusions along the difference diagonals inside the clause gadget, the interaction of the gadgets through the sum diagonals. The work says nothing about pieces weaker than the queen (rooks, one diagonal) or about which constraint creates the hardness | ibid. | text |
+| Blocked squares: NP-complete and #P-complete (Corollary 38) | ibid. | text |
+| Random instances: blocked squares and excluded diagonals have a threshold with hard instances; for completion the natural generator gives no hard ones | ibid. | text |
+| Up to n/60 placed queens can always be completed; there are sets of about n/4 that cannot be completed | Glock, Munhá Correia, Sudakov (arXiv 2111.11402) | abstract |
+| The variant with squares that stop attacks is NP-complete (another problem) | Martin (arXiv cs/0701049) | abstract |
+| The largest number of queens on a polyomino is NP-complete; domination problems for rooks and queens on polycubes | Langlois-Rémillard, Müßig (arXiv 2607.24668); Langlois-Rémillard, Müßig, Roldán (arXiv 2211.05651) | abstract |
 
-## 3. Одна диагональ (semi-queens)
+## 3. One diagonal (semi-queens)
 
-| что | источник | статус |
+| what | source | status |
 |---|---|---|
-| Определение: фигура бьёт по строке, столбцу и одному направлению диагоналей | Bowtell, Keevash (arXiv 2109.08083); Vardi | аннотация |
-| На торе расстановки — трансверсали циклического латинского квадрата; при чётном n их нет | Wanless, обзор (2007) | аннотация |
-| Числа расстановок на торе: 1, 3, 15, 133, 2025, 37851, … (OEIS A006717); для ферзей на торе — A007705 | OEIS | сверено с собственным перебором |
-| Асимптотика числа расстановок на торе | Eberhard, Manners, Mrazović | аннотация |
-| **Сложность с запрещёнными клетками, достройкой, исключёнными диагоналями** | **не найдено** | — |
+| Definition: the piece attacks along its row, its column and one direction of diagonals | Bowtell, Keevash (arXiv 2109.08083); Vardi | abstract |
+| On the torus the placements are transversals of a cyclic Latin square; for even n there are none | Wanless, survey (2007) | abstract |
+| The numbers of placements on the torus: 1, 3, 15, 133, 2025, 37851, … (OEIS A006717); for queens on the torus, A007705 | OEIS | compared with our own search |
+| The asymptotics of the number of placements on the torus | Eberhard, Manners, Mrazović | abstract |
+| **Complexity with blocked squares, completion, excluded diagonals** | **not found** | — |
 
-## 4. Паросочетания с ограничениями и латинские квадраты
+## 4. Matchings with constraints and Latin squares
 
-| что | источник | статус |
+| what | source | status |
 |---|---|---|
-| Совершенное паросочетание в двудольном графе с ограничениями «из данного набора рёбер не больше r» NP-полно (Теоремы 1, 2); в построении наборы из двух рёбер, r = 1; с одним ограничением — полиномиально (Теорема 5) | Itai, Rodeh, Tanimoto, JACM 25 (1978) | текст |
-| Наибольшее радужное паросочетание трудно для приближения уже на путях с правильной раскраской | Le, Pfender (arXiv 1312.7253) | аннотация |
-| Трансверсаль размера k в частичном латинском квадрате с двумя клетками в строке и столбце — NP-полна | Zaker (2007) | аннотация |
-| Достройка частичного латинского квадрата NP-полна | Colbourn (1984) | аннотация |
-| Число совершенных паросочетаний двудольного графа (перманент) #P-полно | Valiant (1979) | по памяти |
-| Множество {2pi + (i² mod p)} — множество Сидона | Erdős, Turán (1941) | по памяти; доказательство приведено в статье |
+| A perfect matching in a bipartite graph with constraints "at most r edges from a given set" is NP-complete (Theorems 1, 2); the construction uses sets of two edges, r = 1; with one constraint, polynomial (Theorem 5) | Itai, Rodeh, Tanimoto, JACM 25 (1978) | text |
+| The largest rainbow matching is hard to approximate already on paths with a proper colouring | Le, Pfender (arXiv 1312.7253) | abstract |
+| A transversal of size k in a partial Latin square with two squares in each row and column is NP-complete | Zaker (2007) | abstract |
+| The completion of a partial Latin square is NP-complete | Colbourn (1984) | abstract |
+| The number of perfect matchings of a bipartite graph (the permanent) is #P-complete | Valiant (1979) | from memory |
+| The set {2pi + (i² mod p)} is a Sidon set | Erdős, Turán (1941) | from memory; the proof is given in the paper |
 
-## 5. Чего не нашли
+## 5. What was not found
 
-Утверждения «ладьи с одной диагональю и запрещёнными клетками (или с достройкой) NP-полны» в
-литературе не найдено. Это не доказательство новизны: поиск шёл по аннотациям, а рассуждение
-элементарно и может быть известно как фольклор о радужных паросочетаниях.
+The statement "rooks with one diagonal and blocked squares (or with completion) are NP-complete" was not found in
+the literature. This is not a proof of novelty: the search went by abstracts, and the argument is elementary and
+may be known as folklore about rainbow matchings.
 
-Запросы (кроме перечисленных в `RESEARCH_1.md` и `chains/AUDIT.md`):
+Queries (besides those listed in `RESEARCH_1.md` and `chains/AUDIT.md`):
 
 1. `NP-complete "distinct differences" permutation forbidden positions OR "partial orthomorphism" OR "complete mapping" extension complexity`
 2. `"Latin square" transversal existence NP-complete decide whether has a transversal Colbourn`
-3. `"n-queens completion" NP-complete variant "semi-queens" OR "one diagonal" OR "rooks" OR "superqueens" complexity` (расширенный поиск)
-4. Текст Gent и др. (2017) с вопросами о цепочке сведений, о роли двух направлений диагоналей и о слабых фигурах.
+3. `"n-queens completion" NP-complete variant "semi-queens" OR "one diagonal" OR "rooks" OR "superqueens" complexity` (extended search)
+4. The text of Gent et al. (2017) with questions about the chain of reductions, the role of the two directions of
+   diagonals and weak pieces.
 
-## 6. Что осталось проверить по полным текстам
+## 6. What remains to be checked in the full texts
 
-- Gent и др. (2017): определения задач 3–5 и формулировки Теорем 13, 19, 23, 36, 37.
-- Itai, Rodeh, Tanimoto (1978): формулировки Теорем 1 и 2 (в статье приведено собственное доказательство
-  нужного частного случая, так что от точной формулировки результат не зависит).
+- Gent et al. (2017): the definitions of Problems 3–5 and the statements of Theorems 13, 19, 23, 36, 37.
+- Itai, Rodeh, Tanimoto (1978): the statements of Theorems 1 and 2 (the paper gives its own proof of the needed
+  special case, so the result does not depend on the exact statement).
 - Valiant (1979); Erdős, Turán (1941); Zaker (2007); Wanless (2007).
-- Поиск возможного первоисточника основной теоремы: литература о радужных паросочетаниях и о
-  «латинских массивах» (Latin arrays), обзоры по n-ферзям после 2017 года.
+- A search for a possible original source of the main theorem: the literature on rainbow matchings and on Latin
+  arrays, surveys on n-queens after 2017.
 
-## Поправки по полной проверке литературы (18.12.2026)
+## Corrections after the full literature check (18 Dec 2026)
 
-Источник — раздел 6 отчёта `literature_check.md`. В столбце «было» — формулировка этого обзора, в столбце «должно стать» — исправленная.
+The source is Section 6 of the report `literature_check.md`. The column "before" has the wording of this review,
+the column "should become" the corrected one. The line numbers refer to the Russian original of this file without
+the note at the top.
 
-**Таблица 8. Правки обзора `RESEARCH_2.md`**
+**Table 8. Corrections of the review `RESEARCH_2.md`**
 
-| № | строки | было | должно стать |
+| No. | lines | before | should become |
 |---|---|---|---|
-| Р2.1 | 3–5 | три статуса | те же два новых статуса, что в Р1.1 |
-| Р2.2 | 11 | «Расстановка есть при всех n ≥ 4, явные построения за линейное время»; статус «аннотация» | «Расстановка есть при всех n, кроме 2 и 3 (первое доказательство — Pauls, 1874); явные построения; «линейное время» — наше замечание»; для Bell, Stevens добавить «Discrete Math. 309(1) (2009), 1–31, Theorem 3»; статус «аннотация и вторичные источники; обзор — текст, частично» |
-| Р2.3 | 12, 20, 21, 22 | статус «текст» | статус «лично»; страницы: с. 816 (строка 12), с. 836–837 (Theorem 37), с. 837 (Corollary 38) |
-| Р2.4 | 13–14 | «Simkin (arXiv 2107.13460)»; «Luria, Simkin (arXiv 2105.11431)»; статус «аннотация» | «Simkin, Adv. Math. 427 (2023), 109127, Theorem 1.1»; «Luria, Simkin, SODA 2022, 2185–2197; ту же оценку независимо получили Bowtell и Keevash»; статус «текст; аннотации — лично» |
-| Р2.5 | 20 | «…все шаги сохраняют число решений» | «…четыре шага цепочки сохраняют число решений; для шага от достройки к запрещённым клеткам авторы говорят только о #P-трудности» |
-| Р2.6 | 23 | «Случайные экземпляры: у запрещённых клеток и исключённых диагоналей есть порог с трудными экземплярами; у достройки естественный генератор трудных не даёт» | добавить числа и оговорки: «запрещённые клетки — κ ≈ 0,97, n до 60; исключённые диагонали — d/n ≈ 1 только при n ≤ 21, авторы не знают, сохранится ли это при больших n; достройка — по SAT-решателю, результаты названы неокончательными»; статус «лично» |
-| Р2.7 | 24 | «До n/60 расставленных ферзей достраиваются всегда; …»; «arXiv 2111.11402»; статус «аннотация» | как в Р1.7 |
-| Р2.8 | 25 | статус «аннотация» | как в Р1.8 |
-| Р2.9 | 26 | «Наибольшее число ферзей на полимино — NP-полна; задачи доминирования для ладей и ферзей на поликубах» | «Наибольшее число не бьющих ферзей на полимино — NP-полна, подсчёт #P-полон (2026); для ладей на полимино распознавание полиномиально, подсчёт #P-полон; на поликубах размерности три и выше задача NP-полна и для ферзей, и для ладей (Res. Math. Sci. 12 (2025), статья 14)». Добавить строку: «Достройка ферзей требует 2^Ω(√n) при ETH, с запрещёнными клетками — 2^Ω(n); алгоритм O\*(8^n); трудность на торе — открытый вопрос — Brunner, Demaine, Gomez, Hecher, Zhang (IWOCA 2025) — текст» |
-| Р2.10 | 32 | «Bowtell, Keevash (arXiv 2109.08083); Vardi»; статус «аннотация» | «Bowtell, Keevash (arXiv 2109.08083), раздел 1.3, как известное определение; Eberhard, Manners, Mrazović (2019)»; статус «лично (раздел 1.3)» |
-| Р2.11 | 33 | «Wanless, обзор (2007)»; статус «аннотация» | «Эйлер (1782); Wanless (2011), Theorem 2.2; в обзоре 2007 года — следствие теоремы Maillet»; статус «текст» |
-| Р2.12 | 34–35 | «Числа расстановок на торе: 1, 3, 15, …»; «Асимптотика числа расстановок на торе — Eberhard, Manners, Mrazović — аннотация» | добавить «для сторон 1, 3, 5, …»; «(e^(−1/2) + o(1))·n!²/n^(n−1) при нечётном n — J. Eur. Math. Soc. 21 (2019), 441–463, Theorem 1.2 — текст» |
-| Р2.13 | 36 | «**Сложность с запрещёнными клетками, достройкой, исключёнными диагоналями** — **не найдено**» | те же три строки, что в Р1.12, и строка: «Число расстановок на обычной доске — OEIS A099152, 23 члена до n = 22; двоичные X-лучи перестановок (Bebeacua и др., 2005)» |
-| Р2.14 | 42 | «…(Теоремы 1, 2); в построении наборы из двух рёбер, r = 1; с одним ограничением — полиномиально (Теорема 5)»; статус «текст» | «…(Теоремы 1, 2, с. 519); в построении наборы из двух рёбер, r = 1, наборы пересекаются; с одним ограничением — полиномиально, O(ne) (раздел 3; Теорема 5 — оценка времени процедуры); первая публикация — Itai, Rodeh, ICALP 1977»; статус «лично». Добавить строки: комментарий к GT55 у Garey и Johnson (вторичный); Rusu (2008), Теорема 1 (лично); Cameron (1997), Теорема 3 (текст); Darmann и др. (2011), наибольшее паросочетание (лично, препринт) |
-| Р2.15 | 43–45 | Le, Pfender; Zaker; Colbourn — статус «аннотация», без выходных данных | добавить данные: Theoret. Comput. Sci. 524 (2014), 27–33 (теорем о совершенных радужных паросочетаниях нет); Discrete Appl. Math. 155(4) (2007), 558–565, Theorem 2; Discrete Appl. Math. 8(1) (1984), 25–30, Theorem 3.5; статус «текст» |
-| Р2.16 | 46 | «Valiant (1979)»; статус «по памяти» | «Valiant, Theoret. Comput. Sci. 8(2) (1979), 189–201, Theorem 1 (с. 194); полнота — относительно сведений по Тьюрингу»; статус «лично» |
-| Р2.17 | 47 | «Erdős, Turán (1941)»; статус «по памяти; доказательство приведено в статье» | «Erdős, Turán, J. London Math. Soc. 16 (1941), 212–215: в оригинале k = 1, …, p − 1, свойство через суммы»; статус «текст (скан)» |
-| Р2.18 | 51–53 | «Утверждения «ладьи с одной диагональю и запрещёнными клетками (или с достройкой) NP-полны» в литературе не найдено. Это не доказательство новизны: поиск шёл по аннотациям, а рассуждение элементарно и может быть известно как фольклор о радужных паросочетаниях.» | «Для поддоски с исключёнными диагоналями утверждение найдено в эквивалентной формулировке (Brunetti и др., 2008; Hulett, Will, Woeginger, 2008). Формулировок для полной доски (запрещённые клетки, достройка) не найдено: 73 запроса и 66 работ, цитирующих Gent и соавторов. Это не доказательство новизны: закрытые журналы и диссертации могли не попасть, а переход от поддоски к полной доске — стандартная набивка.» |
-| Р2.19 | 64–69 | список «что осталось проверить по полным текстам» | отметить выполненным: Gent и др., Itai–Rodeh–Tanimoto, Valiant (лично); Erdős–Turán, Zaker, Wanless (текст). Осталось: Hulett–Will–Woeginger (2008), с. 203 книги Garey и Johnson, Hoffman–Loessi–Moore, Bernhardsson, Del Lungo (2002), Nordh (2010), Brualdi–Fritscher (2014), Irving–Jerrum (1994), чтение PDF Brunetti и др. глазами |
+| R2.1 | 3–5 | three statuses | the same two new statuses as in R1.1 |
+| R2.2 | 11 | "A placement exists for all n ≥ 4, explicit constructions in linear time"; status "abstract" | "A placement exists for all n except 2 and 3 (the first proof is Pauls, 1874); explicit constructions; "linear time" is our remark"; for Bell, Stevens add "Discrete Math. 309(1) (2009), 1–31, Theorem 3"; status "abstract and secondary sources; the survey: text, partly" |
+| R2.3 | 12, 20, 21, 22 | status "text" | status "in person"; pages: p. 816 (line 12), pp. 836–837 (Theorem 37), p. 837 (Corollary 38) |
+| R2.4 | 13–14 | "Simkin (arXiv 2107.13460)"; "Luria, Simkin (arXiv 2105.11431)"; status "abstract" | "Simkin, Adv. Math. 427 (2023), 109127, Theorem 1.1"; "Luria, Simkin, SODA 2022, 2185–2197; Bowtell and Keevash obtained the same bound independently"; status "text; abstracts in person" |
+| R2.5 | 20 | "…all steps preserve the number of solutions" | "…four steps of the chain preserve the number of solutions; for the step from completion to blocked squares the authors speak only of #P-hardness" |
+| R2.6 | 23 | "Random instances: blocked squares and excluded diagonals have a threshold with hard instances; for completion the natural generator gives no hard ones" | add numbers and caveats: "blocked squares: κ ≈ 0.97, n up to 60; excluded diagonals: d/n ≈ 1 only for n ≤ 21, the authors do not know whether this persists for large n; completion: by a SAT solver, the results are called preliminary"; status "in person" |
+| R2.7 | 24 | "Up to n/60 placed queens can always be completed; …"; "arXiv 2111.11402"; status "abstract" | as in R1.7 |
+| R2.8 | 25 | status "abstract" | as in R1.8 |
+| R2.9 | 26 | "The largest number of queens on a polyomino is NP-complete; domination problems for rooks and queens on polycubes" | "The largest number of non-attacking queens on a polyomino is NP-complete, counting is #P-complete (2026); for rooks on a polyomino recognition is polynomial, counting is #P-complete; on polycubes of dimension three and higher the problem is NP-complete for queens and for rooks (Res. Math. Sci. 12 (2025), article 14)". Add the row: "Queens completion needs 2^Ω(√n) under ETH, with blocked squares 2^Ω(n); an algorithm O\*(8^n); the hardness on the torus is an open question; Brunner, Demaine, Gomez, Hecher, Zhang (IWOCA 2025); text" |
+| R2.10 | 32 | "Bowtell, Keevash (arXiv 2109.08083); Vardi"; status "abstract" | "Bowtell, Keevash (arXiv 2109.08083), Section 1.3, as a known definition; Eberhard, Manners, Mrazović (2019)"; status "in person (Section 1.3)" |
+| R2.11 | 33 | "Wanless, survey (2007)"; status "abstract" | "Euler (1782); Wanless (2011), Theorem 2.2; in the 2007 survey a consequence of Maillet's theorem"; status "text" |
+| R2.12 | 34–35 | "The numbers of placements on the torus: 1, 3, 15, …"; "The asymptotics of the number of placements on the torus: Eberhard, Manners, Mrazović: abstract" | add "for the sides 1, 3, 5, …"; "(e^(−1/2) + o(1))·n!²/n^(n−1) for odd n: J. Eur. Math. Soc. 21 (2019), 441–463, Theorem 1.2: text" |
+| R2.13 | 36 | "**Complexity with blocked squares, completion, excluded diagonals**: **not found**" | the same three rows as in R1.12, and the row: "The number of placements on the ordinary board: OEIS A099152, 23 terms up to n = 22; binary X-rays of permutations (Bebeacua et al., 2005)" |
+| R2.14 | 42 | "…(Theorems 1, 2); the construction uses sets of two edges, r = 1; with one constraint, polynomial (Theorem 5)"; status "text" | "…(Theorems 1, 2, p. 519); the construction uses sets of two edges, r = 1, the sets intersect; with one constraint, polynomial, O(ne) (Section 3; Theorem 5 is the time bound of the procedure); the first publication is Itai, Rodeh, ICALP 1977"; status "in person". Add rows: the comment to GT55 in Garey and Johnson (secondary); Rusu (2008), Theorem 1 (in person); Cameron (1997), Theorem 3 (text); Darmann et al. (2011), maximum matching (in person, preprint) |
+| R2.15 | 43–45 | Le, Pfender; Zaker; Colbourn: status "abstract", without bibliographic data | add the data: Theoret. Comput. Sci. 524 (2014), 27–33 (no theorems on perfect rainbow matchings); Discrete Appl. Math. 155(4) (2007), 558–565, Theorem 2; Discrete Appl. Math. 8(1) (1984), 25–30, Theorem 3.5; status "text" |
+| R2.16 | 46 | "Valiant (1979)"; status "from memory" | "Valiant, Theoret. Comput. Sci. 8(2) (1979), 189–201, Theorem 1 (p. 194); completeness with respect to Turing reductions"; status "in person" |
+| R2.17 | 47 | "Erdős, Turán (1941)"; status "from memory; the proof is given in the paper" | "Erdős, Turán, J. London Math. Soc. 16 (1941), 212–215: in the original k = 1, …, p − 1, the property via sums"; status "text (scan)" |
+| R2.18 | 51–53 | "The statement "rooks with one diagonal and blocked squares (or with completion) are NP-complete" was not found in the literature. This is not a proof of novelty: the search went by abstracts, and the argument is elementary and may be known as folklore about rainbow matchings." | "For a subboard with excluded diagonals the statement was found in an equivalent form (Brunetti et al., 2008; Hulett, Will, Woeginger, 2008). Statements for the full board (blocked squares, completion) were not found: 73 queries and 66 works citing Gent and coauthors. This is not a proof of novelty: closed journals and theses may have been missed, and the passage from a subboard to the full board is a standard padding." |
+| R2.19 | 64–69 | the list "what remains to be checked in the full texts" | mark as done: Gent et al., Itai–Rodeh–Tanimoto, Valiant (in person); Erdős–Turán, Zaker, Wanless (text). Remaining: Hulett–Will–Woeginger (2008), p. 203 of the book of Garey and Johnson, Hoffman–Loessi–Moore, Bernhardsson, Del Lungo (2002), Nordh (2010), Brualdi–Fritscher (2014), Irving–Jerrum (1994), reading the PDF of Brunetti et al. by eye |
 
-За пределами статьи и обзоров остаются три места с неверной фразой о модуле 4: `queens/LADDER.md` (строка 178), `queens/PREDICTIONS2.md` (строка 26) и `MILESTONES.md` (строка 262). Верная замена: «при n ≡ 0 (mod 4) противоречие появляется только по модулю 2^(v₂(n)) и его кратным (4 при n ≡ 4 (mod 8), 8 при n ≡ 8 (mod 16) и так далее); свидетельство — веса q·r для строк, −q·c для столбцов и q·d для диагоналей, где q — нечётная часть n» **[С]**. Фразу о новизне в `queens_paper/README.md` («в литературе результат не найден…») нужно привести в соответствие с правкой П2, а строку таблицы ступеней в `queens/LADDER.md` («для этого семейства сложность мне не известна») — с правкой П8.
+Outside the paper and the reviews there remain three places with a wrong sentence about the modulus 4:
+`queens/LADDER.md` (line 178), `queens/PREDICTIONS2.md` (line 26) and `MILESTONES.md` (line 262). The correct
+replacement: "for n ≡ 0 (mod 4) a contradiction appears only modulo 2^(v₂(n)) and its multiples (4 for
+n ≡ 4 (mod 8), 8 for n ≡ 8 (mod 16) and so on); the certificate is the weights q·r for rows, −q·c for columns and
+q·d for diagonals, where q is the odd part of n" **[O]**. The sentence about novelty in `queens_paper/README.md`
+("the result was not found in the literature…") must be brought in line with correction P2, and the row of the
+table of rungs in `queens/LADDER.md` ("the complexity of this family is not known to us") with correction P8.

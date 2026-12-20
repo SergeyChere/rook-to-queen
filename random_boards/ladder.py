@@ -1,7 +1,7 @@
-"""Лестница по ферзям: от ладей (d = 2) к ферзям (d = 4), запрещённые клетки и достройка.
+"""The queens ladder: from rooks (d = 2) to queens (d = 4), blocked squares and completion.
 
-Запуск: python3 ladder.py blocked|completion|scaling|completion2 out.csv
-Для каждого экземпляра: ответ (CaDiCaL), локальная проверка L1, счёт (LP), шаги перебора xc.
+Usage: python3 ladder.py blocked|completion|scaling|completion2 out.csv
+For every instance: the answer (CaDiCaL), the local check L1, counting (LP), the search steps of xc.
 """
 import csv
 import os
@@ -57,7 +57,7 @@ def preplaced(n, d, k, rng):
 def measure(job):
     mode, d, n, par, seed = job
     from pysat.solvers import Solver
-    rng = random.Random('%s-%d-%d-%s-%d' % (mode, d, n, par, seed))     # строка даёт один и тот же экземпляр при каждом запуске
+    rng = random.Random('%s-%d-%d-%s-%d' % (mode, d, n, par, seed))     # the string gives the same instance on every run
     allowed = blocked_cells(n, par, rng) if mode == 'blocked' else preplaced(n, d, par, rng)
     inst = board(n, d, allowed)
     s = Solver(name='cadical153', bootstrap_with=F.to_cnf(inst))
@@ -67,8 +67,8 @@ def measure(job):
     l1 = F.l1(inst)[0]
     lp = F.lp(inst)
     st, _, nodes, _ = F.run_xc(inst, 'first', XC_LIMIT, 0)
-    assert st == 'LIMIT' or (st == 'SAT') == sat, 'xc и CaDiCaL разошлись'
-    assert not (sat and (l1 == 'dead' or not lp)), 'проверка отвергла разрешимый экземпляр'
+    assert st == 'LIMIT' or (st == 'SAT') == sat, 'xc and CaDiCaL disagree'
+    assert not (sat and (l1 == 'dead' or not lp)), 'a check rejected a solvable instance'
     return [mode, d, n, par, seed, int(sat), l1, int(lp), conf, st, nodes]
 
 
@@ -80,13 +80,13 @@ def main():
             for n in (12, 16, 20):
                 for p in (0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60):
                     jobs += [(mode, d, n, p, s) for s in range(100)]
-    elif mode == 'scaling':        # добавлено после первого прогона: рост с n у порога
+    elif mode == 'scaling':        # added after the first run: growth with n at the threshold
         grid = {3: (0.12, 0.14, 0.16, 0.18, 0.20, 0.22, 0.24), 4: (0.20, 0.22, 0.24, 0.26, 0.28, 0.30, 0.32)}
         for d in (3, 4):
             for n in (24, 28, 32, 36, 40):
                 for p in grid[d]:
                     jobs += [('blocked', d, n, p, s) for s in range(60)]
-    elif mode == 'completion2':    # добавлено после первого прогона: больше расставленных ферзей
+    elif mode == 'completion2':    # added after the first run: more queens already placed
         for n in (16, 24, 32, 40):
             for frac in (0.5, 0.6, 0.7, 0.8, 0.9):
                 jobs += [('completion', 4, n, round(frac * n), s) for s in range(60)]
@@ -102,7 +102,7 @@ def main():
             w.writerow(row)
             if i % 1000 == 0:
                 f.flush()
-                print(i, 'из', len(jobs), flush=True)
+                print(i, 'of', len(jobs), flush=True)
 
 
 if __name__ == '__main__':

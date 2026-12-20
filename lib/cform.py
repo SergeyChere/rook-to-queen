@@ -1,12 +1,12 @@
-"""Форма «кандидаты–элементы»: кандидаты — наборы элементов переменной длины.
+"""The candidate-element form: candidates are sets of elements of variable length.
 
-Экземпляр: элементы 0..np-1 обязательные, np..np+ns-1 необязательные; каждый кандидат — набор
-элементов произвольной длины, в котором есть хотя бы один обязательный элемент.
-Решение: набор попарно непересекающихся кандидатов, содержащий каждый обязательный элемент.
+An instance: elements 0..np-1 are required, np..np+ns-1 optional; every candidate is a set of
+elements of arbitrary length that contains at least one required element.
+A solution: a set of pairwise disjoint candidates that contains every required element.
 
-Здесь: построитель экземпляров, вызов решателя xc (C), независимый счётчик на Python, перевод
-в CNF и в строки фиксированной длины, а также проверки тупика:
-локальная (L1), счёт (LP), чётность (GF(2)) и остатки по модулю p.
+Here: the instance builder, a call of the solver xc (C), an independent counter in Python, the translation
+to CNF and to rows of fixed length, and the dead-end checks:
+local (L1), counting (LP), parity (GF(2)) and residues modulo p.
 """
 import os
 import subprocess
@@ -35,7 +35,7 @@ class Builder:
 
     def opt(self, label, elems):
         elems = list(elems)
-        assert len(elems) == len(set(elems)), ('повтор элемента', label)
+        assert len(elems) == len(set(elems)), ('repeated element', label)
         self.opts.append(elems)
         self.labels.append(label)
 
@@ -48,7 +48,7 @@ class Builder:
         npr = len(prim)
         opts = [sorted(new[x] for x in o) for o in self.opts]
         for o, lab in zip(opts, self.labels):
-            assert o and o[0] < npr, ('кандидат без обязательного элемента', lab)
+            assert o and o[0] < npr, ('candidate without a required element', lab)
         return Inst(npr, len(sec), opts, list(self.labels))
 
 
@@ -79,13 +79,13 @@ class Inst:
 
 
 def _ensure_xc():
-    """Собирает решатель xc из xc.c при первом вызове, если он ещё не собран (нужен gcc)."""
+    """Builds the solver xc from xc.c on the first call, if it is not built yet (gcc is needed)."""
     if not os.path.exists(XC):
         subprocess.run(['gcc', '-O3', '-o', XC, os.path.join(HERE, 'xc.c')], check=True)
 
 
 def run_xc(inst, mode='count', node_limit=0, tlimit=0):
-    """-> (status, solutions, nodes, seconds); решатель на C (xc.c)."""
+    """-> (status, solutions, nodes, seconds); the solver in C (xc.c)."""
     _ensure_xc()
     with tempfile.NamedTemporaryFile('w', suffix='.xc', delete=False) as f:
         f.write(inst.dump())
@@ -100,7 +100,7 @@ def run_xc(inst, mode='count', node_limit=0, tlimit=0):
 
 
 def count_py(inst):
-    """Независимый от xc.c счётчик решений (битовые маски, для малых экземпляров)."""
+    """A counter of solutions independent of xc.c (bit masks, for small instances)."""
     occ = inst.occ()
     emask = [0] * (inst.np + inst.ns)
     for e, lst in enumerate(occ):
@@ -149,7 +149,7 @@ def count_py(inst):
 
 
 def brute_subsets(inst):
-    """Число решений прямым перебором всех подмножеств кандидатов (m <= 20)."""
+    """The number of solutions by direct enumeration of all subsets of candidates (m <= 20)."""
     assert inst.m <= 20
     need = set(range(inst.np))
     cnt = 0
@@ -171,7 +171,7 @@ def brute_subsets(inst):
 
 
 def to_cnf(inst):
-    """Переменная на кандидата; обязательный элемент: «ровно один», необязательный: «не более одного»."""
+    """One variable per candidate; a required element: "exactly one", an optional element: "at most one"."""
     cl = []
     for e, lst in enumerate(inst.occ()):
         v = [i + 1 for i in lst]
@@ -184,12 +184,12 @@ def to_cnf(inst):
 
 
 def to_rows(inst):
-    """Строки фиксированной длины d.
+    """Rows of fixed length d.
 
-    Элементы раскладываются по колонкам так, чтобы в одном кандидате не было двух элементов одной
-    колонки (жадная раскраска); пустые клетки заполняются уникальными значениями ('pad', ...).
-    Возвращает (rows, required): rows[i][j] — значение, required — множество пар (колонка, значение),
-    которые обязаны встретиться в выборе.  Выбор допустим, если значения в каждой колонке различны.
+    The elements are distributed over columns so that no candidate has two elements of one
+    column (greedy colouring); empty cells are filled with unique values ('pad', ...).
+    Returns (rows, required): rows[i][j] is a value, required is the set of pairs (column, value)
+    that must occur in the choice.  A choice is admissible if the values in every column are distinct.
     """
     n = inst.np + inst.ns
     adj = [set() for _ in range(n)]
@@ -238,11 +238,11 @@ def brute_rows(rows, required, d):
     return cnt
 
 
-# ---------------------------------------------------------------- проверки тупика
+# ---------------------------------------------------------------- dead-end checks
 
 def l1(inst):
-    """Локальная проверка L1 до неподвижной точки: элемент без кандидатов — тупик,
-    элемент с одним кандидатом — кандидат обязателен.  -> ('dead'|'open'|'solved', выбрано, осталось)."""
+    """The local check L1 up to a fixed point: an element without candidates is a dead end,
+    an element with one candidate makes that candidate forced.  -> ('dead'|'open'|'solved', chosen, remaining)."""
     occ = inst.occ()
     alive = [True] * inst.m
     covered = [False] * (inst.np + inst.ns)
@@ -275,7 +275,7 @@ def l1(inst):
 
 
 def lp(inst):
-    """Проверка счётом: есть ли дробное покрытие (x>=0, обязательные = 1, необязательные <= 1)."""
+    """The counting check: is there a fractional cover (x>=0, required = 1, optional <= 1)."""
     import numpy as np
     from scipy.optimize import linprog
     from scipy.sparse import csr_matrix
@@ -300,12 +300,12 @@ def lp(inst):
 
 
 def gf2(inst):
-    """Проверка чётностью: разрешима ли над GF(2) система «сумма по обязательному элементу = 1».
-    -> (разрешима, ранг)."""
+    """The parity check: is the system "sum over a required element = 1" solvable over GF(2).
+    -> (solvable, rank)."""
     piv = {}
     rank = 0
     for lst in inst.occ()[:inst.np]:
-        row = 1 << inst.m          # старший бит — правая часть
+        row = 1 << inst.m          # the top bit is the right-hand side
         for i in lst:
             row |= 1 << i
         while True:
@@ -325,7 +325,7 @@ def gf2(inst):
 
 
 def modp(inst, p):
-    """Разрешима ли система «сумма по обязательному элементу = 1» над GF(p)."""
+    """Is the system "sum over a required element = 1" solvable over GF(p)."""
     import numpy as np
     if inst.np == 0:
         return True

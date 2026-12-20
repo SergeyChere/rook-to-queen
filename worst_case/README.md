@@ -29,5 +29,4 @@ empty output of `diff` means that everything agrees; after `army_reduction.py` t
 from python-sat, scipy). The shared modules are in [`../lib/`](../lib/).
 
 A check on small instances does not replace a proof: it catches errors in a construction but does not
-prove it correct for all sizes. The proofs have not been independently refereed. The program output
-and the logs are in Russian.
+prove it correct for all sizes. The proofs have not been independently refereed.

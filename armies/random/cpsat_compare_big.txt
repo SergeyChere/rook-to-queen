@@ -1,2 +1,2 @@
-n = 28, b = 14: досок 93, расхождений ответов 0; медиана конфликтов CaDiCaL 25687, CP-SAT 65; на невидимых (17): CaDiCaL 145989, CP-SAT 72; время CP-SAT: медиана 0.029 с, наибольшее 0.42 с
-n = 32, b = 16: досок 102, расхождений ответов 0; медиана конфликтов CaDiCaL 36392.5, CP-SAT 78.5; на невидимых (19): CaDiCaL 443556, CP-SAT 124; время CP-SAT: медиана 0.043 с, наибольшее 0.90 с
+n = 28, b = 14: boards 93, discrepancies in the answers 0; median CaDiCaL conflicts 25687, CP-SAT 65; on the invisible ones (17): CaDiCaL 145989, CP-SAT 72; CP-SAT time: median 0.029 s, largest 0.42 s
+n = 32, b = 16: boards 102, discrepancies in the answers 0; median CaDiCaL conflicts 36392.5, CP-SAT 78.5; on the invisible ones (19): CaDiCaL 443556, CP-SAT 124; CP-SAT time: median 0.043 s, largest 0.90 s

@@ -1,23 +1,23 @@
-"""Случайные доски для армий из ладей и слонов (шаг 3). Предсказания: ../PREDICTIONS2.md.
+"""Random boards for armies of rooks and bishops (step 3). Predictions: ../PREDICTIONS2.md.
 
-Доска n×n, клетка открыта с вероятностью p. Задача (n, b): n − b ладей и b слонов на открытых клетках.
-Для каждой пары (n, b): грубый проход по p, затем точный вокруг места, где разрешима половина досок.
-Доски при одних и тех же (n, p, номер) одинаковы для всех составов b.
+An n×n board, a square is open with probability p. The problem (n, b): n − b rooks and b bishops on open squares.
+For every pair (n, b): a coarse pass over p, then a fine one around the place where half of the boards are solvable.
+The boards for the same (n, p, number) are the same for all compositions b.
 
-Изменение после первых запусков (19.12.2026): SAT-решатель вызывается, только если проверка «по
-отдельности» (два паросочетания) прошла, — иначе ответ уже известен. Причина: на досках, где ладьям не
-хватает паросочетания, решатель тратил миллионы конфликтов (это известная трудность резолюции на задачах
-о паросочетаниях), и счёт шёл часами. Если решатель исчерпал миллион конфликтов, ответ даёт CP-SAT.
-Второе изменение (с пар n = 24, кроме b = 0 и b = 2, и для всех прогонов с полуслонами): решатель
-вызывается, только если доску пропустила и проверка счётом (LP_FIRST); причина та же — при b = 1 доски
-без совершенного паросочетания ладей проходят проверку «по отдельности», и решатель тратит на них
-миллион конфликтов. Ответы от порядка проверок не зависят; число конфликтов в сводке берётся только
-по доскам, которые прошли обе проверки, поэтому пары, посчитанные до и после изменения, сравнимы.
+A change after the first runs (19 Dec 2026): the SAT solver is called only if the check "separately"
+(two matchings) passed; otherwise the answer is already known. The reason: on boards where the rooks lack
+a matching, the solver spent millions of conflicts (a known difficulty of resolution on matching
+problems), and the run took hours. If the solver exhausts a million conflicts, CP-SAT gives the answer.
+The second change (from the pairs n = 24, except b = 0 and b = 2, and for all runs with semi-bishops): the solver
+is called only if the board also passed the counting check (LP_FIRST); the reason is the same: for b = 1 boards
+without a perfect matching of the rooks pass the check "separately", and the solver spends a
+million conflicts on them. The answers do not depend on the order of the checks; the number of conflicts in the summary is taken only
+over the boards that passed both checks, so pairs computed before and after the change are comparable.
 
-  python3 run.py [папка=data] [потоков=2] [размеры через запятую] [one_dir]
-Пишет по файлу data/n{n}_b{b}.csv на пару; готовые пары пропускает.
-Переменные окружения: ARMY_NFINE — досок на точку точной сетки (по умолчанию 100);
-ARMY_COMPS=edges+half — только составы b = 0, n/2, n (для больших досок).
+  python3 run.py [folder=data] [threads=2] [sizes separated by commas] [one_dir]
+Writes one file data/n{n}_b{b}.csv per pair; finished pairs are skipped.
+Environment variables: ARMY_NFINE: boards per point of the fine grid (100 by default);
+ARMY_COMPS=edges+half: only the compositions b = 0, n/2, n (for large boards).
 """
 import csv
 import os
@@ -36,14 +36,14 @@ SIZES = [int(x) for x in sys.argv[3].split(',')] if len(sys.argv) > 3 else [12, 
 ONE_DIR = len(sys.argv) > 4 and sys.argv[4] == 'one_dir'
 COARSE = [round(0.02 * k, 3) for k in range(1, 26)]      # 0,02 … 0,50
 N_COARSE, STEP = 30, 0.005
-N_FINE = int(os.environ.get('ARMY_NFINE', 100))           # досок на точку точной сетки
+N_FINE = int(os.environ.get('ARMY_NFINE', 100))           # boards per point of the fine grid
 BUDGET = 1_000_000
-LP_FIRST = True          # см. «Изменения» в описании
+LP_FIRST = True          # see "changes" in the description
 HEAD = ['n', 'b', 'phase', 'p', 'idx', 'open', 'sat', 'rook_match', 'bishop_match', 'sep', 'lp', 'conflicts', 'ms', 'limit']
 
 
 def compositions(n):
-    if os.environ.get('ARMY_COMPS') == 'edges+half':      # для больших досок: края и середина
+    if os.environ.get('ARMY_COMPS') == 'edges+half':      # for large boards: the edges and the middle
         return [0, n // 2, n]
     return sorted(set([0, 1, 2, n // 4, n // 2, 3 * n // 4, n - 2, n - 1, n]))
 
@@ -59,7 +59,7 @@ def one(n, b, phase, p, idx):
     r = n - b
     mr, mb = A.matching_sizes(cells, ONE_DIR)
     sep = int(mr >= r and mb >= b)
-    if not sep:                       # ответ уже известен: решатель не вызывается
+    if not sep:                       # the answer is already known: the solver is not called
         return [n, b, phase, p, idx, len(cells), 0, mr, mb, 0, 0, '', 0, 0]
     if LP_FIRST and not A.lp_feasible(cells, r, b, ONE_DIR):
         return [n, b, phase, p, idx, len(cells), 0, mr, mb, 1, 0, '', 0, 0]
@@ -67,7 +67,7 @@ def one(n, b, phase, p, idx):
     sat, _, conf = A.solve(cells, r, b, ONE_DIR, BUDGET)
     ms = int(1000 * (time.time() - t0))
     lim = 0
-    if sat is None:                   # лимит конфликтов: ответ даёт CP-SAT
+    if sat is None:                   # the conflict limit: CP-SAT gives the answer
         lim = 1
         sat = A.solve_cpsat(cells, r, b, ONE_DIR, 600.0)
     if LP_FIRST:
@@ -94,7 +94,7 @@ def pair(args):
         rows += part
         fr[p] = frac(part)
         if p >= 0.06 and all(fr.get(round(p - 0.02 * k, 3), 0) == 1.0 for k in range(3)):
-            break                                   # три точки подряд разрешимы все доски
+            break                                   # three points in a row with all boards solvable
     ps = sorted(fr)
     up = next((p for p in ps if fr[p] >= 0.5), ps[-1])
     lo = max([p for p in ps if p < up], default=up)
@@ -115,7 +115,7 @@ def pair(args):
 
     for k in range(-4, 5):
         run_fine(centre + STEP * k)
-    for _ in range(8):                              # если половина не попала в сетку — расширить
+    for _ in range(8):                              # if the half was not inside the grid, widen it
         ps = sorted(fine)
         if fine[ps[0]] >= 0.5:
             run_fine(ps[0] - STEP)
@@ -129,7 +129,7 @@ def pair(args):
         w.writerow(HEAD)
         w.writerows(rows)
     os.replace(tmp, path)
-    print(f'n={n} b={b}: {len(rows)} досок, {time.time() - t0:.0f} с, центр {centre}', flush=True)
+    print(f'n={n} b={b}: {len(rows)} boards, {time.time() - t0:.0f} s, centre {centre}', flush=True)
     return path
 
 
@@ -139,4 +139,4 @@ if __name__ == '__main__':
     with Pool(THREADS) as pool:
         for _ in pool.imap_unordered(pair, tasks, chunksize=1):
             pass
-    print('готово', flush=True)
+    print('done', flush=True)

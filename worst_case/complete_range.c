@@ -1,8 +1,8 @@
-/* Достройка при диагонали ограниченной дальности: полный перебор на малых досках.
-   Для каждой допустимой частичной расстановки (фигуры попарно не бьют друг друга; фигура — ладья,
-   бьющая по диагонали не дальше чем на h клеток) проверяется, можно ли достроить её до n фигур.
-   Печатает по числу свободных строк m: сколько допустимых частичных расстановок и сколько из них
-   не достраивается.     Запуск: ./complete_range n h dirs */
+/* Completion for a diagonal of bounded range: exhaustive search on small boards.
+   For every admissible partial placement (the pieces pairwise do not attack each other; the piece is a rook
+   that attacks along a diagonal at distance at most h) we check whether it can be completed to n pieces.
+   Prints, by the number of free rows m: how many admissible partial placements there are and how many of them
+   cannot be completed.     Usage: ./complete_range n h dirs */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -47,8 +47,8 @@ int main(int argc, char **argv) {
     for (int i = 0; i < 32; i++) col[i] = -1;
     go(0, 0, 0);
     int last = -1;
-    printf("n=%d h=%d dirs=%d  (свободных строк: допустимых / недостраиваемых)", n, h, dirs);
+    printf("n=%d h=%d dirs=%d  (free rows: admissible / not completable)", n, h, dirs);
     for (int m = 0; m <= n; m++) { printf(" %d: %llu/%llu", m, (unsigned long long)tot[m], (unsigned long long)bad[m]); if (bad[m]) last = m; }
-    printf("\n  наибольшее число свободных строк с недостраиваемой расстановкой: %d\n", last);
+    printf("\n  largest number of free rows with a placement that cannot be completed: %d\n", last);
     return 0;
 }

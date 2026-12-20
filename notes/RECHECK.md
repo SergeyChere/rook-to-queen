@@ -1,275 +1,283 @@
-# Полная перепроверка работы (версия 3.3, 20 декабря 2026 г.)
+# Full recheck of the work (version 3.3, 20 December 2026)
 
-19.12.2026 автор попросил перепроверить всё: репозиторий, статьи, вычисления, вывод и текст. Проверку
-сделал Claude (модель ИИ компании Anthropic), который участвовал и в самой работе. Это повторная
-проверка тем же участником, а не независимое рецензирование: ошибку, общую для первого и второго
-прохода, она могла не заметить. Здесь записано, что проверено и как, что найдено и что осталось
-непроверенным.
+On 19 Dec 2026 the author asked for everything to be rechecked: the repository, the papers, the computations,
+the conclusion and the text. The check was done by Claude (an AI model by Anthropic), which also took part in
+the work itself. This is a second check by the same participant, not an independent review: it may have missed
+an error common to the first and the second pass. This file records what was checked and how, what was found
+and what remains unchecked.
 
-После этой проверки, в тот же день, статья была перестроена по просьбе автора: случайные доски стали
-разделом 4, числа T(n, h) — разделом 5, A099152 — разделом 6, список литературы перенесён в конец.
-Номера разделов и таблиц статьи ниже даны по этой окончательной версии 3.3. Формулировки, числа и
-порядок разделов дополнительных материалов при перестройке не менялись: проверено, что каждое
-предложение прежнего текста статьи либо осталось, либо заменено равнозначным, а новых утверждений не
-появилось. После перестройки заново прошли сборка, `paper/tables.py`, сверка русского и английского
-текстов и проверка всех ссылок на разделы и таблицы; страницы обеих статей просмотрены.
+After this check, on the same day, the paper was restructured at the author's request: random boards became
+Section 4, the numbers T(n, h) Section 5, A099152 Section 6, and the reference list was moved to the end. The
+section and table numbers of the paper below follow this final version 3.3. The wording, the numbers and the
+order of sections of the Supplement did not change in the restructuring: it was checked that every sentence of
+the earlier text of the paper either stayed or was replaced by an equivalent one, and that no new claims
+appeared. After the restructuring the build, `paper/tables.py`, the comparison of the Russian and English texts
+and the check of all references to sections and tables were run again; the pages of both papers were looked
+through.
 
-20.12.2026, тоже по просьбе автора, перестроен репозиторий, потому что он будет подтверждением значений
-для OEIS. Папка `count/` разделена на `a099152/` (новые члены A099152) и `range_counts/` (числа T(n, h)),
-`code/` стала `worst_case/`, `queens/` — `random_boards/`, этот отчёт перенесён в `notes/`. Пути ниже даны
-по новому устройству; где в таблице исправлений упомянут `count/README.md`, теперь это README папок
-`a099152/` и `range_counts/`. Неиспользуемый рисунок `fig2-tasks` удалён, остальные переименованы по
-номерам, так что файлов рисунков теперь 12. Числа и утверждения статьи не менялись. После перестройки
-на чистой копии репозитория заново прошли: быстрые проверки `a099152/check.py` (9 из 9, в том числе с
-n до 22) и `range_counts/check.py` (11 из 11); вторая проверка T(n, h) (`check_range.py small` — 210
-значений, `check_dense.py` — 42, расхождений нет); три программы сведений (вывод совпал с журналами);
-перебор достройки при n = 7; `armies/recompute.py quick`; `paper/tables.py`; проверки построителей
-случайных досок; примеры из README папок; построение рисунков и четырёх PDF (текст совпал с
-выложенным) и сборка архива для Zenodo.
+On 20 Dec 2026, also at the author's request, the repository was restructured, because it will serve as the
+confirmation of the values for the OEIS. The folder `count/` was split into `a099152/` (the new terms of
+A099152) and `range_counts/` (the numbers T(n, h)), `code/` became `worst_case/`, `queens/` became
+`random_boards/`, and this report was moved to `notes/`. The paths below follow the new layout; where the table
+of corrections mentions `count/README.md`, this now means the READMEs of the folders `a099152/` and
+`range_counts/`. The unused figure `fig2-tasks` was deleted and the others were renamed by their numbers, so
+there are now 12 figure files. The numbers and claims of the paper did not change. After the restructuring the
+following were run again on a clean copy of the repository: the quick checks `a099152/check.py` (9 of 9,
+including n up to 22) and `range_counts/check.py` (11 of 11); the second check of T(n, h)
+(`check_range.py small`: 210 values, `check_dense.py`: 42, no discrepancies); the three reduction programs
+(the output agreed with the logs); the completion search for n = 7; `armies/recompute.py quick`;
+`paper/tables.py`; the checks of the random-board builders; the examples from the folder READMEs; the build of
+the figures and of the four PDFs (the text agreed with the uploaded one) and the build of the archive for
+Zenodo.
 
-Позже в тот же день по решению автора из репозитория удалены русские версии статьи, дополнительных
-материалов, рисунков и описаний папок (они остаются в истории git); ниже упоминания русских файлов
-относятся к состоянию до удаления.
+Later on the same day, by the author's decision, the Russian versions of the paper, the Supplement, the figures
+and the folder descriptions were removed from the repository (they remain in the git history); mentions of
+Russian files below refer to the state before the removal. After that, all remaining text of the repository was
+translated into English: code comments and program messages, logs, reports, predictions and literature notes.
+The outputs of the quick programs were regenerated by the translated programs and their numbers compared with
+the earlier files; in the outputs of long runs that cannot be repeated quickly (logs, timing tables, the CP-SAT
+comparison) the labels were translated with a check that every number stayed the same. The pre-registered
+predictions were translated in place; their Russian originals, committed before the runs, are in the git
+history. The report of Meta AI `a099152/recount_meta_ai/README-evidence.txt` was also replaced by an English
+translation; its original is in the git history.
 
-## Коротко
+## In short
 
-- **Ошибок в теоремах, доказательствах и посчитанных числах не найдено.** Все программы проверки,
-  запущенные заново на чистой копии репозитория, дали те же результаты, что записаны в архиве.
-- **Найдена одна содержательная неточность в тексте:** в таблице 2 статьи строка «часть второй
-  диагонали» давала долю невидимых экземпляров по всей сетке, а остальные строки — у порога. Стало
-  3–87 % вместо 2–33 %. На выводы это не влияет: рост с долей второй диагонали стал только заметнее.
-- Остальные правки мелкие: атрибуция одного числа, два имени одной задачи в английском тексте, одно
-  утверждение о графике, округления, опечатка, устаревшие ссылки на разделы. Полный список — в
-  разделе 2.
-- **Добавлены две проверки, которых раньше не было:** все числа T(n, h) пересчитаны тремя заново
-  написанными программами (`range_counts/recheck/`), а новый член a(24) пересчитан повторным счётом на
-  другой машине, и все его частичные суммы теперь лежат в архиве (`a099152/results/result_24.txt`).
-- Что осталось непроверенным, перечислено в разделе 3. Главное: доказательства не читал независимый
-  человек; другим методом не пересчитаны ни новые члены A099152, ни
-  строки T(n, h) при n ≥ 15.
+- **No errors were found in the theorems, proofs and computed numbers.** All checking programs, run again on a
+  clean copy of the repository, gave the same results as recorded in the archive.
+- **One substantive inaccuracy in the text was found:** in Table 2 of the paper the row "part of the second
+  diagonal" gave the share of invisible instances over the whole grid, and the other rows the share at the
+  threshold. It is now 3–87% instead of 2–33%. This does not affect the conclusions: the growth with the share
+  of the second diagonal only became more visible.
+- The other corrections are minor: the attribution of one number, two names of one problem in the English text,
+  one statement about a plot, rounding, a typo, outdated references to sections. The full list is in Section 2.
+- **Two checks that did not exist before were added:** all numbers T(n, h) were recomputed by three newly
+  written programs (`range_counts/recheck/`), and the new term a(24) was recomputed by a repeated count on
+  another machine; all its partial sums are now in the archive (`a099152/results/result_24.txt`).
+- What remains unchecked is listed in Section 3. The main points: no independent person has read the proofs;
+  neither the new terms of A099152 nor the rows T(n, h) for n ≥ 15 have been recomputed by another method.
 
-## 1. Что проверено и как
+## 1. What was checked and how
 
-### 1.1. Репозиторий
+### 1.1. The repository
 
-- Свежая копия с GitHub (коммит 78a20e2, 371 файл) совпала с рабочей копией. Программы проверки
-  сведений, пересчёт армий и счёт A099152 запускались на свежей копии.
-- Просмотрены 42 файла документации: каждое упомянутое в них имя файла либо существует, либо названо
-  образцом, создаваемым файлом, прежним путём или отсутствующим файлом. Устаревшие ссылки на номера
-  разделов и рисунков версий до 3.1 исправлены (раздел 2).
-- Номера версии и даты согласованы во всех файлах (`README`, `CITATION.cff`, `.zenodo.json`,
-  `zenodo/ZENODO.md`, `HANDOFF.md`, исходники статьи; после перестройки репозитория — `zenodo/README.md`
-  и `notes/HANDOFF.md`).
+- A fresh copy from GitHub (commit 78a20e2, 371 files) agreed with the working copy. The programs checking the
+  reductions, the recount of the armies and the count of A099152 were run on the fresh copy.
+- 42 documentation files were looked through: every file name mentioned in them either exists or is named as a
+  pattern, a file to be created, a former path or a missing file. Outdated references to section and figure
+  numbers of versions before 3.1 were corrected (Section 2).
+- The version numbers and dates agree in all files (`README`, `CITATION.cff`, `.zenodo.json`,
+  `zenodo/ZENODO.md`, `HANDOFF.md`, the sources of the paper; after the restructuring of the repository
+  `zenodo/README.md` and `notes/HANDOFF.md`).
 
-### 1.2. Сведения (теоремы 2–5)
+### 1.2. Reductions (Theorems 2–5)
 
-Программы проверки на чистой копии:
+Checking programs on a clean copy:
 
-| команда | что проверяет | результат |
+| command | what it checks | result |
 |---|---|---|
-| `python3 worst_case/reduction.py verify` | теоремы 2 и 3, промежуточные задачи (разделы A–E журнала) | все проверки сошлись |
-| `python3 worst_case/range_reduction.py verify` | теорема 4 (дальность h, одна и две диагонали) | 0 расхождений во всех разделах |
-| `python3 random_boards/ladder3.py check` | построитель и решатель третьей серии опытов: числа расстановок на полной доске, 400 случайных досок против перебора, 100 досок против построителя второй серии | 3 проверки пройдены |
-| `python3 worst_case/army_reduction.py verify` | теорема 5 (армии) | все проверки прошли; без балласта построение неверно (495 ложных «да» из 692), с двумя клетками балласта — 0 из 656 |
+| `python3 worst_case/reduction.py verify` | Theorems 2 and 3, the intermediate problems (sections A–E of the log) | all checks agree |
+| `python3 worst_case/range_reduction.py verify` | Theorem 4 (range h, one and two diagonals) | 0 discrepancies in all sections |
+| `python3 random_boards/ladder3.py check` | the builder and the solver of the third series of experiments: the numbers of placements on the full board, 400 random boards against a search, 100 boards against the builder of the second series | 3 checks passed |
+| `python3 worst_case/army_reduction.py verify` | Theorem 5 (armies) | all checks passed; without the ballast the construction is wrong (495 false "yes" answers of 692), with two squares of ballast 0 of 656 |
 
-Размеры примеров в тексте пересчитаны: доска теоремы 2 для формулы (x) ∧ (¬x) — 2588, достройка
-— 6058 с 6054 поставленными фигурами; пример теоремы 4 — s = 6, доска 28 × 28, 32 разрешённые
-клетки; доска рис. 3 (теорема 5, две переменные и три клаузы) — 121 × 121.
+The sizes of the examples in the text were recomputed: the board of Theorem 2 for the formula (x) ∧ (¬x) is
+2588, the completion 6058 with 6054 placed pieces; the example of Theorem 4 has s = 6, a 28 × 28 board and 32
+allowed squares; the board of Fig. 3 (Theorem 5, two variables and three clauses) is 121 × 121.
 
-### 1.3. Числа T(n, h)
+### 1.3. The numbers T(n, h)
 
-- Написаны заново три программы, код прежней папки `count/` (теперь `a099152/` и `range_counts/`) в них не используется (`range_counts/recheck/`):
-  `trange.c` — динамика по строкам с хеш-таблицами, `brute.c` — перебор, `trange_dense.c` — та же
-  динамика для h = 2 на плотных массивах, точный счёт по двум остаткам.
-- При n ≤ 14 пересчитаны все 210 значений (точно): расхождений нет. При n от 15 до 22
-  пересчитаны все 32 значения (по модулю 2⁶⁴; больше 2⁶⁴ из них только два значения при
-  n = 22): расхождений нет. Счёт занял 9 и 40 минут на двух ядрах.
-- Для двух значений при n = 23 программе `trange.c` на машине с 8 ГБ не хватает памяти (по оценке,
-  нужно больше 7 ГБ), и она их не считала. Их точно
-  пересчитала `trange_dense.c`: T(23, 2) = 3 980 526 409 884 799 058 207 для одной диагонали и
-  523 066 451 213 871 050 872 для двух — оба значения совпали. Эта же программа повторила
-  всю строку h = 2 при n от 3 до 23 для одной и двух диагоналей: 42 значения, расхождений нет
-  (3,5 минуты на одном ядре).
-- Итого каждое из 244 значений `range_counts/range_all.txt` пересчитано хотя бы одной заново написанной
-  программой. Все они считают одной схемой, динамикой по строкам: совпадение проверяет программы, а не
-  схему. Журналы — `range_counts/recheck/check_small.log`, `check_big.log`, `check_dense.log`.
-- Заново открыты страница и b-файл A396796 (25 членов, n от 0 до 24; последний раз — 20.12.2026):
-  наши значения при n от 6 до 23 совпали. По файлу книги Kotesovec (2013, с. 647) заново сверены
-  16 чисел строки h = 2 для одной диагонали: все совпали.
-- Все числа раздела 5 статьи и раздела S3 пересчитаны скриптом из `range_counts/range_all.txt`: множители
-  2,54 и 7,48; 237 и 238 тысяч; отношения к пределу; убывание по h во всех шести строках;
-  тождество D(n) + D(n - 1); строки A002464 и A000170; таблица S8. Найдена одна неточность (раздел 2,
-  пункт 4).
-- Заново запущены `growth_check.py`, `mc_limit.py` (с тем же начальным числом генератора) и
-  `pair_count.py`: вывод совпал с сохранённым, кроме файла `pair_count.txt`, который устарел (в нём не
-  было столбцов n = 18 и n = 21); файл пересоздан.
+- Three programs were written anew; the code of the former folder `count/` (now `a099152/` and
+  `range_counts/`) is not used in them (`range_counts/recheck/`): `trange.c`, a dynamic program over the rows
+  with hash tables; `brute.c`, an exhaustive search; `trange_dense.c`, the same dynamic program for h = 2 on
+  dense arrays, an exact count by two residues.
+- For n ≤ 14 all 210 values were recomputed (exactly): no discrepancies. For n from 15 to 22 all 32 values
+  were recomputed (modulo 2⁶⁴; only two of them, at n = 22, exceed 2⁶⁴): no discrepancies. The count took 9
+  and 40 minutes on two cores.
+- For the two values at n = 23 the program `trange.c` does not have enough memory on a machine with 8 GB (by
+  estimate more than 7 GB is needed), and it did not compute them. They were recomputed exactly by
+  `trange_dense.c`: T(23, 2) = 3,980,526,409,884,799,058,207 for one diagonal and
+  523,066,451,213,871,050,872 for two; both values agree. The same program repeated the whole row h = 2 for n
+  from 3 to 23 for one and two diagonals: 42 values, no discrepancies (3.5 minutes on one core).
+- In total, each of the 244 values of `range_counts/range_all.txt` was recomputed by at least one newly written
+  program. All of them compute by one scheme, a dynamic program over the rows: the agreement checks the programs,
+  not the scheme. The logs are `range_counts/recheck/check_small.log`, `check_big.log`, `check_dense.log`.
+- The page and the b-file of A396796 were opened again (25 terms, n from 0 to 24; last time on 20 Dec 2026):
+  our values for n from 6 to 23 agree. The 16 numbers of the row h = 2 for one diagonal were compared again
+  with the file of the book of Kotesovec (2013, p. 647): all agree.
+- All numbers of Section 5 of the paper and of Section S3 were recomputed by a script from
+  `range_counts/range_all.txt`: the factors 2.54 and 7.48; 237 and 238 thousand; the ratios to the limit; the
+  decrease in h in all six rows; the identity D(n) + D(n - 1); the rows A002464 and A000170; Table S8. One
+  inaccuracy was found (Section 2, item 4).
+- `growth_check.py`, `mc_limit.py` (with the same seed of the generator) and `pair_count.py` were run again: the
+  output agreed with the saved one, except for the file `pair_count.txt`, which was outdated (it lacked the
+  columns n = 18 and n = 21); the file was recreated.
 
-### 1.4. Последовательность A099152
+### 1.4. The sequence A099152
 
-- Заново открыта страница OEIS (последний раз — 20.12.2026): 23 члена, a(0), …, a(22), все
-  совпали с `a099152/b099152.txt`; a(22) добавлен 05.12.2026. Членов a(23) и a(24) на странице нет.
-- Программа `sqcount`, собранная на чистой копии, заново посчитала a(16), a(18), a(20), a(21) и
-  a(22): все значения совпали с OEIS, а все 252 частичные суммы при n = 22 — с
-  `a099152/results/result_22.txt` (счёт a(22) занял 277 секунд на двух ядрах).
-- **Повторный счёт a(24)** той же программой на машине, где шла проверка (2 ядра, 8 ГБ; программа
-  собрана из чистой копии, корзины делились на 32 части вместо 16; 87 минут): получено то же
-  значение 38 599 821 607 389 728 249, то же число состояний (7 201 186 222) и та же наибольшая
-  корзина. Числа состояний совпали с журналом первого счёта во всех 67 раундах, частичные суммы
-  раундов s = 78…81 — с сохранёнными раньше, сумма всех 328 частичных сумм равна итогу. Частичные
-  суммы теперь лежат в `a099152/results/result_24.txt` (от первого счёта их в архиве не было), журнал —
-  в `a099152/results/a24_recheck.log`. Это проверка воспроизводимости, а не независимый пересчёт:
-  программа та же.
-- Частичные суммы `sqcount` при n = 8, 10 и 12 совпали с перебором (`brute_sums`); `complete_range`
-  при n от 5 до 9 (h = 1, 2, 3, оба числа диагоналей) дал сохранённые значения.
-- Отдельная программа проверки по модулю 4 (`sym_mod4`) запущена заново при n ≤ 17, при n = 23 и при
-  n = 24: числа симметричных расстановок те же. При n = 23: fixT = 4 815 002 197, fixR = 861 237 693,
-  остаток 1. При n = 24 (51 минута на одном ядре): fixT = 2 430 145 085, fixR = 9 106 121 793, остаток 1 —
-  те же числа, что получил автор на своём сервере; строка для n = 24 добавлена в `a099152/sym_mod4.txt`.
-- Правило остатка по модулю 4 выведено заново вручную и выполнено для всех n от 1 до 24 по
-  сохранённым числам симметричных расстановок. Сохранённые частичные суммы (252 при n = 22, 290 при
-  n = 23) складываются в итоговые значения; обычный счёт и счёт без использования симметрии дают
-  одни и те же 290 сумм.
-- Текст программы `sqcount.c` перечитан на пределы, которые могли бы сказаться именно при n = 24,
-  первом n, где a(n) > 2⁶⁴: ключ состояния занимает 2 × 32 бита (годится до n = 31),
-  счётчики состояний 64-битные с проверкой переполнения, произведения и суммы при соединении
-  считаются в 128 битах. Ограничения, которое срабатывало бы при n = 24, не найдено.
+- The OEIS page was opened again (last time on 20 Dec 2026): 23 terms, a(0), …, a(22), all agree with
+  `a099152/b099152.txt`; a(22) was added on 5 Dec 2026. The terms a(23) and a(24) are not on the page.
+- The program `sqcount`, built on a clean copy, computed a(16), a(18), a(20), a(21) and a(22) again: all values
+  agree with the OEIS, and all 252 partial sums for n = 22 agree with `a099152/results/result_22.txt` (the count
+  of a(22) took 277 seconds on two cores).
+- **Repeated count of a(24)** by the same program on the machine where the check was running (2 cores, 8 GB;
+  the program was built from a clean copy, the buckets were split into 32 parts instead of 16; 87 minutes): the
+  same value 38,599,821,607,389,728,249, the same number of states (7,201,186,222) and the same largest bucket
+  were obtained. The numbers of states agree with the log of the first count in all 67 rounds, the partial sums
+  of the rounds s = 78…81 with the ones saved earlier, and the sum of all 328 partial sums equals the total. The
+  partial sums are now in `a099152/results/result_24.txt` (from the first count they were not in the archive),
+  the log in `a099152/results/a24_recheck.log`. This is a check of reproducibility, not an independent recount:
+  the program is the same.
+- The partial sums of `sqcount` for n = 8, 10 and 12 agree with the enumeration (`brute_sums`);
+  `complete_range` for n from 5 to 9 (h = 1, 2, 3, both numbers of diagonals) gave the saved values.
+- The separate program of the check modulo 4 (`sym_mod4`) was run again for n ≤ 17, for n = 23 and for n = 24:
+  the numbers of symmetric placements are the same. For n = 23: fixT = 4,815,002,197, fixR = 861,237,693,
+  residue 1. For n = 24 (51 minutes on one core): fixT = 2,430,145,085, fixR = 9,106,121,793, residue 1, the
+  same numbers as the author obtained on his server; the line for n = 24 was added to `a099152/sym_mod4.txt`.
+- The rule for the residue modulo 4 was derived again by hand and holds for all n from 1 to 24 by the saved
+  numbers of symmetric placements. The saved partial sums (252 for n = 22, 290 for n = 23) add up to the totals;
+  the usual count and the count without the use of symmetry give the same 290 sums.
+- The text of the program `sqcount.c` was reread for limits that could matter exactly at n = 24, the first n
+  where a(n) > 2⁶⁴: the key of a state takes 2 × 32 bits (enough up to n = 31), the state counters are 64-bit
+  with an overflow check, and the products and sums in the join are computed in 128 bits. No limit that would
+  trigger at n = 24 was found.
 
-### 1.5. Армии из ладей и слонов
+### 1.5. Armies of rooks and bishops
 
-- `python3 armies/recompute.py all` на чистой копии: 34 сравнения с файлами архива, расхождений 0
-  (43,8 минуты на двух ядрах).
-- Формула утверждения 5 (один слон) реализована заново: совпала с перебором при n ≤ 7 и с таблицей
-  S14 при n ≤ 11; значения M(12, 1) и M(13, 1) и доли 0,27377; 0,27275; 0,27114 получились
-  те же.
-- Все числа разделов 7.3 и 7.4 статьи и раздела S6 пересчитаны скриптами из файлов данных: M(8, b),
-  лучшие составы, армии из 2n - 2 фигур, пороги, доли невидимых досок, медианы, показатели работы
-  решателей.
-  Найдена одна неточность округления (раздел 2, пункт 7).
+- `python3 armies/recompute.py all` on a clean copy: 34 comparisons with the files of the archive, 0
+  discrepancies (43.8 minutes on two cores).
+- The formula of Proposition 5 (one bishop) was implemented anew: it agrees with the enumeration for n ≤ 7 and
+  with Table S14 for n ≤ 11; the values M(12, 1) and M(13, 1) and the shares 0.27377, 0.27275, 0.27114 came out
+  the same.
+- All numbers of Sections 7.3 and 7.4 of the paper and of Section S6 were recomputed by scripts from the data
+  files: M(8, b), the best compositions, armies of 2n - 2 pieces, thresholds, shares of invisible boards,
+  medians, measures of the work of the solvers. One rounding inaccuracy was found (Section 2, item 7).
 
-### 1.6. Случайные доски
+### 1.6. Random boards
 
-- Таблицы 2 и 3 статьи и S12, S13 пересчитаны из файлов CSV отдельным скриптом. Таблица 3 и S13
-  совпали (кроме округления одной медианы, раздел 2, пункт 5). В таблице 2 найдена строка с другим
-  определением доли (раздел 2, пункт 1).
-- `random_boards/spotcheck.py` (повторное решение выборки экземпляров) дал сохранённый журнал. Числа текста
-  сошлись: 142 800 экземпляров третьей серии; при h = 1 из 4466 неразрешимых экземпляров проверки
-  пропускают 6; для одной диагонали невидимых не больше 13,7 %.
-- Критерий гипотезы о двоичных X-лучах: 2400 экземпляров, расхождений 0.
-- Сами опыты (генерация досок и решение) заново целиком не запускались, кроме опытов с армиями
-  (пункт 1.5), где пересчёт входит в `recompute.py`.
+- Tables 2 and 3 of the paper and S12, S13 were recomputed from the CSV files by a separate script. Table 3 and
+  S13 agree (except for the rounding of one median, Section 2, item 5). In Table 2 a row with a different
+  definition of the share was found (Section 2, item 1).
+- `random_boards/spotcheck.py` (solving a sample of instances again) gave the saved log. The numbers of the text
+  agree: 142,800 instances of the third series; for h = 1 the checks miss 6 of 4466 unsolvable instances; for one
+  diagonal there are at most 13.7% invisible ones.
+- The criterion of the conjecture on binary X-rays: 2400 instances, 0 discrepancies.
+- The experiments themselves (generating the boards and solving them) were not rerun in full, except for the
+  experiments with armies (item 1.5), where the recount is part of `recompute.py`.
 
-### 1.7. Доказательства
+### 1.7. Proofs
 
-Перечитаны и выведены заново все доказательства: леммы 1–10, теоремы 2–5, утверждения 1–5,
-следствие 1. Ошибок не найдено. В трёх местах формулировка уточнена (раздел 2, пункт 9). Отдельно
-пересчитаны оценки локальной леммы в утверждении 2 (границы m ≥ 64h + 1 и m ≥ 128h + 1).
+All proofs were reread and derived again: Lemmas 1–10, Theorems 2–5, Propositions 1–5, Corollary 1. No errors
+were found. In three places the wording was made more precise (Section 2, item 9). The estimates of the local
+lemma in Proposition 2 (the bounds m ≥ 64h + 1 and m ≥ 128h + 1) were recomputed separately.
 
-### 1.8. Литература
+### 1.8. Literature
 
-Заново открыты первоисточники тех утверждений, на которые опирается текст:
+The primary sources of the claims on which the text relies were opened again:
 
-- Simkin (2023): в аннотации α = 1,942 ± 0,003; знаки 1,9440 — из работы Nobel, Agrawal,
-  Boyd (2023). В статье значение 0,944 приписывалось одному Simkin; исправлено.
-- Coulson, Perarnau: формулировка Theorem 4 совпала с изложенной в приложении B.2.
-- Brunner и соавторы (IWOCA 2025, LNCS 15885, с. 287–301): выходные данные и оценка 2^Θ(n).
-- Li, Liu, Yao (2026): доказан ослабленный вариант гипотезы о двоичных X-лучах; в статье гипотеза
-  названа недоказанной — верно.
-- Kuhl, McGinn, Schroeder (2021): выходные данные верны, добавлены инициалы.
-- Книга Kotesovec (2013): с. 647 сверена заново по файлу книги.
+- Simkin (2023): the abstract gives α = 1.942 ± 0.003; the digits 1.9440 are from the work of Nobel, Agrawal,
+  Boyd (2023). The paper attributed the value 0.944 to Simkin alone; corrected.
+- Coulson, Perarnau: the statement of Theorem 4 agrees with the one given in Appendix B.2.
+- Brunner and coauthors (IWOCA 2025, LNCS 15885, pp. 287–301): the bibliographic data and the bound 2^Θ(n).
+- Li, Liu, Yao (2026): a weakened version of the conjecture on binary X-rays is proved; the paper calls the
+  conjecture unproved, which is correct.
+- Kuhl, McGinn, Schroeder (2021): the bibliographic data are correct; the initials were added.
+- The book of Kotesovec (2013): p. 647 was compared again with the file of the book.
 
-Остальные источники заново не открывались; уровень их проверки («по аннотации», «по вторичным
-источникам») записан в списках литературы и в `literature/`.
+The other sources were not opened again; the level of their check ("from the abstract", "from secondary
+sources") is recorded in the reference lists and in `literature/`.
 
-### 1.9. Текст, рисунки и вёрстка
+### 1.9. Text, figures and layout
 
-- Русская и английская версии сверены скриптом по числам: 187 блоков статьи и 163 блока дополнительных
-  материалов соответствуют друг другу; отличаются только формат дат и разделители разрядов. После
-  перестройки статьи сверка повторена: 201 блок статьи и те же 163 блока дополнительных материалов.
-- `python3 paper/tables.py`: таблица 4 статьи, таблицы S6, S7, S10, S14–S18 и черновик для OEIS
-  совпадают с файлами данных.
-- Все 14 файлов рисунков построены заново из данных на чистой копии (`paper/figures/make_figures.py`)
-  и совпали с лежащими в архиве до пикселя.
-- Поиск опечаток по редким словоформам в четырёх текстах: найдена одна (раздел 2, пункт 8).
-- Вёрстка: статья — 25 страниц на русском и 24 на английском, дополнительные материалы — 26 и 26
-  (в версии 3.2 было 25 и 25: добавились описания новых проверок; английский текст вырос ещё на
-  страницу после перестройки репозитория, когда пути к файлам стали длиннее); переполненных строк и
-  отсутствующих знаков нет. В русских PDF версии 3.2
-  знак процента местами переносился на следующую строку отдельно от числа; исправлено в фильтре
-  вёрстки. Все страницы четырёх PDF просмотрены.
+- The Russian and English versions were compared by a script by their numbers: 187 blocks of the paper and 163
+  blocks of the Supplement correspond to each other; only the date format and the digit separators differ.
+  After the restructuring of the paper the comparison was repeated: 201 blocks of the paper and the same 163
+  blocks of the Supplement.
+- `python3 paper/tables.py`: Table 4 of the paper, Tables S6, S7, S10, S14–S18 and the OEIS draft agree with the
+  data files.
+- All 14 figure files were built again from the data on a clean copy (`paper/figures/make_figures.py`) and
+  agree with the ones in the archive pixel for pixel.
+- A search for typos by rare word forms in the four texts: one was found (Section 2, item 8).
+- Layout: the paper has 25 pages in Russian and 24 in English, the Supplement 26 and 26 (version 3.2 had 25 and
+  25: descriptions of new checks were added; the English text grew by one more page after the restructuring of
+  the repository, when the file paths became longer); there are no overfull lines and no missing characters. In
+  the Russian PDFs of version 3.2 the percent sign was sometimes moved to the next line apart from its number;
+  fixed in the layout filter. All pages of the four PDFs were looked through.
 
-### 1.10. Главный вывод и аннотация
+### 1.10. The main conclusion and the abstract
 
-Каждое утверждение аннотации, раздела 1.2 и раздела 8 статьи сопоставлено с теоремой или с измерением:
+Every claim of the abstract, of Section 1.2 and of Section 8 of the paper was matched with a theorem or with a
+measurement:
 
-| утверждение | на что опирается |
+| claim | what it rests on |
 |---|---|
-| запрещённые клетки: NP-полнота уже при h = 1 и одной диагонали | теорема 4; проверка программой |
-| достройка: NP-полна для полуферзя, полиномиальна при фиксированном h | теорема 3; утверждение 2 |
-| на случайных досках одна диагональ лёгкая при любой дальности | измерения: таблицы 2 и 3 (не теорема) |
-| трудность заметна только вблизи ферзя | измерения: таблица 3 и S13 (не теорема) |
-| ладьи и слоны разными фигурами: NP-полнота | теорема 5; проверка программой |
-| новые члены a(23), a(24) | счёт; проверки перечислены в S4.3 и S4.6 |
+| blocked squares: NP-completeness already for h = 1 and one diagonal | Theorem 4; check by a program |
+| completion: NP-complete for the semi-queen, polynomial for fixed h | Theorem 3; Proposition 2 |
+| on random boards one diagonal is easy for any range | measurements: Tables 2 and 3 (not a theorem) |
+| difficulty is noticeable only near the queen | measurements: Table 3 and S13 (not a theorem) |
+| rooks and bishops as different pieces: NP-completeness | Theorem 5; check by a program |
+| new terms a(23), a(24) | the count; the checks are listed in S4.3 and S4.6 |
 
-Утверждения о случайных досках в тексте везде названы измерениями на малых досках. О проблеме P против
-NP работа ничего не утверждает.
+The claims about random boards are everywhere in the text called measurements on small boards. The work claims
+nothing about the P versus NP problem.
 
-## 2. Что исправлено в версии 3.3
+## 2. What was corrected in version 3.3
 
-| № | где | было | стало | насколько существенно |
+| No. | where | before | after | how substantial |
 |---|---|---|---|---|
-| 1 | таблица 2 и раздел 4.2 статьи; таблица S12 | в строке «часть второй диагонали» доля невидимых по всей сетке: от 2 до 33 % | доля у порога, как в остальных строках: 3, 13, 43, 46 и 87 % при q = 0; 0,25; 0,5; 0,75; 1; убрано слово «плавно» | содержательная неточность; вывод тот же |
-| 2 | раздел 9 статьи; S3.2 и S8 | 0,944 для ферзей — Simkin (2023) | Simkin (2023); знаки — по Nobel, Agrawal, Boyd (2023); работа добавлена в списки литературы | атрибуция |
-| 3 | английская статья, разделы 3.2, 3.3, 10.1, A.1 | одна задача называлась «Problem MC» и «Problem CPM» | везде «Problem CPM» | единообразие |
-| 4 | раздел 5 статьи | дальность, набирающая 90 % эффекта, для двух диагоналей «на одну клетку больше» | «совпала при n = 9 и на одну клетку больше при n от 10 до 14» | неточность в описании графика |
-| 5 | таблица 3 и раздел 4.3 статьи; `random_boards/LADDER.md` | медиана 960 | 961 (точная медиана 960,5; остальные половины в статье округлены вверх) | округление |
-| 6 | S4.5; `count/README.md` | число состояний растёт «примерно в 9 раз» на два шага | «в 9,0–9,6 раза при n от 16 до 24» | уточнение |
-| 7 | S6.3; `armies/RESULTS.md` | полуслоны: невидимых 3–8 % | 2,5–7,5 % | округление |
-| 8 | раздел 3.4 русской статьи | «диагональью» | «диагональю» | опечатка |
-| 9 | приложения A и B статьи | лемма 4: «меньшие W»; следствие 1: «в построении теоремы 3»; утверждение 2: «перебором за время, не зависящее от n» | «меньшие чётного числа W»; «в построениях теорем 2 и 3»; «перебором не более чем m! биекций» | точность формулировок |
-| 10 | раздел 9 статьи, вопрос 6 | «трудна ли задача, когда слонов мало?» | добавлено: «но их число не ограничено (в построении теоремы 5 мало ладей и много слонов)» | точность формулировки |
-| 11 | S4.4, S7.1 | ссылки «раздел S7» | «раздел S7.6», «раздел S7.4» | ссылки |
-| 12 | S6.2 | «доски у порога редкие» | «на досках у порога мало открытых клеток (около 46 из 576)» | двусмысленность |
-| 13 | списки литературы | Kuhl, McGinn, Schroeder — без инициалов | с инициалами | оформление |
-| 14 | вёрстка русских PDF | знак % мог оторваться от числа | не отрывается | вёрстка |
-| 15 | рабочие файлы: `a099152/RESULTS.md`, `range_counts/pair_count.py`, `random_boards/LADDER.md`, `armies/RESULTS1.md`, `a099152/recount_meta_ai/README.md`, `literature/README.md` | ссылки на номера разделов и рисунков версий до 3.1 | нынешние номера | ссылки |
-| 16 | `range_counts/pair_count.txt` | не было столбцов n = 18 и 21 | пересоздан из данных | устаревший файл |
-| 17 | `README`, `count/README.md`, `range_counts/OEIS_DRAFT.md` | не сказано, что строка h = 2 для одной диагонали есть в книге Kotesovec до n = 16 | сказано; в черновике для OEIS — что новые только члены при n от 17 до 23 и нужна ссылка на книгу | полнота |
-| 18 | S3.4, `README`, `count/README.md`, `range_counts/OEIS_DRAFT.md` | «при n ≥ 15 проверки нет» | описана вторая проверка (пункт 1.3) и её границы | новая проверка |
-| 19 | разделы 6.2 и 10.3 статьи, S4.3 и S4.6, `a099152/RESULTS.md`, черновик для OEIS | о a(24): один счёт | добавлен повторный счёт (пункт 1.4) | новая проверка |
+| 1 | Table 2 and Section 4.2 of the paper; Table S12 | in the row "part of the second diagonal" the share of invisible instances over the whole grid: from 2 to 33% | the share at the threshold, as in the other rows: 3, 13, 43, 46 and 87% for q = 0, 0.25, 0.5, 0.75, 1; the word "smoothly" removed | substantive inaccuracy; the conclusion is the same |
+| 2 | Section 9 of the paper; S3.2 and S8 | 0.944 for queens: Simkin (2023) | Simkin (2023); the digits after Nobel, Agrawal, Boyd (2023); the work added to the reference lists | attribution |
+| 3 | English paper, Sections 3.2, 3.3, 10.1, A.1 | one problem was called "Problem MC" and "Problem CPM" | "Problem CPM" everywhere | consistency |
+| 4 | Section 5 of the paper | the range reaching 90% of the effect for two diagonals is "one square more" | "agreed for n = 9 and one square more for n from 10 to 14" | inaccuracy in the description of a plot |
+| 5 | Table 3 and Section 4.3 of the paper; `random_boards/LADDER.md` | median 960 | 961 (the exact median is 960.5; the other halves in the paper are rounded up) | rounding |
+| 6 | S4.5; `count/README.md` | the number of states grows "about 9 times" over two steps | "by a factor of 9.0–9.6 for n from 16 to 24" | made more precise |
+| 7 | S6.3; `armies/RESULTS.md` | semi-bishops: 3–8% invisible | 2.5–7.5% | rounding |
+| 8 | Section 3.4 of the Russian paper | a misspelled form of the word "diagonal" | the correct form | typo |
+| 9 | Appendices A and B of the paper | Lemma 4: "smaller W"; Corollary 1: "in the construction of Theorem 3"; Proposition 2: "by a search in time independent of n" | "smaller than an even number W"; "in the constructions of Theorems 2 and 3"; "by a search over at most m! bijections" | precision of the wording |
+| 10 | Section 9 of the paper, question 6 | "is the problem hard when there are few bishops?" | added: "but their number is unbounded (the construction of Theorem 5 has few rooks and many bishops)" | precision of the wording |
+| 11 | S4.4, S7.1 | references "Section S7" | "Section S7.6", "Section S7.4" | references |
+| 12 | S6.2 | "the boards at the threshold are sparse" | "the boards at the threshold have few open squares (about 46 of 576)" | ambiguity |
+| 13 | reference lists | Kuhl, McGinn, Schroeder without initials | with initials | formatting |
+| 14 | layout of the Russian PDFs | the % sign could be separated from its number | it is not separated | layout |
+| 15 | working files: `a099152/RESULTS.md`, `range_counts/pair_count.py`, `random_boards/LADDER.md`, `armies/RESULTS1.md`, `a099152/recount_meta_ai/README.md`, `literature/README.md` | references to section and figure numbers of versions before 3.1 | the current numbers | references |
+| 16 | `range_counts/pair_count.txt` | the columns n = 18 and 21 were missing | recreated from the data | outdated file |
+| 17 | `README`, `count/README.md`, `range_counts/OEIS_DRAFT.md` | it was not said that the row h = 2 for one diagonal is in the book of Kotesovec up to n = 16 | it is said; the OEIS draft says that only the terms for n from 17 to 23 are new and that a reference to the book is needed | completeness |
+| 18 | S3.4, `README`, `count/README.md`, `range_counts/OEIS_DRAFT.md` | "for n ≥ 15 there is no check" | the second check (item 1.3) and its limits are described | new check |
+| 19 | Sections 6.2 and 10.3 of the paper, S4.3 and S4.6, `a099152/RESULTS.md`, the OEIS draft | about a(24): one count | the repeated count was added (item 1.4) | new check |
 
-Теоремы, доказательства по существу и все посчитанные числа не изменились.
+The theorems, the substance of the proofs and all computed numbers did not change.
 
-## 3. Что осталось непроверенным
+## 3. What remains unchecked
 
-1. **Доказательства** не читал независимый человек. Программы проверяют построения только на малых
-   экземплярах.
-2. **a(24)**: после этого отчёта, 20.12.2026, Meta AI прислал счёт отдельно написанной программой
-   (`a099152/recount_meta_ai/a24/`): то же значение, все 328 частичных сумм совпали с нашими. Её прогон
-   при n = 24 мы не повторяли (проверили её при n ≤ 20). Другим методом a(24) не пересчитан.
-3. **Строки T(n, h) при n ≥ 15** проверены только другими реализациями той же схемы (динамика
-   по строкам). Независимые подтверждения есть лишь для строк h = 2: A396796 для двух диагоналей и
-   книга Kotesovec при n ≤ 16 для одной. Строки h = 3 и h = 4 при n ≥ 15 посчитаны двумя
-   программами, члены строки h = 2 для одной диагонали при n от 17 до 23 — тремя.
-4. **Опыты на случайных досках** для ферзей и фигур ограниченной дальности заново целиком не
-   запускались: пересчитаны сводки из сохранённых CSV и перерешена выборка.
-5. **Поиск в OEIS по членам** не повторялся: страницы поиска программе недоступны. Для строк h = 3 и
-   h = 4 его делал автор вручную 18.12.2026. Для рядов об армиях поиск по членам не делался вовсе; в
-   статье это сказано (S7.7).
-6. **Источники с пометкой «по аннотации»** целиком не прочитаны. Инициал у Pauls (1874) проверить не
-   удалось.
-7. **Новизна** утверждается только в пределах сделанного поиска (`literature/`); полноту поиска
-   гарантировать нельзя.
+1. **The proofs** have not been read by an independent person. The programs check the constructions only on
+   small instances.
+2. **a(24)**: after this report, on 20 Dec 2026, Meta AI sent a count by a separately written program
+   (`a099152/recount_meta_ai/a24/`): the same value, and all 328 partial sums agree with ours. We did not repeat
+   its run for n = 24 (we checked it for n ≤ 20). a(24) has not been recomputed by another method.
+3. **The rows T(n, h) for n ≥ 15** were checked only by other implementations of the same scheme (a dynamic
+   program over the rows). Independent confirmations exist only for the rows h = 2: A396796 for two diagonals and
+   the book of Kotesovec for n ≤ 16 for one. The rows h = 3 and h = 4 for n ≥ 15 were computed by two programs,
+   and the terms of the row h = 2 for one diagonal for n from 17 to 23 by three.
+4. **The experiments on random boards** for queens and pieces of bounded range were not rerun in full: the
+   summaries were recomputed from the saved CSV files and a sample was solved again.
+5. **The OEIS search by terms** was not repeated: the search pages are not accessible to the program. For the
+   rows h = 3 and h = 4 the author did it by hand on 18 Dec 2026. For the series about armies no search by terms
+   was done at all; the paper says so (S7.7).
+6. **Sources marked "from the abstract"** have not been read in full. The initial of Pauls (1874) could not be
+   checked.
+7. **Novelty** is claimed only within the search that was done (`literature/`); the completeness of the search
+   cannot be guaranteed.
 
-## 4. Как повторить
+## 4. How to repeat
 
 ```
 python3 worst_case/reduction.py verify && python3 worst_case/range_reduction.py verify
 python3 worst_case/army_reduction.py verify && python3 random_boards/ladder3.py check
-python3 armies/recompute.py all                 # около 45 минут на двух ядрах
-cd range_counts/recheck && python3 check_range.py small && python3 check_range.py big     # около 50 минут
-python3 check_dense.py                          # в той же папке: около 4 минут, до 3,2 ГБ памяти
+python3 armies/recompute.py all                 # about 45 minutes on two cores
+cd range_counts/recheck && python3 check_range.py small && python3 check_range.py big     # about 50 minutes
+python3 check_dense.py                          # in the same folder: about 4 minutes, up to 3.2 GB of memory
 python3 paper/tables.py && python3 paper/build.py
 ```
 
-Команды для A099152 — в `a099152/README.md`; быстрые проверки значений для OEIS —
-`python3 a099152/check.py` и `python3 range_counts/check.py`.
+The commands for A099152 are in `a099152/README.md`; the quick checks of the values for the OEIS are
+`python3 a099152/check.py` and `python3 range_counts/check.py`.

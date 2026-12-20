@@ -1,72 +1,78 @@
-# Прогноз до запуска счёта новых членов A099152 (18.12.2026)
+> Translated into English on 20 Dec 2026. The Russian original was written before the runs and is kept in
+> the git history of this file: the first forecast in commit ab46aca (18 Dec 2026, 19:26 UTC−7), the
+> refined forecast in commit c58f238 (19 Dec 2026, 01:40 UTC−7). The translation changes no number.
 
-Записано до первого запуска программы `sqcount` при n = 23 и n = 24.
+# Forecast before the count of new terms of A099152 (18 Dec 2026)
 
-## Что известно к этому моменту
+Written before the first run of the program `sqcount` for n = 23 and n = 24.
 
-- OEIS A099152 (число перестановок p, у которых все разности p(i) − i различны; оно же число
-  расстановок n ладей с одной диагональю на доске n × n): на 18.12.2026 в записи 23 члена, n = 0…22;
-  последний, a(22) = 162620408199641115, добавлен 05.12.2026 (Vladeta Jovovic). Проверено по странице
-  OEIS 18.12.2026.
-- Программа `sqcount.c` (версия этого коммита) воспроизвела a(1)…a(21). При n ≤ 12 её частичные суммы
-  по (число ферзей выше главной диагонали, сумма их смещений, есть ли ферзь на главной диагонали)
-  совпали с независимым перебором всех расстановок (`brute_sums.c`).
-- a(22) этой версией программы ещё не пересчитан; пересчёт стоит первым в очереди.
+## What is known at this point
 
-## Прогноз
+- OEIS A099152 (the number of permutations p for which all differences p(i) − i are distinct; it is also the
+  number of placements of n rooks with one diagonal on an n × n board): on 18 Dec 2026 the entry has 23 terms,
+  n = 0…22; the last one, a(22) = 162620408199641115, was added on 5 Dec 2026 (Vladeta Jovovic). Checked on
+  the OEIS page on 18 Dec 2026.
+- The program `sqcount.c` (the version of this commit) reproduced a(1)…a(21). For n ≤ 12 its partial sums
+  by (the number of queens above the main diagonal, the sum of their offsets, whether there is a queen on the
+  main diagonal) agreed with an independent enumeration of all placements (`brute_sums.c`).
+- a(22) has not yet been recomputed by this version of the program; the recount is first in the queue.
 
-Отношения соседних членов: a(19)/a(18) = 12,4625, a(20)/a(19) = 13,1173, a(21)/a(20) = 13,7719,
-a(22)/a(21) = 14,4273. Приращения отношений: 0,6548, 0,6546, 0,6554.
+## Forecast
 
-| что | прогноз | основание |
+Ratios of neighbouring terms: a(19)/a(18) = 12.4625, a(20)/a(19) = 13.1173, a(21)/a(20) = 13.7719,
+a(22)/a(21) = 14.4273. Increments of the ratios: 0.6548, 0.6546, 0.6554.
+
+| what | forecast | basis |
 |---|---|---|
-| П1. a(22), пересчёт | 162620408199641115 (совпадёт с OEIS) | программа сошлась на всех меньших n |
-| П2. a(23) | 2,45·10¹⁸ с точностью 0,5 % (отношение 15,08 ± 0,02) | приращение отношения ≈ 0,655 |
-| П3. a(24) | 3,86·10¹⁹ с точностью 1 % (отношение 15,74 ± 0,04) | то же |
-| П4. объём работы при n = 23 | около 3·10⁹ состояний, 40–90 минут на двух ядрах, до 30 ГБ на диске | n = 21: 3,25·10⁸ состояний, 174 с, 2,5 ГБ; рост в 9,2 раза за два шага |
+| P1. a(22), recount | 162620408199641115 (will agree with the OEIS) | the program agreed for all smaller n |
+| P2. a(23) | 2.45·10¹⁸ within 0.5% (ratio 15.08 ± 0.02) | increment of the ratio ≈ 0.655 |
+| P3. a(24) | 3.86·10¹⁹ within 1% (ratio 15.74 ± 0.04) | the same |
+| P4. amount of work for n = 23 | about 3·10⁹ states, 40–90 minutes on two cores, up to 30 GB on disk | n = 21: 3.25·10⁸ states, 174 s, 2.5 GB; growth by a factor of 9.2 over two steps |
 
-Прогноз для a(23) и a(24) — только проверка на грубую ошибку: он не заменяет независимого пересчёта.
-Если П1 не сойдётся, значения при n = 23 и 24 не публикуются, пока причина не найдена.
+The forecast for a(23) and a(24) is only a check for a gross error: it does not replace an independent
+recount. If P1 does not agree, the values for n = 23 and 24 are not published until the cause is found.
 
 ---
 
-# Уточнённый прогноз для a(24) (19.12.2026, 01:40 по времени автора, UTC−7)
+# Refined forecast for a(24) (19 Dec 2026, 01:40 author's time, UTC−7)
 
-Записано до того, как стал известен результат счёта a(24): на этот момент у нас есть только раунды
-s = 78…81 из 276 облачного прогона (`results/result_24_partial.txt`) и те же раунды с сервера автора.
+Written before the result of the count of a(24) was known: at this point we have only the rounds
+s = 78…81 of 276 of the cloud run (`results/result_24_partial.txt`) and the same rounds from the author's
+server.
 
-**Откуда уточнение.** 12.12.2026 вышел препринт Oakwood (certXiv:2612.00063), в котором заявлен
-показатель роста последовательности: a(n) = n!·exp(nV + o(n)), ρ = e^V = 0,6554531858683474…
-Препринт создан с помощью ИИ и не рецензирован (подробности — `literature/range_search.md`). Шаг
-приращения отношений 0,655, на котором построен прогноз выше, — это и есть ρ: отношение a(n)/a(n − 1)
-близко к nρ.
+**Where the refinement comes from.** On 12 Dec 2026 the preprint of Oakwood (certXiv:2612.00063) appeared;
+it claims the growth rate of the sequence: a(n) = n!·exp(nV + o(n)), ρ = e^V = 0.6554531858683474…
+The preprint was produced with the help of AI and is not refereed (details: `literature/range_search.md`).
+The step 0.655 of the increments of the ratios, on which the forecast above is built, is exactly ρ: the ratio
+a(n)/a(n − 1) is close to nρ.
 
-**Что видно на известных членах** (`growth_check.py`, вывод — `growth_check.txt`):
+**What the known terms show** (`growth_check.py`, output in `growth_check.txt`):
 
 | n | a(n)/a(n − 1) − nρ | k(n) = n²·(a(n)/(nρ·a(n − 1)) − 1) | C(n) = a(n)/(n!·ρⁿ) |
 |----|---------|---------|---------|
-| 17 | 0,0086 | 0,224 | 1,5673 |
-| 18 | 0,0082 | 0,226 | 1,5684 |
-| 19 | 0,0089 | 0,258 | 1,5695 |
-| 20 | 0,0083 | 0,252 | 1,5705 |
-| 21 | 0,0074 | 0,237 | 1,5713 |
-| 22 | 0,0073 | 0,246 | 1,5721 |
-| 23 | 0,0069 | 0,243 | 1,5729 |
+| 17 | 0.0086 | 0.224 | 1.5673 |
+| 18 | 0.0082 | 0.226 | 1.5684 |
+| 19 | 0.0089 | 0.258 | 1.5695 |
+| 20 | 0.0083 | 0.252 | 1.5705 |
+| 21 | 0.0074 | 0.237 | 1.5713 |
+| 22 | 0.0073 | 0.246 | 1.5721 |
+| 23 | 0.0069 | 0.243 | 1.5729 |
 
-Величина k(n) при n от 17 до 23 лежит между 0,224 и 0,258.
+For n from 17 to 23 the value k(n) lies between 0.224 and 0.258.
 
-**Прогноз П5.** Если ρ из препринта верно и k(24) лежит в интервале от 0,22 до 0,27, то
+**Forecast P5.** If ρ from the preprint is correct and k(24) lies in the interval from 0.22 to 0.27, then
 
-- a(24)/a(23) лежит между 15,7369 и 15,7383;
-- a(24) лежит между 38 597 830 906 852 937 043 и 38 601 180 133 789 424 230
-  (то есть a(24) = 3,8599·10¹⁹ с относительной точностью около 5·10⁻⁵).
+- a(24)/a(23) lies between 15.7369 and 15.7383;
+- a(24) lies between 38,597,830,906,852,937,043 and 38,601,180,133,789,424,230
+  (that is, a(24) = 3.8599·10¹⁹ with a relative accuracy of about 5·10⁻⁵).
 
-Прежний прогноз П3 (отношение 15,74 ± 0,04) остаётся в силе; П5 в сорок раз уже. П5 проверяет сразу
-две вещи: счёт a(24) и согласие с показателем из препринта. Если a(24) попадёт в П3, но не в П5, это
-не ошибка счёта: это значит, что поправка k(n) ведёт себя иначе, чем на n ≤ 23, или что значение ρ
-неточно. Как и прежде, прогноз — проверка на грубую ошибку и не заменяет независимого пересчёта.
+The earlier forecast P3 (ratio 15.74 ± 0.04) remains in force; P5 is forty times narrower. P5 checks two
+things at once: the count of a(24) and the agreement with the growth rate from the preprint. If a(24) falls
+within P3 but not within P5, this is not an error of the count: it means that the correction k(n) behaves
+differently than for n ≤ 23, or that the value of ρ is inaccurate. As before, the forecast is a check for a
+gross error and does not replace an independent recount.
 
-**Прогноз П6 (множитель).** Экстраполяция C(n) в предположении C(n) = C + d/n по соседним парам при
-n от 16 до 23 даёт значения от 1,5867 до 1,5897. Для n = 24 ожидаем C(24) между 1,5734 и 1,5737
-(это то же утверждение, что П5, в другой записи). Существование постоянного множителя C не доказано;
-численная оценка 1,59 опубликована на сайте Piece of DIY в октябре 2026 года.
+**Forecast P6 (the constant factor).** The extrapolation of C(n) under the assumption C(n) = C + d/n from
+neighbouring pairs for n from 16 to 23 gives values from 1.5867 to 1.5897. For n = 24 we expect C(24) between
+1.5734 and 1.5737 (this is the same statement as P5, written differently). The existence of a constant factor
+C is not proved; the numerical estimate 1.59 was published on the website Piece of DIY in October 2026.

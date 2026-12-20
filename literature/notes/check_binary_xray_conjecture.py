@@ -1,15 +1,15 @@
-"""Проверка гипотезы о двоичных X-лучах перестановок (Bebeacua–Mansour–Postnikov–Severini 2005;
-Nordh 2008, 2017) и следствия из неё для задачи «исключённые диагонали одного направления на всей доске».
+"""A check of the conjecture on binary X-rays of permutations (Bebeacua–Mansour–Postnikov–Severini 2005;
+Nordh 2008, 2017) and of its consequence for the problem "excluded diagonals of one direction on the whole board".
 
-Гипотеза (Nordh 2017, Conjecture 3, эквивалентная форма): числа a_1 < ... < a_n из [1, 2n-1] — множество
-занятых диагоналей (a = c - r + n) расстановки n попарно не бьющих полуферзей на доске n x n тогда и
-только тогда, когда a_1 + ... + a_k >= k^2 при всех k и a_1 + ... + a_n = n^2.
+The conjecture (Nordh 2017, Conjecture 3, equivalent form): numbers a_1 < ... < a_n from [1, 2n-1] are the set
+of occupied diagonals (a = c - r + n) of a placement of n pairwise non-attacking semi-queens on an n x n board if and
+only if a_1 + ... + a_k >= k^2 for all k and a_1 + ... + a_n = n^2.
 
-    python3 check_binary_xray_conjecture.py brute [N]          перебор при n <= N (по умолчанию 10)
-    python3 check_binary_xray_conjecture.py data f1.csv ...    сверка критерия с ответами решателя
-                                                               (файлы random_boards/exdiag_*.csv, ступень 3)
+    python3 check_binary_xray_conjecture.py brute [N]          exhaustive search for n <= N (10 by default)
+    python3 check_binary_xray_conjecture.py data f1.csv ...    comparison of the criterion with the solver's answers
+                                                               (the files random_boards/exdiag_*.csv, rung 3)
 
-Это собственная проверка, а не результат из литературы.
+This is our own check, not a result from the literature.
 """
 import csv
 import random
@@ -63,7 +63,7 @@ def conjectured_sets(n):
 
 
 def dp_feasible(n, allowed):
-    """Есть ли a_1 < ... < a_n среди allowed с частичными суммами >= k^2 и полной суммой n^2. O(n^4)."""
+    """Whether there are a_1 < ... < a_n among allowed with partial sums >= k^2 and full sum n^2. O(n^4)."""
     states = [set() for _ in range(n + 1)]
     states[0].add(0)
     for a in sorted(allowed):
@@ -81,8 +81,8 @@ def main():
         for n in range(1, top + 1):
             real, count = realised_sets(n)
             conj = conjectured_sets(n)
-            print(n, 'расстановок', count, 'двоичных X-лучей', len(real), 'по гипотезе', len(conj),
-                  'совпали' if real == conj else 'РАСХОЖДЕНИЕ')
+            print(n, 'placements', count, 'binary X-rays', len(real), 'by the conjecture', len(conj),
+                  'agree' if real == conj else 'DISCREPANCY')
     else:
         seen, mism = set(), 0
         for path in sys.argv[2:]:
@@ -101,8 +101,8 @@ def main():
                     allowed = [d + n for d in range(-(n - 1), n) if d not in ex]
                     if dp_feasible(n, allowed) != (row['sat'] == '1'):
                         mism += 1
-                        print('РАСХОЖДЕНИЕ', key)
-        print('экземпляров', len(seen), 'расхождений', mism)
+                        print('DISCREPANCY', key)
+        print('instances', len(seen), 'discrepancies', mism)
 
 
 if __name__ == '__main__':

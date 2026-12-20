@@ -1,5 +1,5 @@
-n = 12: общих досок 1650, ответы различаются на 1 (fine p = 0.295, доска 1082: ладьи есть, с одним слоном нет)
-n = 16: общих досок 1530, ответы различаются на 0
-n = 20: общих досок 1500, ответы различаются на 0
-n = 24: общих досок 1380, ответы различаются на 0
-всего общих досок 6060, ответы различаются на 1
+n = 12: common boards 1650, the answers differ on 1 (fine p = 0.295, board 1082: rooks yes, with one bishop no)
+n = 16: common boards 1530, the answers differ on 0
+n = 20: common boards 1500, the answers differ on 0
+n = 24: common boards 1380, the answers differ on 0
+common boards in total 6060, the answers differ on 1

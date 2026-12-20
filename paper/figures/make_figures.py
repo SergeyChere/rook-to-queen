@@ -1,20 +1,20 @@
-"""Рисунки статьи и дополнительных материалов. Запуск: python3 make_figures.py → PDF (-en) в этой папке.
+"""Figures of the paper and the Supplement. Run: python3 make_figures.py → PDF (-en) in this folder.
 
-Имена файлов совпадают с номерами рисунков:
-  fig1-pieces        рис. 1 статьи: фигуры от ладьи до ферзя — дальность h = 0, 1, 2 и вся диагональ,
-                     в одном и в двух направлениях, и клетки, которые они бьют;
-  fig2-share         рис. 2 статьи: доля эффекта диагонали, набранная к дальности h,
-                     ln(n!/T(n, h)) / ln(n!/T(n, n-1)); чёрный пунктир — доля пар клеток диагонали на
-                     расстоянии не больше h при n = 14;
-  fig3-army-gadget   рис. 3 статьи: построение теоремы 5 (армия из ладей и слонов);
-  figS1-counts       рис. S1 дополнительных материалов: число расстановок T(n, h) на пустой доске, n = 4..14;
-  figS2-army-counts  рис. S2: число армий на пустой доске;
-  figS3-army-random  рис. S3: армии на случайных досках.
-(До 20.12.2026 файлы назывались по прежней нумерации: fig4-share, fig5-army-gadget, fig3-counts,
-fig6-army-counts, fig7-army-random; был и неиспользуемый fig2-tasks.)
+The file names follow the figure numbers:
+  fig1-pieces        Fig. 1 of the paper: the pieces from the rook to the queen: range h = 0, 1, 2 and the whole diagonal,
+                     in one and in two directions, and the squares they attack;
+  fig2-share         Fig. 2 of the paper: the share of the effect of the diagonal reached by range h,
+                     ln(n!/T(n, h)) / ln(n!/T(n, n-1)); the black dashed line is the share of pairs of squares of a diagonal at
+                     distance at most h for n = 14;
+  fig3-army-gadget   Fig. 3 of the paper: the construction of Theorem 5 (an army of rooks and bishops);
+  figS1-counts       Fig. S1 of the Supplement: the number of placements T(n, h) on the empty board, n = 4..14;
+  figS2-army-counts  Fig. S2: the number of armies on the empty board;
+  figS3-army-random  Fig. S3: armies on random boards.
+(Before 20 Dec 2026 the files were named by the old numbering: fig4-share, fig5-army-gadget, fig3-counts,
+fig6-army-counts, fig7-army-random; there was also an unused fig2-tasks.)
 
-Числа T(n, h) берутся из range_counts/range_all.txt, числа армий — из armies/count/ и armies/random/.
-Шрифт — STIX Two Text из paper/fonts, тот же, что в тексте статьи.
+The numbers T(n, h) are taken from range_counts/range_all.txt, the numbers of armies from armies/count/ and armies/random/.
+The font is STIX Two Text from paper/fonts, the same as in the text of the paper.
 """
 import math
 import os
@@ -40,24 +40,12 @@ for line in open(os.path.join(HERE, '..', '..', 'range_counts', 'range_all.txt')
     T[(d, n, h)] = v
 
 NS = list(range(4, 15))
-# одна шкала оттенка от светлого к тёмному: светлее — меньшая доска
+# one scale of a hue from light to dark: lighter means a smaller board
 RAMP = ['#84b9f3', '#6aabf1', '#519ced', '#338ced', '#257de0', '#2370cd', '#1b64be', '#1757ac', '#0f4a96', '#0e4489', '#0e3d7e']
 INK, MUTED, GRID = '#1f1f1f', '#6b6b6b', '#e6e6e6'
-BLUE, ORANGE = '#257de0', '#f47230'                  # два первых цвета категориальной палитры
-BLUE_FILL, ORANGE_FILL = '#cfe1f8', '#f9b48f'        # их светлые ступени для заливки клеток
+BLUE, ORANGE = '#257de0', '#f47230'                  # the first two colours of the categorical palette
+BLUE_FILL, ORANGE_FILL = '#cfe1f8', '#f9b48f'        # their light steps for filling squares
 TXT = {
-    'ru': {'one': 'одна диагональ', 'two': 'две диагонали', 'x': 'дальность диагонали $h$, клеток',
-           'y1': 'число расстановок $T(n, h)$', 'y2': '% эффекта полной диагонали', 'p90': '90 %',
-           'pairs': 'доля пар клеток,\n$n = 14$',
-           'cols': ['$h = 0$', '$h = 1$', '$h = 2$', 'вся диагональ'], 'rows': ['одна\nдиагональ', 'две\nдиагонали'],
-           'names': [{0: 'ладья', 3: 'полуферзь'}, {0: 'ладья', 3: 'ферзь'}],
-           'rook': 'бьёт по строке и столбцу', 'diag': 'бьёт по диагонали',
-           'R': 'Л', 'B': 'С', 'bishops': 'слоны', 'semi': 'полуслоны',
-           'xb': 'слонов $b$ (остальные $n - b$ — ладьи)', 'xsb': 'полуслонов $b$ (остальные $n - b$ — ладьи)',
-           'yb': 'число армий, делённое на $n!$',
-           'ballast': 'ниже, в трёх далёких строках, — балласт: по три клетки под каждой клеткой клаузы',
-           'xshare': 'доля слонов $b/n$', 'thr': 'порог $p^*$', 'inv': 'невидимых среди неразрешимых, %',
-           'conf': 'медиана конфликтов решателя'},
     'en': {'one': 'one diagonal', 'two': 'two diagonals', 'x': 'diagonal range $h$, squares',
            'y1': 'number of placements $T(n, h)$', 'y2': '% of the effect of the full diagonal', 'p90': '90%',
            'pairs': 'share of pairs of squares,\n$n = 14$',
@@ -80,7 +68,7 @@ def save(fig, name, lang):
 
 
 def board(ax, n):
-    """Пустая доска n × n: строка 0 сверху, как в тексте (клетка (r, c), диагональ c − r)."""
+    """The empty n × n board: row 0 at the top, as in the text (square (r, c), diagonal c − r)."""
     ax.set_xlim(0, n)
     ax.set_ylim(n, 0)
     ax.set_aspect('equal')
@@ -103,8 +91,8 @@ def piece(ax, r, c, hollow=False):
 
 
 def piece_board(ax, n, h, dirs):
-    """Фигура в центре доски n × n: строка и столбец, по диагонали — h клеток в каждую сторону
-    (dirs = 1: только диагональ c − r, dirs = 2: и диагональ r + c)."""
+    """A piece in the centre of an n × n board: row and column, and along a diagonal h squares in each direction
+    (dirs = 1: only the diagonal c − r, dirs = 2: also the diagonal r + c)."""
     r0 = c0 = n // 2
     board(ax, n)
     for k in range(n):
@@ -121,11 +109,11 @@ def piece_board(ax, n, h, dirs):
 
 
 def fig_pieces(lang):
-    """Сетка 2 × 4: строки — одно и два направления диагонали, столбцы — h = 0, 1, 2 и вся диагональ."""
+    """A 2 × 4 grid: rows are one and two diagonal directions, columns are h = 0, 1, 2 and the whole diagonal."""
     t = TXT[lang]
-    n = 7                                   # на доске 7 × 7 из центра вся диагональ — это 3 клетки в каждую сторону
-    W, H = 6.3, 3.42                        # размеры в дюймах; положения ниже тоже в дюймах
-    lab_w, bw, gap = 0.98, 1.13, 0.22       # столбец подписей строк, сторона доски, промежуток
+    n = 7                                   # on a 7 × 7 board the whole diagonal from the centre is 3 squares in each direction
+    W, H = 6.3, 3.42                        # sizes in inches; the positions below are in inches too
+    lab_w, bw, gap = 0.98, 1.13, 0.22       # the column of row labels, the side of a board, the gap
     head, name_h, row_gap = 0.30, 0.24, 0.08
     x0 = W - 0.05 - 4 * bw - 3 * gap
     fig = plt.figure(figsize=(W, H))
@@ -171,7 +159,7 @@ def fig_counts(lang):
             ys = [T[(d, n, h)] for h in range(n)]
             ax.plot(range(n), ys, color=RAMP[i], linewidth=1.5, marker='o', markersize=2.8,
                     markeredgecolor='white', markeredgewidth=0.5, zorder=3)
-            if not (d == 2 and n == 5):                 # n = 5 и n = 6 при двух диагоналях кончаются рядом
+            if not (d == 2 and n == 5):                 # n = 5 and n = 6 with two diagonals end close to each other
                 ax.annotate('$n = %d$' % n, (n - 1, ys[-1]), xytext=(4, 0), textcoords='offset points',
                             fontsize=7, color=INK, va='center')
         ax.set_yscale('log')
@@ -198,7 +186,7 @@ def fig_share(lang):
             if d == 1:
                 handles.append(ln)
         ax.axhline(90, color=MUTED, linewidth=0.9, linestyle=(0, (4, 3)), zorder=2)
-        # подсчёт пар при n = 14: доля пар клеток одной диагонали на расстоянии не больше h
+        # the count of pairs for n = 14: the share of pairs of squares of one diagonal at distance at most h
         n = 14
         tot = sum((n - s) ** 2 for s in range(1, n))
         pair = [100 * sum((n - s) ** 2 for s in range(1, h + 1)) / tot for h in range(n)]
@@ -218,13 +206,13 @@ def fig_share(lang):
     save(fig, 'fig2-share', lang)
 
 
-# ---------- армии из ладей и слонов (раздел 7) ----------
+# ---------- armies of rooks and bishops (Section 7) ----------
 
 ARM = os.path.join(HERE, '..', '..', 'armies')
 
 
 def army_slice(folder, prefix, n):
-    """Главный срез: число армий из n − b ладей и b слонов, b = 0…n."""
+    """The main slice: the number of armies of n − b rooks and b bishops, b = 0…n."""
     row = [0] * (n + 1)
     for line in open(os.path.join(ARM, 'count', folder, '%s_%d.txt' % (prefix, n))):
         p = line.split()
@@ -234,13 +222,13 @@ def army_slice(folder, prefix, n):
 
 
 def fig_army_gadget(lang):
-    """Построение теоремы 5 для (x1 ∨ x2) ∧ (¬x1 ∨ x2) ∧ (x1 ∨ ¬x2): строки 0–3, B = 8."""
+    """The construction of Theorem 5 for (x1 ∨ x2) ∧ (¬x1 ∨ x2) ∧ (x1 ∨ ¬x2): rows 0–3, B = 8."""
     t = TXT[lang]
     clauses = [[1, 2], [-1, 2], [1, -2]]
     B, rows, cols = 8, 4, 28
     lit_row = lambda x: 2 * (abs(x) - 1) + (1 if x > 0 else 0)       # noqa: E731
     var = [(0, 0), (1, 0), (2, 1), (3, 1)]
-    rooks = [(0, 0), (2, 1)]                                         # x1 = x2 = истина
+    rooks = [(0, 0), (2, 1)]                                         # x1 = x2 = true
     csq = [[(lit_row(x), lit_row(x) + B * (j + 1)) for x in cl] for j, cl in enumerate(clauses)]
     bishops = [csq[0][0], csq[1][1], csq[2][0]]
     hit = [q for sq in csq for q in sq if q[0] in (0, 2)]
@@ -260,7 +248,7 @@ def fig_army_gadget(lang):
             ax.add_patch(Rectangle((c, r), 1, 1, facecolor=ORANGE_FILL, edgecolor=ORANGE, linewidth=0.7, zorder=2))
         (r1, c1), (r2, c2) = sq[0], sq[-1]
         ax.plot([c1 + 0.5, c2 + 0.5], [r1 + 0.5, r2 + 0.5], color=ORANGE, linewidth=0.9, linestyle=(0, (2, 2)), zorder=3)
-    for (r, c) in rooks:                                             # удар ладьи по строке
+    for (r, c) in rooks:                                             # the attack of a rook along its row
         ax.plot([c + 1.0, cols], [r + 0.5, r + 0.5], color=BLUE, linewidth=0.8, zorder=3)
         ax.text(c + 0.5, r + 0.5, t['R'], ha='center', va='center', fontsize=7.2, fontweight='bold', color=INK, zorder=5)
     for (r, c) in bishops:
@@ -320,7 +308,7 @@ def fig_army_random(lang):
             xs = [b / n for b, *_ in pts]
             ys = [p[k + 1] for p in pts]
             if k == 2:
-                ys = [max(y, 1.0) for y in ys]                       # логарифмическая шкала: 0 рисуем как 1
+                ys = [max(y, 1.0) for y in ys]                       # logarithmic scale: 0 is drawn as 1
             ln, = ax.plot(xs, ys, color=shades[n], linewidth=1.4, marker='o', markersize=2.8,
                           markeredgecolor='white', markeredgewidth=0.5, zorder=3, label='$n = %d$' % n)
             if k == 0:
@@ -348,4 +336,4 @@ if __name__ == '__main__':
         fig_army_gadget(lang)
         fig_army_counts(lang)
         fig_army_random(lang)
-    print('готово')
+    print('done')

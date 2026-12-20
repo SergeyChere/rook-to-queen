@@ -1,11 +1,11 @@
 #!/bin/bash
-# Архив кода и данных для записи Zenodo: содержимое репозитория на текущем коммите
-# (без файлов, помеченных export-ignore в .gitattributes).
-# Запуск: zenodo/make_bundle.sh [версия]      по умолчанию версия 3.3
+# Archive of the code and data for the Zenodo record: the content of the repository at the current commit
+# (without the files marked export-ignore in .gitattributes).
+# Run: zenodo/make_bundle.sh [version]      version 3.3 by default
 set -e
 cd "$(dirname "$0")/.."
 V=${1:-3.3}
-if [ -n "$(git status --porcelain)" ]; then echo "есть незакоммиченные изменения: архив собирается из последнего коммита"; fi
+if [ -n "$(git status --porcelain)" ]; then echo "there are uncommitted changes: the archive is built from the last commit"; fi
 git archive --format=zip --prefix="queens-p-np-$V/" -o "zenodo/queens-p-np-$V.zip" HEAD
 unzip -l "zenodo/queens-p-np-$V.zip" | tail -1
-echo "готово: zenodo/queens-p-np-$V.zip"
+echo "done: zenodo/queens-p-np-$V.zip"

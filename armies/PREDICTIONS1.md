@@ -1,49 +1,53 @@
-# Шаг 1: предсказания до счёта (19.12.2026)
+> Translated into English on 20 Dec 2026. The Russian original, written before the count, is kept in the git
+> history of this file (commit 44e4f0b). The translation changes no number.
 
-Записано до первых прогонов программы счёта. Несбывшиеся предсказания будут приведены так же, как
-сбывшиеся. Файл впервые сохранён 19.12.2026 в 14:07 (UTC−7) в закрытом рабочем репозитории автора,
-до счёта (первые таблицы посчитаны после этого); сюда перенесён без изменений.
+# Step 1: predictions before the count (19 Dec 2026)
 
-## Что будет посчитано
+Written before the first runs of the counting program. The failed predictions will be reported in the same way
+as the successful ones. The file was first saved on 19 Dec 2026 at 14:07 (UTC−7) in the author's private working
+repository, before the count (the first tables were computed after that); it was moved here without changes.
 
-M(n; r, b_б, b_ч) — число расстановок на пустой доске n×n из r ладей, b_б слонов на белых и b_ч слонов
-на чёрных клетках, где никакая фигура не бьёт другую. Цвета: клетка (0, 0) в верхнем левом углу —
-чёрная, как в OEIS A274106; белые клетки — те, у которых сумма номеров строки и столбца нечётна. При
-нечётном n чёрных клеток (n² + 1)/2, у них все четыре угла.
+## What will be counted
 
-Главный срез — n фигур: M(n, b) = сумма M(n; n − b, b_б, b_ч) по b_б + b_ч = b, b = 0…n.
+M(n; r, b_white, b_black) is the number of placements on the empty n×n board of r rooks, b_white bishops on white
+and b_black bishops on black squares, in which no piece attacks another. Colours: the square (0, 0) in the upper
+left corner is black, as in OEIS A274106; the white squares are those whose row and column numbers have an odd
+sum. For odd n there are (n² + 1)/2 black squares, and all four corners are black.
 
-Метод: перебор расстановок ладей (частичных перестановок); для каждой — счёт слонов на свободных клетках
-(вне строк и столбцов ладей и вне их диагоналей) отдельно по цветам, динамикой по диагоналям одного
-направления с маской занятых диагоналей другого. Проверка — отдельная программа простого перебора по
-клеткам при n ≤ 6.
+The main slice is n pieces: M(n, b) = the sum of M(n; n − b, b_white, b_black) over b_white + b_black = b,
+b = 0…n.
 
-Проверки, а не предсказания: при b = 0 число равно n!; при r = 0 суммы совпадают с OEIS A002465 (n
-слонов), A378590 (k слонов), A274106 (k слонов на белых клетках); при чётном n разбиения (k, b − k) и
-(b − k, k) дают одно число; при n = 8, r = 5, b = 7 расстановки есть (пример Jelliss — Ylikarjula).
+Method: a search over the placements of the rooks (partial permutations); for each, a count of the bishops on
+the free squares (outside the rows and columns of the rooks and outside their diagonals), separately by colour,
+by a dynamic program over the diagonals of one direction with a mask of the occupied diagonals of the other.
+Check: a separate program of a simple search over the squares for n ≤ 6.
 
-## Предсказания
+Checks, not predictions: for b = 0 the number equals n!; for r = 0 the sums agree with OEIS A002465 (n bishops),
+A378590 (k bishops), A274106 (k bishops on white squares); for even n the splits (k, b − k) and (b − k, k) give
+the same number; for n = 8, r = 5, b = 7 placements exist (the example of Jelliss and Ylikarjula).
 
-**П1. Один слон и n − 1 ладей.** Расстановок ладей n·n!, и свободная клетка для слона одна. Слон годится,
-если ни одна ладья не стоит на его диагоналях. Оценка Пуассона: доля годных
-E(n) = (1/n²)·Σ по клеткам exp(−m/(n − 1)), где m — число других клеток на двух диагоналях клетки.
-Отсюда M(n, 1) ≈ E(n)·n·n!, где
+## Predictions
+
+**P1. One bishop and n − 1 rooks.** There are n·n! placements of the rooks, and there is one free square for the
+bishop. The bishop fits if no rook stands on its diagonals. The Poisson estimate: the share of fitting ones is
+E(n) = (1/n²)·Σ over the squares exp(−m/(n − 1)), where m is the number of other squares on the two diagonals of
+the square. Hence M(n, 1) ≈ E(n)·n·n!, where
 
 | n | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|
-| E(n) | 0,305 | 0,300 | 0,296 | 0,293 | 0,291 |
+| E(n) | 0.305 | 0.300 | 0.296 | 0.293 | 0.291 |
 
-Предсказание: точная доля M(n, 1)/(n·n!) лежит между 0,85·E(n) и 1,05·E(n), скорее ниже E(n) (у похожей
-задачи о «менажах» точная доля при n = 8 ниже оценки Пуассона примерно на 13 %). Предел при n → ∞ по той
-же оценке — 2/e² ≈ 0,271; на n ≤ 10 его проверить нельзя, только тенденцию.
+Prediction: the exact share M(n, 1)/(n·n!) lies between 0.85·E(n) and 1.05·E(n), more likely below E(n) (for
+the similar ménage problem the exact share for n = 8 is about 13% below the Poisson estimate). The limit as
+n → ∞ by the same estimate is 2/e² ≈ 0.271; for n ≤ 10 it cannot be checked, only the trend.
 
-**П2. Форма среза.** При n ≥ 5 число M(n, b) растёт с b по крайней мере до b = n − 2; наибольшее значение
-— при b = n − 2, n − 1 или n. При n = 8 оно больше 8! в 10²–10⁴ раз. При n ≥ 4 M(n, 1) > M(n, 0) (следует
-из П1).
+**P2. The shape of the slice.** For n ≥ 5 the number M(n, b) grows with b at least up to b = n − 2; the largest
+value is at b = n − 2, n − 1 or n. For n = 8 it is larger than 8! by a factor of 10²–10⁴. For n ≥ 4,
+M(n, 1) > M(n, 0) (follows from P1).
 
-**П3. Что помещается.** При n = 2 не помещается только состав «1 ладья + 1 слон». При n ≥ 3 для каждого
-состава r + b = n расстановка есть.
+**P3. What fits.** For n = 2 only the composition "1 rook + 1 bishop" does not fit. For n ≥ 3 every composition
+r + b = n has a placement.
 
-**П4. Время.** Полная таблица при n = 10 считается здесь (2 ядра) меньше чем за час; при каждом
-следующем n время растёт примерно в 13–15 раз, как число частичных перестановок, так что n = 11 — уже
-для сервера автора.
+**P4. Time.** The full table for n = 10 is computed here (2 cores) in less than an hour; for each next n the time
+grows by a factor of about 13–15, like the number of partial permutations, so n = 11 is already for the author's
+server.

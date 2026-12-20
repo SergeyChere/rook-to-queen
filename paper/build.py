@@ -1,17 +1,17 @@
-"""Сборка статьи и дополнительных материалов: src/{queens,supplement}_en.md → PDF.
+"""Build of the paper and the Supplement: src/{queens,supplement}_en.md → PDF.
 
-    python3 paper/build.py              оба документа
-    python3 paper/build.py queens_en    один документ (queens_en или supplement_en)
+    python3 paper/build.py              both documents
+    python3 paper/build.py queens_en    one document (queens_en or supplement_en)
 
-Нужны pandoc (проверено с 3.1.3) и XeLaTeX из TeX Live с пакетами fontspec, unicode-math, babel,
+Requires pandoc (tested with 3.1.3) and XeLaTeX from TeX Live with the packages fontspec, unicode-math, babel,
 microtype, booktabs, longtable, titlesec, fancyhdr, caption, enumitem, url, float, newunicodechar.
-Шрифты STIX Two лежат в paper/fonts (лицензия OFL), рисунки строит paper/figures/make_figures.py.
-Русская версия статьи удалена 20.12.2026 (она есть в истории git).
+The STIX Two fonts are in paper/fonts (OFL licence); the figures are built by paper/figures/make_figures.py.
+The Russian version of the paper was removed on 20 Dec 2026 (it remains in the git history).
 
-Путь сборки: pandoc с шаблоном tex/template.tex и фильтром tex/filter.lua пишет build/queens_*.tex;
-таблицы pandoc (окружение longtable, которое не умеет «плавать») превращаются в плавающие table,
-чтобы перед таблицей не оставалось пустого места; затем XeLaTeX запускается три раза (оглавление и
-номера страниц в нём устанавливаются ко второму проходу, третий проход это проверяет).
+Build path: pandoc with the template tex/template.tex and the filter tex/filter.lua writes build/queens_*.tex;
+pandoc tables (the environment longtable, which cannot "float") are turned into floating tables,
+so that no empty space is left before a table; then XeLaTeX runs three times (the table of contents and
+the page numbers in it settle by the second pass, and the third pass checks that).
 """
 import os
 import shutil
@@ -33,7 +33,7 @@ def run(cmd, log=None, **kw):
 
 
 def group(text, pos):
-    """Содержимое группы {…}, открывающейся в text[pos], и позиция после неё."""
+    """The content of the group {...} that opens at text[pos], and the position after it."""
     assert text[pos] == '{', text[pos:pos + 40]
     depth = 0
     for i in range(pos, len(text)):
@@ -43,14 +43,14 @@ def group(text, pos):
             depth -= 1
             if depth == 0:
                 return text[pos + 1:i], i + 1
-    raise ValueError('группа не закрыта')
+    raise ValueError('the group is not closed')
 
 
 def float_tables(tex):
-    """Каждое окружение longtable из вывода pandoc заменяется плавающим table с tabular внутри.
+    """Every longtable environment of the pandoc output is replaced by a floating table with a tabular inside.
 
-    Вывод pandoc устроен одинаково: подпись, шапка для первой страницы, та же шапка для следующих,
-    нижняя линейка, строки. Таблица, не подошедшая под этот образец, остаётся как была.
+    The pandoc output always has the same layout: caption, header for the first page, the same header for the following ones,
+    bottom rule, rows. A table that does not match this pattern stays as it was.
     """
     start, out, done, kept = 0, [], 0, 0
     begin, end = '\\begin{longtable}[]', '\\end{longtable}'
@@ -75,7 +75,7 @@ def float_tables(tex):
             start = b + len(end)
             kept += 1
             continue
-        if '\\arraybackslash}p{' in spec:        # текст в ячейках переносится: воздух между строками
+        if '\\arraybackslash}p{' in spec:        # the text in the cells wraps: air between the rows
             rows = body.split('\\\\\n')
             body = '\\\\\\addlinespace[2.5pt]\n'.join(rows)
         table = ('\\begin{table}\n\\centering\n\\caption{%s}\n\\small\n\\begin{tabular}{%s}\n\\toprule\n%s\n'
@@ -105,17 +105,17 @@ def build(doc):
     for i in (1, 2, 3):
         res = run(engine + [tex], log='%s.run%d.log' % (doc, i))
         if res.returncode:
-            sys.exit('XeLaTeX остановился с ошибкой, см. build/%s.run%d.log\n%s' % (doc, i, res.stdout[-1500:]))
+            sys.exit('XeLaTeX stopped with an error, see build/%s.run%d.log\n%s' % (doc, i, res.stdout[-1500:]))
         now = open(toc, encoding='utf-8').read()
         if i == 3 and now != before:
-            sys.exit('оглавление не установилось за три прохода')
+            sys.exit('the table of contents did not settle in three passes')
         before = now
     log = res.stdout
     shutil.copy(os.path.join(BUILD, '%s.pdf' % doc), os.path.join(HERE, OUT[doc]))
     pages = [l for l in log.splitlines() if l.startswith('Output written')]
     warn = sum(1 for l in log.splitlines() if l.startswith('Overfull \\hbox'))
     missing = sum(1 for l in log.splitlines() if 'Missing character' in l)
-    print('%s: %s; таблиц: %d плавающих, %d прежних; переполненных строк: %d; знаков без глифа: %d'
+    print('%s: %s; tables: %d floating, %d unchanged; overfull lines: %d; characters without a glyph: %d'
           % (OUT[doc], pages[-1] if pages else '?', done, kept, warn, missing))
 
 

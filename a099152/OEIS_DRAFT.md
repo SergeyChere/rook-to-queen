@@ -1,43 +1,46 @@
-# Черновик правки записи OEIS A099152 (не отправлено)
+# Draft of the edit of OEIS A099152 (prepared before the edit was entered in the OEIS on 20 Dec 2026)
 
-Правку вносит автор со своей учётной записи OEIS. На 20.12.2026 в записи 23 члена, n = 0…22; последний,
-a(22), добавлен 05.12.2026. Автор решил подать новые члены до выкладки статьи на Zenodo, со ссылкой на
-репозиторий.
+The author makes the edit from his own OEIS account. On 20 Dec 2026 the entry had 23 terms, n = 0…22; the
+last one, a(22), was added on 5 Dec 2026. The author decided to submit the new terms before the paper is
+uploaded to Zenodo, with a link to the repository.
 
-Что сказать прямо: оба члена посчитаны двумя отдельно написанными программами одного метода, все
-частичные суммы совпали; пересчёта другим методом нет. В OEIS спрашивают, как получены члены, и ошибочный
-член в записи хуже отсутствующего. Все проверки перечислены в `README.md` этой папки, быстрая проверка —
-`python3 a099152/check.py`.
+What to say plainly: both terms were computed by two separately written programs of one method, and all
+partial sums agree; there is no recount by another method. The OEIS asks how terms were obtained, and a
+wrong term in an entry is worse than a missing one. All checks are listed in `README.md` of this folder;
+the quick check is `python3 a099152/check.py`.
 
-## Что вносится
+## What is added
 
-Поле DATA — дописать в конец (длина строки DATA после правки — 253 знака, обычный предел OEIS — около 260):
+The DATA field: append at the end (the length of the DATA line after the edit is 253 characters; the usual
+OEIS limit is about 260):
 
 ```
 , 2452698322587379741, 38599821607389728249
 ```
 
-Поле EXTENSIONS — добавить строку (дата — день отправки):
+The EXTENSIONS field: add a line (the date is the day of submission):
 
 ```
 a(23)-a(24) from _Sergii Cherepanov_, Dec 20 2026
 ```
 
-Поле LINKS — ссылка на папку репозитория. Репозиторий переименован 20.12.2026 (было `test`, стало `rook-to-queen`); надёжнее ссылаться на конкретный коммит или метку (tag), чтобы ссылка всегда вела на ту версию,
-по которой проверяли:
+The LINKS field: a link to the folder of the repository. The repository was renamed on 20 Dec 2026 (it was
+`test`, now it is `rook-to-queen`); it is safer to link to a specific commit or tag, so that the link always
+leads to the version that was checked:
 
 ```
 Sergii Cherepanov, <a href="https://github.com/SergeyChere/rook-to-queen/tree/main/a099152">Program, partial sums and checks for a(23)-a(24)</a>, 2026.
 ```
 
-Ключевое слово `more` остаётся. Таблица `b099152.txt` (n = 0…24 в формате b-файла) — по желанию: при 25
-членах b-файл обычно не нужен.
+The keyword `more` stays. The table `b099152.txt` (n = 0…24 in b-file format) is optional: with 25 terms a
+b-file is usually not needed.
 
-Асимптотика. В записи на 20.12.2026 нет ни формулы, ни асимптотики. Препринт Oakwood (certXiv:2612.00063,
-12.12.2026) заявляет показатель роста 0,65545318586834…; он не рецензирован. В правку мы его не вносим: это
-чужой и пока не проверенный результат. В пояснении для редакторов о нём одна фраза (`growth_check.txt`).
+Asymptotics. On 20 Dec 2026 the entry has neither a formula nor asymptotics. The preprint of Oakwood
+(certXiv:2612.00063, 12 Dec 2026) claims the growth rate 0.65545318586834…; it is not refereed. We do not
+put it into the edit: it is someone else's result and not yet checked. The note for the editors has one
+sentence about it (`growth_check.txt`).
 
-## Пояснение для редакторов (на английском)
+## Note for the editors
 
 ```
 a(23) and a(24) were computed by a transfer method over the diagonals c - r. The diagonals above the

@@ -1,14 +1,14 @@
-"""Лестница по дальности диагонали (третий проход).
+"""The ladder by the range of the diagonal (third pass).
 
-Фигура: ладья, которая бьёт по диагонали не дальше чем на h клеток.
-  dirs = 1: одна диагональ (c - r);  dirs = 2: обе.   h = 0 — ладья, h = n - 1 — полная диагональ.
-Доска n x n, каждая клетка разрешена независимо с вероятностью p; нужно поставить n фигур.
+The piece: a rook that attacks along a diagonal at distance at most h.
+  dirs = 1: one diagonal (c - r);  dirs = 2: both.   h = 0 is a rook, h = n - 1 the full diagonal.
+An n x n board, every square allowed independently with probability p; n pieces must be placed.
 
-    python3 ladder3.py check                сверки построителя
-    python3 ladder3.py range out.csv [n]    основной прогон
-    python3 ladder3.py summary a.csv b.csv … сводная таблица
+    python3 ladder3.py check                checks of the builder
+    python3 ladder3.py range out.csv [n]    the main run
+    python3 ladder3.py summary a.csv b.csv … the summary table
 
-Предсказания записаны до прогона: PREDICTIONS3.md.
+The predictions were recorded before the run: PREDICTIONS3.md.
 """
 import csv
 import os
@@ -28,7 +28,7 @@ CONF = 300000
 
 
 def board_range(n, allowed, h, dirs):
-    """Строки и столбцы обязательны; на любых h + 1 соседних клетках диагонали не больше одной фигуры."""
+    """Rows and columns are required; any h + 1 adjacent squares of a diagonal hold at most one piece."""
     b = Builder()
     for r in range(n):
         b.e(('R', r))
@@ -58,7 +58,7 @@ def make(job):
 
 
 def measure(job):
-    """Как в ladder2.measure: ответ у CaDiCaL; при лимите — у xc; затем у проверок; затем у CP-SAT."""
+    """As in ladder2.measure: the answer from CaDiCaL; at its limit from xc; then from the checks; then from CP-SAT."""
     mode, dirs, n, p, h, seed = job
     inst = make(job)
     sat, conf = L2.cadical(inst, CONF)
@@ -67,14 +67,14 @@ def measure(job):
     lp = F.lp(inst)
     par_ok = F.gf2(inst)[0]
     st, _, nodes, _ = F.run_xc(inst, 'first', XC_LIMIT, 0)
-    assert st == 'LIMIT' or sat is None or (st == 'SAT') == sat, 'xc и CaDiCaL разошлись'
+    assert st == 'LIMIT' or sat is None or (st == 'SAT') == sat, 'xc and CaDiCaL disagree'
     if sat is None and st != 'LIMIT':
         sat, src = st == 'SAT', 'xc'
     if sat is None and (l1 == 'dead' or not lp or not par_ok):
         sat, src = False, 'check'
     if sat is None:
         sat, src = L2.cpsat(inst, 20), 'cpsat'
-    assert not (sat and (l1 == 'dead' or not lp or not par_ok)), 'проверка отвергла разрешимый экземпляр'
+    assert not (sat and (l1 == 'dead' or not lp or not par_ok)), 'a check rejected a solvable instance'
     return [mode, dirs, n, p, h, seed, '' if sat is None else int(sat), l1, int(lp), int(par_ok), conf, st, nodes,
             src if sat is not None else 'none']
 
@@ -82,7 +82,7 @@ def measure(job):
 HEAD = ['mode', 'dirs', 'n', 'p', 'h', 'seed', 'sat', 'L1', 'LP', 'parity_ok', 'cadical_conflicts', 'xc_status', 'xc_nodes',
         'answer_from']
 def grid(n):
-    return tuple(round(0.10 + 0.025 * i, 3) for i in range(21))      # p от 0,10 до 0,60 с шагом 0,025
+    return tuple(round(0.10 + 0.025 * i, 3) for i in range(21))      # p from 0.10 to 0.60 in steps of 0.025
 
 
 SEEDS = 100
@@ -101,7 +101,7 @@ def jobs_for(only_n=None):
         for dirs in (1, 2):
             for h in ranges(n):
                 if h == 0 and dirs == 2:
-                    continue                      # ладьи: направление диагонали не играет роли
+                    continue                      # rooks: the direction of the diagonal plays no role
                 for p in grid(n):
                     jobs += [('range', dirs, n, p, h, s) for s in range(SEEDS)]
     return jobs
@@ -116,7 +116,7 @@ def run(jobs, out):
             f.flush()
 
 
-# ---------- сверки ----------
+# ---------- checks ----------
 
 def brute(n, allowed, h, dirs):
     by_r = defaultdict(list)
@@ -148,9 +148,9 @@ def brute(n, allowed, h, dirs):
 
 def check():
     rng = random.Random(3)
-    # 1. числа расстановок на полной доске: дальность 1 и полная дальность против известных последовательностей
-    known = {(1, 1): {4: 11, 5: 53, 6: 309, 7: 2119},                 # перестановки без p(i+1) = p(i) + 1
-             (2, 1): {4: 2, 5: 14, 6: 90, 7: 646},                    # задача Герцшпрунга, OEIS A002464
+    # 1. numbers of placements on the full board: range 1 and full range against known sequences
+    known = {(1, 1): {4: 11, 5: 53, 6: 309, 7: 2119},                 # permutations without p(i+1) = p(i) + 1
+             (2, 1): {4: 2, 5: 14, 6: 90, 7: 646},                    # Hertzsprung's problem, OEIS A002464
              (1, 'full'): {4: 7, 5: 23, 6: 83, 7: 405},               # OEIS A099152
              (2, 'full'): {4: 2, 5: 10, 6: 4, 7: 40}}                 # OEIS A000170
     for (dirs, h), tab in known.items():
@@ -160,8 +160,8 @@ def check():
             inst = board_range(n, full, hh, dirs)
             got = F.run_xc(inst, 'count', 0, 0)[1]
             assert got == want == brute(n, full, hh, dirs), (dirs, h, n, got, want)
-    print('1. Числа расстановок на полной доске (n = 4..7; дальность 1 и полная; одно и два направления) совпали с известными')
-    # 2. случайные доски: построитель против независимого перебора
+    print('1. Numbers of placements on the full board (n = 4..7; range 1 and full; one and two directions) agree with the known ones')
+    # 2. random boards: the builder against an independent search
     tot = 0
     for _ in range(400):
         n = rng.randint(4, 7)
@@ -171,8 +171,8 @@ def check():
         inst = board_range(n, allowed, h, dirs)
         assert F.run_xc(inst, 'count', 0, 0)[1] == brute(n, allowed, h, dirs)
         tot += 1
-    print('2. Случайные доски: %d, число расстановок у решателя и у перебора совпало' % tot)
-    # 3. при полной дальности построитель совпадает с построителем второго прохода
+    print('2. Random boards: %d, the number of placements of the solver and of the search agree' % tot)
+    # 3. at full range the builder agrees with the builder of the second pass
     for _ in range(100):
         n = rng.randint(4, 8)
         dirs = rng.randint(1, 2)
@@ -180,10 +180,10 @@ def check():
         a = F.run_xc(board_range(n, allowed, n - 1, dirs), 'count', 0, 0)[1]
         b = F.run_xc(L2.board2(n, allowed, True, dirs == 2), 'count', 0, 0)[1]
         assert a == b
-    print('3. Полная дальность: 100 досок, совпадение с построителем второго прохода')
+    print('3. Full range: 100 boards, agreement with the builder of the second pass')
 
 
-# ---------- сводка ----------
+# ---------- summary ----------
 
 def summary(files):
     rows = []
@@ -194,8 +194,8 @@ def summary(files):
     for r in rows:
         by[(int(r['n']), int(r['dirs']), int(r['h']), float(r['p']))].append(r)
     keys = sorted({(n, d, h) for n, d, h, _ in by})
-    print('| n | направлений | дальность h | порог p* | точка сетки у порога | неразрешимых там | из них невидимых | '
-          'медиана шагов перебора там | наибольшее число конфликтов CaDiCaL там | без ответа |')
+    print('| n | directions | range h | threshold p* | grid point near the threshold | unsolvable there | of them invisible | '
+          'median search steps there | largest number of CaDiCaL conflicts there | no answer |')
     print('|---|---|---|---|---|---|---|---|---|---|')
     for n, d, h in keys:
         ps = sorted(p for (nn, dd, hh, p) in by if (nn, dd, hh) == (n, d, h))
@@ -219,7 +219,7 @@ def summary(files):
         med = nodes[len(nodes) // 2] if len(nodes) % 2 else (nodes[len(nodes) // 2 - 1] + nodes[len(nodes) // 2]) / 2
         noans = sum(1 for p in ps for r in by[(n, d, h, p)] if r['sat'] == '')
         print('| %d | %d | %s | %.3f | %.2f | %d | %d (%s) | %s | %d | %d |' % (
-            n, d, 'полная' if h == n - 1 else str(h), thr, near, len(uns), len(blind),
+            n, d, 'full' if h == n - 1 else str(h), thr, near, len(uns), len(blind),
             ('%.0f %%' % (100 * len(blind) / len(uns))) if uns else '—',
             ('%g' % med), max(int(r['cadical_conflicts']) for r in rr), noans))
 

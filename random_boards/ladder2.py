@@ -1,14 +1,14 @@
-"""Лестница по ферзям, второй проход: тор, исключённые диагонали, ступень между d = 3 и d = 4,
-рост при d = 4, более сильные проверки на слепом слое.
+"""The queens ladder, second pass: the torus, excluded diagonals, a step between d = 3 and d = 4,
+growth at d = 4, stronger checks on the blind layer.
 
-    python3 ladder2.py check                  сверки построителей и утверждение T0
+    python3 ladder2.py check                  checks of the builders and statement T0
     python3 ladder2.py torus out.csv
     python3 ladder2.py exdiag out.csv [n] [d]
     python3 ladder2.py between out.csv
     python3 ladder2.py scaling4 out.csv [n]
     python3 ladder2.py probe out.csv
 
-Предсказания записаны до прогона: PREDICTIONS2.md.  p — доля разрешённых клеток.
+The predictions were recorded before the run: PREDICTIONS2.md.  p is the share of allowed squares.
 """
 import csv
 import os
@@ -23,15 +23,15 @@ from cform import Builder, Inst  # noqa: E402
 XC_LIMIT = 2000000
 XC_LIMIT_BIG = 20000000
 CONF_BIG = 2000000
-CONF_EX = 300000       # добавлено после первой попытки exdiag: без лимита прогон не укладывался во время
+CONF_EX = 300000       # added after the first attempt at exdiag: without a limit the run did not fit in time
 
 
 def board2(n, allowed, diag=None, anti=None, torus=False):
-    """Доска n x n с разрешёнными клетками allowed.
-    diag, anti: None — диагонали этого направления не учитываются; True — учитываются все;
-    множество — учитываются только перечисленные (для anti: суммы r + c).
-    torus=False: диагонали r - c и r + c, на каждой не больше одной фигуры.
-    torus=True:  диагонали (c - r) mod n и (c + r) mod n, на каждой ровно одна фигура."""
+    """An n x n board with the allowed squares allowed.
+    diag, anti: None means the diagonals of this direction are ignored; True means all are taken into account;
+    a set means only the listed ones are taken into account (for anti: the sums r + c).
+    torus=False: the diagonals r - c and r + c, at most one piece on each.
+    torus=True:  the diagonals (c - r) mod n and (c + r) mod n, exactly one piece on each."""
     b = Builder()
     for r in range(n):
         b.e(('R', r))
@@ -95,7 +95,7 @@ def cadical(inst, budget=None):
 
 
 def cpsat(inst, tlimit):
-    """CP-SAT с линейной релаксацией, один поток. -> True | False | None (не успел)."""
+    """CP-SAT with linear relaxation, one thread. -> True | False | None (out of time)."""
     from ortools.sat.python import cp_model
     m = cp_model.CpModel()
     x = [m.NewBoolVar('') for _ in range(inst.m)]
@@ -113,8 +113,8 @@ def cpsat(inst, tlimit):
 
 
 def measure(job):
-    """Ответ берётся у CaDiCaL; если он упёрся в лимит — у xc; затем у проверок (отказ L1, счёта или
-    чётности доказывает, что решения нет); затем у CP-SAT (20 с).  Источник ответа — в столбце answer_from."""
+    """The answer is taken from CaDiCaL; if it hit its limit, from xc; then from the checks (a rejection by L1, counting or
+    parity proves that there is no solution); then from CP-SAT (20 s).  The source of the answer is in the column answer_from."""
     mode, rung, n, par, extra, seed = job
     inst = make(job)
     big = mode == 'scaling4'
@@ -124,14 +124,14 @@ def measure(job):
     lp = F.lp(inst)
     par_ok = F.gf2(inst)[0]
     st, _, nodes, _ = F.run_xc(inst, 'first', XC_LIMIT_BIG if big else XC_LIMIT, 0)
-    assert st == 'LIMIT' or sat is None or (st == 'SAT') == sat, 'xc и CaDiCaL разошлись'
+    assert st == 'LIMIT' or sat is None or (st == 'SAT') == sat, 'xc and CaDiCaL disagree'
     if sat is None and st != 'LIMIT':
         sat, src = st == 'SAT', 'xc'
     if sat is None and (l1 == 'dead' or not lp or not par_ok):
         sat, src = False, 'check'
     if sat is None:
         sat, src = cpsat(inst, 20), 'cpsat'
-    assert not (sat and (l1 == 'dead' or not lp or not par_ok)), 'проверка отвергла разрешимый экземпляр'
+    assert not (sat and (l1 == 'dead' or not lp or not par_ok)), 'a check rejected a solvable instance'
     return [mode, rung, n, par, extra, seed, '' if sat is None else int(sat), l1, int(lp), int(par_ok), conf, st, nodes,
             src if sat is not None else 'none']
 
@@ -180,15 +180,15 @@ def jobs_for(mode, only_n=None, only_rung=None):
     return jobs
 
 
-# ---------- более сильные проверки на слепом слое при d = 4 ----------
+# ---------- stronger checks on the blind layer at d = 4 ----------
 
 def restrict(inst, keep):
     return Inst(inst.np, inst.ns, [inst.opts[i] for i in keep])
 
 
 def probing(inst, check):
-    """Проба: закрепить кандидата и применить проверку; не прошёл — убрать; до неподвижной точки.
-    -> ('refuted' | 'open', сколько кандидатов убрано)."""
+    """Probing: fix a candidate and apply the check; if it fails, remove the candidate; up to a fixed point.
+    -> ('refuted' | 'open', how many candidates were removed)."""
     alive = list(range(inst.m))
     sets = [set(o) for o in inst.opts]
     removed = 0
@@ -207,7 +207,7 @@ def probing(inst, check):
 
 
 def projections_ok(n, inst):
-    """Есть ли паросочетание нужного размера в каждой из шести проекций на две координаты."""
+    """Is there a matching of the required size in each of the six projections onto two coordinates."""
     import numpy as np
     from scipy.sparse import csr_matrix
     from scipy.sparse.csgraph import maximum_bipartite_matching
@@ -255,10 +255,10 @@ def probe(out):
                 f.flush()
 
 
-# ---------- сверки ----------
+# ---------- checks ----------
 
 def brute_torus(n, anti):
-    """Независимый счётчик: перебор по строкам с множествами занятых линий (без xc и без cform)."""
+    """An independent counter: search over rows with the sets of occupied lines (without xc and without cform)."""
     cols, ds, as_ = set(), set(), set()
 
     def rec(r):
@@ -279,11 +279,11 @@ def brute_torus(n, anti):
 def check():
     ok = True
     full = lambda n: {(r, c) for r in range(n) for c in range(n)}
-    # 1. обычная доска: числа расстановок ферзей и совпадение с построителем первого прохода
+    # 1. the ordinary board: the numbers of placements of queens and agreement with the builder of the first pass
     import ladder as L1mod
     want = {4: 2, 5: 10, 6: 4, 7: 40, 8: 92, 9: 352}
     got = {n: F.run_xc(board2(n, full(n), True, True))[1] for n in want}
-    print('ферзи, число расстановок n = 4…9:', got, 'совпало' if got == want else 'НЕ СОВПАЛО')
+    print('queens, number of placements n = 4…9:', got, 'agree' if got == want else 'DO NOT AGREE')
     ok &= got == want
     rng = random.Random(7)
     same = 0
@@ -294,30 +294,30 @@ def check():
             a = F.run_xc(L1mod.board(n, d, al))[1]
             b = F.run_xc(board2(n, al, d >= 3, d >= 4))[1]
             same += a == b
-    print('тот же ответ, что у построителя первого прохода: %d из 120' % same)
+    print('the same answer as the builder of the first pass: %d of 120' % same)
     ok &= same == 120
-    # 2. тор: число решений против независимого перебора
+    # 2. the torus: the number of solutions against an independent search
     for anti, name, ns in ((False, 'd3t', (3, 5, 7, 9, 11)), (True, 'd4t', (5, 7, 11, 13))):
         a = {n: F.run_xc(board2(n, full(n), True, anti, True))[1] for n in ns}
         b = {n: brute_torus(n, anti) for n in ns}
-        print('тор, %s, число решений:' % name, a, 'совпало с независимым перебором' if a == b else 'НЕ СОВПАЛО: %s' % b)
+        print('torus, %s, number of solutions:' % name, a, 'agrees with the independent search' if a == b else 'DOES NOT AGREE: %s' % b)
         ok &= a == b
-    # 3. T0: чётное n на торе, d = 3
+    # 3. T0: even n on the torus, d = 3
     for n in range(2, 41, 2):
         inst = board2(n, full(n), True, False, True)
         l1, lp, par = F.l1(inst)[0], F.lp(inst), F.gf2(inst)[0]
         cnt = F.run_xc(inst)[1] if n <= 12 else None
-        # свидетельство по модулю n: веса r для строк, -c для столбцов, d для диагоналей
+        # the certificate modulo n: weights r for rows, -c for columns, d for diagonals
         w = {('R', r): r for r in range(n)}
         w.update({('C', c): -c for c in range(n)})
         w.update({('D', d): d for d in range(n)})
         cert = all((r - c + (c - r) % n) % n == 0 for r in range(n) for c in range(n)) and sum(w.values()) % n != 0
         good = l1 == 'open' and lp and (par is False) == (n % 4 == 2) and cert and cnt in (0, None)
         ok &= good
-        print('T0, n = %2d: решений %s, L1 %s, счёт %s, чётность %s, свидетельство по модулю n %s%s' % (
-            n, '—' if cnt is None else cnt, l1, 'допустим' if lp else 'отвергает',
-            'отвергает' if not par else 'слепа', 'есть' if cert else 'НЕТ', '' if good else '   <-- РАСХОЖДЕНИЕ'))
-    print('ИТОГ:', 'все сверки сошлись' if ok else 'ЕСТЬ РАСХОЖДЕНИЯ')
+        print('T0, n = %2d: solutions %s, L1 %s, counting %s, parity %s, certificate modulo n %s%s' % (
+            n, '-' if cnt is None else cnt, l1, 'admits' if lp else 'rejects',
+            'rejects' if not par else 'blind', 'yes' if cert else 'NO', '' if good else '   <-- DISCREPANCY'))
+    print('TOTAL:', 'all checks agree' if ok else 'THERE ARE DISCREPANCIES')
     return ok
 
 

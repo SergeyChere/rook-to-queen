@@ -8,8 +8,10 @@
 | `kotesovec_check.md` | the check of the book of Kotesovec, page by page (see version 3.2 below) |
 | `notes/` | working notes of the five lines of the check and small checking programs |
 
-The reports are in Russian. They are dated documents: their text was not rewritten after the
-restructurings of the repository (19 and 20 Dec 2026), so the paths in them are old. Correspondence:
+The reports were written in Russian and translated into English on 20 Dec 2026 (the Russian originals
+are in the git history). They are dated documents: apart from the translation, their text was not
+rewritten after the restructurings of the repository (19 and 20 Dec 2026), so the paths in them are old.
+Correspondence:
 
 | path in the text | where it is now |
 |---|---|
@@ -18,9 +20,10 @@ restructurings of the repository (19 and 20 Dec 2026), so the paths in them are 
 | `queens_paper/count/…`, `count/…` | `a099152/…` (counting A099152) and `range_counts/…` (the numbers T(n, h)); the completion search `complete_range*` is in `worst_case/` |
 | `queens/…` | `random_boards/…`; the plots for the empty board are in `range_counts/plots/` |
 | `RECHECK.md`, `HANDOFF.md` at the root | `notes/RECHECK.md`, `notes/HANDOFF.md` |
-| `reports/Проверка литературы по ферзям.md` | `literature/literature_check.md` |
-| `research_notes/Проверка литературы по ферзям/` | `literature/notes/` |
+| `reports/…` (the literature report of 18 Dec 2026; its file name was in Russian) | `literature/literature_check.md` |
+| `research_notes/…` (the notes behind that report) | `literature/notes/` |
 | `chains/…`, `goals/…`, `archive/…` | earlier work of the author, not part of this repository |
+| `MILESTONES.md` | the plan of the earlier work of the author, not part of this repository |
 | `…_ru.md`, `…_RU.pdf` | the Russian versions, removed on 20 Dec 2026 (they remain in the git history); the English versions are `…_en.md`, `…_EN.pdf` |
 
 The line numbers of the paper in `literature_check.md` refer to the first draft of the text (morning of

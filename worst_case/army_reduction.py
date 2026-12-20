@@ -1,18 +1,18 @@
-"""Сведение 3-SAT к задаче об армии из ладей и слонов с запрещёнными клетками (теорема 5).
+"""The reduction from 3-SAT to the problem of an army of rooks and bishops with blocked squares (Theorem 5).
 
-Задача об армии: даны доска n×n, множество разрешённых клеток и числа r, b. Можно ли поставить
-r ладей и b слонов на разрешённые клетки так, чтобы никакая фигура не била другую?
+The army problem: given an n×n board, a set of allowed squares and numbers r, b. Can r rooks and b bishops
+be placed on the allowed squares so that no piece attacks another?
 
-Построение (v переменных, m клауз, K — число вхождений литералов; B = 4v):
-  переменная i:  клетки T_i = (2i, i) и F_i = (2i + 1, i); ладья на T_i значит x_i = истина;
-  литерал:       строка 2i у литерала «не x_i» (в ней стоит T_i), строка 2i + 1 у литерала x_i (в ней F_i);
-  клауза j:      клетки (ρ, ρ + B(j + 1)) для строк ρ её литералов — они лежат на одной диагонали;
-  балласт:       для каждого столбца κ с клеткой клаузы — клетки (H + wG, κ), w = 0, 1, 2, H = G = B(m + 2);
-  нужно поставить r = v ладей и b = m + 3K слонов; сторона доски 3B(m + 2) + 1.
+The construction (v variables, m clauses, K the number of occurrences of literals; B = 4v):
+  variable i:  squares T_i = (2i, i) and F_i = (2i + 1, i); a rook on T_i means x_i = true;
+  literal:     row 2i for the literal "not x_i" (T_i stands in it), row 2i + 1 for the literal x_i (F_i stands in it);
+  clause j:    squares (ρ, ρ + B(j + 1)) for the rows ρ of its literals; they lie on one diagonal;
+  ballast:     for every column κ with a clause square, the squares (H + wG, κ), w = 0, 1, 2, H = G = B(m + 2);
+  r = v rooks and b = m + 3K bishops must be placed; the board side is 3B(m + 2) + 1.
 
-  python3 army_reduction.py verify     # все проверки (журнал — army_verify.log)
-  python3 army_reduction.py verify ПУТЬ # то же, журнал в другой файл (так делает armies/recompute.py)
-  python3 army_reduction.py example    # пример для формулы (x) ∧ (¬x)
+  python3 army_reduction.py verify     # all checks (log in army_verify.log)
+  python3 army_reduction.py verify PATH # the same, with the log in another file (as armies/recompute.py does)
+  python3 army_reduction.py example    # the example for the formula (x) ∧ (¬x)
 """
 import itertools
 import os
@@ -25,14 +25,14 @@ import army as A  # noqa: E402
 
 
 def lit_row(lit):
-    """Строка литерала: её бьёт ладья того значения переменной, при котором литерал ложен."""
+    """The row of a literal: it is attacked by the rook of the value of the variable that makes the literal false."""
     i = abs(lit) - 1
     return 2 * i + 1 if lit > 0 else 2 * i
 
 
 def build(v, clauses, W=3):
-    """Формула: v переменных, клаузы — списки ненулевых чисел ±(номер переменной), 1..3 разных
-    переменных в клаузе. -> экземпляр задачи об армии."""
+    """A formula: v variables, clauses are lists of nonzero numbers ±(variable number), 1..3 different
+    variables per clause. -> an instance of the army problem."""
     m = len(clauses)
     B = 4 * v
     H = G = B * (m + 2)
@@ -53,7 +53,7 @@ def build(v, clauses, W=3):
 
 
 def check_geometry(inst, one_dir=False):
-    """Свойства построения, на которые опирается доказательство (лемма 9), — прямым перебором."""
+    """Properties of the construction that the proof relies on (Lemma 9), by direct enumeration."""
     n, cells = inst['n'], inst['cells']
     assert len(set(cells)) == len(cells) and all(0 <= r < n and 0 <= c < n for r, c in cells)
     varsq = set(q for t in inst['var'].values() for q in t)
@@ -63,20 +63,20 @@ def check_geometry(inst, one_dir=False):
     for q in cells:
         rows[q[0]].append(q)
         cols[q[1]].append(q)
-    # столбцы переменных: только T_i и F_i
+    # the columns of the variables: only T_i and F_i
     for i, (t, f) in inst['var'].items():
         assert sorted(cols[i]) == sorted([t, f])
         assert [q for q in rows[t[0]] if q in varsq] == [t] and [q for q in rows[f[0]] if q in varsq] == [f]
-    # клетка клаузы лежит в строке своего литерала; в её столбце — только она и W клеток балласта
+    # a clause square lies in the row of its literal; its column holds only it and W ballast squares
     for j, s in enumerate(inst['csq']):
         for x, q in zip(inst['clauses'][j], s):
             assert q[0] == lit_row(x)
             assert sum(1 for z in cols[q[1]] if z in clause_of) == 1
             assert sum(1 for z in cols[q[1]] if z in bal) == inst['W'] and len(cols[q[1]]) == 1 + inst['W']
-    # в строках балласта только балласт
+    # the ballast rows hold only ballast
     for q in bal:
         assert all(z in bal for z in rows[q[0]])
-    # диагонали: слоны бьют друг друга только внутри одной клаузы; клетки слонов не видят клеток переменных
+    # diagonals: bishops attack each other only inside one clause; the bishop squares do not see the variable squares
 
     def diag(a, b):
         return a[1] - a[0] == b[1] - b[0] or (not one_dir and a[0] + a[1] == b[0] + b[1])
@@ -92,7 +92,7 @@ def check_geometry(inst, one_dir=False):
 
 
 def army_from_assignment(inst, val):
-    """Армия по выполняющему набору (направление «формула выполнима => армия есть»)."""
+    """An army from a satisfying assignment (the direction "the formula is satisfiable => an army exists")."""
     rooks = [inst['var'][i][0 if val[i] else 1] for i in range(inst['v'])]
     bishops = list(inst['ballast'])
     for cl, s in zip(inst['clauses'], inst['csq']):
@@ -102,12 +102,12 @@ def army_from_assignment(inst, val):
 
 
 def assignment_from_army(inst, rooks):
-    """Набор значений по армии (направление «армия есть => формула выполнима»)."""
+    """An assignment from an army (the direction "an army exists => the formula is satisfiable")."""
     rs = set(rooks)
     val = []
     for i in range(inst['v']):
         t, f = inst['var'][i]
-        assert (t in rs) != (f in rs), 'в столбце переменной должна стоять ровно одна ладья'
+        assert (t in rs) != (f in rs), 'the column of a variable must hold exactly one rook'
         val.append(t in rs)
     return val
 
@@ -137,9 +137,9 @@ def verify(out):
         out.write(line + '\n')
 
     rng = random.Random(20261219)
-    say('Проверка сведения 3-SAT -> армия из ладей и слонов (теорема 5), 19.12.2026')
+    say('Check of the reduction 3-SAT -> army of rooks and bishops (Theorem 5), 19 Dec 2026')
 
-    # 1. решатель против независимого перебора
+    # 1. the solver against an independent search
     bad = tot = 0
     for _ in range(3000):
         n = rng.choice([3, 4, 5])
@@ -148,11 +148,11 @@ def verify(out):
         r, b, od = rng.randint(0, n), rng.randint(0, n + 1), rng.random() < 0.3
         tot += 1
         bad += bool(A.solve(cells, r, b, od)[0]) != A.brute(cells, r, b, od)
-    say(f'1. Решатель (SAT) против независимого перебора на случайных досках 3×3…5×5: {tot} экземпляров, расхождений {bad}')
+    say(f'1. The solver (SAT) against an independent search on random boards 3×3…5×5: {tot} instances, discrepancies {bad}')
     assert bad == 0
 
-    # 2. сведение: слоны двух направлений и полуслоны
-    for od, name in ((False, 'слоны'), (True, 'полуслоны (одно направление диагоналей)')):
+    # 2. the reduction: bishops of two directions and semi-bishops
+    for od, name in ((False, 'bishops'), (True, 'semi-bishops (one diagonal direction)')):
         nsat = nuns = bad = 0
         sizes = []
         for _ in range(1500):
@@ -165,7 +165,7 @@ def verify(out):
                 bad += 1
             if got:
                 val = assignment_from_army(inst, army[0])
-                assert satisfies(cls, val), 'армия дала невыполняющий набор'
+                assert satisfies(cls, val), 'the army gave a non-satisfying assignment'
             if want:
                 val = next(x for x in itertools.product([False, True], repeat=v) if satisfies(cls, x))
                 rooks, bishops = army_from_assignment(inst, val)
@@ -174,12 +174,12 @@ def verify(out):
             nsat += want
             nuns += not want
             sizes.append((inst['n'], len(inst['cells'])))
-        say(f'2. Сведение, {name}: 1500 случайных формул (до 4 переменных и 9 клауз): выполнимых {nsat}, '
-            f'невыполнимых {nuns}, расхождений {bad}; сторона доски до {max(s[0] for s in sizes)}, '
-            f'разрешённых клеток до {max(s[1] for s in sizes)}')
+        say(f'2. Reduction, {name}: 1500 random formulas (up to 4 variables and 9 clauses): {nsat} satisfiable, '
+            f'{nuns} unsatisfiable, discrepancies {bad}; board side up to {max(s[0] for s in sizes)}, '
+            f'allowed squares up to {max(s[1] for s in sizes)}')
         assert bad == 0
 
-    # 3. без балласта и с меньшим балластом
+    # 3. without ballast and with less ballast
     for W in (0, 1, 2):
         fp = nuns = fn = 0
         for _ in range(1500):
@@ -190,11 +190,11 @@ def verify(out):
             nuns += not want
             fp += got and not want
             fn += want and not got
-        say(f'3. Балласт W = {W}: невыполнимых формул {nuns}, из них с армией (ложное «да») {fp}; '
-            f'выполнимых без армии {fn}')
+        say(f'3. Ballast W = {W}: {nuns} unsatisfiable formulas, of which with an army (a false "yes") {fp}; '
+            f'satisfiable without an army {fn}')
         assert fn == 0
 
-    # 4. утверждение 4: алгоритм для малого числа фигур одного вида
+    # 4. Proposition 4: the algorithm for a small number of pieces of one kind
     bad = tot = 0
     for _ in range(1500):
         n = rng.choice([4, 5, 6])
@@ -207,18 +207,18 @@ def verify(out):
         od = rng.random() < 0.3
         tot += 1
         bad += A.few_pieces(cells, r, b, od) != bool(A.solve(cells, r, b, od)[0])
-    say(f'4. Алгоритм утверждения 4 (не больше двух фигур одного вида) против решателя: {tot} экземпляров, расхождений {bad}')
+    say(f'4. The algorithm of Proposition 4 (at most two pieces of one kind) against the solver: {tot} instances, discrepancies {bad}')
     assert bad == 0
 
-    # 5. пример
+    # 5. example
     inst = build(1, [[1], [-1]])
     check_geometry(inst)
-    say(f'5. Пример (x) ∧ (¬x): доска {inst["n"]}×{inst["n"]}, разрешённых клеток {len(inst["cells"])}, '
-        f'ладей {inst["r"]}, слонов {inst["b"]}; армия есть: {bool(A.solve(inst["cells"], inst["r"], inst["b"])[0])}')
+    say(f'5. Example (x) ∧ (¬x): board {inst["n"]}×{inst["n"]}, allowed squares {len(inst["cells"])}, '
+        f'rooks {inst["r"]}, bishops {inst["b"]}; army exists: {bool(A.solve(inst["cells"], inst["r"], inst["b"])[0])}')
     inst0 = build(1, [[1], [-1]], 0)
     got, army, _ = A.solve(inst0['cells'], inst0['r'], inst0['b'])
-    say(f'   без балласта: ладей {inst0["r"]}, слонов {inst0["b"]}; армия есть: {bool(got)}; ладьи {army[0]}, слоны {army[1]}')
-    say('Все проверки прошли.')
+    say(f'   without ballast: rooks {inst0["r"]}, bishops {inst0["b"]}; army exists: {bool(got)}; rooks {army[0]}, bishops {army[1]}')
+    say('All checks passed.')
 
 
 if __name__ == '__main__':
@@ -230,7 +230,7 @@ if __name__ == '__main__':
             verify(f)
     elif mode == 'example':
         inst = build(1, [[1], [-1]])
-        print('доска', inst['n'], 'ладей', inst['r'], 'слонов', inst['b'])
-        print('клетки переменной:', inst['var'][0])
-        print('клетки клауз:', inst['csq'])
-        print('балласт:', inst['ballast'])
+        print('board', inst['n'], 'rooks', inst['r'], 'bishops', inst['b'])
+        print('squares of the variable:', inst['var'][0])
+        print('squares of the clauses:', inst['csq'])
+        print('ballast:', inst['ballast'])

@@ -1,20 +1,21 @@
-# Черновик новых записей OEIS: ладья с диагональю ограниченной дальности (не отправлено)
+# Draft of new OEIS entries: a rook with a diagonal of bounded range (not submitted)
 
-Образец оформления — A396796 («Number of ways to place n nonattacking rook-plus-range-2-diagonal pieces on
-an n X n chessboard with rotations and reflections counted separately», offset 0). Члены DATA при n ≥ 15
-посчитаны 19.12.2026 на сервере автора той же программой (`results/range_droplet/`); строка A396796 при
-n ≤ 23 совпала с b-файлом записи. 20.12.2026 все члены пересчитаны заново написанными программами той
-же динамики (`recheck/`): члены до n = 22 — второй программой, а обе строки h = 2 до n = 23 — ещё и
-третьей, точно; расхождений нет. Быстрая проверка всех пяти строк против `range_all.txt` и известных
-последовательностей — `python3 range_counts/check.py`. Перед отправкой ещё раз проверить поиском OEIS,
-что строк нет: тема свежая, A396796 появилась 02.09.2026.
+The model for the layout is A396796 ("Number of ways to place n nonattacking rook-plus-range-2-diagonal pieces on
+an n X n chessboard with rotations and reflections counted separately", offset 0). The DATA terms for n ≥ 15
+were computed on 19 Dec 2026 on the author's server by the same program (`results/range_droplet/`); the row
+A396796 for n ≤ 23 agreed with the b-file of the entry. On 20 Dec 2026 all terms were recomputed by newly
+written programs of the same dynamic program (`recheck/`): the terms up to n = 22 by a second program, and both
+rows h = 2 up to n = 23 also by a third one, exactly; there are no discrepancies. The quick check of all five
+rows against `range_all.txt` and the known sequences is `python3 range_counts/check.py`. Before submission,
+check once more with an OEIS search that the rows are not there: the topic is new, A396796 appeared on
+2 Sep 2026.
 
-Определение фигуры. Ладья с диагональю дальности h бьёт по строке и столбцу, а по диагонали — только клетки
-на расстоянии не больше h. Для двух диагоналей: перестановки p с |p(i+t) − p(i)| ≠ t при 1 ≤ t ≤ h. Для
-одной диагонали: p(i+t) − p(i) ≠ t при 1 ≤ t ≤ h. При n ≤ h + 1 ограничение касается всей диагонали, поэтому
-a(n) совпадает с A099152(n) или A000170(n).
+Definition of the piece. A rook with a diagonal of range h attacks along its row and column, and along a
+diagonal only the squares at distance at most h. For two diagonals: permutations p with |p(i+t) − p(i)| ≠ t
+for 1 ≤ t ≤ h. For one diagonal: p(i+t) − p(i) ≠ t for 1 ≤ t ≤ h. For n ≤ h + 1 the restriction covers the
+whole diagonal, so a(n) equals A099152(n) or A000170(n).
 
-## Одна диагональ, h = 2
+## One diagonal, h = 2
 
 NAME: Number of permutations p of [n] such that p(i+t) − p(i) <> t for t = 1, 2 (nonattacking rooks that
 also attack up to 2 squares along one diagonal direction).
@@ -25,53 +26,55 @@ DATA (n = 0..23): 1, 1, 1, 3, 8, 30, 157, 1048, 7929, 68251, 660232, 7069407, 82
 
 CROSSREFS: A000255 (t = 1 only, offset shifted), A189281 (t = 2 only), A099152 (all t), A396796.
 
-Что уже опубликовано. Члены a(1)…a(16) этой строки есть в книге V. Kotesovec, Non-attacking chess pieces,
-6th ed., 2013, с. 647 (ладья с полуферсом и полуальфилом; в книге строка начинается с n = 1); все 16 чисел
-совпали с нашими. Новые — только a(17)…a(23). В записи нужна ссылка на книгу (REFERENCES или LINKS), а в
-EXTENSIONS или в пояснении для редакторов — что члены до n = 16 взяты из книги и подтверждены, а дальнейшие
-посчитаны заново. Строк h = 3 и h = 4 (для одной и для двух диагоналей) в книге нет (проверено 19.12.2026).
+What is already published. The terms a(1)…a(16) of this row are in the book of V. Kotesovec, Non-attacking
+chess pieces, 6th ed., 2013, p. 647 (the rook with a semi-fers and a semi-alfil; in the book the row starts at
+n = 1); all 16 numbers agree with ours. Only a(17)…a(23) are new. The entry needs a reference to the book
+(REFERENCES or LINKS), and EXTENSIONS or the note for the editors should say that the terms up to n = 16 are
+taken from the book and confirmed, and the later ones were computed anew. The rows h = 3 and h = 4 (for one
+and for two diagonals) are not in the book (checked on 19 Dec 2026).
 
-## Одна диагональ, h = 3
+## One diagonal, h = 3
 
 DATA (n = 0..19): 1, 1, 1, 3, 7, 23, 104, 625, 4446, 35887, 332695, 3451519, 39474991, 493046217,
 6671940717, 97190501908, 1515896926936, 25199348865019, 444675889028552, 8300567134868874
 
-## Одна диагональ, h = 4
+## One diagonal, h = 4
 
 DATA (n = 0..17): 1, 1, 1, 3, 7, 23, 86, 452, 2819, 21283, 187514, 1867270, 20645594, 250445635,
 3305519528, 47134354131, 721722431285, 11806182209759
 
-## Две диагонали, h = 3 (range-3 аналог A396796)
+## Two diagonals, h = 3 (the range-3 analogue of A396796)
 
 NAME: Number of ways to place n nonattacking rook-plus-range-3-diagonal pieces on an n X n chessboard.
 
 DATA (n = 0..19): 1, 1, 0, 0, 2, 10, 24, 96, 612, 4268, 32100, 285268, 2937150, 34040108, 435427406,
 6074760940, 91561906608, 1480891461918, 25557754647426, 468480032026130
 
-## Две диагонали, h = 4
+## Two diagonals, h = 4
 
 DATA (n = 0..17): 1, 1, 0, 0, 2, 10, 8, 56, 304, 1820, 12000, 88712, 830700, 8989664, 108701428,
 1443294456, 20812451098, 324156199246
 
-## Общее для всех
+## Common to all
 
-- FORMULA (для всех строк): a(n)/n! → exp(−h) для одной диагонали и exp(−2h) для двух. Это частный случай
-  общего правила из книги Kotesovec (2013, раздел 12.1, с. 622–624): ладья со скакунами, бьющими вместе
-  m полей, даёт предел exp(−m/2); в записи на него и нужно сослаться (у нас m = 2h и m = 4h; доказательство
-  нашего случая — приложение C статьи). Сходимость медленная: при n = 23 и h = 2 отношение к пределу 1,14
-  и 1,10.
+- FORMULA (for all rows): a(n)/n! → exp(−h) for one diagonal and exp(−2h) for two. This is a special case of
+  the general rule from the book of Kotesovec (2013, Section 12.1, pp. 622–624): a rook with leapers that
+  together attack m squares gives the limit exp(−m/2); the entry should cite it (for us m = 2h and m = 4h; the
+  proof of our case is Appendix C of the paper). The convergence is slow: for n = 23 and h = 2 the ratio to the
+  limit is 1.14 and 1.10.
 
-- Программа: `counts_range_dp.c` (динамика по строкам; состояние — занятые столбцы и столбцы последних h
-  строк), сверка — `range_tools.py`.
-- Возможна треугольная запись T(n, h) для всех h сразу (по образцу A333706, где запрещено только расстояние
-  ровно k) — её стоит предложить вместе с отдельными строками или вместо них.
-- Автор записей — Sergii Cherepanov. Поле LINKS — ссылка на папку репозитория (репозиторий
-  переименован 20.12.2026 из `test` в `rook-to-queen`; надёжнее ссылка на конкретный коммит или метку):
+- Program: `counts_range_dp.c` (a dynamic program over the rows; the state is the occupied columns and the
+  columns of the last h rows); the comparison is done by `range_tools.py`.
+- A triangular entry T(n, h) for all h at once is possible (on the model of A333706, where only the distance
+  exactly k is forbidden); it is worth proposing together with the separate rows or instead of them.
+- The author of the entries is Sergii Cherepanov. The LINKS field is a link to the folder of the repository
+  (the repository was renamed on 20 Dec 2026 from `test` to `rook-to-queen`; a link to a specific commit or tag
+  is safer):
 
   ```
   Sergii Cherepanov, <a href="https://github.com/SergeyChere/rook-to-queen/tree/main/range_counts">Programs and checks for T(n, h)</a>, 2026.
   ```
 
-- Чего нет и что стоит сказать прямо: при n ≥ 15 все программы считают одной схемой (динамика по
-  строкам); их совпадение проверяет реализацию, а не схему. Независимое подтверждение есть только у
-  строки h = 2: A396796 для двух диагоналей и книга Kotesovec до n = 16 для одной.
+- What is missing, and what is worth saying plainly: for n ≥ 15 all programs compute by one scheme (a dynamic
+  program over the rows); their agreement checks the implementation, not the scheme. Only the row h = 2 has
+  an independent confirmation: A396796 for two diagonals and the book of Kotesovec up to n = 16 for one.

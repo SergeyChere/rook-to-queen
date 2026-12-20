@@ -43,7 +43,7 @@ def report(name, ok, detail=''):
 
 
 def sums(text):
-    """{(j, s): (A, B)} from the lines «SUM j=… s=… A B»; entries with A = B = 0 are dropped."""
+    """{(j, s): (A, B)} from the lines "SUM j=… s=… A B"; entries with A = B = 0 are dropped."""
     return {(int(j), int(s)): (int(a), int(b)) for j, s, a, b in SUM.findall(text) if int(a) or int(b)}
 
 
@@ -101,10 +101,10 @@ try:
     # 5: the separately written program of Meta AI
     out = run([sys.executable, os.path.join(HERE, 'recount_meta_ai', 'compare.py')])
     report('Meta AI logs, n = 21..23: same partial sums (recount_meta_ai/compare.py)',
-           re.search(r'^расхождений: 0$', out, re.M) is not None)
+            re.search(r'^discrepancies: 0$', out, re.M) is not None)
     out = subprocess.run([sys.executable, os.path.join(HERE, 'recount_meta_ai', 'a24', 'compare24.py')],
                          capture_output=True, text=True)
-    m = re.search(r'Meta AI (\d+), наших (\d+); расхождений (\d+)', out.stdout)
+    m = re.search(r'Meta AI (\d+), ours (\d+); discrepancies (\d+)', out.stdout)
     report('Meta AI log, n = 24: same 328 partial sums (recount_meta_ai/a24/compare24.py)',
            out.returncode == 0 and m is not None and m.group(1) == m.group(2) == '328' and m.group(3) == '0')
 finally:

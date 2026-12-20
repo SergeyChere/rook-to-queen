@@ -1,8 +1,8 @@
-/* Прототип: подсчёт расстановок разбиением доски на цвета (идея ColorSplit автора)
-   для ладей с одной диагональю (mode 1, OEIS A099152) и для ферзей (mode 2, OEIS A000170).
-   Без симметрий и отсечений: только формула  S(n) = сумма по R, C:  W_R(C) * B_{не R}(не C)
-   и закон чётности для множеств строк.  Нужен для сверки и для оценки объёма работы.
-   Запуск: ./semi_cs n mode      Вывод: n mode значение число_белых число_чёрных узлов секунд */
+/* Prototype: counting placements by splitting the board into colours (the author's ColorSplit idea)
+   for rooks with one diagonal (mode 1, OEIS A099152) and for queens (mode 2, OEIS A000170).
+   No symmetries and no pruning: only the formula  S(n) = sum over R, C:  W_R(C) * B_{not R}(not C)
+   and the parity law for the sets of rows.  Used for cross-checking and for estimating the amount of work.
+   Usage: ./semi_cs n mode      Output: n mode value number_of_white number_of_black nodes seconds */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -46,7 +46,7 @@ int main(int argc, char **argv) {
     clock_t t0 = clock();
     uint64_t ev = colpar[0];
     for (uint64_t R = 0; R <= full; R++) {
-        if (__builtin_popcountll(R & ev) - __builtin_popcountll(R & ~ev) != (n & 1)) continue;   /* закон чётности */
+        if (__builtin_popcountll(R & ev) - __builtin_popcountll(R & ~ev) != (n & 1)) continue;   /* parity law */
         nr = 0; for (int r = 0; r < n; r++) if (R >> r & 1) rows[nr++] = r;
         nt = 0; white(0, 0, 0, 0);
         if (nt) { nr = 0; for (int r = 0; r < n; r++) if (!(R >> r & 1)) rows[nr++] = r; black(0, 0, 0, 0); }

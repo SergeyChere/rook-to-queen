@@ -1,9 +1,9 @@
-/* Время и число узлов перебора с возвратом при подсчёте ВСЕХ решений на пустой доске n x n
-   для ладьи с диагональю дальности h (dirs = 1: одна диагональ c - r, dirs = 2: обе).
-   Перебор по строкам: в строке r пробуем столбцы по порядку, отбрасываем занятые столбцы и клетки под боем.
-   Узел — каждая поставленная фигура (частичная допустимая расстановка).
-   Запуск: ./time_range nmin nmax [dirs [hmin hmax]]     печатает: dirs n h узлов решений время_с
-   (dirs = 0 или не задано — оба числа диагоналей; hmin, hmax — границы дальности) */
+/* Time and number of nodes of backtracking when counting ALL solutions on the empty n x n board
+   for a rook with a diagonal of range h (dirs = 1: one diagonal c - r, dirs = 2: both).
+   Search over rows: in row r the columns are tried in order; occupied columns and attacked squares are skipped.
+   A node is every placed piece (a partial admissible placement).
+   Usage: ./time_range nmin nmax [dirs [hmin hmax]]     prints: dirs n h nodes solutions time_s
+   (dirs = 0 or not given: both numbers of diagonals; hmin, hmax: the bounds of the range) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -26,7 +26,7 @@ int main(int argc, char **argv) {
     for (n = nmin; n <= nmax; n++)
         for (dirs = 1; dirs <= 2; dirs++)
             for (h = 0; h < n; h++) {
-                if (h == 0 && dirs == 2) continue;          /* ладьи: одинаково */
+                if (h == 0 && dirs == 2) continue;          /* rooks: the same */
                 if ((only && dirs != only) || h < hmin || h > hmax) continue;
                 struct timespec a, b; clock_gettime(CLOCK_MONOTONIC, &a);
                 sol = nodes = 0; go(0, 0);

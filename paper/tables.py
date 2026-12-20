@@ -1,13 +1,13 @@
-"""Таблицы, которые считаются из данных: таблица 4 статьи и таблицы S6, S7, S10, S14–S18 дополнительных
-материалов (до версии 3.1 — таблицы 2, 11, 12, 5 и 18–22 статьи; до перестройки версии 3.3 таблица 4 была
-таблицей 2).
+"""Tables computed from the data: Table 4 of the paper and Tables S6, S7, S10, S14–S18 of the Supplement
+(before version 3.1 these were Tables 2, 11, 12, 5 and 18–22 of the paper; before the restructuring of version 3.3, Table 4 was
+Table 2).
 
-    python3 paper/tables.py          проверить, что таблицы в paper/src/{queens,supplement}_{ru,en}.md совпадают с данными
-    python3 paper/tables.py print ru напечатать таблицы в разметке исходного текста (ru или en)
+    python3 paper/tables.py          check that the tables in paper/src/{queens,supplement}_en.md agree with the data
+    python3 paper/tables.py print en print the tables in the markup of the source text
 
-Источники: range_counts/range_all.txt (числа T(n, h)) и a099152/b099152.txt (члены A099152).
-Таблица S10 считается с показателем роста из препринта Oakwood (2026), 26 знаков.
-Таблицы S14–S18 (армии из ладей и слонов): armies/count/results*, armies/random/summary*.csv.
+Sources: range_counts/range_all.txt (the numbers T(n, h)) and a099152/b099152.txt (the terms of A099152).
+Table S10 is computed with the growth rate from the preprint of Oakwood (2026), 26 digits.
+Tables S14–S18 (armies of rooks and bishops): armies/count/results*, armies/random/summary*.csv.
 """
 import os
 import re
@@ -33,15 +33,13 @@ for line in open(os.path.join(ROOT, 'a099152', 'b099152.txt')):
         A[int(n)] = int(v)
 
 WORDS = {
-    'ru': {'one': 'одна диагональ', 'two': 'две диагонали', 'rook': ' (ладьи)', 'full': ' (вся диагональ)',
-           'o': 'одна', 't': 'две', 'row': 'фигура', 'terms': 'члены, начиная с $n = 0$'},
     'en': {'one': 'one diagonal', 'two': 'two diagonals', 'rook': ' (rooks)', 'full': ' (whole diagonal)',
            'o': 'one', 't': 'two', 'row': 'piece', 'terms': 'terms, starting from $n = 0$'},
 }
 
 
 def big(v, lang):
-    """Число в формуле: тонкие пробелы (ru) или запятые (en) между тройками цифр."""
+    """A number in a formula: commas between groups of three digits."""
     s, groups = str(v), []
     while s:
         groups.insert(0, s[-3:])
@@ -55,7 +53,7 @@ def dec(x, nd, lang):
 
 
 def sequence(d, h):
-    """Строка T(n, h), n = 0, 1, …: при n <= h + 1 дальность покрывает всю диагональ."""
+    """The row T(n, h), n = 0, 1, …: for n <= h + 1 the range covers the whole diagonal."""
     top = max(n for (dd, n, hh) in T if dd == d and hh == h)
     return [1, 1] + [T[(d, n, h)] if (d, n, h) in T else T[(d, n, n - 1)] for n in range(2, top + 1)]
 
@@ -99,14 +97,10 @@ def table_12(lang):
     return '\n'.join(out)
 
 
-# ---------- армии из ладей и слонов ----------
+# ---------- armies of rooks and bishops ----------
 
 ARM = os.path.join(ROOT, 'armies')
 AW = {
-    'ru': {'terms': 'число армий при $b = 0, 1, \\dots, n$', 'two': 'слоны', 'one': 'полуслоны',
-           'comp': 'слонов $b$', 'thr': 'порог', 'inv': 'невидимых, %', 'conf': 'медиана конфликтов',
-           'inv_short': 'нев., %',
-           'b': 'слоны', 's': 'полуслоны'},
     'en': {'terms': 'number of armies for $b = 0, 1, \\dots, n$', 'two': 'bishops', 'one': 'semi-bishops',
            'comp': 'bishops $b$', 'thr': 'threshold', 'inv': 'invisible, %', 'conf': 'median conflicts',
            'inv_short': 'inv., %',
@@ -206,29 +200,29 @@ def check():
         for name, fn in TABLES:
             ok = fn(lang) in text
             bad += not ok
-            print('%s, таблица %-3s %s' % (lang, name, 'совпадает с данными' if ok else 'НЕ СОВПАДАЕТ'))
-    # те же пять строк в черновике для OEIS
+            print('%s, table %-3s %s' % (lang, name, 'agrees with the data' if ok else 'DOES NOT AGREE'))
+    # the same five rows in the OEIS draft
     draft = os.path.join(ROOT, 'range_counts', 'OEIS_DRAFT.md')
     if os.path.exists(draft):
         text = re.sub(r'\s+', ' ', open(draft, encoding='utf-8').read())
         for d, h in ((1, 2), (1, 3), (1, 4), (2, 3), (2, 4)):
             ok = ', '.join(str(v) for v in sequence(d, h)) in text
             bad += not ok
-            print('черновик OEIS, диагоналей %d, h = %d: %s' % (d, h, 'совпадает' if ok else 'НЕ СОВПАДАЕТ'))
-    # значения, набранные в тексте вручную
+            print('OEIS draft, diagonals %d, h = %d: %s' % (d, h, 'agrees' if ok else 'DOES NOT AGREE'))
+    # values typed in the text by hand
     for lang in ('en',):
         text = open(os.path.join(ROOT, 'paper', 'src', 'queens_%s.md' % lang), encoding='utf-8').read()
         for n in (22, 23, 24):
             ok = big(A[n], lang).strip('$') in text
             bad += not ok
-            print('%s, a(%d) в тексте: %s' % (lang, n, 'совпадает с a099152/b099152.txt' if ok else 'НЕ СОВПАДАЕТ'))
-    print('расхождений: %d' % bad)
+            print('%s, a(%d) in the text: %s' % (lang, n, 'agrees with a099152/b099152.txt' if ok else 'DOES NOT AGREE'))
+    print('discrepancies: %d' % bad)
     return bad
 
 
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == 'print':
         for name, fn in TABLES:
-            print('таблица %s\n%s\n' % (name, fn(sys.argv[2])))
+            print('table %s\n%s\n' % (name, fn(sys.argv[2])))
     else:
         sys.exit(1 if check() else 0)

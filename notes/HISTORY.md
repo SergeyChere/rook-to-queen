@@ -18,7 +18,7 @@
   semi-queens in S4.4 is now cited from the book itself; two numbers of Table S16 are confirmed by the
   book. The theorems and all numbers did not change.
 - 3.3 (20 December 2026): a full recheck of the repository, the computations, the text and the
-  conclusion; the report is [`RECHECK.md`](RECHECK.md) (in Russian). All programs were rerun on a clean
+  conclusion; the report is [`RECHECK.md`](RECHECK.md). All programs were rerun on a clean
   copy of the repository, the numbers T(n, h) were recomputed by newly written programs, and the
   computation of a(24) was repeated on another machine (same value, same number of states); a(24)
   was also confirmed by the separately written program of Meta AI (all 328 partial sums agree).
@@ -42,3 +42,8 @@
 
   Later that day the Russian versions of the paper, the Supplement, the figures and the folder
   descriptions were removed at the author's request; they remain in the git history.
+
+  After that the rest of the text of the repository was translated into English: code comments and
+  program messages, logs, reports, predictions and literature notes (details in
+  [`RECHECK.md`](RECHECK.md)). In the paper (Section 10.2) and the Supplement (Section S1.3) only the
+  sentences on the language of the notes changed; the theorems and all numbers did not change.

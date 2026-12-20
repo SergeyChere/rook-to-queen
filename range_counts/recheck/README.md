@@ -10,21 +10,19 @@ written programs. They do not use the code of the other programs in `range_count
 | `trange_dense.c` | the same scheme for h = 2 without hash tables: a layer is a dense array, and the address of a state is the index of the set of occupied columns and the positions of the last two columns in it. It counts modulo 2⁶⁴ or modulo 2⁶⁴ − 59; the two residues give the exact value |
 | `check_range.py` | builds `trange.c` and `brute.c`, recomputes the values of `../range_all.txt` and compares them |
 | `check_dense.py` | builds `trange_dense.c`, recomputes the row h = 2 (one and two diagonals) and compares it |
-| `check_small.log`, `check_big.log` | logs of `check_range.py` from 20 Dec 2026 (2 cores, 8 GB of memory). They were written by the first version of the script: the C programs are the same, but the labels in the lines differ slightly (`dp-exact` is the dynamic program with exact counting, `dp-mod2^64` the dynamic program modulo 2⁶⁴, `brute` the backtracking). The `small` log has one line per value only for n ≥ 13; the others are in the total |
-| `check_dense.log` | log of `check_dense.py` from 20 Dec 2026 |
-
-The scripts print their output in Russian.
+| `check_small.log`, `check_big.log` | logs of `check_range.py` (2 cores, 8 GB of memory). The first logs were written on 20 Dec 2026 by the first version of the script, which printed its messages in Russian; the logs here were made again the same day by the current scripts, after their messages were translated into English, and give the same values and verdicts (the first logs are in the git history). The `small` log has one line per value only for n ≥ 13; the others are in the total |
+| `check_dense.log` | log of `check_dense.py`, made again on 20 Dec 2026 in the same way |
 
 ## Results
 
 - **n ≤ 14, every range, one and two diagonals: 210 values, no discrepancies** (`check_range.py small`;
-  exact counting: the dynamic program for h ≤ 4, backtracking for h ≥ 5; 9 minutes).
+  exact counting: the dynamic program for h ≤ 4, backtracking for h ≥ 5; 8–9 minutes).
 - **n from 15 to 22: 32 values, no discrepancies** (`check_range.py big`; the dynamic program, compared
   modulo 2⁶⁴; 40 minutes). These are the rows h = 2 for n = 15…22, h = 3 for n = 15…19 and h = 4 for
   n = 15, 16, 17, for one and for two diagonals. A comparison modulo 2⁶⁴ would miss only an error that is
   a multiple of 2⁶⁴; the values themselves are below 2⁶⁴ for n ≤ 21.
 - **The whole row h = 2, n from 3 to 23, one and two diagonals: 42 values, no discrepancies**
-  (`check_dense.py`; exact values; 3.5 minutes on one core, up to 3.2 GB of memory). This includes both
+  (`check_dense.py`; exact values; 3–3.5 minutes on one core, up to 3.2 GB of memory). This includes both
   values for n = 23, for which `trange.c` runs out of memory on a machine with 8 GB:
   T(23, 2) = 3980526409884799058207 for one diagonal and 523066451213871050872 for two (the latter also
   agrees with OEIS A396796).

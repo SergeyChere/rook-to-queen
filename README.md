@@ -66,8 +66,13 @@ The folders follow the sections of the paper.
 | [`notes/`](notes/) | | version history, the report of the full recheck, working notes |
 | [`zenodo/`](zenodo/) | | what goes into the Zenodo record, and the script that builds the archive |
 
-All README files, the paper and the Supplement are in English. Some working notes, reports and program
-output are in Russian (for example the predictions recorded before the runs, which are kept as written).
+All text of the repository is in English: the paper, the Supplement, the README files, the notes and
+reports, the program messages and the logs. What was first written in Russian was translated on
+20 Dec 2026: the outputs of the quick programs were made again and gave the same numbers, the labels in
+the logs of the long runs were translated with a check that every number stayed the same, and the
+predictions recorded before the runs were translated in place, each with a note naming the commit of
+its Russian original. Only the messages of the git commits made before the translation are in Russian
+(rewriting them would change the commit hashes that the files refer to).
 
 ## How to check
 
@@ -82,7 +87,7 @@ python3 worst_case/range_reduction.py verify | diff - worst_case/range_verify.lo
 python3 worst_case/army_reduction.py verify                 # Theorem 5, Proposition 4: rewrites its log
 python3 armies/recompute.py quick                           # armies: a minute; "all" takes 45 minutes
 python3 paper/tables.py                                     # the tables of the paper against the data
-python3 paper/figures/make_figures.py && python3 paper/build.py   # the figures and the four PDFs
+python3 paper/figures/make_figures.py && python3 paper/build.py   # the figures and the two PDFs
 ```
 
 An empty output of `diff` means the run agrees with the stored log; for `army_reduction.py`, an empty
@@ -105,7 +110,7 @@ folder READMEs.
   by the author.
 - Nothing is claimed about P versus NP.
 
-The full recheck of 20 December 2026 is described in [`notes/RECHECK.md`](notes/RECHECK.md) (in Russian).
+The full recheck of 20 December 2026 is described in [`notes/RECHECK.md`](notes/RECHECK.md).
 
 ## How the work was done
 

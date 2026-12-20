@@ -1,4 +1,4 @@
-"""Графики шага 1: главный срез и работа программы по числу ладей.
+"""Plots of step 1: the main slice and the work of the program by the number of rooks.
 
   python3 plots.py results ../figures
 """
@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 D, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
 INK, INK2, GRID = '#191919', '#666666', '#e6e6e6'
-RAMP = ['#338ced', '#2370cd', '#1757ac', '#0e3d7e']      # один цвет, светлее → темнее (палитра dataviz)
+RAMP = ['#338ced', '#2370cd', '#1757ac', '#0e3d7e']      # one hue, lighter → darker (dataviz palette)
 
 
 def load(n):
@@ -34,7 +34,7 @@ avail = sorted(int(f[7:-4]) for f in os.listdir(D) if f.startswith('armies_') an
 top = avail[-1]
 show = [m for m in (top - 6, top - 4, top - 2, top) if m in avail]
 
-# 1. Главный срез: n фигур, b слонов и n − b ладей; число расстановок в долях n!
+# 1. The main slice: n pieces, b bishops and n − b rooks; the number of placements as a fraction of n!
 fig, ax = plt.subplots(figsize=(7.2, 4.4), dpi=150)
 for color, n in zip(RAMP, show):
     T, _ = load(n)
@@ -45,15 +45,15 @@ for color, n in zip(RAMP, show):
     ax.annotate(f'n = {n}', (xs[-1], ys[-1]), xytext=(6, 0), textcoords='offset points', va='center',
                 fontsize=9, color=INK)
 ax.set_yscale('log')
-ax.set_xlabel('слонов b (остальные n − b — ладьи)', color=INK2, fontsize=9)
-ax.set_ylabel('число расстановок / n!', color=INK2, fontsize=9)
-ax.set_title('n фигур на доске n×n: ладьи и слоны вместе', color=INK, fontsize=11, loc='left')
+ax.set_xlabel('bishops b (the other n − b are rooks)', color=INK2, fontsize=9)
+ax.set_ylabel('number of placements / n!', color=INK2, fontsize=9)
+ax.set_title('n pieces on an n×n board: rooks and bishops together', color=INK, fontsize=11, loc='left')
 ax.set_xlim(-0.3, top + 1.6)
 style(ax)
 fig.tight_layout()
 fig.savefig(os.path.join(OUT, 'slice.png'))
 
-# 2. Работа программы по числу ладей: шаги динамики слонов
+# 2. The work of the program by the number of rooks: steps of the bishop dynamic program
 fig, ax = plt.subplots(figsize=(7.2, 4.4), dpi=150)
 for color, n in zip(RAMP, show):
     _, W = load(n)
@@ -64,10 +64,10 @@ for color, n in zip(RAMP, show):
     ax.annotate(f'n = {n}', (xs[k], ys[k]), xytext=(0, 7), textcoords='offset points', ha='center',
                 fontsize=9, color=INK)
 ax.set_yscale('log')
-ax.set_xlabel('ладей r', color=INK2, fontsize=9)
-ax.set_ylabel('шагов счёта слонов', color=INK2, fontsize=9)
-ax.set_title('Где программа тратит время: по числу ладей', color=INK, fontsize=11, loc='left')
+ax.set_xlabel('rooks r', color=INK2, fontsize=9)
+ax.set_ylabel('steps of counting the bishops', color=INK2, fontsize=9)
+ax.set_title('Where the program spends its time: by the number of rooks', color=INK, fontsize=11, loc='left')
 style(ax)
 fig.tight_layout()
 fig.savefig(os.path.join(OUT, 'work.png'))
-print('графики:', ', '.join(sorted(os.listdir(OUT))), '; n =', show)
+print('plots:', ', '.join(sorted(os.listdir(OUT))), '; n =', show)

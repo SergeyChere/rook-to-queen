@@ -1,9 +1,9 @@
-"""Те же доски у порога (состав «пополам»), другой решатель: CP-SAT с линейной релаксацией.
+"""The same boards near the threshold (the "half" composition), another solver: CP-SAT with linear relaxation.
 
-Досчитано после основного опыта, без предсказаний: проверить, не объясняется ли рост числа конфликтов
-CaDiCaL кодировкой условий «не меньше r ладей и b слонов».
+Computed after the main experiment, without predictions: to check whether the growth of the number of conflicts
+of CaDiCaL is explained by the encoding of the conditions "at least r rooks and b bishops".
 
-  python3 cpsat_compare.py [папка=data] [размеры=12,16,20,24] [файл=cpsat_compare.txt]
+  python3 cpsat_compare.py [folder=data] [sizes=12,16,20,24] [file=cpsat_compare.txt]
 """
 import csv
 import os
@@ -14,11 +14,11 @@ import time
 D = sys.argv[1] if len(sys.argv) > 1 else 'data'
 SIZES = [int(x) for x in sys.argv[2].split(',')] if len(sys.argv) > 2 else [12, 16, 20, 24]
 OUT = sys.argv[3] if len(sys.argv) > 3 else 'cpsat_compare.txt'
-sys.argv = sys.argv[:1]           # модули run и summarize читают свои аргументы при импорте
+sys.argv = sys.argv[:1]           # the modules run and summarize read their arguments on import
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lib'))
 import army as A  # noqa: E402
-import run        # noqa: E402  (генератор досок)
+import run        # noqa: E402  (the board generator)
 import summarize  # noqa: E402
 
 
@@ -67,9 +67,9 @@ if __name__ == '__main__':
             if not r['sat']:
                 inv_c.append(conf)
                 inv_d.append(r['conf'])
-        line = (f'n = {n}, b = {b}: досок {len(win)}, расхождений ответов {bad}; медиана конфликтов CaDiCaL '
-                f'{st.median(cd)}, CP-SAT {st.median(cc)}; на невидимых ({len(inv_c)}): CaDiCaL {st.median(inv_d)}, '
-                f'CP-SAT {st.median(inv_c)}; время CP-SAT: медиана {st.median(tt):.3f} с, наибольшее {max(tt):.2f} с')
+        line = (f'n = {n}, b = {b}: boards {len(win)}, discrepancies in the answers {bad}; median CaDiCaL conflicts '
+                f'{st.median(cd)}, CP-SAT {st.median(cc)}; on the invisible ones ({len(inv_c)}): CaDiCaL {st.median(inv_d)}, '
+                f'CP-SAT {st.median(inv_c)}; CP-SAT time: median {st.median(tt):.3f} s, largest {max(tt):.2f} s')
         print(line, flush=True)
         out.append(line)
     open(OUT, 'w', encoding='utf-8').write('\n'.join(out) + '\n')

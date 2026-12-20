@@ -1,19 +1,19 @@
-/* brute.c — независимая проверка: простой перебор по клеткам.
+/* brute.c: an independent check by plain search over squares.
  *
- * Считает все расстановки ладей и слонов на доске n×n, где никакая фигура не бьёт другую,
- * по составу (r, b_white, b_black). Клетка (0,0) чёрная; белые — с нечётной суммой r + c.
- * Удары проверяются прямым перебором уже поставленных фигур, без битовых масок, чтобы код
- * не повторял основную программу armies.c.
+ * Counts all placements of rooks and bishops on an n×n board in which no piece attacks another,
+ * by composition (r, b_white, b_black). The square (0,0) is black; white squares have an odd sum r + c.
+ * Attacks are checked by a direct pass over the pieces already placed, without bit masks, so that the code
+ * does not repeat the main program armies.c.
  *
  *   gcc -O2 -o brute brute.c && ./brute 5
- * Вывод: строки "T r bw bb count" для ненулевых чисел.
+ * Output: lines "T r bw bb count" for nonzero numbers.
  */
 #include <stdio.h>
 #include <stdlib.h>
 
 #define MAXN 8
 static int n;
-static int pr[64], pc[64], pt[64];   /* строка, столбец, тип: 0 — ладья, 1 — слон */
+static int pr[64], pc[64], pt[64];   /* row, column, type: 0 rook, 1 bishop */
 static int np;
 static unsigned long long cnt[MAXN + 1][2 * MAXN][2 * MAXN];
 
@@ -21,17 +21,17 @@ static int same_diag(int r1, int c1, int r2, int c2) {
     return (c1 - r1 == c2 - r2) || (r1 + c1 == r2 + c2);
 }
 
-/* можно ли поставить фигуру типа t в клетку (r, c) к уже стоящим */
+/* can a piece of type t be put on the square (r, c) next to those already standing */
 static int can_place(int r, int c, int t) {
     for (int i = 0; i < np; i++) {
-        int line = (pr[i] == r || pc[i] == c);          /* общая строка или столбец */
-        int diag = same_diag(pr[i], pc[i], r, c);       /* общая диагональ */
-        if (t == 0) {                       /* ставим ладью */
-            if (line) return 0;                         /* ладья бьёт любую фигуру на своей линии */
-            if (pt[i] == 1 && diag) return 0;           /* стоящий слон бьёт ладью */
-        } else {                            /* ставим слона */
-            if (diag) return 0;                         /* слон бьёт любую фигуру на диагонали */
-            if (pt[i] == 0 && line) return 0;           /* стоящая ладья бьёт слона */
+        int line = (pr[i] == r || pc[i] == c);          /* common row or column */
+        int diag = same_diag(pr[i], pc[i], r, c);       /* common diagonal */
+        if (t == 0) {                       /* placing a rook */
+            if (line) return 0;                         /* a rook attacks any piece on its line */
+            if (pt[i] == 1 && diag) return 0;           /* a standing bishop attacks the rook */
+        } else {                            /* placing a bishop */
+            if (diag) return 0;                         /* a bishop attacks any piece on its diagonal */
+            if (pt[i] == 0 && line) return 0;           /* a standing rook attacks the bishop */
         }
     }
     return 1;
@@ -40,7 +40,7 @@ static int can_place(int r, int c, int t) {
 static void dfs(int cell, int r, int bw, int bb) {
     if (cell == n * n) { cnt[r][bw][bb]++; return; }
     int row = cell / n, col = cell % n;
-    dfs(cell + 1, r, bw, bb);                           /* клетка пустая */
+    dfs(cell + 1, r, bw, bb);                           /* the square stays empty */
     if (can_place(row, col, 0)) {
         pr[np] = row; pc[np] = col; pt[np] = 0; np++;
         dfs(cell + 1, r + 1, bw, bb);

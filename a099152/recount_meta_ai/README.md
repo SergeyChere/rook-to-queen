@@ -4,7 +4,8 @@ At the author's request, the Meta AI agent (called Muse in its report `README-ev
 program for A099152 and ran it on its virtual machine for n = 21, 22 and 23. The author passed on the
 archive with the program and the logs on 19 Dec 2026 (`a23-recomputation-evidence.zip`, SHA-256
 75d4ec32a1426d4c3c60680179c080c31744232d1d63a1a6252222916bc6bb54). The Meta AI files are kept here
-unchanged (its report `README-evidence.txt` is in Russian). The recount of a(24) is in `a24/`.
+as received, except its report `README-evidence.txt`: it was written in Russian and was replaced on
+20 Dec 2026 by an English translation (the original is in the git history, first added in commit 6f09ad0). The recount of a(24) is in `a24/`.
 
 | file | what it is |
 |---|---|
@@ -73,4 +74,3 @@ gcc -O3 -march=native -fopenmp -o sqcount_indep a099152/recount_meta_ai/sqcount_
 python3 a099152/recount_meta_ai/compare.py
 ```
 
-The comparison scripts print their output in Russian.

@@ -1,12 +1,12 @@
-"""Сведения к задаче «ладьи с одной диагональю» и их проверка.
+"""Reductions to the problem "rooks with one diagonal" and their checks.
 
-Цепочка: SAT -> совершенное паросочетание с конфликтными парами (CPM) -> нормальная форма H'
--> доска: (T1) запрещённые клетки, (T2) достройка частичной расстановки.
+The chain: SAT -> perfect matching with conflict pairs (CPM) -> normal form H'
+-> board: (T1) blocked squares, (T2) completion of a partial placement.
 
-    python3 reduction.py verify      все проверки (несколько минут)
+    python3 reduction.py verify      all checks (several minutes)
 
-Обозначения: клетка (r, c), диагональ клетки — число c - r; на диагонали не больше одной фигуры,
-в каждой строке и каждом столбце ровно одна.
+Notation: square (r, c); the diagonal of a square is the number c - r; a diagonal holds at most one piece,
+every row and every column exactly one.
 """
 import os
 import random
@@ -18,7 +18,7 @@ import cform as F  # noqa: E402
 from cform import Builder  # noqa: E402
 
 
-# ---------- множества Сидона (все разности различны) ----------
+# ---------- Sidon sets (all differences distinct) ----------
 
 def sidon_greedy(s):
     a, used, x = [], set(), 0
@@ -43,11 +43,11 @@ def is_sidon(a):
     return len(d) == len(set(d))
 
 
-# ---------- SAT -> CPM (построение Itai, Rodeh, Tanimoto) ----------
+# ---------- SAT -> CPM (the construction of Itai, Rodeh, Tanimoto) ----------
 
 def sat_to_cpm(clauses):
-    """clauses: списки ненулевых целых (литералы). Строки: клаузы и добавочные; столбцы: вхождения литералов.
-    Пара: вхождение x и вхождение не-x в разных клаузах. -> (k, edges, pairs)."""
+    """clauses: lists of nonzero integers (literals). Rows: clauses and extra rows; columns: occurrences of literals.
+    A pair: an occurrence of x and an occurrence of not-x in different clauses. -> (k, edges, pairs)."""
     occ = [(j, lit) for j, cl in enumerate(clauses) for lit in cl]
     m, k = len(clauses), len(occ)
     edges = [(j, y) for y, (j, _) in enumerate(occ)]
@@ -62,7 +62,7 @@ def sat_brute(nv, clauses):
                for mask in range(1 << nv))
 
 
-# ---------- CPM: независимый подсчёт перебором ----------
+# ---------- CPM: independent count by exhaustive search ----------
 
 def cpm_count(k, edges, pairs):
     by_x = defaultdict(list)
@@ -91,14 +91,14 @@ def cpm_count(k, edges, pairs):
     return rec(0)
 
 
-# ---------- нормальная форма H' ----------
+# ---------- the normal form H' ----------
 
 def normalize(k, edges, pairs):
-    """Ребро, входящее в p пар, заменяется путём x - y1 - x1 - y2 - ... - yp - xp - y:
-    клетки A1=(x,y1), Bq=(xq,yq), A(q+1)=(xq,y(q+1)), последняя A(p+1)=(xp,y).  В любом совершенном
-    паросочетании взяты либо все A, либо все B.  q-я пара ребра переносится на клетку Aq, столбец которой
-    новый и содержит только Aq и Bq.  Пары рёбер с общей вершиной отбрасываются (они ничего не запрещают).
-    -> (число строк s, клетки [(строка, столбец)], конфликты [(клетка, клетка)])."""
+    """An edge that lies in p pairs is replaced by the path x - y1 - x1 - y2 - ... - yp - xp - y:
+    squares A1=(x,y1), Bq=(xq,yq), A(q+1)=(xq,y(q+1)), the last A(p+1)=(xp,y).  Every perfect
+    matching takes either all A or all B.  The q-th pair of the edge moves to the square Aq, whose column
+    is new and contains only Aq and Bq.  Pairs of edges with a common vertex are dropped (they forbid nothing).
+    -> (number of rows s, squares [(row, column)], conflicts [(square, square)])."""
     pairs = sorted({(min(a, b), max(a, b)) for a, b in pairs
                     if a != b and edges[a][0] != edges[b][0] and edges[a][1] != edges[b][1]})
     deg = defaultdict(int)
@@ -112,16 +112,16 @@ def normalize(k, edges, pairs):
         if p == 0:
             cells.append((x, y))
             continue
-        new = list(range(s, s + p))          # номера и новых строк, и новых столбцов
+        new = list(range(s, s + p))          # the numbers of both the new rows and the new columns
         s += p
         carrier[i] = []
         row = x
         for q in range(p):
             carrier[i].append(len(cells))
             cells.append((row, new[q]))      # A(q+1)
-            cells.append((new[q], new[q]))   # B(q+1): строка x(q+1), столбец y(q+1)
+            cells.append((new[q], new[q]))   # B(q+1): row x(q+1), column y(q+1)
             row = new[q]
-        cells.append((row, y))               # последняя A
+        cells.append((row, y))               # the last A
     nxt = defaultdict(int)
     conflicts = []
     for a, b in pairs:
@@ -132,12 +132,12 @@ def normalize(k, edges, pairs):
     return s, cells, conflicts
 
 
-# ---------- размещение на доске ----------
+# ---------- placement on the board ----------
 
 def layout(k, s, cells, conflicts, sidon=sidon_greedy):
-    """Строки — чётные числа из множества Сидона; столбцы — кластеры на расстоянии L друг от друга:
-    исходный столбец — один, пара конфликтующих клеток — два столбца, сдвинутые так, чтобы эти две
-    клетки попали на одну диагональ.  -> (rho, gamma, W)."""
+    """Rows are even numbers from a Sidon set; columns are clusters at distance L from each other:
+    an original column is one column, a pair of conflicting squares is two columns, shifted so that these two
+    squares fall on one diagonal.  -> (rho, gamma, W)."""
     rho = [2 * v for v in sidon(s)]
     rg = max(rho) + 2
     L = 4 * rg
@@ -153,38 +153,38 @@ def layout(k, s, cells, conflicts, sidon=sidon_greedy):
 
 
 def check_layout(s, cells, conflicts, rho, gamma, strong):
-    """Проверка свойства размещения: две клетки на одной диагонали <=> это конфликтная пара.
-    strong: кроме того, ни одна пара (строка, столбец), не являющаяся клеткой, не лежит на диагонали клетки."""
+    """A check of the placement property: two squares on one diagonal <=> they form a conflict pair.
+    strong: moreover, no pair (row, column) that is not a square lies on the diagonal of a square."""
     assert is_sidon(rho)
     by = defaultdict(list)
     for i, (r, c) in enumerate(cells):
         by[gamma[c] - rho[r]].append(i)
     groups = sorted(tuple(v) for v in by.values() if len(v) > 1)
-    assert groups == sorted(tuple(sorted(p)) for p in conflicts), 'лишние или недостающие совпадения диагоналей'
+    assert groups == sorted(tuple(sorted(p)) for p in conflicts), 'extra or missing coincidences of diagonals'
     if strong:
         cs = set(cells)
         non = {gamma[c] - rho[r] for r in range(s) for c in range(s) if (r, c) not in cs}
-        assert not (non & set(by)), 'пустая пара на диагонали клетки'
+        assert not (non & set(by)), 'an empty pair on the diagonal of a square'
         return sorted(non)
 
 
 def padding(used_r, used_c, zp, W):
-    """Заполнение всех остальных строк и столбцов вынужденными клетками с новыми диагоналями.
-    Низ [0, zp) содержит все занятые строки и столбцы.  -> (N, клетки)."""
+    """Filling all other rows and columns with forced squares on new diagonals.
+    The bottom part [0, zp) contains all occupied rows and columns.  -> (N, squares)."""
     free_r = [r for r in range(zp) if r not in used_r]
     free_c = [c for c in range(zp) if c not in used_c]
     u = len(free_r)
     assert u == len(free_c)
     m = W + (W & 1)
     N = zp + m + u
-    p1 = [(r, N - 1 - i) for i, r in enumerate(free_r)]        # диагонали >= m + 1, убывают
-    p2 = [(N - 1 - i, c) for i, c in enumerate(free_c)]        # диагонали <= -(m + 1), возрастают
-    p3 = [(zp + j, zp + m - 1 - j) for j in range(m)]          # нечётные диагонали от -(m-1) до m-1
+    p1 = [(r, N - 1 - i) for i, r in enumerate(free_r)]        # diagonals >= m + 1, decreasing
+    p2 = [(N - 1 - i, c) for i, c in enumerate(free_c)]        # diagonals <= -(m + 1), increasing
+    p3 = [(zp + j, zp + m - 1 - j) for j in range(m)]          # odd diagonals from -(m-1) to m-1
     return N, p1 + p2 + p3
 
 
 def board_blocked(k, edges, pairs, sidon=sidon_greedy):
-    """T1: доска N x N с разрешёнными клетками. -> (N, разрешённые клетки, клетки гаджета)."""
+    """T1: an N x N board with allowed squares. -> (N, allowed squares, gadget squares)."""
     s, cells, conflicts = normalize(k, edges, pairs)
     rho, gamma, W = layout(k, s, cells, conflicts, sidon)
     check_layout(s, cells, conflicts, rho, gamma, False)
@@ -194,21 +194,21 @@ def board_blocked(k, edges, pairs, sidon=sidon_greedy):
 
 
 def board_completion(k, edges, pairs, sidon=sidon_greedy):
-    """T2: частичная расстановка на доске N x N. -> (N, расставленные фигуры, клетки гаджета)."""
+    """T2: a partial placement on an N x N board. -> (N, placed pieces, gadget squares)."""
     s, cells, conflicts = normalize(k, edges, pairs)
     rho, gamma, W = layout(k, s, cells, conflicts, sidon)
     non = check_layout(s, cells, conflicts, rho, gamma, True)
     gad = [(rho[r], gamma[c]) for r, c in cells]
     Z = 2 * W
-    excl = [(Z + i, Z + i + v) for i, v in enumerate(non)]     # по фигуре на каждой диагонали пустой пары
+    excl = [(Z + i, Z + i + v) for i, v in enumerate(non)]     # one piece on every diagonal of an empty pair
     zp = Z + len(non) + W + 2
     N, pad = padding(set(rho) | {r for r, _ in excl}, set(gamma.values()) | {c for _, c in excl}, zp, W)
     return N, excl + pad, gad
 
 
 def check_board_blocked(N, allowed, gad, lines):
-    """Все строки и столбцы вне гаджета имеют ровно одну разрешённую клетку, её диагональ ни с чем не совпадает.
-    lines: строки и столбцы гаджета (среди них могут быть пустые, если в исходном графе есть вершина без рёбер)."""
+    """Every row and column outside the gadget has exactly one allowed square, whose diagonal coincides with no other.
+    lines: the rows and columns of the gadget (some may be empty if the original graph has a vertex without edges)."""
     g = set(gad)
     pad = [x for x in allowed if x not in g]
     gr, gc = lines
@@ -222,7 +222,7 @@ def check_board_blocked(N, allowed, gad, lines):
 
 
 def check_board_completion(N, pre, gad):
-    """Фигуры не бьют друг друга; свободные клетки по правилам достройки — в точности клетки гаджета."""
+    """The pieces do not attack each other; the free squares under the completion rules are exactly the gadget squares."""
     rows, cols, ds = [r for r, _ in pre], [c for _, c in pre], [c - r for r, c in pre]
     assert len(set(rows)) == len(rows) and len(set(cols)) == len(cols) and len(set(ds)) == len(ds)
     assert all(0 <= r < N and 0 <= c < N for r, c in pre)
@@ -230,11 +230,11 @@ def check_board_completion(N, pre, gad):
     fc = sorted(set(range(N)) - set(cols))
     dset = set(ds)
     free = {(r, c) for r in fr for c in fc if c - r not in dset}
-    assert free == set(gad), 'свободные клетки не совпали с клетками гаджета'
+    assert free == set(gad), 'the free squares differ from the gadget squares'
 
 
 def inst_cells(cells, N=None, rows=None, cols=None):
-    """Экземпляр «кандидаты–элементы»: строки и столбцы обязательны, диагонали c - r нет."""
+    """A candidate-element instance: rows and columns are required, the diagonals c - r are not."""
     b = Builder()
     rows = range(N) if N else rows
     cols = range(N) if N else cols
@@ -255,7 +255,7 @@ def cadical_sat(inst):
     return r
 
 
-# ---------- проверки ----------
+# ---------- checks ----------
 
 def random_cpm(rng, k, t, planted):
     edges = {(rng.randrange(k), rng.randrange(k)) for _ in range(rng.randint(k, 3 * k))}
@@ -271,7 +271,7 @@ def random_cpm(rng, k, t, planted):
 
 def verify():
     rng = random.Random(20261218)
-    # A. уровень гаджета: число решений исходной задачи = число расстановок на клетках гаджета
+    # A. the level of the gadget: the number of solutions of the original problem = the number of placements on the gadget squares
     n = bad = sat = multi = withpairs = 0
     for it in range(3000):
         k = rng.choice((2, 3, 4, 5, 6))
@@ -287,10 +287,10 @@ def verify():
         sat += a > 0
         multi += a > 1
         withpairs += bool(conflicts)
-    print('A. гаджет: экземпляров %d (с конфликтными парами %d), с решением %d (более одного решения у %d), '
-          'расхождений числа решений %d' % (n, withpairs, sat, multi, bad))
+    print('A. gadget: %d instances (%d with conflict pairs), %d with a solution (%d with more than one), '
+          'discrepancies in the number of solutions %d' % (n, withpairs, sat, multi, bad))
     total_bad = bad
-    # B. доски целиком: свойства заполнения (арифметика) для T1 и T2
+    # B. whole boards: the properties of the filling (arithmetic) for T1 and T2
     n = 0
     big = 0
     for it in range(300):
@@ -304,9 +304,9 @@ def verify():
         check_board_completion(N2, pre, gad)
         n += 1
         big = max(big, N2)
-    print('B. доски: %d экземпляров; свойства заполнения (T1) и достройки (T2) выполнены во всех; '
-          'наибольшая доска %d x %d' % (n, big, big))
-    # C. доска с запрещёнными клетками целиком, ответ CaDiCaL против перебора исходной задачи
+    print('B. boards: %d instances; the properties of the filling (T1) and of the completion (T2) hold in all; '
+          'largest board %d x %d' % (n, big, big))
+    # C. the whole board with blocked squares, the answer of CaDiCaL against exhaustive search of the original problem
     n = bad = sat = 0
     big = 0
     for it in range(60):
@@ -320,10 +320,10 @@ def verify():
         bad += a != b
         sat += a
         big = max(big, N)
-    print('C. полная доска (T1): экземпляров %d, с решением %d, расхождений ответа %d; наибольшая доска %d x %d'
+    print('C. full board (T1): %d instances, %d with a solution, discrepancies in the answer %d; largest board %d x %d'
           % (n, sat, bad, big, big))
     total_bad += bad
-    # D. от формулы до доски: выполнимость формулы = разрешимость гаджета
+    # D. from a formula to the board: satisfiability of the formula = solvability of the gadget
     n = bad = sat = 0
     for it in range(400):
         nv = rng.choice((2, 3))
@@ -340,9 +340,9 @@ def verify():
         n += 1
         bad += a != b
         sat += a
-    print('D. формула -> гаджет: формул %d, выполнимых %d, расхождений %d' % (n, sat, bad))
+    print('D. formula -> gadget: %d formulas, %d satisfiable, discrepancies %d' % (n, sat, bad))
     total_bad += bad
-    # E. подсчёт: без конфликтных пар число расстановок равно числу совершенных паросочетаний (перманенту)
+    # E. counting: without conflict pairs the number of placements equals the number of perfect matchings (the permanent)
     n = bad = 0
     for it in range(300):
         k = rng.choice((3, 4, 5, 6))
@@ -353,9 +353,9 @@ def verify():
         b = F.run_xc(inst_cells(gad, rows=sorted(set(range(N)) - {r for r, _ in pre}), cols=sorted(set(range(N)) - {c for _, c in pre})))[1]
         n += 1
         bad += a != b
-    print('E. подсчёт: экземпляров %d, расхождений числа расстановок с числом паросочетаний %d' % (n, bad))
+    print('E. counting: %d instances, discrepancies between the number of placements and the number of matchings %d' % (n, bad))
     total_bad += bad
-    print('ИТОГ:', 'все проверки сошлись' if not total_bad else 'ЕСТЬ РАСХОЖДЕНИЯ')
+    print('TOTAL:', 'all checks agree' if not total_bad else 'THERE ARE DISCREPANCIES')
     return total_bad
 
 

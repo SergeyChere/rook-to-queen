@@ -1,12 +1,12 @@
-/* brute_range.c — независимый перебор по клеткам для слонов разной силы.
+/* brute_range.c: an independent search over squares for bishops of different strength.
  *
- * Ладья бьёт по строке и столбцу. Слон бьёт по диагонали не дальше чем на h клеток;
- * dirs = 1 — только по диагоналям c − r (полуслон), dirs = 2 — по обоим направлениям.
- * Считаются расстановки, где никакая фигура не бьёт другую, по составу (r, b_white, b_black).
- * При slice = 1 перебираются только армии не больше чем из n фигур (для главного среза r + b = n).
+ * A rook attacks along its row and column. A bishop attacks along a diagonal at distance at most h;
+ * dirs = 1: only along the diagonals c − r (semi-bishop), dirs = 2: along both directions.
+ * Counts the placements in which no piece attacks another, by composition (r, b_white, b_black).
+ * With slice = 1 only armies of at most n pieces are enumerated (for the main slice r + b = n).
  *
  *   gcc -O2 -o brute_range brute_range.c && ./brute_range n dirs h [slice]
- * Вывод: "T r bw bb count".
+ * Output: "T r bw bb count".
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -41,8 +41,8 @@ static int can_place(int r, int c, int t) {
 
 static void dfs(int cell, int r, int bw, int bb) {
     if (cell == n * n) { cnt[r][bw][bb]++; return; }
-    if (slice && r + bw + bb == n) { cnt[r][bw][bb]++; return; }      /* больше фигур не нужно */
-    if (slice && r + bw + bb + (n * n - cell) < n) return;              /* не набрать n фигур */
+    if (slice && r + bw + bb == n) { cnt[r][bw][bb]++; return; }      /* no more pieces needed */
+    if (slice && r + bw + bb + (n * n - cell) < n) return;              /* n pieces cannot be reached */
     int row = cell / n, col = cell % n;
     dfs(cell + 1, r, bw, bb);
     if (can_place(row, col, 0)) {

@@ -1,4 +1,4 @@
-# dirs=2  (две диагонали, h = 2; counts_range_dp.c, 18.12.2026; совпадает с OEIS A396796)
+# dirs=2  (two diagonals, h = 2; counts_range_dp.c, 18 Dec 2026; agrees with OEIS A396796)
 n=15: ? ? 28498370740
 n=16: ? ? 449077050122
 n=17: ? ? 7538223190980

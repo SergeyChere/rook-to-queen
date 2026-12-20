@@ -1,10 +1,10 @@
-"""Проверка утверждения 3 статьи методом Монте-Карло на больших досках.
+"""A Monte Carlo check of Proposition 3 of the paper on large boards.
 
-    python3 mc_limit.py        (около минуты; вывод — mc_limit.txt)
+    python3 mc_limit.py        (about a minute; the output is mc_limit.txt)
 
-Берём случайные перестановки и считаем долю тех, в которых нет пары фигур, бьющих друг друга по
-диагонали на расстоянии не больше h. Сравниваем с пределом exp(-d*h) и с exp(-lam(n, h)), где
-lam(n, h) = d * sum_{t<=h} (n-t)^2 / (n(n-1)) — среднее число таких пар. Зерно фиксировано.
+We take random permutations and count the share of those with no pair of pieces attacking each other along a
+diagonal at distance at most h. We compare it with the limit exp(-d*h) and with exp(-lam(n, h)), where
+lam(n, h) = d * sum_{t<=h} (n-t)^2 / (n(n-1)) is the mean number of such pairs. The seed is fixed.
 """
 import numpy as np, math, sys
 rng = np.random.default_rng(20261219)

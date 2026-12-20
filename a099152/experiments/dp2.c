@@ -1,6 +1,6 @@
-/* Опыт 2: тот же счёт, но с отсечением по сумме смещений (P1) на каждом слое
-   и с обработкой «по числу ферзей» без копий слоя.  Печатает размеры слоёв.
-   Запуск: ./dp2 n      (таблица A: диагонали >= 0; таблица B: диагонали >= 1, она же нижняя часть после транспонирования) */
+/* Experiment 2: the same count, but with pruning by the sum of offsets (P1) on every layer
+   and with processing "by the number of queens" without copies of a layer.  Prints the sizes of the layers.
+   Usage: ./dp2 n      (table A: diagonals >= 0; table B: diagonals >= 1, which is also the lower part after transposition) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -10,7 +10,7 @@ typedef unsigned __int128 u128;
 typedef struct { uint64_t k, v; } ent;
 typedef struct { ent *t; uint64_t cap, cnt; } map;
 static inline uint64_t hsh(uint64_t x) { x ^= x >> 33; x *= 0xff51afd7ed558ccdULL; x ^= x >> 33; x *= 0xc4ceb9fe1a85ec53ULL; x ^= x >> 33; return x; }
-static void minit(map *m, uint64_t cap) { m->cap = cap; m->cnt = 0; m->t = calloc(cap, sizeof(ent)); if (!m->t) { fprintf(stderr, "нет памяти\n"); exit(1); } }
+static void minit(map *m, uint64_t cap) { m->cap = cap; m->cnt = 0; m->t = calloc(cap, sizeof(ent)); if (!m->t) { fprintf(stderr, "out of memory\n"); exit(1); } }
 static void madd(map *m, uint64_t key, uint64_t v);
 static void mgrow(map *m) { map o = *m; minit(m, o.cap * 2); for (uint64_t i = 0; i < o.cap; i++) if (o.t[i].k) madd(m, o.t[i].k - 1, o.t[i].v); free(o.t); }
 static void madd(map *m, uint64_t key, uint64_t v) {
@@ -22,13 +22,13 @@ static uint64_t mget(map *m, uint64_t key) { uint64_t i = hsh(key) & (m->cap - 1
 static void print128(u128 x) { char b[50]; int k = 49; b[k] = 0; if (!x) b[--k] = '0'; while (x) { b[--k] = '0' + (int)(x % 10); x /= 10; } fputs(b + k, stdout); }
 static int n;
 static inline int possum(uint64_t x) { int s = 0; while (x) { s += __builtin_ctzll(x); x &= x - 1; } return s; }
-static unsigned char ok[34][34][1100];   /* ok[d][j][s]: после слоя d состояние с j ферзями и суммой s ещё может быть достроено */
+static unsigned char ok[34][34][1100];   /* ok[d][j][s]: after layer d a state with j queens and sum s can still be completed */
 
-/* таблица с наименьшим смещением t (0 или 1); дополнение должно расставляться со смещениями >= 1-t */
+/* the table with the smallest offset t (0 or 1); the complement must be placed with offsets >= 1-t */
 static void build(int t, map *H /* H[j], j=0..n */, int verbose) {
     int tc = 1 - t;
     memset(ok, 0, sizeof ok);
-    for (int d = t; d <= n; d++)            /* осталось диагоналей: d - t  (d-1, ..., t) */
+    for (int d = t; d <= n; d++)            /* diagonals left: d - t  (d-1, ..., t) */
         for (int j = 0; j <= n; j++)
             for (int q = 0; q <= d - t && j + q <= n; q++) {
                 int m = n - j - q;
@@ -39,7 +39,7 @@ static void build(int t, map *H /* H[j], j=0..n */, int verbose) {
             }
     for (int j = 0; j <= n; j++) minit(&H[j], 64);
     madd(&H[0], 0, 1);
-    if (verbose) printf(" t=%d слои:", t);
+    if (verbose) printf(" t=%d layers:", t);
     for (int d = n - 1; d >= t; d--) {
         uint64_t rowmask = (1ULL << (n - d)) - 1, tot = 0;
         for (int j = n - 1; j >= 0; j--) {
@@ -74,6 +74,6 @@ int main(int argc, char **argv) {
         if (w) { live++; tot += (u128)A[j].t[i].v * w; }
     }
     printf(" a(n)="); print128(tot);
-    printf("  конечных A=%llu B=%llu живых=%llu  время %.2f с\n", (unsigned long long)na, (unsigned long long)nb, (unsigned long long)live, (double)(clock() - t0) / CLOCKS_PER_SEC);
+    printf("  final A=%llu B=%llu alive=%llu  time %.2f s\n", (unsigned long long)na, (unsigned long long)nb, (unsigned long long)live, (double)(clock() - t0) / CLOCKS_PER_SEC);
     return 0;
 }

@@ -1,25 +1,25 @@
-"""Армии из ладей и слонов на доске с разрешёнными клетками.
+"""Armies of rooks and bishops on a board with allowed squares.
 
-Задача: даны разрешённые клетки, числа r и b. Можно ли поставить r ладей и b слонов на разрешённые
-клетки так, чтобы никакая фигура не била другую? Ладья бьёт по строке и столбцу, слон — по
-диагоналям (обоих направлений; при one_dir=True — только по диагоналям c − r). Запрещённые клетки
-удар не заслоняют, а фигуры заслонять не могут: ближайшая к ладье или слону фигура на его линии уже
-под ударом. Поэтому условие равносильно такому:
+The problem: given the allowed squares and numbers r and b. Can r rooks and b bishops be placed on the allowed
+squares so that no piece attacks another? A rook attacks along its row and column, a bishop along the
+diagonals (of both directions; with one_dir=True only along the diagonals c - r). Blocked squares
+do not block an attack, and pieces cannot block either: the piece nearest to a rook or a bishop on its line is
+already attacked. So the condition is equivalent to the following:
 
-  - две ладьи стоят в разных строках и столбцах;
-  - два слона стоят на разных диагоналях;
-  - ладья и слон не стоят ни в одной строке, ни в одном столбце, ни на одной диагонали.
+  - two rooks stand in different rows and columns;
+  - two bishops stand on different diagonals;
+  - a rook and a bishop share no row, no column and no diagonal.
 
-Здесь: точный решатель (SAT, CaDiCaL), независимый перебор для малых экземпляров, проверка готовой
-армии, дешёвые проверки (два паросочетания; линейная программа) и алгоритм для случая, когда фигур
-одного вида мало.
+Here: an exact solver (SAT, CaDiCaL), an independent search for small instances, a check of a given
+army, cheap checks (two matchings; a linear program) and the algorithm for the case when the pieces
+of one kind are few.
 """
 from collections import defaultdict
 from itertools import combinations
 
 
 def groups(cells, one_dir=False):
-    """-> (линии ладьи, линии слона): списки номеров клеток, лежащих на одной линии."""
+    """-> (rook lines, bishop lines): lists of the numbers of the squares lying on one line."""
     rows, cols, d1, d2 = defaultdict(list), defaultdict(list), defaultdict(list), defaultdict(list)
     for i, (r, c) in enumerate(cells):
         rows[r].append(i)
@@ -32,7 +32,7 @@ def groups(cells, one_dir=False):
 
 
 def is_army(rooks, bishops, one_dir=False):
-    """Прямая попарная проверка: никакая фигура не бьёт другую."""
+    """Direct pairwise check: no piece attacks another."""
     def diag(a, b):
         return a[1] - a[0] == b[1] - b[0] or (not one_dir and a[0] + a[1] == b[0] + b[1])
 
@@ -55,8 +55,8 @@ def is_army(rooks, bishops, one_dir=False):
 
 
 def cnf(cells, r, b, one_dir=False):
-    """КНФ: переменная i+1 — ладья в клетке i, переменная m+i+1 — слон в клетке i.
-    -> (клаузы, m) или (None, m), если фигур больше, чем клеток."""
+    """CNF: variable i+1 is a rook on square i, variable m+i+1 a bishop on square i.
+    -> (clauses, m) or (None, m) if there are more pieces than squares."""
     from pysat.card import CardEnc, EncType
     m = len(cells)
     if r > m or b > m or r + b > m:
@@ -89,8 +89,8 @@ def cnf(cells, r, b, one_dir=False):
 
 
 def solve(cells, r, b, one_dir=False, budget=None):
-    """Точный ответ. -> (True, (ладьи, слоны), конфликты) | (False, None, конфликты) | (None, None, …).
-    В найденной армии ровно r ладей и b слонов (лишние фигуры убраны)."""
+    """The exact answer. -> (True, (rooks, bishops), conflicts) | (False, None, conflicts) | (None, None, ...).
+    The army found has exactly r rooks and b bishops (extra pieces are removed)."""
     from pysat.solvers import Solver
     cl, m = cnf(cells, r, b, one_dir)
     if cl is None:
@@ -114,8 +114,8 @@ def solve(cells, r, b, one_dir=False, budget=None):
 
 
 def solve_cpsat(cells, r, b, one_dir=False, tlimit=120.0):
-    """Точный ответ решателем CP-SAT (с линейной релаксацией): True | False | None (не успел).
-    Нужен как запасной, когда CaDiCaL исчерпал лимит конфликтов."""
+    """The exact answer by the CP-SAT solver (with linear relaxation): True | False | None (out of time).
+    Used as a fallback when CaDiCaL has exhausted its limit of conflicts."""
     from ortools.sat.python import cp_model
     m = len(cells)
     if r + b > m:
@@ -146,7 +146,7 @@ def solve_cpsat(cells, r, b, one_dir=False, tlimit=120.0):
 
 
 def brute(cells, r, b, one_dir=False):
-    """Независимый перебор по клеткам (для малых экземпляров): есть ли армия."""
+    """An independent search over squares (for small instances): is there an army."""
     m = len(cells)
 
     def ok(piece, kind, rooks, bishops):
@@ -179,7 +179,7 @@ def brute(cells, r, b, one_dir=False):
 
 
 def matching_sizes(cells, one_dir=False):
-    """Наибольшее число ладей без слонов и наибольшее число слонов без ладей."""
+    """The largest number of rooks without bishops and the largest number of bishops without rooks."""
     import numpy as np
     from scipy.sparse import csr_matrix
     from scipy.sparse.csgraph import maximum_bipartite_matching
@@ -206,9 +206,9 @@ def matching_sizes(cells, one_dir=False):
 
 
 def lp_feasible(cells, r, b, one_dir=False):
-    """Проверка счётом: есть ли дробная армия. Для каждой линии ладьи и каждой клетки q на ней:
-    сумма ладей на линии + слон в q <= 1; для каждой диагонали и клетки q на ней: сумма слонов на
-    диагонали + ладья в q <= 1; сумма ладей >= r, сумма слонов >= b."""
+    """The counting check: is there a fractional army. For every rook line and every square q on it:
+    the sum of rooks on the line + a bishop on q <= 1; for every diagonal and square q on it: the sum of bishops on
+    the diagonal + a rook on q <= 1; the sum of rooks >= r, the sum of bishops >= b."""
     import numpy as np
     from scipy.optimize import linprog
     from scipy.sparse import csr_matrix
@@ -249,8 +249,8 @@ def lp_feasible(cells, r, b, one_dir=False):
 
 
 def few_pieces(cells, r, b, one_dir=False):
-    """Алгоритм утверждения 4: фигуры того вида, которого меньше, перебираются, остальные ставятся
-    паросочетанием. Время — число клеток в степени min(r, b), умноженное на многочлен."""
+    """The algorithm of Proposition 4: the pieces of the kind that is fewer are enumerated, the others are placed
+    by a matching. The time is the number of squares to the power min(r, b), times a polynomial."""
     cells = list(cells)
 
     def diag(a, q):

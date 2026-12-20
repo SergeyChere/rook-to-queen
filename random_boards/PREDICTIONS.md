@@ -1,34 +1,39 @@
-# Лестница по ферзям: предсказания до прогона
+> Translated into English on 20 Dec 2026. The Russian original, written before the run, is kept in the git
+> history of this file (commit 3c20c68, 17 Dec 2026, 23:17 UTC−7). The translation changes no number.
 
-Идея автора: идти от простого к сложному. Берём доску n × n и одну и ту же задачу «поставить n фигур,
-по одной в строке и в столбце», и усложняем её по двум осям.
+# The queens ladder: predictions before the run
 
-**Ось 1, число координат (d).** Часть клеток запрещена (каждая клетка разрешена с вероятностью p).
+The author's idea: go from simple to complex. We take an n × n board and one and the same problem "place n
+pieces, one in each row and each column", and make it harder along two axes.
 
-- d = 2, ладьи: кандидат = {строка, столбец};
-- d = 3, ладьи и одна диагональ: кандидат = {строка, столбец, диагональ r − c};
-- d = 4, ферзи: кандидат = {строка, столбец, диагональ r − c, диагональ r + c}.
+**Axis 1, the number of coordinates (d).** Some squares are blocked (each square is allowed with probability p).
 
-**Ось 2, достройка.** На пустой доске заранее стоят k фигур, не бьющих друг друга; нужно доставить остальные.
+- d = 2, rooks: a candidate = {row, column};
+- d = 3, rooks and one diagonal: a candidate = {row, column, diagonal r − c};
+- d = 4, queens: a candidate = {row, column, diagonal r − c, diagonal r + c}.
 
-Для каждого экземпляра считаем: есть ли решение (CaDiCaL), что говорит локальная проверка L1 до
-неподвижной точки, что говорит счёт (линейная программа), сколько шагов делает перебор `xc`.
+**Axis 2, completion.** k pieces that do not attack each other already stand on the empty board; the rest have
+to be added.
 
-Записано до запуска `ladder.py`:
+For each instance we record: whether there is a solution (CaDiCaL), what the local check L1 says at its fixed
+point, what counting (a linear program) says, and how many steps the search `xc` makes.
 
-1. (Теорема, не предсказание.) При d = 2 счёт точен: линейная программа допустима тогда и только
-   тогда, когда решение есть. Расхождений должно быть 0.
-2. При d = 2 почти все экземпляры без решения отвергает уже L1; экземпляров «не видит ни L1, ни счёт»
-   нет совсем.
-3. При d = 3 и d = 4 появляется слой экземпляров без решения, которых не видит ни L1, ни счёт
-   («только перебор»). У порога, где решение есть у половины экземпляров, его доля среди
-   неразрешимых при d = 4 больше, чем при d = 3.
-4. Порог по p растёт с d: ладьям нужно меньше свободных клеток, ферзям больше.
-5. Перебор дороже всего у порога. С ростом n наибольшее число шагов растёт при d = 4 быстрее, чем
-   при d = 3; при d = 2 остаётся малым.
-6. Достройка (d = 4): при k/n ≤ 0,1 достраиваются все экземпляры; доля недостраиваемых растёт с k/n.
-   Шагов перебора на достройке меньше, чем на досках с запрещёнными клетками того же размера
-   (по литературе, естественный генератор достройки не даёт стабильно трудных экземпляров).
+Written before the run of `ladder.py`:
 
-Опровержением считается: расхождение в п. 1; слой «только перебор» при d = 2; его отсутствие при
-d = 4; порог при d = 4 ниже, чем при d = 2.
+1. (A theorem, not a prediction.) For d = 2 counting is exact: the linear program is feasible if and only if a
+   solution exists. There must be 0 discrepancies.
+2. For d = 2 almost all instances without a solution are rejected already by L1; there are no instances "seen
+   by neither L1 nor counting" at all.
+3. For d = 3 and d = 4 a layer of instances without a solution appears that neither L1 nor counting sees
+   ("search only"). At the threshold, where half of the instances have a solution, its share among the
+   unsolvable ones is larger for d = 4 than for d = 3.
+4. The threshold in p grows with d: rooks need fewer free squares, queens more.
+5. The search is most expensive at the threshold. As n grows, the largest number of steps grows faster for
+   d = 4 than for d = 3; for d = 2 it stays small.
+6. Completion (d = 4): for k/n ≤ 0.1 all instances can be completed; the share of instances that cannot be
+   completed grows with k/n. The search makes fewer steps on completion than on boards with blocked squares of
+   the same size (according to the literature, the natural generator of completion instances does not give
+   consistently hard instances).
+
+A refutation is: a discrepancy in item 1; a "search only" layer for d = 2; its absence for d = 4; a threshold for
+d = 4 lower than for d = 2.

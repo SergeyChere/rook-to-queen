@@ -3,8 +3,7 @@
 Materials for Section 7 and Appendix D of the paper and for Sections S1.2 and S6 of the Supplement. An
 army is a set of rooks and bishops on one board in which no piece attacks another. The section was added
 in version 3.0 (19 Dec 2026) and has been checked less than the rest of the paper: the second AI system
-and the author have not yet recomputed these numbers. The notes, reports and predictions in this folder
-are in Russian.
+and the author have not yet recomputed these numbers.
 
 | file or folder | what it is |
 |---|---|

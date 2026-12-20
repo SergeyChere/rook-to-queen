@@ -1,6 +1,6 @@
-/* Опыт: по всем решениям (n <= 13) считаем число различных «подписей» (множество строк, множество столбцов)
-   ферзей, стоящих на заданном наборе диагоналей.  Это наименьшее возможное число состояний слоя.
-   inc[j]: диагонали 0..j;  dec[j]: диагонали j..n-1;  band[j]: |d| < j.   Запуск: ./sigcount n */
+/* Experiment: over all solutions (n <= 13) we count the number of different "signatures" (set of rows, set of columns)
+   of the queens standing on a given set of diagonals.  This is the smallest possible number of states of a layer.
+   inc[j]: diagonals 0..j;  dec[j]: diagonals j..n-1;  band[j]: |d| < j.   Usage: ./sigcount n */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -25,7 +25,7 @@ static void leaf(void) {
     R = C = 0;
     for (int j = n - 1; j >= 0; j--) { int r = rowAt[j + n - 1]; if (r >= 0) { R |= 1ULL << r; C |= 1ULL << p[r]; } sadd(&dec[j], R | C << 32); }
     R = C = 0; sadd(&band[0], 0);
-    for (int j = 1; j <= n; j++) {       /* |d| < j: добавляем d = j-1 и d = -(j-1) */
+    for (int j = 1; j <= n; j++) {       /* |d| < j: add d = j-1 and d = -(j-1) */
         int r = rowAt[(j - 1) + n - 1]; if (r >= 0) { R |= 1ULL << r; C |= 1ULL << p[r]; }
         r = rowAt[-(j - 1) + n - 1]; if (r >= 0) { R |= 1ULL << r; C |= 1ULL << p[r]; }
         sadd(&band[j], R | C << 32);
@@ -39,11 +39,11 @@ int main(int argc, char **argv) {
     n = atoi(argv[1]);
     for (int j = 0; j < 32; j++) { sinit(&inc[j], 1024); sinit(&dec[j], 1024); } for (int j = 0; j < 34; j++) sinit(&band[j], 1024);
     go(0, 0, 0);
-    printf("n=%d решений %llu\n inc (диагонали 0..j):", n, (unsigned long long)nsol);
+    printf("n=%d solutions %llu\n inc (diagonals 0..j):", n, (unsigned long long)nsol);
     for (int j = 0; j < n; j++) printf(" %llu", (unsigned long long)inc[j].cnt);
-    printf("\n dec (диагонали j..n-1), j от n-1 до 0:");
+    printf("\n dec (diagonals j..n-1), j from n-1 to 0:");
     for (int j = n - 1; j >= 0; j--) printf(" %llu", (unsigned long long)dec[j].cnt);
-    printf("\n band (|d|<j), j от 0 до n:");
+    printf("\n band (|d|<j), j from 0 to n:");
     for (int j = 0; j <= n; j++) printf(" %llu", (unsigned long long)band[j].cnt);
     printf("\n"); return 0;
 }

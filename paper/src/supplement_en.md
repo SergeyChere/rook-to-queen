@@ -78,7 +78,7 @@ constructions of Theorems 2–5 are checked by `python3 worst_case/reduction.py 
 `worst_case/verify.log`, `worst_case/range_verify.log` and `worst_case/army_verify.log`. All numbers of Section 7 of
 the paper and of Sections S1.2 and S6 are recomputed by one command,
 `python3 armies/recompute.py all`, which compares every number with the archive (instructions in
-`armies/LOCAL_RUN.md`, in Russian). The new terms of A099152 and the numbers $T(n, h)$ are checked
+`armies/LOCAL_RUN.md`). The new terms of A099152 and the numbers $T(n, h)$ are checked
 quickly by `python3 a099152/check.py` and `python3 range_counts/check.py` (under a minute each); how to
 extend the counting is described in `a099152/README.md` and `range_counts/README.md`. The commands of
 the measurements on random boards are in `random_boards/LADDER.md`.

@@ -1,258 +1,258 @@
-# Лестница по ферзям: от простого к сложному (17.12.2026)
+# The queens ladder: from simple to complex (17 Dec 2026)
 
-Идея автора: взять простую задачу и усложнять её по шагам, чтобы увидеть, на каком шаге появляется
-трудность. Это не замена сведению (сведение доказывает трудность, лестница показывает, где она
-начинается), а способ найти нужное место. Все экземпляры записаны в единой форме «кандидаты–элементы»
-(модуль `lib/cform.py`). Предсказания записаны до первого прогона: `PREDICTIONS.md` (коммит 3c20c68).
+The author's idea: take a simple problem and make it harder step by step, to see at which step the difficulty
+appears. This does not replace a reduction (a reduction proves hardness; the ladder shows where it begins); it is
+a way to find the right place. All instances are written in one "candidates–elements" form (the module
+`lib/cform.py`). The predictions were recorded before the first run: `PREDICTIONS.md` (commit 3c20c68).
 
-**Уточнение 18.12.** Второй проход (раздел в конце файла) поправил главный вывод первого. «Трудность
-появляется со второй диагональю» верно для досок со случайно запрещёнными клетками. Если запрещать не
-клетки, а целые диагонали, трудной оказывается уже ступень с одной диагональю.
+**Refinement of 18 Dec.** The second pass (the section at the end of this file) corrected the main conclusion of
+the first. "The difficulty appears with the second diagonal" holds for boards with randomly blocked squares. If
+whole diagonals are blocked instead of squares, the rung with one diagonal is already hard.
 
-## Ступени
+## Rungs
 
-Задача на всех ступенях одна: поставить n фигур на доску n × n, по одной в строке и в столбце.
+The problem is the same on all rungs: place n pieces on an n × n board, one in each row and each column.
 
-| ступень | кандидат (клетка) состоит из | что известно |
+| rung | a candidate (square) consists of | what is known |
 |---|---|---|
-| d = 2, ладьи | строка, столбец | класс P: паросочетание (A1 статьи) |
-| d = 3, ладьи и одна диагональ | строка, столбец, диагональ r − c | для этого семейства сложность мне не известна |
-| d = 4, ферзи | строка, столбец, обе диагонали | с запрещёнными клетками и при достройке NP-полна (Gent, Jefferson, Nightingale, 2017, по аннотации) |
+| d = 2, rooks | row, column | class P: matching (A1 of the paper) |
+| d = 3, rooks and one diagonal | row, column, diagonal r − c | the complexity of this family is not known to us |
+| d = 4, queens | row, column, both diagonals | NP-complete with blocked squares and for completion (Gent, Jefferson, Nightingale, 2017, from the abstract) |
 
-Две оси усложнения: **запрещённые клетки** (каждая клетка разрешена с вероятностью p) и **достройка**
-(k фигур уже стоят). Для каждого экземпляра: ответ (CaDiCaL), локальная проверка L1, счёт (линейная
-программа), число шагов перебора `xc`.
+Two axes of difficulty: **blocked squares** (each square is allowed with probability p) and **completion** (k
+pieces already stand). For each instance: the answer (CaDiCaL), the local check L1, counting (a linear program),
+the number of search steps of `xc`.
 
-## Ось 1: запрещённые клетки, n = 12, 16, 20, по 100 экземпляров на точку
+## Axis 1: blocked squares, n = 12, 16, 20, 100 instances per point
 
-| d | экземпляров без решения | из них отвергает L1 | счёт | не видит ни одна проверка | наибольшее число шагов xc (n = 12 / 16 / 20) |
+| d | instances without a solution | of them rejected by L1 | by counting | seen by no check | largest number of xc steps (n = 12 / 16 / 20) |
 |---|---|---|---|---|---|
 | 2 | 957 | 956 | 1 | **0** | 35 / 29 / 29 |
-| 3 | 1197 | 1128 | 51 | **18** (1,5 %) | 63 / 232 / 276 |
-| 4 | 1869 | 1264 | 194 | **411** (22 %) | 501 / 1053 / 3149 |
+| 3 | 1197 | 1128 | 51 | **18** (1.5%) | 63 / 232 / 276 |
+| 4 | 1869 | 1264 | 194 | **411** (22%) | 501 / 1053 / 3149 |
 
-- При d = 2 счёт точен: на всех 3300 экземплярах линейная программа допустима тогда и только тогда,
-  когда решение есть (это теорема, проверка сошлась).
-- Порог по p (решение есть примерно у половины экземпляров) растёт с d: при n = 20 около 0,19 для
-  ладей, 0,22 с одной диагональю, 0,32 для ферзей.
-- У порога при d = 4 слой «не видит ни одна проверка» — большинство неразрешимых: при n = 20,
-  p = 0,30 это 57 из 70.
+- For d = 2 counting is exact: on all 3300 instances the linear program is feasible if and only if a solution
+  exists (this is a theorem; the check agreed).
+- The threshold in p (about half of the instances have a solution) grows with d: for n = 20 about 0.19 for rooks,
+  0.22 with one diagonal, 0.32 for queens.
+- At the threshold for d = 4 the layer "seen by no check" is most of the unsolvable instances: for n = 20,
+  p = 0.30 it is 57 of 70.
 
-## Рост с размером доски у порога (добавлено после первого прогона), по 60 экземпляров
+## Growth with the board size at the threshold (added after the first run), 60 instances each
 
-| d | n | порог p | без решения: всего / не видит ни одна проверка | медиана шагов xc у порога | наибольшее число шагов | наибольшее число конфликтов CaDiCaL |
+| d | n | threshold p | without a solution: total / seen by no check | median xc steps at the threshold | largest number of steps | largest number of CaDiCaL conflicts |
 |---|---|---|---|---|---|---|
-| 3 | 24 | 0,20 | 23 / 3 | 31 | 514 | 82 |
-| 3 | 32 | 0,16 | 19 / 1 | 50 | 1521 | 231 |
-| 3 | 40 | 0,12 | 39 / 5 | 21 | 1337 | 341 |
-| 4 | 24 | 0,28 | 20 / 20 | 1163 | 10 863 | 3048 |
-| 4 | 28 | 0,24 | 30 / 28 | 2324 | 43 369 | 9719 |
-| 4 | 32 | 0,22 | 23 / 20 | 6573 | 91 921 | 15 412 |
-| 4 | 36 | 0,20 | 14 / 14 | 20 542 | 165 395 | 36 742 |
+| 3 | 24 | 0.20 | 23 / 3 | 31 | 514 | 82 |
+| 3 | 32 | 0.16 | 19 / 1 | 50 | 1521 | 231 |
+| 3 | 40 | 0.12 | 39 / 5 | 21 | 1337 | 341 |
+| 4 | 24 | 0.28 | 20 / 20 | 1163 | 10,863 | 3048 |
+| 4 | 28 | 0.24 | 30 / 28 | 2324 | 43,369 | 9719 |
+| 4 | 32 | 0.22 | 23 / 20 | 6573 | 91,921 | 15,412 |
+| 4 | 36 | 0.20 | 14 / 14 | 20,542 | 165,395 | 36,742 |
 
-При d = 4 медиана шагов у порога растёт в два–три раза на каждые четыре клетки стороны; при d = 3 она
-не растёт. Для n = 40 при d = 4 сетка по p не дошла до порога (при p = 0,20 решение есть у 59 из 60),
-поэтому строки нет; наибольшее число шагов там 457 504. Полная таблица: `scaling_table.md`.
+For d = 4 the median number of steps at the threshold grows by a factor of two to three for every four squares of
+the side; for d = 3 it does not grow. For n = 40 and d = 4 the grid in p did not reach the threshold (at p = 0.20,
+59 of 60 instances have a solution), so there is no row; the largest number of steps there is 457,504. The full
+table: `scaling_table.md`.
 
-## Ось 2: достройка, по 60 экземпляров на точку
+## Axis 2: completion, 60 instances per point
 
-- d = 3: достраиваются все экземпляры при любом k до n/2 (n = 16, 24, 32).
-- d = 4: при малом k достраиваются все; переход «достраивается → нет» идёт при k/n около 0,45–0,5
-  для n = 16, около 0,55 для n = 24, около 0,6 для n = 32 и 0,6–0,7 для n = 40. За переходом почти
-  все экземпляры отвергает L1.
-- Перебор на достройке дешёвый: при d = 4 не больше 1439 шагов, при d = 3 до 7058 (это разрешимые
-  экземпляры с неудачным порядком перебора).
+- d = 3: all instances can be completed for any k up to n/2 (n = 16, 24, 32).
+- d = 4: for small k all can be completed; the transition "can be completed → cannot" happens at k/n about
+  0.45–0.5 for n = 16, about 0.55 for n = 24, about 0.6 for n = 32 and 0.6–0.7 for n = 40. Beyond the transition
+  L1 rejects almost all instances.
+- The search on completion is cheap: for d = 4 at most 1439 steps, for d = 3 up to 7058 (these are solvable
+  instances with an unlucky search order).
 
-Согласуется с литературой (по аннотациям): при числе расставленных ферзей до n/60 достройка есть всегда
-(Glock, Munhá Correia, Sudakov, 2022), а естественный генератор достройки не даёт стабильно трудных
-экземпляров (Gent, Jefferson, Nightingale, 2017).
+This agrees with the literature (from the abstracts): with up to n/60 queens placed, a completion always exists
+(Glock, Munhá Correia, Sudakov, 2022), and the natural generator of completion instances does not give
+consistently hard instances (Gent, Jefferson, Nightingale, 2017).
 
-## Что сбылось из предсказаний
+## Which predictions came true
 
-Все шесть сбылись. Оговорка к шестому: сравнение «достройка дешевле запрещённых клеток» сделано только
-при n = 16 (313 шагов против 1053), для остальных размеров пары нет.
+All six came true. A caveat to the sixth: the comparison "completion is cheaper than blocked squares" was made
+only for n = 16 (313 steps against 1053); for the other sizes there is no pair.
 
-## Что это значит
+## What this means
 
-1. На этой лестнице (случайно запрещённые клетки; см. уточнение 18.12 в начале файла) трудность
-   появляется не на шаге d = 2 → 3, а на шаге d = 3 → 4, со второй диагональю. При d = 3 почти все экземпляры без решения по-прежнему ловят L1 и счёт, и перебор не
-   растёт до n = 40. При d = 4 у порога их не видит ни одна дешёвая проверка, и перебор растёт
-   экспоненциально.
-2. Это не противоречит статье: там граница между d = 2 и d = 3 — утверждение о худшем случае для
-   произвольных кортежей. Здесь семейство частное (диагонали необязательны, их 2n − 1 на n фигур), и
-   измерены случайные экземпляры размером до 40. Худший случай для d = 3 на доске не изучен.
-3. Трудное место у ферзей — не достройка со случайно расставленными фигурами, а доска с запрещёнными
-   клетками у порога.
+1. On this ladder (randomly blocked squares; see the refinement of 18 Dec at the start of this file) the
+   difficulty appears not at the step d = 2 → 3 but at the step d = 3 → 4, with the second diagonal. For d = 3
+   L1 and counting still catch almost all instances without a solution, and the search does not grow up to
+   n = 40. For d = 4 at the threshold no cheap check sees them, and the search grows exponentially.
+2. This does not contradict the paper: there the boundary between d = 2 and d = 3 is a statement about the worst
+   case for arbitrary tuples. Here the family is a special one (the diagonals are optional, there are 2n − 1 of
+   them for n pieces), and random instances of size up to 40 were measured. The worst case for d = 3 on the board
+   has not been studied.
+3. The hard place for queens is not completion with randomly placed pieces but a board with blocked squares at
+   the threshold.
 
-## Чего здесь нет
+## What is not here
 
-- Доказательств: всё выше — измерения на случайных экземплярах, размеры до 40.
-- Ступени «d = 3 с обязательными диагоналями» (тороидальная доска) — сделана во втором проходе.
-- Сложности семейства d = 3 в худшем случае — поиск сделан во втором проходе, результата нет.
+- Proofs: everything above is measurements on random instances, sizes up to 40.
+- The rung "d = 3 with mandatory diagonals" (the toroidal board): done in the second pass.
+- The worst-case complexity of the family d = 3: a search was made in the second pass; no result.
 
-## Как повторить
+## How to repeat
 
 ```
-gcc -O3 -march=native -o ../lib/xc ../lib/xc.c      # не обязательно: lib/cform.py соберёт решатель сам
+gcc -O3 -march=native -o ../lib/xc ../lib/xc.c      # optional: lib/cform.py builds the solver itself
 python3 ladder.py blocked blocked.csv && python3 summarize.py blocked.csv
 python3 ladder.py completion completion.csv && python3 ladder.py scaling scaling.csv && python3 ladder.py completion2 completion2.csv
 ```
 
-Нужны python-sat, scipy, numpy. Все четыре прогона вместе — около двух минут на двух ядрах.
+python-sat, scipy and numpy are needed. All four runs together take about two minutes on two cores.
 
 
 ---
 
-# Второй проход (18.12.2026)
+# Second pass (18 Dec 2026)
 
-Предсказания записаны до прогонов: `PREDICTIONS2.md` (коммит f3dc500). Код: `ladder2.py`, сводки:
-`summarize2.py`. Параметр p — доля разрешённых клеток. «Слепой» экземпляр: решения нет, а L1, счёт и
-чётность его не отвергают. Медианы с половиной округлены вверх.
+The predictions were recorded before the runs: `PREDICTIONS2.md` (commit f3dc500). Code: `ladder2.py`; summaries:
+`summarize2.py`. The parameter p is the share of allowed squares. A "blind" instance: there is no solution, but
+L1, counting and parity do not reject it. Medians ending in a half are rounded up.
 
-## Ступени и что на них видно
+## Rungs and what they show
 
-| ступень | что добавлено | что известно о худшем случае | у порога: доля слепых среди неразрешимых | перебор `xc` у порога |
+| rung | what is added | what is known about the worst case | at the threshold: share of blind ones among the unsolvable | the search `xc` at the threshold |
 |---|---|---|---|---|
-| ладьи, d = 2 | строка, столбец | паросочетание, P | 0 | не растёт |
-| ладьи и одна диагональ, d = 3, запрещены клетки | диагональ r − c | не найдено (см. «Литература») | 3–10 % | не растёт до n = 40 |
-| между d = 3 и d = 4 | вторая диагональ на доле q доски | — | растёт с q; по всей сетке при n = 20: 2 → 7 → 14 → 18 → 33 % | растёт с q |
-| ферзи, d = 4, запрещены клетки | диагональ r + c | NP-полна (Gent, Jefferson, Nightingale, 2017) | 90–93 % при n ≥ 40 | медиана растёт в среднем в 2,3 раза на четыре клетки стороны (от n = 24 до n = 56), до 1,1 млн шагов при n = 56 |
-| **одна диагональ, исключены целые диагонали** | запрет диагоналями, а не клетками | не найдено | 26–31 % | **43 607 шагов при n = 16**, в лимите при n = 20 |
-| ферзи, исключены целые диагонали | то же, оба направления | NP-полна как промежуточная задача в той же работе | 61–78 % | 193 943 шага при n = 20 |
-| тор, d = 3 | все три вида линий обязательны | для произвольных частичных латинских квадратов близкая задача NP-полна (Zaker, 2007); для нашего случая не найдено | 6 → 34 % (n = 11 → 23) | медленно растёт: 11 → 85 шагов |
-| тор, d = 4 | четыре вида линий обязательны | не найдено | 65–100 % | быстро растёт: 46 → 13 749 шагов (n = 13 → 23) |
+| rooks, d = 2 | row, column | matching, P | 0 | does not grow |
+| rooks and one diagonal, d = 3, squares blocked | diagonal r − c | not found (see "Literature") | 3–10% | does not grow up to n = 40 |
+| between d = 3 and d = 4 | the second diagonal on a share q of the board | — | grows with q; over the whole grid for n = 20: 2 → 7 → 14 → 18 → 33% | grows with q |
+| queens, d = 4, squares blocked | diagonal r + c | NP-complete (Gent, Jefferson, Nightingale, 2017) | 90–93% for n ≥ 40 | the median grows on average by a factor of 2.3 per four squares of the side (from n = 24 to n = 56), up to 1.1 million steps for n = 56 |
+| **one diagonal, whole diagonals excluded** | blocking by diagonals, not by squares | not found | 26–31% | **43,607 steps for n = 16**, at the limit for n = 20 |
+| queens, whole diagonals excluded | the same, both directions | NP-complete as an intermediate problem in the same work | 61–78% | 193,943 steps for n = 20 |
+| torus, d = 3 | all three kinds of lines are mandatory | for arbitrary partial Latin squares a close problem is NP-complete (Zaker, 2007); for our case not found | 6 → 34% (n = 11 → 23) | grows slowly: 11 → 85 steps |
+| torus, d = 4 | four kinds of lines are mandatory | not found | 65–100% | grows fast: 46 → 13,749 steps (n = 13 → 23) |
 
-Статусы: измерения — случайные экземпляры, размеры указаны; сведения о худшем случае — по текстам
-статей в пересказе инструмента чтения, дословно не сверены.
+Status: the measurements are random instances, the sizes are given; the facts about the worst case come from the
+texts of the papers as retold by the reading tool and were not checked word for word.
 
-## Главное
+## Main points
 
-1. **Трудной может быть уже одна диагональ.** Если исключать целые диагонали, ступень «ладьи и одна
-   диагональ» труднее ферзей на той же доске: при n = 16 у порога медиана 43 607 шагов против 6010 у
-   ферзей с исключёнными диагоналями и 125 у ферзей с запрещёнными клетками. Вывод первого прохода
-   («трудность появляется со второй диагональю») относится только к случайно запрещённым клеткам.
-2. **На этой ступени работает счёт, а локальные решатели — нет.** Из экземпляров без решения счёт
-   отвергает сразу 185 из 218 при n = 12 и 127 из 170 при n = 16. Пример (n = 16, x = 0,8): счёт
-   отвергает экземпляр в корне, CaDiCaL делает 774 674 конфликта, `xc` — 1 661 751 шаг. Это тот же
-   тип различия между проверками, что у принципа Дирихле («голуби») и у доски без углов, но на задаче
-   из лестницы по ферзям. Предположение о причине (не проверено): тесный счёт по диагоналям — нужно
-   n разных диагоналей из примерно 1,2n оставшихся.
-3. **Исключённые диагонали намного труднее запрещённых клеток.** Ферзи, n = 20, у порога: медиана
-   193 943 шага против 238. Это согласуется с работой Gent и др., где для этой задачи найдены трудные
-   экземпляры у порога.
-4. **Между d = 3 и d = 4 скачка нет, но последний шаг самый большой.** Доля слепых при n = 20:
-   1,9 % → 7,2 % → 13,7 % → 18,4 % → 32,5 % для q = 0; 0,25; 0,5; 0,75; 1. Порог растёт так же плавно:
-   0,225 → 0,235 → 0,253 → 0,28 → 0,32.
-5. **На торе с двумя диагоналями почти все экземпляры без решения слепые** (238 из 245 при n = 23),
-   и перебор растёт быстрее, чем на обычной доске: медиана у порога 424 → 1798 → 13 749 шагов при
-   n = 17, 19, 23. С одной диагональю на торе картина промежуточная: слепых меньше половины, но их
-   доля растёт с n.
-6. **Рост у ферзей с запрещёнными клетками продолжается.** Порог сохраняет вид p ≈ c / n, c ≈ 6,8–7,3.
-   Медиана шагов у порога: 49 501 (n = 40), 78 390 (44), 179 804 (48), 1 077 866 (56).
-   При n = 56 CaDiCaL не уложился в 2 млн конфликтов на 5 экземплярах из 160.
-7. **Более сильные проверки видят слепой слой, но всё хуже с ростом n.** Проба со счётом (закрепить
-   кандидата, пересчитать линейную программу, убрать кандидата, если она недопустима; до неподвижной
-   точки) отвергает 99 % слепых экземпляров при n = 12, 90 % при n = 16 и 75 % при n = 20; та же проба
-   с L1 — 88 %, 64 % и 39 %. Проекции на две координаты не видят ничего сверх счёта (проверено на
-   всех 457 слепых экземплярах; это следует из целочисленности многогранника двудольных паросочетаний).
+1. **One diagonal can already be hard.** If whole diagonals are excluded, the rung "rooks and one diagonal" is
+   harder than queens on the same board: for n = 16 at the threshold the median is 43,607 steps against 6010 for
+   queens with excluded diagonals and 125 for queens with blocked squares. The conclusion of the first pass ("the
+   difficulty appears with the second diagonal") applies only to randomly blocked squares.
+2. **On this rung counting works, and local solvers do not.** Of the instances without a solution, counting
+   rejects 185 of 218 right away for n = 12 and 127 of 170 for n = 16. An example (n = 16, x = 0.8): counting
+   rejects the instance at the root, CaDiCaL makes 774,674 conflicts, `xc` 1,661,751 steps. This is the same kind
+   of difference between checks as for the pigeonhole principle and for the board without corners, but on a
+   problem from the queens ladder. A guess at the cause (not checked): a tight count over the diagonals: n
+   distinct diagonals are needed out of about 1.2n remaining ones.
+3. **Excluded diagonals are much harder than blocked squares.** Queens, n = 20, at the threshold: a median of
+   193,943 steps against 238. This agrees with the work of Gent et al., where hard instances at the threshold
+   were found for this problem.
+4. **There is no jump between d = 3 and d = 4, but the last step is the largest.** The share of blind ones for
+   n = 20: 1.9% → 7.2% → 13.7% → 18.4% → 32.5% for q = 0, 0.25, 0.5, 0.75, 1. The threshold grows just as
+   smoothly: 0.225 → 0.235 → 0.253 → 0.28 → 0.32.
+5. **On the torus with two diagonals almost all instances without a solution are blind** (238 of 245 for
+   n = 23), and the search grows faster than on the ordinary board: the median at the threshold is 424 → 1798 →
+   13,749 steps for n = 17, 19, 23. With one diagonal on the torus the picture is intermediate: fewer than half
+   are blind, but their share grows with n.
+6. **The growth for queens with blocked squares continues.** The threshold keeps the form p ≈ c / n,
+   c ≈ 6.8–7.3. The median number of steps at the threshold: 49,501 (n = 40), 78,390 (44), 179,804 (48),
+   1,077,866 (56). For n = 56 CaDiCaL did not fit into 2 million conflicts on 5 instances of 160.
+7. **Stronger checks see the blind layer, but worse and worse as n grows.** Probing with counting (fix a
+   candidate, recompute the linear program, remove the candidate if it is infeasible; until a fixed point) rejects
+   99% of the blind instances for n = 12, 90% for n = 16 and 75% for n = 20; the same probing with L1 rejects 88%,
+   64% and 39%. Projections onto two coordinates see nothing beyond counting (checked on all 457 blind instances;
+   this follows from the integrality of the bipartite matching polytope).
 
-Таблицы: `torus_table.md`, `between_table.md`, `exdiag_table.md`, `scaling4_table.md`, `probe_table.md`.
+Tables: `torus_table.md`, `between_table.md`, `exdiag_table.md`, `scaling4_table.md`, `probe_table.md`.
 
-## Утверждение о торе при чётном n (доказано, проверено кодом)
+## A statement about the torus for even n (proved, checked by code)
 
-Тороидальная доска n × n; фигуры ставятся по одной в каждой строке, каждом столбце и на каждой
-диагонали (c − r) mod n. При чётном n расстановки нет. L1 и счёт этого не видят. Чётность видит тогда
-и только тогда, когда n ≡ 2 (mod 4).
+A toroidal n × n board; the pieces are placed one in each row, each column and on each diagonal (c − r) mod n.
+For even n there is no placement. L1 and counting do not see this. Parity sees it if and only if n ≡ 2 (mod 4).
 
-Доказательство. (1) В расстановке столбцы c_r образуют перестановку, поэтому Σ(c_r − r) ≡ 0 (mod n).
-Диагонали все разные, поэтому та же сумма равна 0 + 1 + … + (n − 1) = n(n − 1)/2 ≡ n/2 (mod n).
-При чётном n это противоречие. (2) Дробное решение «1/n в каждой клетке» допустимо, а у каждой линии
-n кандидатов, так что счёт и L1 слепы. (3) Система по модулю 2 несовместна, когда есть наборы строк,
-столбцов и диагоналей с индикаторами f, g, h, для которых f(r) + g(c) + h(c − r) = 0 при всех r, c, а
-общее число выбранных линий нечётно. Подстановки r = c и r = 0 дают f = g + h(0), h = g + g(0) + h(0)
-и G(c) = G(r) + G(c − r) для G = g + g(0). Значит, G — гомоморфизм из вычетов по модулю n в вычеты по
-модулю 2: нулевой или, при чётном n, «чётность числа». При нулевом G все три индикатора постоянны и
-выбрано 0 или 2n линий — чётное число. При G = «чётность числа» каждый индикатор равен 1 ровно на
-n/2 значениях, всего 3n/2 линий; это нечётно в точности при n ≡ 2 (mod 4). ∎
+Proof. (1) In a placement the columns c_r form a permutation, so Σ(c_r − r) ≡ 0 (mod n). The diagonals are all
+distinct, so the same sum equals 0 + 1 + … + (n − 1) = n(n − 1)/2 ≡ n/2 (mod n). For even n this is a
+contradiction. (2) The fractional solution "1/n on every square" is feasible, and every line has n candidates, so
+counting and L1 are blind. (3) The system modulo 2 is inconsistent when there are sets of rows, columns and
+diagonals with indicators f, g, h such that f(r) + g(c) + h(c − r) = 0 for all r, c, while the total number of
+chosen lines is odd. The substitutions r = c and r = 0 give f = g + h(0), h = g + g(0) + h(0) and
+G(c) = G(r) + G(c − r) for G = g + g(0). Hence G is a homomorphism from the residues modulo n to the residues
+modulo 2: zero or, for even n, "the parity of the number". For zero G all three indicators are constant, and 0 or
+2n lines are chosen, an even number. For G = "the parity of the number" each indicator equals 1 on exactly n/2
+values, 3n/2 lines in total; this is odd exactly when n ≡ 2 (mod 4). ∎
 
-При n ≡ 0 (mod 4) противоречие есть только по модулям, кратным наибольшей степени двойки, делящей n
-(веса r для строк, −c для столбцов, d для диагоналей). *Исправлено 18.12.2026 по проверке литературы:
-прежняя формулировка «только по модулю 4 и выше» неверна при n, кратном 8 (там нужен модуль 8 и т. д.).
-Точное условие: система несовместна по модулю m тогда и только тогда, когда m делится на наибольшую
-степень двойки, делящую n; проверено кодом для n ≤ 40 и модулей 2…64.* Проверка по простому модулю его не находит: точная алгебраическая проверка —
-разрешимость системы в целых числах. Проверено кодом для чётных n от 2 до 40 (`check2.log`); число
-решений 0 пересчитано перебором при n ≤ 12. Пункт (1) известен (у циклического латинского квадрата
-чётного порядка нет трансверсали); про пункт (3) по литературе не искал.
+For n ≡ 0 (mod 4) there is a contradiction only modulo multiples of the largest power of two dividing n (weights r
+for rows, −c for columns, d for diagonals). *Corrected on 18 Dec 2026 after the literature check: the earlier
+wording "only modulo 4 and higher" is wrong for n divisible by 8 (the modulus 8 is needed there, and so on). The
+exact condition: the system is inconsistent modulo m if and only if m is divisible by the largest power of two
+dividing n; checked by code for n ≤ 40 and moduli 2…64.* A check modulo a prime does not find it: the exact
+algebraic check is the solvability of the system in integers. Checked by code for even n from 2 to 40
+(`check2.log`); the number of solutions 0 was recomputed by a search for n ≤ 12. Item (1) is known (a cyclic Latin
+square of even order has no transversal); for item (3) we did not search the literature.
 
-## Что сбылось из предсказаний
+## Which predictions came true
 
-| предсказание | итог |
+| prediction | outcome |
 |---|---|
-| T0, тор при чётном n | сошлось для всех n |
-| T1, пороги на торе | 9 точек из 10 в пределах; d4t при n = 11: 0,648 при предсказанных 0,68–0,80 |
-| T2, слепых на торе не меньше половины | для d4t сбылось (65–100 %); **для d3t не сбылось** (6–34 %); чётность сверх L1 и счёта не отвергла ничего |
-| T3, рост перебора на торе | сбылось: d4t в 299 раз от n = 13 до 23, d3t в 7 раз |
-| E1, порог при исключённых диагоналях, d = 4 | 0,867 (n = 16) и 0,906 (n = 20) — в пределах; **0,705 при n = 12 — ниже** предсказанных 0,8–1,1 |
-| E2, слепых не меньше 20 % | сбылось: 61–78 % |
-| E3, d = 3: порог 0,5–0,9, слепых не больше 5 % | порог сбылся (0,74 и 0,77); **слепых 15 % и 25 %, не сбылось**; трудность этой ступени не ожидалась вовсе |
-| B1, порог растёт с q | сбылось |
-| B2, доля слепых растёт с q | сбылось; при q = 1 и n = 20 доля 32,5 % при предсказанных 15–30 % |
-| B3, шаг не больше 12 пунктов | при n = 16 сбылось; **при n = 20 последний шаг 14,1 пункта** |
-| S1, порог p ≈ c / n, c от 6,4 до 7,2 | 6,84; 7,14; 7,04 при n = 40, 44, 48; 7,25 при n = 56 (чуть выше); n = 64 не досчитано |
-| S2, рост медианы | при n = 48 и 56 сбылось; n = 64 не досчитано |
-| S3, CaDiCaL решает всё за 2 млн конфликтов | **не сбылось** уже при n = 56 (5 экземпляров из 160) |
-| PR0, проекции | сошлось |
-| PR1, проба со счётом | сбылось: 99 % при n = 12, 75 % при n = 20 |
+| T0, the torus for even n | agrees for all n |
+| T1, thresholds on the torus | 9 points of 10 within bounds; d4t for n = 11: 0.648 against the predicted 0.68–0.80 |
+| T2, at least half blind on the torus | came true for d4t (65–100%); **did not come true for d3t** (6–34%); parity rejected nothing beyond L1 and counting |
+| T3, growth of the search on the torus | came true: d4t by a factor of 299 from n = 13 to 23, d3t by a factor of 7 |
+| E1, threshold with excluded diagonals, d = 4 | 0.867 (n = 16) and 0.906 (n = 20), within bounds; **0.705 for n = 12, below** the predicted 0.8–1.1 |
+| E2, at least 20% blind | came true: 61–78% |
+| E3, d = 3: threshold 0.5–0.9, at most 5% blind | the threshold came true (0.74 and 0.77); **15% and 25% blind, did not come true**; the difficulty of this rung was not expected at all |
+| B1, the threshold grows with q | came true |
+| B2, the share of blind ones grows with q | came true; for q = 1 and n = 20 the share is 32.5% against the predicted 15–30% |
+| B3, a step of at most 12 points | came true for n = 16; **for n = 20 the last step is 14.1 points** |
+| S1, threshold p ≈ c / n, c from 6.4 to 7.2 | 6.84, 7.14, 7.04 for n = 40, 44, 48; 7.25 for n = 56 (slightly above); n = 64 not finished |
+| S2, growth of the median | came true for n = 48 and 56; n = 64 not finished |
+| S3, CaDiCaL solves everything within 2 million conflicts | **did not come true** already for n = 56 (5 instances of 160) |
+| PR0, projections | agrees |
+| PR1, probing with counting | came true: 99% for n = 12, 75% for n = 20 |
 
-Точки q = 0 и q = 1 посчитаны на новых случайных экземплярах и повторяют первый проход на той же
-сетке (n = 16 и 20, p от 0,15 до 0,45): доля слепых при d = 3 — 3,4 % и 1,9 % против 2,0 % и 3,6 %
-в первом проходе; при d = 4 — 27,7 % и 32,5 % против 25,2 % и 30,9 %.
+The points q = 0 and q = 1 were computed on new random instances and repeat the first pass on the same grid
+(n = 16 and 20, p from 0.15 to 0.45): the share of blind ones for d = 3 is 3.4% and 1.9% against 2.0% and 3.6% in
+the first pass; for d = 4 it is 27.7% and 32.5% against 25.2% and 30.9%.
 
-## Отступления от записанного порядка
+## Departures from the recorded order
 
-- **Исключённые диагонали.** Первая попытка шла без лимита на CaDiCaL и была остановлена на 2400-м
-  экземпляре из 5400: при d = 3, n = 20 отдельные экземпляры требовали минут. Её результат сохранён
-  (`exdiag_first_try.csv`). Повтор сделан с лимитом 300 тыс. конфликтов; если CaDiCaL в него
-  упирается, ответ берётся у `xc`, затем у проверок (отказ счёта или L1 доказывает, что решения
-  нет), затем у CP-SAT (20 с). Из 4500 экземпляров повторного прогона CaDiCaL упёрся в лимит на 66,
-  ответ не получен на 5 (все при d = 4, n = 20).
-- **d = 3, n = 20 с исключёнными диагоналями не досчитано.** Есть только первая попытка для x ≤ 0,6
-  (все 600 экземпляров разрешимы; `xc` упёрся в 2 млн шагов на 10 из них). Точки x = 0,7–0,9 при
-  n = 20 не считались: по оценке это больше часа.
-- **Рост при d = 4, n = 64 не досчитан.** Прогон остановлен после 82 экземпляров из 160: на трудных
-  экземплярах CaDiCaL с лимитом 2 млн конфликтов работал по нескольку минут. Посчитаны полностью
-  точки c = 6,0 и c = 6,5 (решение есть у 0 и у 1 экземпляра из 40, то есть порог выше 6,5), файл
-  `scaling4_n64_partial.csv`. Предсказания S1 и S2 для n = 64 остаются непроверенными.
-- Лимиты в остальных прогонах — как записано заранее.
+- **Excluded diagonals.** The first attempt ran without a limit on CaDiCaL and was stopped at instance 2400 of
+  5400: for d = 3, n = 20 single instances needed minutes. Its result was kept (`exdiag_first_try.csv`). The
+  repetition was made with a limit of 300 thousand conflicts; if CaDiCaL hits it, the answer is taken from `xc`,
+  then from the checks (a rejection by counting or by L1 proves that there is no solution), then from CP-SAT
+  (20 s). Of the 4500 instances of the repeated run, CaDiCaL hit the limit on 66, and no answer was obtained on 5
+  (all for d = 4, n = 20).
+- **d = 3, n = 20 with excluded diagonals was not finished.** There is only the first attempt for x ≤ 0.6 (all
+  600 instances are solvable; `xc` hit 2 million steps on 10 of them). The points x = 0.7–0.9 for n = 20 were not
+  computed: by estimate this is more than an hour.
+- **Growth for d = 4, n = 64 was not finished.** The run was stopped after 82 instances of 160: on the hard
+  instances CaDiCaL with a limit of 2 million conflicts worked for several minutes each. The points c = 6.0 and
+  c = 6.5 were computed in full (0 and 1 instances of 40 have a solution, so the threshold is above 6.5); the file
+  is `scaling4_n64_partial.csv`. The predictions S1 and S2 for n = 64 remain unchecked.
+- The limits in the other runs are as recorded in advance.
 
-## Литература (по текстам в пересказе инструмента чтения и по аннотациям)
+## Literature (from the texts as retold by the reading tool and from the abstracts)
 
-- Gent, Jefferson, Nightingale (JAIR 59, 2017): достройка расстановки ферзей — NP-полна и #P-полна
-  (Теорема 37); доска с запрещёнными клетками — то же (Следствие 38); задача с исключёнными
-  диагоналями обоих направлений NP-полна как промежуточная задача сведения. Случайные экземпляры: для
-  исключённых диагоналей порог около d/n = 1, размеры до n = 21. О варианте с одним направлением
-  диагоналей в работе ничего нет.
-- Сложность ступени d = 3 (ладьи и одна диагональ; на торе — трансверсаль циклического латинского
-  квадрата с запрещёнными клетками) в худшем случае: **не найдено**. Запросы: «semi-queens completion
-  complexity», «deciding whether a Latin square has a transversal NP-complete; rainbow perfect
-  matching properly edge-coloured bipartite graph», страница OEIS A006717. Близкое: Zaker (Discrete
-  Applied Mathematics, 2007) — для частичного латинского квадрата, где в каждой строке и столбце по
-  две заполненные клетки и каждый символ встречается дважды, вопрос о трансверсали размера k
-  NP-полон; Le, Pfender (2014) — задача о наибольшем радужном паросочетании трудна для приближения
-  уже на путях с правильной раскраской рёбер. Наш случай — частная раскраска (цвет ребра = диагональ),
-  из этих результатов его трудность не следует.
-- Числа решений на торе (OEIS A006717 и A007705) совпали с собственным перебором для n ≤ 11 (d = 3)
-  и n ≤ 13 (d = 4).
+- Gent, Jefferson, Nightingale (JAIR 59, 2017): the completion of a placement of queens is NP-complete and
+  #P-complete (Theorem 37); the board with blocked squares likewise (Corollary 38); the problem with excluded
+  diagonals of both directions is NP-complete as an intermediate problem of the reduction. Random instances: for
+  excluded diagonals the threshold is near d/n = 1, sizes up to n = 21. The work says nothing about the variant
+  with one direction of diagonals.
+- The worst-case complexity of the rung d = 3 (rooks and one diagonal; on the torus, a transversal of a cyclic
+  Latin square with blocked squares): **not found**. Queries: "semi-queens completion complexity", "deciding
+  whether a Latin square has a transversal NP-complete; rainbow perfect matching properly edge-coloured
+  bipartite graph", the OEIS page A006717. Close results: Zaker (Discrete Applied Mathematics, 2007): for a
+  partial Latin square in which every row and column has two filled squares and every symbol occurs twice, the
+  question of a transversal of size k is NP-complete; Le, Pfender (2014): the problem of the largest rainbow
+  matching is hard to approximate already on paths with a proper edge colouring. Our case is a special colouring
+  (the colour of an edge is a diagonal); its hardness does not follow from these results.
+- The numbers of solutions on the torus (OEIS A006717 and A007705) agree with our own search for n ≤ 11 (d = 3)
+  and n ≤ 13 (d = 4).
 
-## Чего нет во втором проходе
+## What the second pass does not have
 
-- Доказательств трудности: всё выше, кроме утверждения о торе, — измерения.
-- Объяснения, почему исключённые диагонали при d = 3 так трудны для перебора; предположение в п. 2
-  не проверялось.
-- Точек d = 3, n = 20 при x ≥ 0,7 (см. выше) и размеров больше n = 23 на торе.
-- Выборок по 200 экземпляров и доверительных интервалов (это требование вехи 4).
+- Proofs of hardness: everything above, except the statement about the torus, is measurements.
+- An explanation of why excluded diagonals are so hard for the search at d = 3; the guess in item 2 was not
+  checked.
+- The points d = 3, n = 20 for x ≥ 0.7 (see above) and sizes larger than n = 23 on the torus.
+- Samples of 200 instances and confidence intervals (a requirement of milestone 4 of the earlier work plan).
 
-## Как повторить второй проход
+## How to repeat the second pass
 
 ```
 python3 ladder2.py check
@@ -260,59 +260,58 @@ python3 ladder2.py torus torus.csv && python3 summarize2.py torus.csv
 python3 ladder2.py between between.csv && python3 summarize2.py between.csv
 for n in 12 16; do python3 ladder2.py exdiag exdiag_n$n.csv $n; done
 python3 ladder2.py exdiag exdiag_n20_d4.csv 20 4
-for n in 40 44 48 56; do python3 ladder2.py scaling4 scaling4_n$n.csv $n; done      # n = 64 — больше часа
+for n in 40 44 48 56; do python3 ladder2.py scaling4 scaling4_n$n.csv $n; done      # n = 64: more than an hour
 python3 ladder2.py probe probe.csv && python3 summarize2.py probe.csv
 ```
 
-Нужны python-sat, scipy, numpy, ortools. Время на двух ядрах: тор — 2 минуты, остальное — от минуты
-до получаса на прогон (n = 56 — 11 минут).
+python-sat, scipy, numpy and ortools are needed. Time on two cores: the torus 2 minutes, the rest from a minute to
+half an hour per run (n = 56: 11 minutes).
 
 
 ---
 
-# Третий проход (18.12.2026, вечер): диагональ ограниченной дальности
+# Third pass (18 Dec 2026, evening): a diagonal of bounded range
 
-Идея автора: проверить, где именно диагональ становится проблемой, давая фигуре бить по диагонали на
-1 клетку, потом на 2, на 3 и так далее до n. Предсказания записаны до прогона: `PREDICTIONS3.md`
-(коммит 810655b). Код: `ladder3.py`, сверка предсказаний: `eval3.py` → `range_eval.txt`, полная
-таблица: `range_table.md`, данные: `range_n12.csv`, `range_n16.csv`, `range_n20.csv`, `range_n24.csv`.
+The author's idea: check where exactly the diagonal becomes a problem by letting the piece attack along a diagonal
+1 square away, then 2, 3 and so on up to n. The predictions were recorded before the run: `PREDICTIONS3.md`
+(commit 810655b). Code: `ladder3.py`; the comparison with the predictions: `eval3.py` → `range_eval.txt`; the full
+table: `range_table.md`; data: `range_n12.csv`, `range_n16.csv`, `range_n20.csv`, `range_n24.csv`.
 
-Фигура — ладья, которая бьёт по диагонали не дальше чем на h клеток; одна диагональ (c − r) или обе.
-h = 0 — ладья, h = n − 1 — ладья с одной диагональю или ферзь. Доска n × n, каждая клетка разрешена
-с вероятностью p. Размеры n = 12, 16, 20, 24; h = 0, 1, 2, 3, 4, 5, 6, 8, n − 1; p от 0,10 до 0,60
-с шагом 0,025; по 100 экземпляров на точку, всего 142 800. Все ответы получены CaDiCaL в пределах
-лимита. Порог p* — доля разрешённых клеток, при которой разрешима половина экземпляров; «невидимый»
-экземпляр — неразрешимый, который не отвергают ни локальная проверка, ни счёт, ни чётность.
+The piece is a rook that attacks along a diagonal at most h squares away; one diagonal (c − r) or both. h = 0 is
+the rook, h = n − 1 the rook with one diagonal or the queen. An n × n board, each square is allowed with
+probability p. Sizes n = 12, 16, 20, 24; h = 0, 1, 2, 3, 4, 5, 6, 8, n − 1; p from 0.10 to 0.60 with step 0.025;
+100 instances per point, 142,800 in total. All answers were obtained by CaDiCaL within the limit. The threshold
+p* is the share of allowed squares at which half of the instances are solvable; an "invisible" instance is an
+unsolvable one that neither the local check, nor counting, nor parity rejects.
 
-## Два ответа на вопрос «с какой дальности диагональ становится проблемой»
+## Two answers to the question "from which range does the diagonal become a problem"
 
-1. **В худшем случае — с первой клетки.** Задача с запрещёнными клетками NP-полна при любом
-   фиксированном h ≥ 1, для одной диагонали и для двух (теорема 4 статьи; построение и проверка —
-   `worst_case/range_reduction.py`). Достройка, наоборот, при любом фиксированном h решается
-   за полиномиальное время (утверждение 2 статьи): трудной она становится, только когда дальность
-   растёт вместе с доской.
-2. **На случайных досках — постепенно и только при двух диагоналях.** Это измерения ниже.
+1. **In the worst case, from the first square.** The problem with blocked squares is NP-complete for every fixed
+   h ≥ 1, for one diagonal and for two (Theorem 4 of the paper; the construction and the check are in
+   `worst_case/range_reduction.py`). Completion, on the contrary, is solved in polynomial time for every fixed h
+   (Proposition 2 of the paper): it becomes hard only when the range grows together with the board.
+2. **On random boards, gradually and only with two diagonals.** These are the measurements below.
 
-## Что видно, n = 24
+## What is visible, n = 24
 
-| h | одна диагональ: порог | одна: невидимых, % | две диагонали: порог | две: невидимых, % | две: медиана шагов перебора |
+| h | one diagonal: threshold | one: invisible, % | two diagonals: threshold | two: invisible, % | two: median search steps |
 |---|---|---|---|---|---|
-| 0 | 0,168 | 0 | 0,168 | 0 | 24 |
-| 1 | 0,173 | 0 | 0,177 | 0 | 7 |
-| 2 | 0,173 | 0 | 0,177 | 0 | 8 |
-| 3 | 0,174 | 0 | 0,173 | 2 | 24 |
-| 4 | 0,173 | 0 | 0,188 | 3 | 24 |
-| 5 | 0,168 | 0 | 0,191 | 11 | 25 |
-| 6 | 0,182 | 0 | 0,195 | 17 | 31 |
-| 8 | 0,177 | 2 | 0,213 | 56 | 41 |
-| 23 (полная) | 0,195 | 7 | 0,271 | 89 | 961 |
+| 0 | 0.168 | 0 | 0.168 | 0 | 24 |
+| 1 | 0.173 | 0 | 0.177 | 0 | 7 |
+| 2 | 0.173 | 0 | 0.177 | 0 | 8 |
+| 3 | 0.174 | 0 | 0.173 | 2 | 24 |
+| 4 | 0.173 | 0 | 0.188 | 3 | 24 |
+| 5 | 0.168 | 0 | 0.191 | 11 | 25 |
+| 6 | 0.182 | 0 | 0.195 | 17 | 31 |
+| 8 | 0.177 | 2 | 0.213 | 56 | 41 |
+| 23 (full) | 0.195 | 7 | 0.271 | 89 | 961 |
 
-Невидимые считаются среди неразрешимых в точке сетки, ближайшей к порогу. Медианы округлены до целого
-(точная медиана в последней строке — 960,5, см. `range_eval.txt`). Медиана шагов, равная n,
-означает, что решение найдено без возвратов; меньше n — в этой точке больше половины экземпляров
-неразрешимы, и перебор обнаруживает это сразу.
+The invisible ones are counted among the unsolvable ones at the grid point nearest to the threshold. The medians
+are rounded to an integer (the exact median in the last row is 960.5, see `range_eval.txt`). A median number of
+steps equal to n means that a solution was found without backtracking; less than n means that at this point more
+than half of the instances are unsolvable and the search detects it right away.
 
-Доля невидимых при двух диагоналях на всех размерах, %:
+The share of invisible ones with two diagonals on all sizes, %:
 
 | h | n = 12 | n = 16 | n = 20 | n = 24 |
 |---|---|---|---|---|
@@ -326,84 +325,86 @@ h = 0 — ладья, h = n − 1 — ладья с одной диагонал�
 | 8 | 64 | 53 | 36 | 56 |
 | n − 1 | 91 | 92 | 96 | 89 |
 
-## Главное
+## Main points
 
-1. **Одна клетка диагонали на случайных досках не видна.** При h = 1 порог сдвигается не больше чем
-   на 0,021, а невидимых экземпляров у порога почти нет: один из 59 при n = 12 и двух диагоналях, в остальных
-   семи сочетаниях размера и числа диагоналей — ни одного. Во всём прогоне из 4466 неразрешимых
-   экземпляров с h = 1 все три проверки пропустили шесть.
-2. **Одна диагональ остаётся лёгкой при любой дальности.** Порог поднимается на 0,03–0,06, невидимых
-   не больше 14 %, перебор не растёт (медиана 23 и 26,5 шага при n = 20 и 24 против 20 и 24 у ладей).
-3. **При двух диагоналях трудность нарастает постепенно.** Доля невидимых проходит 10 % при h = 3 на
-   досках 12 × 12 и 16 × 16 и при h = 5 на досках 20 × 20 и 24 × 24, а преобладающей становится, когда
-   дальность сравнима со стороной доски. Перебор вырастает только при полной дальности: медиана 54,5; 126; 296;
-   960,5 шага при n = 12, 16, 20, 24.
-4. **Важна дальность относительно стороны доски, а не число клеток.** Одна и та же дальность на
-   большей доске, как правило, даёт меньшую долю невидимых: строки таблицы убывают слева направо,
-   кроме h = 6 и h = 8, где доли считаются по 34–61 экземпляру и разброс велик. Половина подъёма
-   порога набирается при h = 5 (n = 12 и 16), при h = 8 (n = 20) и только при полной дальности (n = 24).
+1. **One square of diagonal is not visible on random boards.** For h = 1 the threshold moves by at most 0.021,
+   and there are almost no invisible instances at the threshold: one of 59 for n = 12 and two diagonals, none in
+   the other seven combinations of size and number of diagonals. In the whole run, of 4466 unsolvable instances
+   with h = 1 all three checks let through six.
+2. **One diagonal stays easy for any range.** The threshold rises by 0.03–0.06, there are at most 14% invisible
+   ones, and the search does not grow (medians of 23 and 26.5 steps for n = 20 and 24 against 20 and 24 for
+   rooks).
+3. **With two diagonals the difficulty grows gradually.** The share of invisible ones passes 10% at h = 3 on
+   12 × 12 and 16 × 16 boards and at h = 5 on 20 × 20 and 24 × 24 boards, and it becomes dominant when the range
+   is comparable to the side of the board. The search grows only at full range: medians of 54.5, 126, 296 and
+   960.5 steps for n = 12, 16, 20, 24.
+4. **What matters is the range relative to the side of the board, not the number of squares.** The same range on
+   a larger board as a rule gives a smaller share of invisible ones: the rows of the table decrease from left to
+   right, except for h = 6 and h = 8, where the shares are computed from 34–61 instances and the scatter is large.
+   Half of the rise of the threshold is reached at h = 5 (n = 12 and 16), at h = 8 (n = 20) and only at full range
+   (n = 24).
 
-## Что сбылось из предсказаний
+## Which predictions came true
 
-| № | предсказание | исход |
+| No. | prediction | outcome |
 |---|---|---|
-| Р1 | порог не убывает по h (допуск 0,02) | сбылось, нарушений нет |
-| Р2 | одна диагональ: подъём порога не больше 0,06 при n = 16, 20, 24 | сбылось: 0,045; 0,029; 0,027 |
-| Р3 | две диагонали: подъём не меньше 0,12 при n = 16, 20, 24; половина подъёма при h от 3 до 6 (n = 16, 20) | **частично не сбылось**: подъём 0,162; 0,129; 0,103 — при n = 24 меньше 0,12; середина подъёма при h = 5 (n = 16) и при h = 8 (n = 20) |
-| Р4 | дальность 1 не видна: сдвиг порога не больше 0,02, невидимых не больше 5 % | сбылось, кроме n = 12: сдвиг 0,021 при одной и при двух диагоналях; невидимых не больше 2 % |
-| Р5 | невидимых при полной дальности и n = 20: две диагонали — не меньше 25 %, одна — не больше 8 %; при двух диагоналях доля не убывает по h (допуск 7 пунктов) | **частично не сбылось**: две диагонали — 96 % (сбылось), одна — 13 % (6 из 47, не сбылось); монотонность в пределах допуска |
-| Р6 | медиана шагов перебора при полной дальности: две диагонали — не меньше чем в 5 раз больше, чем у ладей (n = 20, 24); одна — не больше чем в 3 раза | сбылось: в 14,8 и 40 раз; в 1,15 и 1,1 раза |
-| Р7 | при h = 0 счёт отвергает все неразрешимые экземпляры; при h = 1 найдётся неразрешимый экземпляр, прошедший счёт | сбылось: 0 из 2095; 1 из 2185 (одна диагональ) и 5 из 2281 (две) |
-| Т1 | число расстановок на пустой доске при h = 1: OEIS A000255 (одна диагональ) и A002464 (две) | сбылось при n ≤ 11 (в предсказании стояло n ≤ 12; n = 12 не считалось); у A000255 номер сдвинут на единицу |
-| Е1 | достройка при h = 1, одна диагональ, n ≤ 10: недостраиваемые расстановки есть только при числе свободных строк не больше 5 | сбылось: наибольшее число свободных строк 3 (проверено до n = 11) |
+| P1 | the threshold does not decrease in h (tolerance 0.02) | came true, no violations |
+| P2 | one diagonal: the rise of the threshold is at most 0.06 for n = 16, 20, 24 | came true: 0.045, 0.029, 0.027 |
+| P3 | two diagonals: a rise of at least 0.12 for n = 16, 20, 24; half of the rise at h from 3 to 6 (n = 16, 20) | **in part did not come true**: rises of 0.162, 0.129, 0.103, so less than 0.12 for n = 24; the middle of the rise at h = 5 (n = 16) and at h = 8 (n = 20) |
+| P4 | range 1 is not visible: the threshold moves by at most 0.02, at most 5% invisible | came true, except for n = 12: a shift of 0.021 for one and for two diagonals; at most 2% invisible |
+| P5 | invisible ones at full range and n = 20: two diagonals at least 25%, one at most 8%; for two diagonals the share does not decrease in h (tolerance 7 points) | **in part did not come true**: two diagonals 96% (came true), one 13% (6 of 47, did not come true); monotone within the tolerance |
+| P6 | the median number of search steps at full range: two diagonals at least 5 times more than for rooks (n = 20, 24); one at most 3 times more | came true: 14.8 and 40 times; 1.15 and 1.1 times |
+| P7 | for h = 0 counting rejects all unsolvable instances; for h = 1 there will be an unsolvable instance that passes counting | came true: 0 of 2095; 1 of 2185 (one diagonal) and 5 of 2281 (two) |
+| T1 | the number of placements on the empty board for h = 1: OEIS A000255 (one diagonal) and A002464 (two) | came true for n ≤ 11 (the prediction said n ≤ 12; n = 12 was not computed); for A000255 the index is shifted by one |
+| E1 | completion for h = 1, one diagonal, n ≤ 10: placements that cannot be completed exist only for at most 5 free rows | came true: the largest number of free rows is 3 (checked up to n = 11) |
 
-## Малые опыты
+## Small experiments
 
-- Число расстановок T(n, h) на пустой доске при n ≤ 11: `range_counts/counts_range_1.txt` (одна
-  диагональ) и `counts_range_2.txt` (две). Первый шаг от ладьи отнимает больше всего: при n = 11 после
-  него остаётся 40 % расстановок при одной диагонали и 13 % при двух.
-- Достройка, полный перебор допустимых частичных расстановок
-  (`worst_case/complete_range_h*_d*.txt`). Наибольшее число свободных строк, при котором ещё
-  есть недостраиваемая расстановка: h = 1, одна диагональ — 3 при n от 7 до 11; h = 2 и 3, одна
-  диагональ — 4 и 5 при n = 10; две диагонали — 5, 6 и 6 при h = 1, 2, 3 и n = 10. Общая оценка
-  утверждения 2 (64h + 1 и 128h + 1 свободная строка) гораздо грубее.
+- The number of placements T(n, h) on the empty board for n ≤ 11: `range_counts/counts_range_1.txt` (one diagonal)
+  and `counts_range_2.txt` (two). The first step from the rook takes away the most: for n = 11 after it 40% of the
+  placements remain for one diagonal and 13% for two.
+- Completion, a full search over the admissible partial placements (`worst_case/complete_range_h*_d*.txt`). The
+  largest number of free rows for which there is still a placement that cannot be completed: h = 1, one diagonal:
+  3 for n from 7 to 11; h = 2 and 3, one diagonal: 4 and 5 for n = 10; two diagonals: 5, 6 and 6 for h = 1, 2, 3
+  and n = 10. The general bound of Proposition 2 (64h + 1 and 128h + 1 free rows) is much coarser.
 
-## Дополнение: числа расстановок и работа перебора до n = 14 (вечер 18.12.2026)
+## Addition: numbers of placements and the work of the search up to n = 14 (evening of 18 Dec 2026)
 
-По просьбе автора посчитано, как число расстановок на пустой доске меняется с дальностью на досках от
-4 × 4 до 14 × 14, и измерена работа перебора. Итоги вошли в раздел 5 статьи и раздел S3.4 дополнительных материалов. Рабочие
-графики и сценарии, которые их строят, с 20.12.2026 лежат рядом с данными — в `../range_counts/plots/`.
+At the author's request we computed how the number of placements on the empty board changes with the range on
+boards from 4 × 4 to 14 × 14, and measured the work of the search. The results went into Section 5 of the paper and
+Section S3.4 of the Supplement. The working plots and the scripts that build them have been next to the data since
+20 Dec 2026, in `../range_counts/plots/`.
 
-| файл | что на нём |
+| file | what it shows |
 |---|---|
-| `range_solutions.png` | число расстановок T(n, h) при n = 4…14, одна и две диагонали |
-| `range_counts.png` | во сколько раз диагональ дальности h уменьшает число расстановок по сравнению с ладьями |
-| `range_share.png` | доля эффекта диагонали, набранная к дальности h |
-| `range_steps.png` | во сколько раз число расстановок уменьшает каждая следующая клетка дальности |
-| `range_time.png`, `range_growth.png` | число узлов перебора с возвратом и его рост с размером доски (n ≤ 13) |
+| `range_solutions.png` | the number of placements T(n, h) for n = 4…14, one and two diagonals |
+| `range_counts.png` | by what factor a diagonal of range h reduces the number of placements compared with rooks |
+| `range_share.png` | the share of the effect of the diagonal reached by range h |
+| `range_steps.png` | by what factor each further square of range reduces the number of placements |
+| `range_time.png`, `range_growth.png` | the number of nodes of the backtracking search and its growth with the board size (n ≤ 13) |
 
-Сценарии: `range_counts_plot.py` (первые четыре графика) и `range_time_plot.py` (два последних).
-Рисунки статьи строит `paper/figures/make_figures.py`.
+Scripts: `range_counts_plot.py` (the first four plots) and `range_time_plot.py` (the last two). The figures of the
+paper are built by `paper/figures/make_figures.py`.
 
-## Сверки построителя
+## Checks of the builder
 
-`python3 ladder3.py check`: числа расстановок на пустых досках n = 4…7 совпали с известными
-последовательностями (A000255 со сдвигом, A002464, A099152, A000170); 400 случайных досок — с
-перебором; 100 досок полной дальности — с построителем второго прохода.
+`python3 ladder3.py check`: the numbers of placements on empty boards n = 4…7 agree with the known sequences
+(A000255 with a shift, A002464, A099152, A000170); 400 random boards agree with a search; 100 boards of full range
+agree with the builder of the second pass.
 
-## Чего нет в третьем проходе
+## What the third pass does not have
 
-- Размеров больше n = 24 и дальностей между 8 и n − 1: по этим данным нельзя сказать, при какой доле
-  h/n доля невидимых проходит половину на больших досках.
-- Доверительных интервалов: 100 экземпляров на точку, доли у порога считаются по 34–64 неразрешимым
-  экземплярам.
-- Задачи достройки и исключённых диагоналей при ограниченной дальности на случайных досках.
+- Sizes larger than n = 24 and ranges between 8 and n − 1: from these data one cannot say at which share h/n the
+  share of invisible ones passes one half on large boards.
+- Confidence intervals: 100 instances per point; the shares at the threshold are computed from 34–64 unsolvable
+  instances.
+- The problems of completion and of excluded diagonals with bounded range on random boards.
 
-## Как повторить третий проход
+## How to repeat the third pass
 
 ```
 python3 ladder3.py check
-for n in 12 16 20 24; do python3 ladder3.py range range_n$n.csv $n; done     # около 25 минут на двух ядрах
+for n in 12 16 20 24; do python3 ladder3.py range range_n$n.csv $n; done     # about 25 minutes on two cores
 python3 ladder3.py summary range_n12.csv range_n16.csv range_n20.csv range_n24.csv > range_table.md
 python3 eval3.py range_n12.csv range_n16.csv range_n20.csv range_n24.csv > range_eval.txt
 ```

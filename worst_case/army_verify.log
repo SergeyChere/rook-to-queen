@@ -1,11 +1,11 @@
-Проверка сведения 3-SAT -> армия из ладей и слонов (теорема 5), 19.12.2026
-1. Решатель (SAT) против независимого перебора на случайных досках 3×3…5×5: 3000 экземпляров, расхождений 0
-2. Сведение, слоны: 1500 случайных формул (до 4 переменных и 9 клауз): выполнимых 810, невыполнимых 690, расхождений 0; сторона доски до 529, разрешённых клеток до 104
-2. Сведение, полуслоны (одно направление диагоналей): 1500 случайных формул (до 4 переменных и 9 клауз): выполнимых 836, невыполнимых 664, расхождений 0; сторона доски до 529, разрешённых клеток до 106
-3. Балласт W = 0: невыполнимых формул 692, из них с армией (ложное «да») 495; выполнимых без армии 0
-3. Балласт W = 1: невыполнимых формул 697, из них с армией (ложное «да») 279; выполнимых без армии 0
-3. Балласт W = 2: невыполнимых формул 656, из них с армией (ложное «да») 0; выполнимых без армии 0
-4. Алгоритм утверждения 4 (не больше двух фигур одного вида) против решателя: 1500 экземпляров, расхождений 0
-5. Пример (x) ∧ (¬x): доска 49×49, разрешённых клеток 10, ладей 1, слонов 8; армия есть: False
-   без балласта: ладей 1, слонов 2; армия есть: True; ладьи [(0, 8)], слоны [(1, 0), (1, 5)]
-Все проверки прошли.
+Check of the reduction 3-SAT -> army of rooks and bishops (Theorem 5), 19 Dec 2026
+1. The solver (SAT) against an independent search on random boards 3×3…5×5: 3000 instances, discrepancies 0
+2. Reduction, bishops: 1500 random formulas (up to 4 variables and 9 clauses): 810 satisfiable, 690 unsatisfiable, discrepancies 0; board side up to 529, allowed squares up to 104
+2. Reduction, semi-bishops (one diagonal direction): 1500 random formulas (up to 4 variables and 9 clauses): 836 satisfiable, 664 unsatisfiable, discrepancies 0; board side up to 529, allowed squares up to 106
+3. Ballast W = 0: 692 unsatisfiable formulas, of which with an army (a false "yes") 495; satisfiable without an army 0
+3. Ballast W = 1: 697 unsatisfiable formulas, of which with an army (a false "yes") 279; satisfiable without an army 0
+3. Ballast W = 2: 656 unsatisfiable formulas, of which with an army (a false "yes") 0; satisfiable without an army 0
+4. The algorithm of Proposition 4 (at most two pieces of one kind) against the solver: 1500 instances, discrepancies 0
+5. Example (x) ∧ (¬x): board 49×49, allowed squares 10, rooks 1, bishops 8; army exists: False
+   without ballast: rooks 1, bishops 2; army exists: True; rooks [(0, 8)], bishops [(1, 0), (1, 5)]
+All checks passed.

@@ -1,14 +1,14 @@
-/* semi.c — ладьи и полуслоны на пустой доске n×n: число расстановок по составу и цветам.
+/* semi.c: rooks and semi-bishops on the empty n×n board: the number of placements by composition and colours.
  *
- * Полуслон бьёт только по диагоналям одного направления (c − r). Никакая фигура не бьёт другую:
- * ладья одна в своей строке и в своём столбце, полуслон один на своей диагонали c − r.
- * Метод: перебор расстановок ладей; полуслоны стоят в строках и столбцах без ладей и не на
- * диагоналях ладей; на каждой диагонали не больше одного полуслона, других условий нет, поэтому
- * многочлен по числу полуслонов — произведение (1 + k·x) по диагоналям, где k — число свободных
- * клеток диагонали. Клетки одной диагонали одного цвета; клетка (0,0) чёрная.
+ * A semi-bishop attacks only along the diagonals of one direction (c − r). No piece attacks another:
+ * a rook is alone in its row and its column, a semi-bishop alone on its diagonal c − r.
+ * Method: enumeration of the placements of rooks; semi-bishops stand in rows and columns without rooks and not on
+ * diagonals of rooks; every diagonal holds at most one semi-bishop and there are no other conditions, so
+ * the polynomial in the number of semi-bishops is the product of (1 + k·x) over the diagonals, where k is the number of free
+ * squares of the diagonal. The squares of one diagonal have one colour; the square (0,0) is black.
  *
  *   gcc -O3 -march=native -fopenmp -o semi semi.c && ./semi 8
- * Вывод: "T r bw bb count".
+ * Output: "T r bw bb count".
  */
 #include <omp.h>
 #include <stdint.h>
@@ -39,8 +39,8 @@ static void leaf(uint32_t usedCols, uint32_t rookRows, uint64_t D1, int r, Acc *
     int top[2] = {0, 0};
     for (int a = 0; a < 2 * n - 1; a++) {
         if (!cnt[a]) continue;
-        int col = (a - (n - 1)) & 1;                 /* нечётная разность c − r — белые клетки */
-        int w = col ? 0 : 1;                         /* p[0] — белые, p[1] — чёрные */
+        int col = (a - (n - 1)) & 1;                 /* an odd difference c − r means white squares */
+        int w = col ? 0 : 1;                         /* p[0] white, p[1] black */
         for (int s = top[w]; s >= 0; s--) p[w][s + 1] += p[w][s] * (unsigned long long)cnt[a];
         top[w]++;
     }
@@ -73,7 +73,7 @@ int main(int argc, char **argv) {
     int nth = omp_get_max_threads();
     Acc *acc = calloc(nth, sizeof(Acc));
     #pragma omp parallel for schedule(dynamic, 1)
-    for (int a = -1; a < n; a++) {                  /* выбор в первой строке */
+    for (int a = -1; a < n; a++) {                  /* the choice in the first row */
         Acc *A = &acc[omp_get_thread_num()];
         if (a < 0) rec(1, 0, 0, 0, 0, A);
         else rec(1, 1u << a, 1u, 1ull << (a + n - 1), 1, A);

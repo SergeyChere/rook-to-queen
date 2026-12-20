@@ -1,18 +1,18 @@
-/* armies.c — число расстановок r ладей и b слонов на пустой доске n×n, по цветам слонов.
+/* armies.c: the number of placements of r rooks and b bishops on the empty n×n board, by the colours of the bishops.
  *
- * Никакая фигура не бьёт другую: ладья одна в своей строке и в своём столбце, слон один на своих
- * диагоналях (заслонение ничего не меняет: ближайшая фигура на общей линии уже под ударом).
- * Клетка (0,0) чёрная, как в OEIS A274106; белые — клетки с нечётной суммой номеров строки и столбца.
+ * No piece attacks another: a rook is alone in its row and its column, a bishop alone on its
+ * diagonals (blocking changes nothing: the nearest piece on a common line is already attacked).
+ * The square (0,0) is black, as in OEIS A274106; white squares have an odd sum of the row and column numbers.
  *
- * Метод. Перебираются расстановки ладей (частичные перестановки, по строкам). Для каждой слоны
- * стоят только на свободных клетках: в строках и столбцах без ладей и не на диагоналях ладей.
- * Слоны разных цветов друг друга не бьют, поэтому число их расстановок — произведение двух чисел,
- * по одному на цвет. Для цвета считается многочлен по числу слонов: динамика по диагоналям «/»
- * (на каждой не больше одного слона) с маской занятых диагоналей «\».
+ * Method. The placements of rooks are enumerated (partial permutations, by rows). For each of them the bishops
+ * stand only on free squares: in rows and columns without rooks and not on the diagonals of rooks.
+ * Bishops of different colours do not attack each other, so the number of their placements is the product of two numbers,
+ * one per colour. For a colour a polynomial in the number of bishops is computed: a dynamic program over the diagonals "/"
+ * (at most one bishop on each) with a mask of occupied diagonals "\".
  *
  *   gcc -O3 -march=native -fopenmp -o armies armies.c && ./armies 8
- * Вывод: "T r bw bb count" — ненулевые числа; "W r leaves work" — сколько расстановок ладей с r
- * ладьями перебрано и сколько шагов динамики на них ушло; "# time" — время.
+ * Output: "T r bw bb count" for nonzero numbers; "W r leaves work": how many placements of rooks with r
+ * rooks were enumerated and how many steps of the dynamic program they took; "# time": the time.
  */
 #include <omp.h>
 #include <stdint.h>
@@ -31,8 +31,8 @@ typedef struct {
 
 static int n;
 
-/* Многочлен числа расстановок слонов одного цвета по числу слонов.
- * Клетки заданы номерами диагоналей d1 = c - r + n - 1 («\») и d2 = r + c («/»). */
+/* The polynomial of the number of placements of bishops of one colour by the number of bishops.
+ * The squares are given by the numbers of their diagonals d1 = c - r + n - 1 ("\") and d2 = r + c ("/"). */
 static int bishop_poly(int m, const int *d1, const int *d2, unsigned long long *out,
                        unsigned long long *work) {
     int map[2 * MAXN], k = 0;
@@ -45,13 +45,13 @@ static int bishop_poly(int m, const int *d1, const int *d2, unsigned long long *
     int full = 1 << k;
     memset(dp, 0, sizeof(unsigned long long) * full);
     dp[0] = 1;
-    for (int g = 0; g < 2 * n - 1; g++) {          /* диагонали «/» по очереди */
+    for (int g = 0; g < 2 * n - 1; g++) {          /* the diagonals "/" in turn */
         int bits[MAXN], nb = 0;
         for (int i = 0; i < m; i++)
             if (d2[i] == g) bits[nb++] = 1 << map[d1[i]];
         if (!nb) continue;
-        /* не больше одного слона на этой диагонали: идём по маскам сверху вниз,
-           каждая маска читается раньше, чем в неё что-то добавят на этом шаге */
+        /* at most one bishop on this diagonal: go over the masks from the top down,
+           every mask is read before anything is added to it at this step */
         for (int mask = full - 1; mask >= 0; mask--) {
             unsigned long long v = dp[mask];
             if (!v) continue;
@@ -78,7 +78,7 @@ static void leaf(uint32_t usedCols, uint32_t rookRows, uint64_t D1, uint64_t D2,
         for (int j = 0; j < n; j++) {
             if (usedCols >> j & 1) continue;
             int a = j - i + n - 1, b = i + j;
-            if ((D1 >> a & 1) || (D2 >> b & 1)) continue;   /* на диагонали ладьи */
+            if ((D1 >> a & 1) || (D2 >> b & 1)) continue;   /* on a diagonal of a rook */
             if ((i + j) & 1) { wd1[nw] = a; wd2[nw] = b; nw++; }
             else { bd1[nbk] = a; bd2[nbk] = b; nbk++; }
         }
@@ -96,7 +96,7 @@ static void leaf(uint32_t usedCols, uint32_t rookRows, uint64_t D1, uint64_t D2,
 static void rec(int row, uint32_t usedCols, uint32_t rookRows, uint64_t D1, uint64_t D2, int r,
                 Acc *acc) {
     if (row == n) { leaf(usedCols, rookRows, D1, D2, r, acc); return; }
-    rec(row + 1, usedCols, rookRows, D1, D2, r, acc);              /* в строке нет ладьи */
+    rec(row + 1, usedCols, rookRows, D1, D2, r, acc);              /* no rook in this row */
     for (int c = 0; c < n; c++)
         if (!(usedCols >> c & 1))
             rec(row + 1, usedCols | 1u << c, rookRows | 1u << row, D1 | 1ull << (c - row + n - 1),
@@ -115,7 +115,7 @@ int main(int argc, char **argv) {
     n = atoi(argv[1]);
     if (n < 1 || n > MAXN) { fprintf(stderr, "n must be 1..%d\n", MAXN); return 1; }
     double t0 = omp_get_wtime();
-    /* задачи — выбор в первых двух строках: -1 (нет ладьи) или столбец */
+    /* tasks: the choice in the first two rows: -1 (no rook) or a column */
     int tasks[(MAXN + 1) * (MAXN + 1)][2], nt = 0;
     for (int a = -1; a < n; a++)
         for (int b = -1; b < n; b++)

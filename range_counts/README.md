@@ -78,7 +78,7 @@ n = 23 in a minute with 3.2 GB, n = 24 with about 6.5 GB.
 |---|---|
 | `check.py` | the quick check described above |
 | `range_all.txt` | all values T(n, h) |
-| `OEIS_DRAFT.md` | drafts of the five new OEIS entries (notes in Russian, fields in English) |
+| `OEIS_DRAFT.md` | drafts of the five new OEIS entries (not submitted) |
 | `counts_range.c`, `counts_range_1.txt`, `counts_range_2.txt` | exhaustive search, n ≤ 11, one and two diagonals |
 | `counts_range_dp.c`, `counts_range_dp_1.txt`, `counts_range_dp_2.txt` | the dynamic program, n ≤ 14 |
 | `time_range.c`, `time_range.txt`, `time_range_n14.txt` | a second backtracking count: solutions, nodes and time for every h |

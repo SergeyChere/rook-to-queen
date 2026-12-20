@@ -1,13 +1,13 @@
-/* Проверка по модулю 4 через симметричные расстановки.
-   Группа симметрий задачи (ладьи с диагональю c - r): тождественная, транспонирование T,
-   поворот на 180 градусов R и их произведение A: (r,c) -> (n-1-c, n-1-r).
-   Орбиты имеют размер 4, 2 или 1, поэтому  a(n) = fixT + fixR + fixA - 2*N1  (mod 4),
-   где fixX — число расстановок, неподвижных относительно X, N1 — неподвижных относительно всех.
-   Преобразование A сохраняет каждую диагональ, поэтому неподвижна только побочная диагональ:
-   fixA = N1 = 1.  Итого  a(n) = fixT + fixR - 1 (mod 4).
-   fixT: инволюции, у которых длины всех двухэлементных циклов различны и не больше одной неподвижной точки.
-   fixR: центрально-симметричные перестановки с различными разностями.
-   Запуск: ./sym_mod4 nmax */
+/* The check modulo 4 through symmetric placements.
+   The symmetry group of the problem (rooks with the diagonal c - r): the identity, the transposition T,
+   the rotation by 180 degrees R and their product A: (r,c) -> (n-1-c, n-1-r).
+   Orbits have size 4, 2 or 1, hence  a(n) = fixT + fixR + fixA - 2*N1  (mod 4),
+   where fixX is the number of placements fixed by X and N1 the number fixed by all of them.
+   The map A preserves every diagonal, so only the antidiagonal placement is fixed by it:
+   fixA = N1 = 1.  Hence  a(n) = fixT + fixR - 1 (mod 4).
+   fixT: involutions in which all two-element cycles have different lengths and there is at most one fixed point.
+   fixR: centrally symmetric permutations with distinct differences.
+   Usage: ./sym_mod4 nmax */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -19,7 +19,7 @@ static void goT(uint32_t used, uint32_t lens, int fixed) {
     if (!fixed) goT(used | 1u << i, lens, 1);
     for (int j = i + 1; j < n; j++) if (!(used >> j & 1) && !(lens >> (j - i) & 1)) goT(used | 1u << i | 1u << j, lens | 1u << (j - i), fixed);
 }
-static void goR(int i, uint32_t cols, uint64_t ds) {      /* ds: занятые разности, сдвиг n-1 */
+static void goR(int i, uint32_t cols, uint64_t ds) {      /* ds: occupied differences, shifted by n-1 */
     if (2 * i >= n - 1) {
         if (n & 1) { int m = (n - 1) / 2; if ((cols >> m & 1) || (ds >> (n - 1) & 1)) return; }
         cR++; return;

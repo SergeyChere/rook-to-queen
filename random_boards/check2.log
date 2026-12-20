@@ -1,25 +1,25 @@
-ферзи, число расстановок n = 4…9: {4: 2, 5: 10, 6: 4, 7: 40, 8: 92, 9: 352} совпало
-тот же ответ, что у построителя первого прохода: 120 из 120
-тор, d3t, число решений: {3: 3, 5: 15, 7: 133, 9: 2025, 11: 37851} совпало с независимым перебором
-тор, d4t, число решений: {5: 10, 7: 28, 11: 88, 13: 4524} совпало с независимым перебором
-T0, n =  2: решений 0, L1 open, счёт допустим, чётность отвергает, свидетельство по модулю n есть
-T0, n =  4: решений 0, L1 open, счёт допустим, чётность слепа, свидетельство по модулю n есть
-T0, n =  6: решений 0, L1 open, счёт допустим, чётность отвергает, свидетельство по модулю n есть
-T0, n =  8: решений 0, L1 open, счёт допустим, чётность слепа, свидетельство по модулю n есть
-T0, n = 10: решений 0, L1 open, счёт допустим, чётность отвергает, свидетельство по модулю n есть
-T0, n = 12: решений 0, L1 open, счёт допустим, чётность слепа, свидетельство по модулю n есть
-T0, n = 14: решений —, L1 open, счёт допустим, чётность отвергает, свидетельство по модулю n есть
-T0, n = 16: решений —, L1 open, счёт допустим, чётность слепа, свидетельство по модулю n есть
-T0, n = 18: решений —, L1 open, счёт допустим, чётность отвергает, свидетельство по модулю n есть
-T0, n = 20: решений —, L1 open, счёт допустим, чётность слепа, свидетельство по модулю n есть
-T0, n = 22: решений —, L1 open, счёт допустим, чётность отвергает, свидетельство по модулю n есть
-T0, n = 24: решений —, L1 open, счёт допустим, чётность слепа, свидетельство по модулю n есть
-T0, n = 26: решений —, L1 open, счёт допустим, чётность отвергает, свидетельство по модулю n есть
-T0, n = 28: решений —, L1 open, счёт допустим, чётность слепа, свидетельство по модулю n есть
-T0, n = 30: решений —, L1 open, счёт допустим, чётность отвергает, свидетельство по модулю n есть
-T0, n = 32: решений —, L1 open, счёт допустим, чётность слепа, свидетельство по модулю n есть
-T0, n = 34: решений —, L1 open, счёт допустим, чётность отвергает, свидетельство по модулю n есть
-T0, n = 36: решений —, L1 open, счёт допустим, чётность слепа, свидетельство по модулю n есть
-T0, n = 38: решений —, L1 open, счёт допустим, чётность отвергает, свидетельство по модулю n есть
-T0, n = 40: решений —, L1 open, счёт допустим, чётность слепа, свидетельство по модулю n есть
-ИТОГ: все сверки сошлись
+queens, number of placements n = 4…9: {4: 2, 5: 10, 6: 4, 7: 40, 8: 92, 9: 352} agree
+the same answer as the builder of the first pass: 120 of 120
+torus, d3t, number of solutions: {3: 3, 5: 15, 7: 133, 9: 2025, 11: 37851} agrees with the independent search
+torus, d4t, number of solutions: {5: 10, 7: 28, 11: 88, 13: 4524} agrees with the independent search
+T0, n =  2: solutions 0, L1 open, counting admits, parity rejects, certificate modulo n yes
+T0, n =  4: solutions 0, L1 open, counting admits, parity blind, certificate modulo n yes
+T0, n =  6: solutions 0, L1 open, counting admits, parity rejects, certificate modulo n yes
+T0, n =  8: solutions 0, L1 open, counting admits, parity blind, certificate modulo n yes
+T0, n = 10: solutions 0, L1 open, counting admits, parity rejects, certificate modulo n yes
+T0, n = 12: solutions 0, L1 open, counting admits, parity blind, certificate modulo n yes
+T0, n = 14: solutions -, L1 open, counting admits, parity rejects, certificate modulo n yes
+T0, n = 16: solutions -, L1 open, counting admits, parity blind, certificate modulo n yes
+T0, n = 18: solutions -, L1 open, counting admits, parity rejects, certificate modulo n yes
+T0, n = 20: solutions -, L1 open, counting admits, parity blind, certificate modulo n yes
+T0, n = 22: solutions -, L1 open, counting admits, parity rejects, certificate modulo n yes
+T0, n = 24: solutions -, L1 open, counting admits, parity blind, certificate modulo n yes
+T0, n = 26: solutions -, L1 open, counting admits, parity rejects, certificate modulo n yes
+T0, n = 28: solutions -, L1 open, counting admits, parity blind, certificate modulo n yes
+T0, n = 30: solutions -, L1 open, counting admits, parity rejects, certificate modulo n yes
+T0, n = 32: solutions -, L1 open, counting admits, parity blind, certificate modulo n yes
+T0, n = 34: solutions -, L1 open, counting admits, parity rejects, certificate modulo n yes
+T0, n = 36: solutions -, L1 open, counting admits, parity blind, certificate modulo n yes
+T0, n = 38: solutions -, L1 open, counting admits, parity rejects, certificate modulo n yes
+T0, n = 40: solutions -, L1 open, counting admits, parity blind, certificate modulo n yes
+TOTAL: all checks agree

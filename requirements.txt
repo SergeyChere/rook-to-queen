@@ -1,10 +1,10 @@
-# Пакеты Python для программ репозитория. Указаны версии, на которых посчитаны данные (19.12.2026:
-# Ubuntu 24.04, Python 3.13, gcc 13.3). С другими версиями ответы должны быть те же; число конфликтов
-# решателей может отличаться. Если pip не находит эти версии (например, на старом Python), поставьте
-# пакеты без версий: pip install python-sat ortools scipy numpy matplotlib sympy
-python-sat==1.9.dev27   # решатель CaDiCaL 1.5.3 и кодировки условий «не меньше k»
-ortools==9.15.6755      # решатель CP-SAT
-scipy==1.18.1           # паросочетания и линейная программа
+# Python packages for the programs of the repository. The versions are those on which the data were computed (19 Dec 2026:
+# Ubuntu 24.04, Python 3.13, gcc 13.3). With other versions the answers should be the same; the numbers of solver
+# conflicts may differ. If pip cannot find these versions (for example, on an older Python), install
+# the packages without versions: pip install python-sat ortools scipy numpy matplotlib sympy
+python-sat==1.9.dev27   # the CaDiCaL 1.5.3 solver and encodings of "at least k" conditions
+ortools==9.15.6755      # the CP-SAT solver
+scipy==1.18.1           # matchings and the linear program
 numpy==2.5.3
-matplotlib==3.11.2      # только рисунки статьи
-sympy==1.14.0           # только поиск рекурсий range_counts/guess_recurrence.py
+matplotlib==3.11.2      # only the figures of the paper
+sympy==1.14.0           # only the recurrence search range_counts/guess_recurrence.py

@@ -1,4 +1,4 @@
-n = 12, b = 6: досок 257, расхождений ответов 0; медиана конфликтов CaDiCaL 233, CP-SAT 10; на невидимых (43): CaDiCaL 869, CP-SAT 13; время CP-SAT: медиана 0.012 с, наибольшее 0.06 с
-n = 16, b = 8: досок 228, расхождений ответов 0; медиана конфликтов CaDiCaL 743.0, CP-SAT 17.5; на невидимых (53): CaDiCaL 2563, CP-SAT 22; время CP-SAT: медиана 0.022 с, наибольшее 0.12 с
-n = 20, b = 10: досок 250, расхождений ответов 0; медиана конфликтов CaDiCaL 2651.0, CP-SAT 29.0; на невидимых (60): CaDiCaL 11636.5, CP-SAT 41.0; время CP-SAT: медиана 0.032 с, наибольшее 0.30 с
-n = 24, b = 12: досок 290, расхождений ответов 0; медиана конфликтов CaDiCaL 6574.0, CP-SAT 44.0; на невидимых (53): CaDiCaL 42335, CP-SAT 58; время CP-SAT: медиана 0.046 с, наибольшее 0.97 с
+n = 12, b = 6: boards 257, discrepancies in the answers 0; median CaDiCaL conflicts 233, CP-SAT 10; on the invisible ones (43): CaDiCaL 869, CP-SAT 13; CP-SAT time: median 0.012 s, largest 0.06 s
+n = 16, b = 8: boards 228, discrepancies in the answers 0; median CaDiCaL conflicts 743.0, CP-SAT 17.5; on the invisible ones (53): CaDiCaL 2563, CP-SAT 22; CP-SAT time: median 0.022 s, largest 0.12 s
+n = 20, b = 10: boards 250, discrepancies in the answers 0; median CaDiCaL conflicts 2651.0, CP-SAT 29.0; on the invisible ones (60): CaDiCaL 11636.5, CP-SAT 41.0; CP-SAT time: median 0.032 s, largest 0.30 s
+n = 24, b = 12: boards 290, discrepancies in the answers 0; median CaDiCaL conflicts 6574.0, CP-SAT 44.0; on the invisible ones (53): CaDiCaL 42335, CP-SAT 58; CP-SAT time: median 0.046 s, largest 0.97 s

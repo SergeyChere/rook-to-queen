@@ -10,7 +10,7 @@ in Tables S14–S16 and in Fig. S2 of the Supplement (Section S6).
 | `analyze.py` | checks (both programs, OEIS, colour symmetry) and analysis: `python3 analyze.py results` |
 | `results/armies_N.txt` | tables for n = 1…11: lines `T r b_white b_black count`, `W r rook_placements steps` |
 | `results/brute_N.txt` | tables of the plain search for n = 1…8 |
-| `results/analysis.md` | the full analysis: the slice, all splits by colour, what fits, running time (in Russian) |
+| `results/analysis.md` | the full analysis: the slice, all splits by colour, what fits, running time |
 | `plots.py` | working plots of the first step (the main slice and the work of the program): `python3 plots.py results ../figures` |
 | `semi.c` | rooks and semi-bishops (a bishop that attacks along one diagonal direction); `./semi n` |
 | `results_semi/semi_N.txt` | tables for semi-bishops for n = 1…10 |

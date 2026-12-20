@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Вторая проверка чисел T(n, h) из ../range_all.txt двумя программами, написанными заново
-(полная перепроверка 20.12.2026): trange.c (динамика по строкам) и brute.c (перебор с возвратом).
+"""The second check of the numbers T(n, h) of ../range_all.txt by two newly written programs
+(full recheck of 20 Dec 2026): trange.c (a dynamic program over rows) and brute.c (backtracking).
 
-    python3 check_range.py small      все n <= 14, точный счёт: около 9 минут на двух ядрах
-    python3 check_range.py big        n от 15 до 22, сравнение по модулю 2^64: около 40 минут, до 4,5 ГБ памяти
-    python3 check_range.py big 23     то же вместе с n = 23 (нужно больше 8 ГБ памяти; эти два значения
-                                      проверяет и check_dense.py, которому хватает 3,2 ГБ)
+    python3 check_range.py small      all n <= 14, exact counting: about 9 minutes on two cores
+    python3 check_range.py big        n from 15 to 22, comparison modulo 2^64: about 40 minutes, up to 4.5 GB of memory
+    python3 check_range.py big 23     the same including n = 23 (needs more than 8 GB of memory; these two values
+                                      are also checked by check_dense.py, which needs 3.2 GB)
 
-n <= 14: при h <= 4 динамика в 128 битах, иначе перебор. n >= 15: динамика, значения по модулю 2^64.
-Программы собираются здесь же (нужен gcc с OpenMP).  Код выхода 0 — расхождений нет.
+n <= 14: for h <= 4 the dynamic program in 128 bits, otherwise backtracking. n >= 15: the dynamic program, values modulo 2^64.
+The programs are built here (gcc with OpenMP is needed).  Exit code 0 means no discrepancies.
 """
 import math
 import os
@@ -45,24 +45,24 @@ for d, n, h, t in rows:
     if h == 0:
         good, how = (t == math.factorial(n)), 'n!'
     elif n <= 14 and h <= 4:
-        good, how = (int(run('trange_exact', n, h, d, 2).stdout.split()[3]) == t), 'динамика, точно'
+        good, how = (int(run('trange_exact', n, h, d, 2).stdout.split()[3]) == t), 'dynamic program, exact'
     elif n <= 14:
-        good, how = (int(run('brute', n, h, d).stdout.split()[3]) == t), 'перебор'
+        good, how = (int(run('brute', n, h, d).stdout.split()[3]) == t), 'backtracking'
     elif n > nmax:
-        print('пропущено   dirs=%d n=%d h=%d: нужно больше памяти (запустите: check_range.py big %d)' % (d, n, h, n), flush=True)
+        print('skipped     dirs=%d n=%d h=%d: needs more memory (run: check_range.py big %d)' % (d, n, h, n), flush=True)
         skipped += 1
         continue
     else:
         r = run('trange', n, h, d, 2)
         out = r.stdout.split()
         if len(out) < 4:
-            print('НЕ ПОСЧИТАНО dirs=%d n=%d h=%d: %s' % (d, n, h, r.stderr.strip()), flush=True)
+            print('NOT COMPUTED dirs=%d n=%d h=%d: %s' % (d, n, h, r.stderr.strip()), flush=True)
             bad += 1
             continue
-        good, how = (int(out[3]) == t % (1 << 64)), 'динамика по модулю 2^64, %s' % out[5]
+        good, how = (int(out[3]) == t % (1 << 64)), 'dynamic program modulo 2^64, %s' % out[5]
     ok += good
     bad += not good
     if not good or n >= 13:
-        print('%s dirs=%d n=%d h=%d T=%d [%s, %.0f с]' % ('совпало    ' if good else 'РАСХОЖДЕНИЕ', d, n, h, t, how, time.time() - t0), flush=True)
-print('ИТОГ %s: совпало %d, расхождений %d, пропущено %d, время %.0f с' % (stage, ok, bad, skipped, time.time() - t00), flush=True)
+        print('%s dirs=%d n=%d h=%d T=%d [%s, %.0f s]' % ('agree      ' if good else 'DISCREPANCY', d, n, h, t, how, time.time() - t0), flush=True)
+print('TOTAL %s: agree %d, discrepancies %d, skipped %d, time %.0f s' % (stage, ok, bad, skipped, time.time() - t00), flush=True)
 sys.exit(1 if bad else 0)

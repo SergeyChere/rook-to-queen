@@ -1,12 +1,12 @@
-А. Строгая нормальная форма: экземпляров 2000 (с конфликтными парами 1249, разрешимых 1280), расхождений в числе решений: 0
-Б. направлений 1, дальность 1: досок 300 (разрешимых 166, с несколькими решениями 75), наибольшая сторона 66, расхождений: 0
-Б. направлений 1, дальность 2: досок 300 (разрешимых 191, с несколькими решениями 87), наибольшая сторона 96, расхождений: 0
-Б. направлений 1, дальность 3: досок 150 (разрешимых 83, с несколькими решениями 41), наибольшая сторона 122, расхождений: 0
-Б. направлений 1, дальность 4: досок 150 (разрешимых 86, с несколькими решениями 39), наибольшая сторона 150, расхождений: 0
-Б. направлений 2, дальность 1: досок 300 (разрешимых 179, с несколькими решениями 75), наибольшая сторона 66, расхождений: 0
-Б. направлений 2, дальность 2: досок 300 (разрешимых 169, с несколькими решениями 81), наибольшая сторона 96, расхождений: 0
-Б. направлений 2, дальность 3: досок 150 (разрешимых 92, с несколькими решениями 36), наибольшая сторона 122, расхождений: 0
-Б. направлений 2, дальность 4: досок 150 (разрешимых 96, с несколькими решениями 48), наибольшая сторона 150, расхождений: 0
-В. Полная доска через CaDiCaL: досок 240, расхождений с перебором исходного экземпляра: 0
-Г. Формула -> доска: формул 240 (выполнимых 210), расхождений: 0
-ИТОГ: все проверки сошлись
+A. Strict normal form: 2000 instances (1249 with conflict pairs, 1280 solvable), discrepancies in the number of solutions: 0
+B. directions 1, range 1: 300 boards (166 solvable, 75 with several solutions), largest side 66, discrepancies: 0
+B. directions 1, range 2: 300 boards (191 solvable, 87 with several solutions), largest side 96, discrepancies: 0
+B. directions 1, range 3: 150 boards (83 solvable, 41 with several solutions), largest side 122, discrepancies: 0
+B. directions 1, range 4: 150 boards (86 solvable, 39 with several solutions), largest side 150, discrepancies: 0
+B. directions 2, range 1: 300 boards (179 solvable, 75 with several solutions), largest side 66, discrepancies: 0
+B. directions 2, range 2: 300 boards (169 solvable, 81 with several solutions), largest side 96, discrepancies: 0
+B. directions 2, range 3: 150 boards (92 solvable, 36 with several solutions), largest side 122, discrepancies: 0
+B. directions 2, range 4: 150 boards (96 solvable, 48 with several solutions), largest side 150, discrepancies: 0
+C. Full board through CaDiCaL: 240 boards, discrepancies with the search of the original instance: 0
+D. Formula -> board: 240 formulas (210 satisfiable), discrepancies: 0
+TOTAL: all checks agree

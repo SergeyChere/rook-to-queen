@@ -1,7 +1,7 @@
-| n | слепых экземпляров | проекции на две координаты допустимы | проба с L1 отвергает | проба со счётом отвергает | медиана шагов xc | медиана шагов xc у тех, кого проба со счётом не отвергла |
+| n | blind instances | projections on two coordinates admissible | probing with L1 rejects | probing with counting rejects | median xc steps | median xc steps of those not rejected by probing with counting |
 |---|---|---|---|---|---|---|
 | 12 | 138 | 138 | 122 (88 %) | 137 (99 %) | 38 | 213 |
 | 16 | 168 | 168 | 107 (64 %) | 152 (90 %) | 96.5 | 398.5 |
 | 20 | 151 | 151 | 59 (39 %) | 113 (75 %) | 240 | 781.5 |
 
-Экземпляров, которые проба с L1 отвергла, а проба со счётом нет: 0 (должно быть 0).
+Instances rejected by probing with L1 but not by probing with counting: 0 (must be 0).

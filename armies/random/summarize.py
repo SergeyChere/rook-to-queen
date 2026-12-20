@@ -1,8 +1,8 @@
-"""Сводка по случайным доскам: пороги, доля невидимых, работа решателя.
+"""Summary of the random boards: thresholds, the share of invisible boards, the work of the solver.
 
-  python3 summarize.py [папка=data] [файл сводки=summary.csv]
-Окно у порога — точки точной сетки не дальше 0,01 от порога p*. Число конфликтов решателя берётся по
-доскам окна, которые прошли обе дешёвые проверки (разрешимые и невидимые).
+  python3 summarize.py [folder=data] [summary file=summary.csv]
+The window at the threshold is the points of the fine grid within 0.01 of the threshold p*. The number of solver conflicts is taken over
+the boards of the window that passed both cheap checks (solvable and invisible).
 """
 import csv
 import os
@@ -34,14 +34,14 @@ def threshold(fine):
 
 def summary(rows):
     fine = [r for r in rows if r['phase'] == 'fine']
-    assert all(r['sat'] in (0, 1) for r in rows), 'есть доски без ответа'
+    assert all(r['sat'] in (0, 1) for r in rows), 'there are boards without an answer'
     pst, fr = threshold(fine)
     win = [r for r in fine if abs(r['p'] - pst) <= 0.0101]
     uns = [r for r in win if r['sat'] == 0]
     by_sep = sum(1 for r in uns if not r['sep'])
     by_lp = sum(1 for r in uns if r['sep'] and not r['lp'])
     inv = sum(1 for r in uns if r['sep'] and r['lp'])
-    # работа решателя — только на досках, которые прошли обе дешёвые проверки
+    # the work of the solver: only on the boards that passed both cheap checks
     ran = [r['conf'] for r in win if r['sep'] and r['lp'] and r['conf'] is not None]
     ran_uns = [r['conf'] for r in uns if r['sep'] and r['lp'] and r['conf'] is not None]
     return dict(n=rows[0]['n'], b=rows[0]['b'], pstar=round(pst, 4), boards=len(win), unsolvable=len(uns),
@@ -61,10 +61,10 @@ if __name__ == '__main__':
         w = csv.DictWriter(f, fieldnames=list(res[0]))
         w.writeheader()
         w.writerows(res)
-    print('| n | b | порог p* | досок в окне | без решения | отвергает «по отдельности» | отвергает счёт | невидимых | невидимых, % | медиана конфликтов | макс. конфликтов |')
+    print('| n | b | threshold p* | boards in the window | unsolvable | rejected "separately" | rejected by counting | invisible | invisible, % | median conflicts | max. conflicts |')
     print('|---|---|---|---|---|---|---|---|---|---|---|')
     for s in res:
         print(f"| {s['n']} | {s['b']} | {s['pstar']:.3f} | {s['boards']} | {s['unsolvable']} | {s['by_sep']} | {s['by_lp']} | "
               f"{s['invisible']} | {s['inv_share']} | {s['conf_median']} | {s['conf_max']} |")
     print()
-    print('досок всего:', sum(s['boards_total'] for s in res), '; исчерпаний лимита конфликтов:', sum(s['limit'] for s in res))
+    print('boards in total:', sum(s['boards_total'] for s in res), '; exhausted conflict limits:', sum(s['limit'] for s in res))

@@ -1,233 +1,240 @@
-# Полный поиск для главных утверждений о диагонали ограниченной дальности и о росте A099152 (19.12.2026)
+# Full search for the main statements on the diagonal of bounded range and on the growth of A099152 (19 Dec 2026)
 
-В версии 1.0 статьи для трёх пунктов вклада — теорема 4 и утверждение 2, числа T(n, h), новый член
-A099152 — поиск по литературе был коротким (шесть запросов), и новизна не утверждалась. Этот отчёт —
-отдельный поиск по этим пунктам. Пометки уровня проверки те же, что в `literature_check.md`:
-**[ПТ]** — полный текст через инструмент извлечения (пересказ, возможны ошибки); **[А]** — аннотация,
-карточка издателя или запись OEIS; **[В]** — вторичный источник или фрагмент в выдаче поиска;
-**[С]** — собственный расчёт или вывод. Полные тексты напрямую в этом поиске не читались.
+> Translated into English on 20 Dec 2026; the Russian original is in the git history of this file. The tags of the
+> level of checking are translated as in `literature_check.md`: [FT] full text, [A] abstract, [S] secondary
+> source, [O] our own computation or conclusion.
 
-## 0. Итог
+In version 1.0 of the paper the literature search for three points of the contribution (Theorem 4 and Proposition
+2, the numbers T(n, h), the new term of A099152) was short (six queries), and novelty was not claimed. This report
+is a separate search on these points. The tags of the level of checking are the same as in `literature_check.md`:
+**[FT]**, the full text through the extraction tool (a retelling, errors are possible); **[A]**, an abstract, a
+publisher's record or an OEIS entry; **[S]**, a secondary source or a fragment in the search results; **[O]**, our
+own computation or conclusion. No full texts were read directly in this search.
 
-| утверждение статьи | найдено ли в литературе | ближайшее найденное | что изменено в статье |
+## 0. Summary
+
+| statement of the paper | found in the literature? | the closest thing found | what was changed in the paper |
 |---|---|---|---|
-| Теорема 4: задача с запрещёнными клетками NP-полна при любой фиксированной дальности h ≥ 1 | нет | «Парки» / Star Battle (области); Martin, 2007 (ферзи дальности 2 со стенами); полимино (дыры); томография с несоседством (произвольные суммы); паросочетания с разделением | раздел 5.6 переписан, в таблицу 1.1 добавлены две строки |
-| Утверждение 2: при достаточном числе свободных строк достройка всегда есть, задача Д_h в P | качественная часть — да | Coulson, Perarnau (2017), Theorem 4 | в 5.3 и 5.6 сказано, что это следствие; нашими названы только константы 64h + 1, 128h + 1 и перебор |
-| Пределы T(n, h)/n! → e^(−h), e^(−2h) | для одного расстояния — да; для всех расстояний до h сразу — нет | Tauraso (2006), записи OEIS, Spahn и Zeilberger (2023), Kaplansky (1944) | добавлено утверждение 3 с доказательством; названо стандартным, новизна не утверждается |
-| Строки T(n, h) | h = 2, две диагонали — да (A396796); пять строк — нет | A396796 без формулы и асимптотики | без изменений |
-| «90 % эффекта на дальности 0,54–0,70 стороны» | нет | — | добавлено объяснение подсчётом пар клеток (эвристика, проверена на данных) |
-| Показатель роста A099152 | **да, и мы это пропустили** | Oakwood, certXiv:2612.00063 (12.12.2026); численная оценка Piece of DIY (октябрь 2026) | разделы 9.1, 9.3, 9.5, вопрос 8; согласие проверено счётом; записан прогноз для a(24) |
-| Новый член a(23) | в OEIS на 19.12.2026 его нет | — | без изменений |
+| Theorem 4: the problem with blocked squares is NP-complete for every fixed range h ≥ 1 | no | "Parks" / Star Battle (regions); Martin, 2007 (queens of range 2 with walls); polyominoes (holes); tomography with non-adjacency (arbitrary sums); matchings with separation | Section 5.6 rewritten, two rows added to Table 1.1 |
+| Proposition 2: with enough free rows a completion always exists, Problem C_h is in P | the qualitative part, yes | Coulson, Perarnau (2017), Theorem 4 | 5.3 and 5.6 say that it is a corollary; only the constants 64h + 1, 128h + 1 and the search are called ours |
+| The limits T(n, h)/n! → e^(−h), e^(−2h) | for one distance, yes; for all distances up to h at once, no | Tauraso (2006), OEIS entries, Spahn and Zeilberger (2023), Kaplansky (1944) | Proposition 3 with a proof added; called standard, novelty not claimed |
+| The rows T(n, h) | h = 2, two diagonals, yes (A396796); five rows, no | A396796 without a formula and asymptotics | no changes |
+| "90% of the effect at a range of 0.54–0.70 of the side" | no | — | an explanation by the count of pairs of squares added (a heuristic, checked on the data) |
+| The growth rate of A099152 | **yes, and we missed it** | Oakwood, certXiv:2612.00063 (12 Dec 2026); a numerical estimate by Piece of DIY (October 2026) | Sections 9.1, 9.3, 9.5, question 8; the agreement checked by a computation; a forecast for a(24) recorded |
+| The new term a(23) | not in the OEIS on 19 Dec 2026 | — | no changes |
 
-Отсутствия результатов поиск не доказывает. Что не сделано — в разделе 7.
+A search does not prove the absence of results. What was not done is in Section 7.
 
-## 1. Пропущенный источник: препринт о показателе роста A099152
+## 1. A missed source: the preprint on the growth rate of A099152
 
-При поиске 18.12.2026 (запись OEIS A099152, статьи об асимптотике ферзей и полуферзей) препринт
-**Jacob Oakwood, «The exponential growth rate of semi-queens on an ordinary board», certXiv:2612.00063,
-версия 1 от 12.12.2026** найден не был. На него указал автор статьи 19.12.2026. Вероятная причина
-пропуска: поиск 18.12 шёл от записи OEIS A099152 и от статей об асимптотике ферзей; в записи OEIS ссылки
-на препринт нет, а certXiv — новая независимая площадка, которую наши запросы не затрагивали.
+In the search of 18 Dec 2026 (the OEIS entry A099152, papers on the asymptotics of queens and semi-queens) the
+preprint **Jacob Oakwood, "The exponential growth rate of semi-queens on an ordinary board", certXiv:2612.00063,
+version 1 of 12 Dec 2026** was not found. The author of the paper pointed it out on 19 Dec 2026. The probable
+reason: the search of 18 Dec started from the OEIS entry A099152 and from papers on the asymptotics of queens; the
+OEIS entry has no link to the preprint, and certXiv is a new independent platform that our queries did not reach.
 
-Что в препринте **[ПТ: страница и PDF через инструмент]**
+What is in the preprint **[FT: the page and the PDF through the tool]**
 ([certXiv:2612.00063](https://certxiv.org/abs/certxiv:2612.00063/the-exponential-growth-rate-of-semi-queens-on-an-ordinary-board)):
 
-- Заявлена теорема: lim (1/n)·ln(a(n)/n!) = V, то есть a(n) = n!·exp(nV + o(n)); ρ = e^V лежит между
-  0,6554531858683474091393226091 и 0,6554531858683474091393226093 (V ≈ −0,42243). V — значение
-  вариационной задачи на плотностях на квадрате с равномерными маргиналами.
-- В Lean 4 формализованы существование предела и оценки −1/2 ≤ V ≤ −0,4085. Десятичные знаки ρ получены
-  отдельной программой в рациональной арифметике, не в Lean.
-- Статус по словам самого препринта: рассуждения, программы и формализация созданы с помощью ИИ
-  (названы ChatGPT и Claude), рецензирования человеком не было; части аппроксимационного рассуждения
-  изложены набросками.
-- На странице препринта указан уровень проверки TCB-3 («Audited Exploratory»); автор заявлял TCB-0.
-  Автоматическое воспроизведение отмечено как неуспешное: сборка прошла, проверяющая программа
-  завершилась с кодом 139.
-- Открытым оставлены субэкспоненциальный множитель и сходимость отношений соседних членов.
-- Из известных членов последовательности используется только a(4) = 7.
-- Сопутствующая работа того же автора — о последовательности OEIS A322859 (перестановки с различными
-  2p(i) − i), certXiv:2612.00062; репозиторий
-  [JakeSmithDev/A322859-growth-rate](https://github.com/JakeSmithDev/A322859-growth-rate) **[ПТ: README]**:
-  «AI-assisted, unrefereed»; обобщение на все правила u·p(i) − v·i, включая p(i) − i, машинно не
-  проверено. Члены a(19)–a(22) последовательности A322859 добавлены тем же автором 11.12.2026 **[А]**.
+- A theorem is claimed: lim (1/n)·ln(a(n)/n!) = V, that is, a(n) = n!·exp(nV + o(n)); ρ = e^V lies between
+  0.6554531858683474091393226091 and 0.6554531858683474091393226093 (V ≈ −0.42243). V is the value of a
+  variational problem on densities on the square with uniform marginals.
+- The existence of the limit and the bounds −1/2 ≤ V ≤ −0.4085 are formalised in Lean 4. The decimal digits of ρ
+  were obtained by a separate program in rational arithmetic, not in Lean.
+- The status in the words of the preprint itself: the arguments, the programs and the formalisation were produced
+  with the help of AI (ChatGPT and Claude are named), there was no human review; parts of the approximation
+  argument are given as sketches.
+- The page of the preprint shows the verification level TCB-3 ("Audited Exploratory"); the author claimed TCB-0.
+  The automatic reproduction is marked as unsuccessful: the build passed, the checking program exited with code
+  139.
+- The subexponential factor and the convergence of the ratios of neighbouring terms are left open.
+- Of the known terms of the sequence only a(4) = 7 is used.
+- A companion work of the same author is about the OEIS sequence A322859 (permutations with distinct 2p(i) − i),
+  certXiv:2612.00062; the repository
+  [JakeSmithDev/A322859-growth-rate](https://github.com/JakeSmithDev/A322859-growth-rate) **[FT: README]**:
+  "AI-assisted, unrefereed"; the generalisation to all rules u·p(i) − v·i, including p(i) − i, is not
+  machine-checked. The terms a(19)–a(22) of the sequence A322859 were added by the same author on 11 Dec 2026
+  **[A]**.
 
-Что было до препринта:
+What there was before the preprint:
 
-- Сайт Piece of DIY, страница
-  [«The semi-queen constant»](https://pieceofdiy.com/queens/lab/semi_queen_constant.html) (3.10.2026,
-  обновлено 16.10.2026) **[ПТ]**: число расстановок ≈ 1,59·n!·0,6555^n; показатель — из расчёта
-  предельной формы, множитель — счётом Монте-Карло на досках до 512 × 512; подаётся как замер, не как
-  доказательство; точные члены взяты из OEIS до n = 21. Там же упомянута более ранняя подгонка
-  Kotesovec (2013): 1,55·n!·0,656^n **[В]**. Препринт Oakwood ссылается на эту страницу как на источник
-  оценки 0,6555 и множителя 1,59.
-- Bowtell и Keevash (2021) пишут, что их методы должны дать для обычной доски нижнюю оценку
-  ((1 + o(1))·n/e²)^n **[В: фрагмент текста в выдаче поиска]**
+- The website Piece of DIY, the page
+  ["The semi-queen constant"](https://pieceofdiy.com/queens/lab/semi_queen_constant.html) (3 Oct 2026, updated
+  16 Oct 2026) **[FT]**: the number of placements ≈ 1.59·n!·0.6555^n; the rate is from a computation of the limit
+  shape, the factor from a Monte Carlo count on boards up to 512 × 512; it is presented as a measurement, not as a
+  proof; the exact terms are taken from the OEIS up to n = 21. The same page mentions an earlier fit by Kotesovec
+  (2013): 1.55·n!·0.656^n **[S]**. The preprint of Oakwood cites this page as the source of the estimate 0.6555
+  and of the factor 1.59.
+- Bowtell and Keevash (2021) write that their methods should give for the ordinary board the lower bound
+  ((1 + o(1))·n/e²)^n **[S: a fragment of the text in the search results]**
   ([arXiv:2109.08083](https://arxiv.org/pdf/2109.08083)).
-- В записи OEIS A099152 на 19.12.2026 23 члена (n от 0 до 22), нет a(23), нет формулы и нет
-  асимптотики **[ПТ записи]**.
+- The OEIS entry A099152 on 19 Dec 2026 has 23 terms (n from 0 to 22), no a(23), no formula and no asymptotics
+  **[FT of the entry]**.
 
-Что мы сделали сами **[С]** (`a099152/growth_check.py`, вывод — `a099152/growth_check.txt`):
+What we did ourselves **[O]** (`a099152/growth_check.py`, output in `a099152/growth_check.txt`):
 
 | n | a(n)/a(n − 1) − nρ | n²·(a(n)/(nρ·a(n − 1)) − 1) | C(n) = a(n)/(n!·ρ^n) |
 |----|--------|--------|--------|
-| 19 | 0,0089 | 0,258 | 1,5695 |
-| 20 | 0,0083 | 0,252 | 1,5705 |
-| 21 | 0,0074 | 0,237 | 1,5713 |
-| 22 | 0,0073 | 0,246 | 1,5721 |
-| 23 | 0,0069 | 0,243 | 1,5729 |
+| 19 | 0.0089 | 0.258 | 1.5695 |
+| 20 | 0.0083 | 0.252 | 1.5705 |
+| 21 | 0.0074 | 0.237 | 1.5713 |
+| 22 | 0.0073 | 0.246 | 1.5721 |
+| 23 | 0.0069 | 0.243 | 1.5729 |
 
-Известные члены и наш a(23) согласуются с ρ: отношения соседних членов отличаются от nρ на тысячные
-доли, поправка ведёт себя как 0,24/n², а множитель C(n) при экстраполяции с поправкой порядка 1/n даёт
-1,587–1,590, что согласуется с оценкой 1,59. Шаг приращения отношений 0,655, на котором 18.12 был
-построен прогноз для a(23), — это ρ. Это согласие, а не подтверждение теоремы: препринт не рецензирован,
-и мы его рассуждения не проверяли. Обратное тоже верно: согласие — довод в пользу a(23), но слабый
-(ошибка в a(23) на доли процента была бы видна, ошибка в младших знаках — нет).
+The known terms and our a(23) agree with ρ: the ratios of neighbouring terms differ from nρ by thousandths, the
+correction behaves like 0.24/n², and the factor C(n), extrapolated with a correction of order 1/n, gives
+1.587–1.590, which agrees with the estimate 1.59. The step 0.655 of the increments of the ratios, on which the
+forecast for a(23) was built on 18 Dec, is ρ. This is agreement, not a confirmation of the theorem: the preprint is
+not refereed, and we did not check its arguments. The converse is also true: the agreement is an argument for
+a(23), but a weak one (an error in a(23) of a fraction of a percent would be visible, an error in the trailing
+digits would not).
 
-Прогноз для a(24) по этим данным записан в `a099152/PREDICTIONS.md` и отправлен в репозиторий
-19.12.2026 в 01:40 по времени автора (коммит c58f238), до получения результата: отношение a(24)/a(23)
-между 15,7369 и 15,7383.
+The forecast for a(24) from these data was written in `a099152/PREDICTIONS.md` and pushed to the repository on
+19 Dec 2026 at 01:40 author's time (commit c58f238), before the result was obtained: the ratio a(24)/a(23) between
+15.7369 and 15.7383.
 
-## 2. Теорема 4: запрещённые клетки при ограниченной дальности
+## 2. Theorem 4: blocked squares with bounded range
 
-Искали задачу: по одной фигуре в каждой строке и каждом столбце, часть клеток запрещена, фигуры не
-должны стоять на одной диагонали на расстоянии не больше h; и её переформулировки (перестановки с
-запрещёнными позициями и запретом близких значений в близких позициях; паросочетание с конфликтами
-между соседними клетками; двоичные матрицы с суммами 1 и условием несоседства).
+We searched for the problem: one piece in each row and each column, some squares are blocked, the pieces must not
+stand on one diagonal at distance at most h; and for its reformulations (permutations with forbidden positions and
+a ban on close values in close positions; matching with conflicts between neighbouring squares; binary matrices
+with sums 1 and a non-adjacency condition).
 
-| источник | что в нём | чем отличается от теоремы 4 | уровень |
+| source | what it contains | how it differs from Theorem 4 | level |
 |---|---|---|---|
-| Minevich, Cunningham, Karan, Gyllinsky. Parks… [arXiv:2411.02251](https://arxiv.org/abs/2411.02251), 2024 | По одной фигуре в строке, столбце и области, без соседства по диагонали; NP-полна | Есть области, нет запрещённых клеток; доказательство построено на областях | ПТ (18.12) |
-| Игра Queens сети LinkedIn | Те же правила, по одной фигуре на область | Отдельной работы о NP-полноте именно этой игры не найдено; есть запись задачи в виде QUBO ([arXiv:2410.06429](https://arxiv.org/abs/2410.06429)) | В |
-| Martin B. On the complexity of a derivative chess problem. [arXiv:cs/0701049](https://arxiv.org/abs/cs/0701049), 2007 | Доска k × k′ из белых и чёрных клеток и число m: поставить m ферзей на белые клетки, чёрные клетки закрывают атаку. NP-полна (от плоской 3-SAT); остаётся NP-полной, когда ферзь ходит не дальше двух клеток в любом направлении; звено для клозов годится и для королей | Задано число фигур m, а не «по одной в строке и столбце»; стены прерывают атаку; дальность ограничена во всех направлениях | ПТ |
-| Langlois-Rémillard, Müßig. Maximum independent queen set on polyominoes is NP-complete. [arXiv:2607.24668](https://arxiv.org/abs/2607.24668), 2026 | Наибольший набор не бьющих друг друга ферзей на полимино NP-полон и #P-полон; для ладей подсчёт #P-полон | Ферзи полной дальности; трудность от формы доски, фигуры не бьют через дыры | ПТ |
-| Alpert, Roldán. Art gallery problem with rook and queen vision. Graphs and Combinatorics, 2021, [arXiv:1810.10961](https://arxiv.org/abs/1810.10961) | Ладьи на полимино: наибольший набор находится за полиномиальное время | Ладьи без диагонали | А |
-| Langlois-Rémillard, Müßig, Roldán. Complexity of chess domination problems. [arXiv:2211.05651](https://arxiv.org/abs/2211.05651) | Задачи доминирования ферзями и ладьями на полимино и поликубах | Доминирование, а не расстановка по строкам и столбцам | А |
-| Costa, Jarray, Picouleau. ENDM 20 (2005), 281–297; Brunetti, Costa, Frosini, Jarray, Picouleau, в кн. Advances in Discrete Tomography and Its Applications (2007), 125–150 | Двоичная матрица по суммам строк и столбцов при условии «все соседи единицы — нули», несколько видов соседства, результаты о сложности | Суммы произвольны, запрещённых клеток нет. Какие именно случаи трудны, по аннотациям не видно | А |
-| Frosini, Picouleau, Rinaldi. DGCI 2008, LNCS 4992, 392–400 | Условие «у каждой единицы ровно один сосед из четырёх»; совместность NP-полна (от 3-цветной томографии) | Другое условие; суммы произвольны | ПТ |
-| Brocchi, Frosini, Picouleau. Theoretical Computer Science 406 (2008), 43–54 | Ограничения на окрестность фиксированного размера; динамика при фиксированном числе строк | Суммы произвольны | А |
-| Alpers, Gritzmann. Reconstructing binary matrices under window constraints… [arXiv:1702.06121](https://arxiv.org/abs/1702.06121), 2017 | Суммы строк и столбцов и ограничения на блоки k × k; задачи Rec(k, ν, t): часть в P, часть NP-трудна | Блоки не перекрываются; в трудных случаях суммы разные; случай матриц перестановок не разобран | ПТ |
-| Manurangsi, Segal-Halevi, Suksompong. On maximum bipartite matching with separation. [arXiv:2303.02283](https://arxiv.org/abs/2303.02283), 2023 | Вершины одной доли стоят на прямой (или решётке); занятые вершины этой доли должны отстоять больше чем на s. При любом фиксированном s ≥ 1 NP-трудно решить, покрывается ли другая доля | Ограничение на одну долю; у нас конфликт определяется и строкой, и столбцом | А |
-| Darmann, Pferschy, Schauer, Woeginger (2011); Öncan, Zhang, Punnen (2013); Öncan и др. (2019); Agrawal и др. (2020) | Паросочетания и назначения с конфликтными парами: NP-трудность, алгоритмы | Общие графы конфликтов, без геометрии доски | В (первая — в статье с 18.12) |
-| Chatham. Reflections on the n + k dragon kings problem (2018); Independence and domination on shogiboard graphs (2018) | Ладья с ходом короля (dragon king): существование и число расстановок | О сложности не говорится | В |
-| arXiv:2508.11570 (T-metacell) | Сложность головоломок Grand Tour, Entry Exit, Yagit, Zahlenschlange | К задаче отношения не имеет | ПТ |
+| Minevich, Cunningham, Karan, Gyllinsky. Parks… [arXiv:2411.02251](https://arxiv.org/abs/2411.02251), 2024 | One piece in each row, column and region, no diagonal adjacency; NP-complete | There are regions, no blocked squares; the proof is built on the regions | FT (18 Dec) |
+| The LinkedIn game Queens | The same rules, one piece per region | No separate work on the NP-completeness of exactly this game was found; there is a QUBO formulation of the problem ([arXiv:2410.06429](https://arxiv.org/abs/2410.06429)) | S |
+| Martin B. On the complexity of a derivative chess problem. [arXiv:cs/0701049](https://arxiv.org/abs/cs/0701049), 2007 | A k × k′ board of white and black squares and a number m: place m queens on the white squares, the black squares block attacks. NP-complete (from planar 3-SAT); stays NP-complete when a queen moves at most two squares in any direction; the clause gadget also works for kings | The number of pieces m is given, not "one in each row and column"; walls interrupt attacks; the range is bounded in all directions | FT |
+| Langlois-Rémillard, Müßig. Maximum independent queen set on polyominoes is NP-complete. [arXiv:2607.24668](https://arxiv.org/abs/2607.24668), 2026 | The largest set of non-attacking queens on a polyomino is NP-complete and #P-complete; for rooks counting is #P-complete | Queens of full range; the hardness comes from the shape of the board, pieces do not attack across holes | FT |
+| Alpert, Roldán. Art gallery problem with rook and queen vision. Graphs and Combinatorics, 2021, [arXiv:1810.10961](https://arxiv.org/abs/1810.10961) | Rooks on a polyomino: the largest set is found in polynomial time | Rooks without a diagonal | A |
+| Langlois-Rémillard, Müßig, Roldán. Complexity of chess domination problems. [arXiv:2211.05651](https://arxiv.org/abs/2211.05651) | Domination problems by queens and rooks on polyominoes and polycubes | Domination, not placement by rows and columns | A |
+| Costa, Jarray, Picouleau. ENDM 20 (2005), 281–297; Brunetti, Costa, Frosini, Jarray, Picouleau, in Advances in Discrete Tomography and Its Applications (2007), 125–150 | A binary matrix from row and column sums under the condition "all neighbours of a one are zeros", several kinds of adjacency, complexity results | The sums are arbitrary, there are no blocked squares. Which cases exactly are hard is not visible from the abstracts | A |
+| Frosini, Picouleau, Rinaldi. DGCI 2008, LNCS 4992, 392–400 | The condition "each one has exactly one neighbour of four"; consistency is NP-complete (from 3-colour tomography) | Another condition; the sums are arbitrary | FT |
+| Brocchi, Frosini, Picouleau. Theoretical Computer Science 406 (2008), 43–54 | Constraints on a neighbourhood of fixed size; a dynamic program for a fixed number of rows | The sums are arbitrary | A |
+| Alpers, Gritzmann. Reconstructing binary matrices under window constraints… [arXiv:1702.06121](https://arxiv.org/abs/1702.06121), 2017 | Row and column sums and constraints on k × k blocks; the problems Rec(k, ν, t): some in P, some NP-hard | The blocks do not overlap; in the hard cases the sums differ; the case of permutation matrices is not treated | FT |
+| Manurangsi, Segal-Halevi, Suksompong. On maximum bipartite matching with separation. [arXiv:2303.02283](https://arxiv.org/abs/2303.02283), 2023 | The vertices of one side stand on a line (or a grid); the occupied vertices of this side must be more than s apart. For every fixed s ≥ 1 it is NP-hard to decide whether the other side is covered | The constraint is on one side; for us a conflict is determined by both the row and the column | A |
+| Darmann, Pferschy, Schauer, Woeginger (2011); Öncan, Zhang, Punnen (2013); Öncan et al. (2019); Agrawal et al. (2020) | Matchings and assignments with conflict pairs: NP-hardness, algorithms | General conflict graphs, without the geometry of the board | S (the first one is in the paper since 18 Dec) |
+| Chatham. Reflections on the n + k dragon kings problem (2018); Independence and domination on shogiboard graphs (2018) | A rook with the move of a king (dragon king): existence and number of placements | Complexity is not discussed | S |
+| arXiv:2508.11570 (T-metacell) | The complexity of the puzzles Grand Tour, Entry Exit, Yagit, Zahlenschlange | Not related to the problem | FT |
 
-Вывод. Задача теоремы 4 лежит между тремя известными семействами: головоломки с областями (трудность
-от областей), шахматные задачи на досках с дырами и стенами (трудность от формы доски) и томография с
-условиями соседства (трудность от сумм). Варианта «суммы равны 1, часть клеток запрещена, запрет
-близости по диагонали» ни в одном из них не найдено. Самое уязвимое место вывода — две работы по
-томографии с несоседством, прочитанные только по аннотациям.
+Conclusion. The problem of Theorem 4 lies between three known families: puzzles with regions (hardness from the
+regions), chess problems on boards with holes and walls (hardness from the shape of the board), and tomography with
+adjacency conditions (hardness from the sums). The variant "the sums equal 1, some squares are blocked, closeness
+along a diagonal is banned" was not found in any of them. The weakest point of this conclusion is the two works on
+tomography with non-adjacency, read only from their abstracts.
 
-## 3. Утверждение 2: достройка при ограниченной дальности
+## 3. Proposition 2: completion with bounded range
 
 Coulson, Perarnau. Rainbow matchings in Dirac bipartite graphs.
-[arXiv:1711.02916](https://arxiv.org/abs/1711.02916) **[ПТ]**. Набор конфликтов — множество неупорядоченных
-пар рёбер; он k-ограничен, если каждое ребро входит не более чем в k пар. Theorem 4: для любого ε > 0
-есть μ > 0 и n₀ такие, что при n ≥ n₀ в сбалансированном двудольном графе на 2n вершинах с наименьшей
-степенью не меньше (1/2 + ε)n при любом μn-ограниченном наборе конфликтов есть совершенное паросочетание
-без конфликтов. Доказательство — лопсайдед-вариант локальной леммы.
+[arXiv:1711.02916](https://arxiv.org/abs/1711.02916) **[FT]**. A set of conflicts is a set of unordered pairs of
+edges; it is k-bounded if every edge belongs to at most k pairs. Theorem 4: for every ε > 0 there are μ > 0 and n₀
+such that for n ≥ n₀ a balanced bipartite graph on 2n vertices with minimum degree at least (1/2 + ε)n has, for
+every μn-bounded set of conflicts, a perfect matching without conflicts. The proof is a lopsided version of the
+local lemma.
 
-Применение к задаче Д_h **[С]**: вершины — свободные строки и столбцы (по m), рёбра — клетки, не битые
-по диагонали расставленными фигурами (степень не меньше m − D, где D = 2h или 4h), конфликты — пары
-клеток, бьющих друг друга по диагонали (каждая клетка — не больше чем в D парах). При m ≥ m₀(h)
-достройка есть. Значит, **качественная часть утверждения 2 — следствие известной теоремы**. В статье
-остаётся: явные границы 64h + 1 и 128h + 1 (прямое применение локальной леммы к почти полному графу) и
-таблица перебора малых досок.
+Application to Problem C_h **[O]**: the vertices are the free rows and columns (m of each), the edges are the
+squares not attacked along a diagonal by the placed pieces (degree at least m − D, where D = 2h or 4h), the
+conflicts are the pairs of squares that attack each other along a diagonal (each square is in at most D pairs).
+For m ≥ m₀(h) a completion exists. Hence **the qualitative part of Proposition 2 is a corollary of a known
+theorem**. What remains in the paper: the explicit bounds 64h + 1 and 128h + 1 (a direct application of the local
+lemma to an almost complete graph) and the table of the search on small boards.
 
-Рядом **[В]**: Erdős, Spencer (1991) — латинские трансверсали при (n − 1)/16 повторах; Bissacot и др. —
-улучшение константы до 27/256; Harris, Srinivasan — конструктивная локальная лемма для перестановок;
-Perarnau, Serra; Delcourt, Postle; Glock, Joos (радужная лемма о раздутии). Для ферзей полной дальности
-— Glock, Munhá Correia, Sudakov (2022; в статье с 18.12).
+Nearby **[S]**: Erdős, Spencer (1991): Latin transversals with (n − 1)/16 repetitions; Bissacot et al.: an
+improvement of the constant to 27/256; Harris, Srinivasan: a constructive local lemma for permutations; Perarnau,
+Serra; Delcourt, Postle; Glock, Joos (a rainbow blow-up lemma). For queens of full range: Glock, Munhá Correia,
+Sudakov (2022; in the paper since 18 Dec).
 
-## 4. Числа T(n, h): последовательности, пределы, «90 %»
+## 4. The numbers T(n, h): sequences, limits, "90%"
 
-Последовательности **[А: записи OEIS]**:
+Sequences **[A: OEIS entries]**:
 
-- [A396796](https://oeis.org/A396796) — две диагонали, h = 2 (D. Ngo, 02.09.2026; a(17)–a(24) —
-  M. Fuller). Формулы и асимптотики в записи нет, в комментариях только аналог дальности 1 (A002464) и
-  неравенства A000170(n) ≤ a(n) ≤ A002464(n). Наши значения при n ≤ 21 совпали с b-файлом записи.
-- Запрет одного расстояния: [A110128](https://oeis.org/A110128) (|p(i + 2) − p(i)| ≠ 2; ладья и
-  альфил), A117574, A189281–A189284, треугольник A333706. Для них известны формулы и асимптотика:
-  a(n)/n! ~ (1 + 4/n + 8/n²)/e² для A110128 (Tauraso, 2006; квадратичный член — Kotesovec, 2011),
-  (1 + 8/n + 30/n²)/e² для A117574, (1 + 3/n + 2/n²)/e для A189281.
-- Пять строк статьи (одна диагональ, h = 2, 3, 4; две диагонали, h = 3, 4) в OEIS не найдены (поиск
-  автора по членам 18.12.2026); строки h ≥ 5 не проверялись.
+- [A396796](https://oeis.org/A396796): two diagonals, h = 2 (D. Ngo, 2 Sep 2026; a(17)–a(24) by M. Fuller). The
+  entry has no formula and no asymptotics; the comments have only the analogue of range 1 (A002464) and the
+  inequalities A000170(n) ≤ a(n) ≤ A002464(n). Our values for n ≤ 21 agree with the b-file of the entry.
+- A ban on one distance: [A110128](https://oeis.org/A110128) (|p(i + 2) − p(i)| ≠ 2; a rook and an alfil),
+  A117574, A189281–A189284, the triangle A333706. Formulas and asymptotics are known for them:
+  a(n)/n! ~ (1 + 4/n + 8/n²)/e² for A110128 (Tauraso, 2006; the quadratic term by Kotesovec, 2011),
+  (1 + 8/n + 30/n²)/e² for A117574, (1 + 3/n + 2/n²)/e for A189281.
+- The five rows of the paper (one diagonal, h = 2, 3, 4; two diagonals, h = 3, 4) were not found in the OEIS (the
+  author's search by terms, 18 Dec 2026); the rows h ≥ 5 were not checked.
 
-Методы счёта **[А]**: Spahn, Zeilberger (2023, [arXiv:2211.02550](https://arxiv.org/abs/2211.02550)) —
-перестановки, в которых разность элементов на расстоянии r не равна s; одна пара (r, s), включения и
-исключения с весами, динамика; для нескольких расстояний сразу метода нет. Claesson (2022) — обобщение
-задачи Герцшпрунга на шаблоны из соседних позиций и значений; расстояния больше 1 не покрывает.
-Tauraso (2006) — формула для запрета одного расстояния («задача об обеденном столе») **[В: по записи
-OEIS]**.
+Counting methods **[A]**: Spahn, Zeilberger (2023, [arXiv:2211.02550](https://arxiv.org/abs/2211.02550)):
+permutations in which the difference of the elements at distance r is not s; one pair (r, s), inclusion–exclusion
+with weights, a dynamic program; there is no method for several distances at once. Claesson (2022): a
+generalisation of Hertzsprung's problem to patterns of adjacent positions and values; it does not cover distances
+greater than 1. Tauraso (2006): a formula for a ban on one distance (the "dinner table problem") **[S: from the OEIS
+entry]**.
 
-Пределы **[С]**. Утверждение 3 статьи (T(n, h)/n! → e^(−h) и e^(−2h) при фиксированном h) в таком виде
-не найдено, но это стандартное рассуждение: суммы вероятностей по наборам событий и неравенства
-Бонферрони (метод моментов для закона Пуассона). При h = 1 результат классический: Kaplansky (1944,
-1945) **[В]**; общая теория — Barbour, Holst, Janson (1992), Arratia, Goldstein, Gordon (1990) **[В]**.
-Проверки: точные члены A396796 до n = 24, экстраполированные многочленом от 1/n, дают 0,0182–0,0186
-при e^(−4) = 0,0183 (`range_counts/pair_count.py`); Монте-Карло на досках 100 × 100 и 400 × 400 согласуется с
-пределом (`range_counts/mc_limit.py`).
+Limits **[O]**. Proposition 3 of the paper (T(n, h)/n! → e^(−h) and e^(−2h) for fixed h) was not found in this form,
+but it is a standard argument: sums of probabilities over sets of events and the Bonferroni inequalities (the method
+of moments for the Poisson law). For h = 1 the result is classical: Kaplansky (1944, 1945) **[S]**; the general
+theory is in Barbour, Holst, Janson (1992), Arratia, Goldstein, Gordon (1990) **[S]**. Checks: the exact terms of
+A396796 up to n = 24, extrapolated by a polynomial in 1/n, give 0.0182–0.0186 against e^(−4) = 0.0183
+(`range_counts/pair_count.py`); Monte Carlo on 100 × 100 and 400 × 400 boards agrees with the limit
+(`range_counts/mc_limit.py`).
 
-Наблюдение о 90 % **[С]**. В литературе не найдено. Объяснение: пар клеток одной диагонали на
-расстоянии t ровно (n − t)², поэтому среднее число пар фигур, бьющих друг друга на расстоянии не больше
-h, равно λ(n, h) = Σ (n − t)²/(n(n − 1)), а доля λ(n, h)/λ(n, n − 1) ≈ 1 − (1 − h/n)³ достигает 90 % при
-h ≈ 0,54n. На наших данных (`range_counts/pair_count.txt`):
+The observation about 90% **[O]**. Not found in the literature. An explanation: there are exactly (n − t)² pairs of
+squares of one diagonal at distance t, so the mean number of pairs of pieces attacking each other at distance at
+most h equals λ(n, h) = Σ (n − t)²/(n(n − 1)), and the share λ(n, h)/λ(n, n − 1) ≈ 1 − (1 − h/n)³ reaches 90% at
+h ≈ 0.54n. On our data (`range_counts/pair_count.txt`):
 
 | n | 9 | 10 | 11 | 12 | 13 | 14 |
 |---|---|---|---|---|---|---|
-| h, дающее 90 % эффекта, одна диагональ | 5 | 6 | 6 | 7 | 7 | 8 |
-| h, дающее 90 % пар | 5 | 6 | 6 | 7 | 7 | 8 |
-| h, дающее 90 % эффекта, две диагонали | 5 | 7 | 7 | 8 | 8 | 9 |
+| h giving 90% of the effect, one diagonal | 5 | 6 | 6 | 7 | 7 | 8 |
+| h giving 90% of the pairs | 5 | 6 | 6 | 7 | 7 | 8 |
+| h giving 90% of the effect, two diagonals | 5 | 7 | 7 | 8 | 8 | 9 |
 
-Для одной диагонали совпадение полное, для двух замер на одну клетку больше. Сам эффект больше среднего
-числа пар: при n = 14 — в 1,00–1,22 раза (одна диагональ) и в 1,08–1,38 раза (две). В пределе при полной
-дальности: 0,944n против 2n/3 для ферзей (Simkin, 2023) и 0,422n против n/3 для полуферзей (Oakwood,
-2026, не рецензировано). Поэтому подсчёт пар — эвристика: он объясняет масштаб 0,54n, но не даёт точной
-доли на больших досках.
+For one diagonal the agreement is complete; for two the measurement is one square more. The effect itself is larger
+than the mean number of pairs: for n = 14 by a factor of 1.00–1.22 (one diagonal) and 1.08–1.38 (two). In the limit
+at full range: 0.944n against 2n/3 for queens (Simkin, 2023) and 0.422n against n/3 for semi-queens (Oakwood, 2026,
+not refereed). So the count of pairs is a heuristic: it explains the scale 0.54n but does not give the exact share
+on large boards.
 
-## 5. Что это значит для новизны
+## 5. What this means for novelty
 
-- **Теорема 4** остаётся ненайденной после поиска, который уже нельзя назвать коротким. Формулировка
-  в статье — «в литературе не нашли»; слово «новая» по-прежнему не используется. Соседей стало больше
-  и они ближе, чем думалось: Martin (2007) уже рассматривал ферзей ограниченной дальности.
-- **Утверждение 2** новым результатом не является.
-- **Утверждение 3** — стандартное, новизна не утверждается.
-- **a(23)** — новый член, которого на 19.12.2026 нет в OEIS; это не изменилось.
-- **Асимптотика A099152** — не наш результат и не открытый вопрос в прежней формулировке: показатель
-  заявлен другим автором. Наш вклад здесь — проверка согласия на 23 членах и оценка множителя.
-- **Наблюдение о 90 %** остаётся нашим, но теперь с простым объяснением; это делает его менее
-  загадочным и более надёжным.
+- **Theorem 4** remains not found after a search that can no longer be called short. The wording in the paper is
+  "not found in the literature"; the word "new" is still not used. There are more neighbours, and they are closer
+  than we thought: Martin (2007) already considered queens of bounded range.
+- **Proposition 2** is not a new result.
+- **Proposition 3** is standard; novelty is not claimed.
+- **a(23)** is a new term that is not in the OEIS on 19 Dec 2026; this has not changed.
+- **The asymptotics of A099152** is not our result and not an open question in its former wording: the rate is
+  claimed by another author. Our contribution here is the check of agreement on 23 terms and the estimate of the
+  factor.
+- **The observation about 90%** remains ours, but now with a simple explanation; this makes it less mysterious and
+  more reliable.
 
-## 6. Запросы
+## 6. Queries
 
-Вторая половина поиска (после сообщения автора о препринте), точный счёт: 17 поисковых запросов и 15
-обращений к страницам, из них 13 успешных. Первая половина: примерно 20 запросов и 9 страниц; дословный
-список запросов первой половины не сохранён, ниже перечислены темы.
+The second half of the search (after the author's message about the preprint), an exact count: 17 search queries
+and 15 page requests, 13 of them successful. The first half: about 20 queries and 9 pages; the exact list of the
+queries of the first half was not kept, the topics are listed below.
 
-Темы запросов: LinkedIn Queens и Star Battle, сложность; ферзи и короли ограниченной дальности; dragon
-kings; независимое множество в графе королей и ладей на доске с дырами; паросочетания с конфликтами и
-их геометрические варианты; перестановки с запрещёнными позициями и запретом соседних значений;
-томография с условиями соседства и оконными ограничениями (четыре запроса); локальная лемма и
-паросочетания без конфликтов; Spahn и Zeilberger; Claesson; книга и страница Kotesovec; ладья с
-ферзём и альфилом, n!/e⁴; приближение Пуассона для перестановок (Kaplansky, Barbour–Holst–Janson);
-асимптотика числа полуферзей; certXiv и A099152; Queens Lab и «semi-queen constant».
+Topics of the queries: LinkedIn Queens and Star Battle, complexity; queens and kings of bounded range; dragon kings;
+the independent set in the graph of kings and rooks on a board with holes; matchings with conflicts and their
+geometric variants; permutations with forbidden positions and a ban on adjacent values; tomography with adjacency
+conditions and window constraints (four queries); the local lemma and matchings without conflicts; Spahn and
+Zeilberger; Claesson; the book and the page of Kotesovec; a rook with a fers and an alfil, n!/e⁴; the Poisson
+approximation for permutations (Kaplansky, Barbour–Holst–Janson); the asymptotics of the number of semi-queens;
+certXiv and A099152; Queens Lab and "semi-queen constant".
 
-Прочитанные страницы: certXiv:2612.00063 (страница, PDF, список литературы); репозиторий
-A322859-growth-rate; pieceofdiy.com/queens и страница о константе; OEIS A099152, A322859, A396796
-(запись и b-файл), A110128; arXiv:cs/0701049, 2607.24668, 2508.11570, 1711.02916 (страница и PDF),
-2211.02550, 1702.06121, 2303.02283; Frosini–Picouleau–Rinaldi (копия текста); карточка CEDRIC для
-Costa–Jarray–Picouleau; страница Kotesovec в вики OEIS. Страница HAL с работой Brunetti и соавторов
-не открылась (защита от роботов).
+Pages read: certXiv:2612.00063 (the page, the PDF, the reference list); the repository A322859-growth-rate;
+pieceofdiy.com/queens and the page about the constant; OEIS A099152, A322859, A396796 (the entry and the b-file),
+A110128; arXiv:cs/0701049, 2607.24668, 2508.11570, 1711.02916 (the page and the PDF), 2211.02550, 1702.06121,
+2303.02283; Frosini–Picouleau–Rinaldi (a copy of the text); the CEDRIC record for Costa–Jarray–Picouleau; the
+Kotesovec page in the OEIS wiki. The HAL page with the work of Brunetti and coauthors did not open (protection
+against robots).
 
-## 7. Что не сделано
+## 7. What was not done
 
-1. Не прочитаны полные тексты Costa–Jarray–Picouleau (2005), Brunetti и др. (2007), Brocchi–Frosini–
-   Picouleau (2008). Если в них разобран случай, когда все суммы равны 1, он может оказаться близким к
-   теореме 4 при двух направлениях и h = 1 (без запрещённых клеток такой случай тривиален, поэтому
-   совпадения мы не ждём, но не проверили).
-2. Книга Kotesovec (2013, около 800 страниц) не просмотрена по тексту; подгонка 1,55·n!·0,656^n взята
-   со страницы Piece of DIY.
-3. Замечание Simkin о полуферзях, на которое ссылается препринт Oakwood, не сверено.
-4. Теорема Oakwood нами не проверялась; формализация в Lean не пересобиралась.
-5. Не искали в закрытых базах (MathSciNet, zbMATH) и в журналах по шахматной композиции.
-6. Строки T(n, h) при h ≥ 5 в OEIS не искались.
-7. Оригинал Kaplansky (1944, 1945) не открыт; ссылка дана по вторичным источникам.
+1. The full texts of Costa–Jarray–Picouleau (2005), Brunetti et al. (2007), Brocchi–Frosini–Picouleau (2008) were
+   not read. If they treat the case where all sums equal 1, it may turn out to be close to Theorem 4 for two
+   directions and h = 1 (without blocked squares such a case is trivial, so we do not expect a coincidence, but we
+   did not check).
+2. The book of Kotesovec (2013, about 800 pages) was not looked through by its text; the fit 1.55·n!·0.656^n is
+   taken from the page of Piece of DIY. (The book was checked later, for version 3.2: `kotesovec_check.md`.)
+3. The remark of Simkin on semi-queens, which the preprint of Oakwood cites, was not checked.
+4. We did not check the theorem of Oakwood; the formalisation in Lean was not rebuilt.
+5. We did not search closed databases (MathSciNet, zbMATH) or journals on chess composition.
+6. The rows T(n, h) for h ≥ 5 were not searched for in the OEIS.
+7. The original of Kaplansky (1944, 1945) was not opened; the reference is given from secondary sources.

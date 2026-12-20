@@ -1,6 +1,6 @@
-A. гаджет: экземпляров 3000 (с конфликтными парами 2157), с решением 1557 (более одного решения у 826), расхождений числа решений 0
-B. доски: 300 экземпляров; свойства заполнения (T1) и достройки (T2) выполнены во всех; наибольшая доска 81219 x 81219
-C. полная доска (T1): экземпляров 60, с решением 39, расхождений ответа 0; наибольшая доска 9501 x 9501
-D. формула -> гаджет: формул 400, выполнимых 269, расхождений 0
-E. подсчёт: экземпляров 300, расхождений числа расстановок с числом паросочетаний 0
-ИТОГ: все проверки сошлись
+A. gadget: 3000 instances (2157 with conflict pairs), 1557 with a solution (826 with more than one), discrepancies in the number of solutions 0
+B. boards: 300 instances; the properties of the filling (T1) and of the completion (T2) hold in all; largest board 81219 x 81219
+C. full board (T1): 60 instances, 39 with a solution, discrepancies in the answer 0; largest board 9501 x 9501
+D. formula -> gadget: 400 formulas, 269 satisfiable, discrepancies 0
+E. counting: 300 instances, discrepancies between the number of placements and the number of matchings 0
+TOTAL: all checks agree

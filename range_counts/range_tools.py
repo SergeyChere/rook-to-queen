@@ -1,11 +1,11 @@
-"""Проверка и оформление результатов counts_range_dp для OEIS.
+"""Checking and formatting the output of counts_range_dp for the OEIS.
 
-    python3 range_tools.py check  ФАЙЛ...        сверить вывод программы с известными последовательностями
-                                                 и с сохранёнными значениями range_all.txt
-    python3 range_tools.py table  ФАЙЛ...        собрать все значения T(n, h) в одну таблицу (range_all.txt)
-    python3 range_tools.py oeis                  для каждой строки (dirs, h) из range_all.txt напечатать DATA и b-файл
+    python3 range_tools.py check  FILE...        compare the program output with the known sequences
+                                                 and with the stored values of range_all.txt
+    python3 range_tools.py table  FILE...        collect all values T(n, h) into one table (range_all.txt)
+    python3 range_tools.py oeis                  for every row (dirs, h) of range_all.txt print DATA and a b-file
 
-ФАЙЛ — вывод ./counts_range_dp (строки «n=…: v0 v1 … v(n-1)», «?» — не считалось).
+FILE is the output of ./counts_range_dp (lines "n=...: v0 v1 ... v(n-1)", "?" means not computed).
 """
 import os
 import re
@@ -13,25 +13,25 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# Известные последовательности OEIS (offset 0), проверено 18.12.2026.
+# Known OEIS sequences (offset 0), checked on 18 Dec 2026.
 KNOWN = {
-    # две диагонали, h = 2: A396796 (Duc Ngo, 02.09.2026; a(17)-a(24) Martin Fuller)
+    # two diagonals, h = 2: A396796 (Duc Ngo, 2 Sep 2026; a(17)-a(24) Martin Fuller)
     (2, 2): ('A396796', [1, 1, 0, 0, 2, 10, 32, 164, 1290, 10404, 93566, 971256, 11230254, 141645552, 1935993604,
                          28498370740, 449077050122, 7538223190980, 134244525340518, 2527396958407380,
                          50148298072678244, 1045816256261329304, 22866942869988432582, 523066451213871050872,
                          12492044879543305073636]),
 }
-# полная дальность h = n - 1: A099152 (одна диагональ) и A000170 (ферзи)
+# full range h = n - 1: A099152 (one diagonal) and A000170 (queens)
 A099152 = [1, 1, 1, 3, 7, 23, 83, 405, 2113, 12657, 82297, 596483, 4698655, 40071743, 367854835, 3622508685,
            38027715185, 424060091065, 5006620130753, 62395131973755, 818456924866815, 11271715349614463,
-           162620408199641115, 2452698322587379741]          # a(23) — наш, см. RESULTS.md
+           162620408199641115, 2452698322587379741]          # a(23) is ours, see RESULTS.md
 A000170 = [1, 1, 0, 0, 2, 10, 4, 40, 92, 352, 724, 2680, 14200, 73712, 365596, 2279184, 14772512, 95815104,
            666090624, 4968057848, 39029188884, 314666222712, 2691008701644, 24233937684440, 227514171973736,
            2207893435808352, 22317699616364044, 234907967154122528]
 
 
 def parse(files):
-    """{(dirs, n, h): T}; dirs берётся из имени файла (…_d1… / …_d2…) или из строки «# dirs=…»."""
+    """{(dirs, n, h): T}; dirs is taken from the file name (..._d1... / ..._d2...) or from a line "# dirs=..."."""
     out = {}
     for fn in files:
         m = re.search(r'_d([12])', os.path.basename(fn)) or re.search(r'_([12])\.txt$', os.path.basename(fn))
@@ -45,7 +45,7 @@ def parse(files):
             if not mm:
                 continue
             if dirs is None:
-                sys.exit('не понять число диагоналей для %s: назовите файл …_d1… или …_d2…' % fn)
+                sys.exit('cannot tell the number of diagonals for %s: name the file ..._d1... or ..._d2...' % fn)
             n = int(mm.group(1))
             for h, v in enumerate(mm.group(2).split()):
                 if v != '?':
@@ -73,9 +73,9 @@ def check(files):
             ok += 1
         else:
             bad += 1
-            print('РАСХОЖДЕНИЕ: dirs=%d n=%d h=%d: у нас %d, в %s %d' % (d, n, h, v, ref[0], ref[1]))
-    print('сверено с OEIS %d значений, расхождений %d' % (ok + bad, bad))
-    # сохранённые значения: всё, что посчитано раньше (range_all.txt, строки «dirs n h T»)
+            print('DISCREPANCY: dirs=%d n=%d h=%d: ours %d, in %s %d' % (d, n, h, v, ref[0], ref[1]))
+    print('compared with the OEIS: %d values, discrepancies %d' % (ok + bad, bad))
+    # stored values: everything computed before (range_all.txt, lines "dirs n h T")
     stored = {}
     path = os.path.join(HERE, 'range_all.txt')
     if os.path.exists(path):
@@ -90,8 +90,8 @@ def check(files):
                 same += 1
             else:
                 diff += 1
-                print('ОТЛИЧАЕТСЯ от range_all.txt: dirs=%d n=%d h=%d: сейчас %d, сохранено %d' % (key + (v, stored[key])))
-    print('сверено с range_all.txt %d значений, отличий %d' % (same + diff, diff))
+                print('DIFFERS from range_all.txt: dirs=%d n=%d h=%d: now %d, stored %d' % (key + (v, stored[key])))
+    print('compared with range_all.txt: %d values, differences %d' % (same + diff, diff))
     return bad == 0 and diff == 0
 
 
@@ -105,10 +105,10 @@ def table(files):
             d, n, h, v = map(int, line.split())
             T.setdefault((d, n, h), v)
     with open(old, 'w') as f:
-        f.write('# dirs n h T(n,h)  — число расстановок n ладей с диагональю дальности h на пустой доске n x n\n')
+        f.write('# dirs n h T(n,h)  - the number of placements of n rooks with a diagonal of range h on the empty n x n board\n')
         for k in sorted(T):
             f.write('%d %d %d %d\n' % (k + (T[k],)))
-    print('записано %d значений в %s' % (len(T), old))
+    print('wrote %d values to %s' % (len(T), old))
 
 
 def oeis():
@@ -126,7 +126,7 @@ def oeis():
         seq = []
         n = 0
         while True:
-            hh = min(h, max(n - 1, 0))       # при n <= h фигура бьёт всю диагональ: T(n, h) = T(n, n - 1)
+            hh = min(h, max(n - 1, 0))       # for n <= h the piece attacks the whole diagonal: T(n, h) = T(n, n - 1)
             if n == 0:
                 seq.append(1)
             elif (d, n, hh) in T:
@@ -143,8 +143,8 @@ def oeis():
         cut = data
         while len(cut) > 260:
             cut = cut[:cut.rfind(',')]
-        print('%s (%s): n = 0..%d%s\n  DATA: %s\n' % (name, 'одна диагональ' if d == 1 else 'две диагонали', len(seq) - 1,
-                                                    ', уже в OEIS: ' + known if known else '', cut))
+        print('%s (%s): n = 0..%d%s\n  DATA: %s\n' % (name, 'one diagonal' if d == 1 else 'two diagonals', len(seq) - 1,
+                                                    ', already in the OEIS: ' + known if known else '', cut))
 
 
 if __name__ == '__main__':
