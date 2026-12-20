@@ -17,32 +17,16 @@ keywords:
   - OEIS A396796
   - exact counting
 abstract: >-
-  Where between rooks and queens does NP-completeness appear? For a rook that also attacks along the
-  diagonals of one direction, the blocked-squares and completion problems on the whole board are
-  NP-complete; if the diagonal attack is limited to h squares, the blocked-squares problem is
-  NP-complete already for h = 1, while completion is polynomial for every fixed h. The repository
-  contains the paper (English and Russian), the reductions with their verification, measurements on
-  random boards, a counting program that gives the new terms a(23) = 2452698322587379741 and
-  a(24) = 38599821607389728249 of OEIS A099152, and the exact numbers of placements of rooks with
-  diagonal range h for n <= 14 (for h = 2, 3, 4 up to n = 23, 19, 17).
-  Version 2.0 restructured the paper (a short main text with figures; the full proofs, the checks and
-  the literature review in appendices). Version 2.1 adds the recount of a(23) by a separately written
-  program of the same method (Meta AI) and by the author on his own server; all 290 partial sums agree.
-  Version 2.2 adds a short remark on bishops (Section 3.1). Version 3.0 adds rooks and bishops on one
-  board as separate pieces (Section 7): the blocked-squares problem for a mixed army is NP-complete,
-  the armies of all compositions are counted for n <= 11, and random boards are measured; this part
-  has not been recomputed by the second AI system or by the author. Version 3.1 shortens the paper to
-  24 pages with a main conclusion (Section 8): the worst case and typical boards diverge. The checks,
-  details, full tables and the literature review are in a separate Supplement. Version 3.2 adds the
-  result of a full check of the book of Kotesovec, Non-attacking chess pieces (6th ed., 2013):
-  Proposition 3 is a special case of a general rule given there, and one row of the numbers T(n, h) is
-  in the book up to n = 16 (all values agree); the theorems and all numbers are unchanged. Version 3.3
-  is the result of a full recheck (repository, computations, text): all programs were rerun on a clean
-  copy, the numbers T(n, h) were recomputed by newly written programs, the computation of a(24) was
-  repeated on another machine with the same result, a(24) was confirmed by a second, separately
-  written program (Meta AI; all 328 partial sums agree), inaccuracies in the text were corrected (one
-  row of a table, an attribution, naming, typos), and the paper was rearranged (worst case, random
-  boards, counts, armies; references at the end); the theorems and the computed numbers are unchanged.
+  Where between rooks and queens does NP-completeness appear? In the worst case it appears at the
+  first step: the blocked-squares problem is NP-complete already for a rook that also attacks one
+  neighbouring square along a diagonal of one direction; completion is NP-complete for the whole
+  diagonal of one direction and polynomial for every fixed range; rooks and bishops on one board as
+  separate pieces are NP-complete with blocked squares. On random boards one diagonal stays easy at
+  every range. The repository contains the paper and the Supplement (English and Russian), the
+  programs that check the reductions, the measurements on random boards, and the exact counts: the
+  new terms a(23) = 2452698322587379741 and a(24) = 38599821607389728249 of OEIS A099152 and the
+  numbers of placements T(n, h) of rooks with diagonal range h, with one-command checks
+  (a099152/check.py, range_counts/check.py). Version history: notes/HISTORY.md.
 preferred-citation:
   type: article
   title: "Queens between P and NP-completeness: where the hardness appears. New terms of the sequence A099152"

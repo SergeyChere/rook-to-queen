@@ -1,5 +1,8 @@
 # Счёт армий на пустой доске
 
+*Counting armies of rooks and bishops on the empty board (Tables S14–S16 of the Supplement): programs,
+tables and checks. Notes in Russian.*
+
 Армия — ладьи и слоны на доске n×n, никакая фигура не бьёт другую. Числа — в таблицах S14–S16 и на рис. S2
 дополнительных материалов (раздел S6).
 

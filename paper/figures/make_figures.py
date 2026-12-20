@@ -1,16 +1,19 @@
-"""Рисунки статьи. Запуск: python3 make_figures.py  → файлы fig1…fig7 (-ru и -en, PDF) в этой папке.
+"""Рисунки статьи и дополнительных материалов. Запуск: python3 make_figures.py → PDF (-ru и -en) в этой папке.
 
-С версии 3.1 номера в тексте другие: в статье рис. 1 — fig1, рис. 2 — fig4, рис. 3 — fig5; в дополнительных
-материалах рис. S1 — fig3, S2 — fig6, S3 — fig7; fig2 не используется. Ниже — прежние номера.
+Имена файлов совпадают с номерами рисунков:
+  fig1-pieces        рис. 1 статьи: фигуры от ладьи до ферзя — дальность h = 0, 1, 2 и вся диагональ,
+                     в одном и в двух направлениях, и клетки, которые они бьют;
+  fig2-share         рис. 2 статьи: доля эффекта диагонали, набранная к дальности h,
+                     ln(n!/T(n, h)) / ln(n!/T(n, n-1)); чёрный пунктир — доля пар клеток диагонали на
+                     расстоянии не больше h при n = 14;
+  fig3-army-gadget   рис. 3 статьи: построение теоремы 5 (армия из ладей и слонов);
+  figS1-counts       рис. S1 дополнительных материалов: число расстановок T(n, h) на пустой доске, n = 4..14;
+  figS2-army-counts  рис. S2: число армий на пустой доске;
+  figS3-army-random  рис. S3: армии на случайных досках.
+(До 20.12.2026 файлы назывались по прежней нумерации: fig4-share, fig5-army-gadget, fig3-counts,
+fig6-army-counts, fig7-army-random; был и неиспользуемый fig2-tasks.)
 
-Рис. 1 (fig1-pieces): фигуры от ладьи до ферзя — дальность h = 0, 1, 2 и вся диагональ, в одном и в двух
-                      направлениях — и клетки, которые они бьют.
-Рис. 2 (fig2-tasks):  три постановки на примере полуферзя: пустая доска, запрещённые клетки, достройка.
-Рис. 3 (fig3-counts): число расстановок T(n, h) на пустой доске, n = 4..14 (логарифмическая шкала).
-Рис. 4 (fig4-share):  доля эффекта диагонали, набранная к дальности h: ln(n!/T(n, h)) / ln(n!/T(n, n-1));
-                      чёрный пунктир — доля пар клеток диагонали на расстоянии не больше h при n = 14.
-
-Числа T(n, h) берутся из count/range_all.txt. Примеры рис. 2 проверяются при построении (assert).
+Числа T(n, h) берутся из range_counts/range_all.txt, числа армий — из armies/count/ и armies/random/.
 Шрифт — STIX Two Text из paper/fonts, тот же, что в тексте статьи.
 """
 import math
@@ -30,7 +33,7 @@ plt.rcParams.update({'font.family': 'STIX Two Text', 'mathtext.fontset': 'stix',
                      'axes.unicode_minus': False})
 
 T = {}
-for line in open(os.path.join(HERE, '..', '..', 'count', 'range_all.txt')):
+for line in open(os.path.join(HERE, '..', '..', 'range_counts', 'range_all.txt')):
     if line.startswith('#') or not line.strip():
         continue
     d, n, h, v = map(int, line.split()[:4])
@@ -49,8 +52,6 @@ TXT = {
            'cols': ['$h = 0$', '$h = 1$', '$h = 2$', 'вся диагональ'], 'rows': ['одна\nдиагональ', 'две\nдиагонали'],
            'names': [{0: 'ладья', 3: 'полуферзь'}, {0: 'ладья', 3: 'ферзь'}],
            'rook': 'бьёт по строке и столбцу', 'diag': 'бьёт по диагонали',
-           'tasks': ['пустая доска', 'запрещённые клетки', 'достройка'],
-           'blocked': 'запрещённая клетка', 'given': 'фигура дана во входе', 'found': 'фигура из ответа',
            'R': 'Л', 'B': 'С', 'bishops': 'слоны', 'semi': 'полуслоны',
            'xb': 'слонов $b$ (остальные $n - b$ — ладьи)', 'xsb': 'полуслонов $b$ (остальные $n - b$ — ладьи)',
            'yb': 'число армий, делённое на $n!$',
@@ -63,8 +64,6 @@ TXT = {
            'cols': ['$h = 0$', '$h = 1$', '$h = 2$', 'whole diagonal'], 'rows': ['one\ndiagonal', 'two\ndiagonals'],
            'names': [{0: 'rook', 3: 'semi-queen'}, {0: 'rook', 3: 'queen'}],
            'rook': 'attacks along the row and the column', 'diag': 'attacks along the diagonal',
-           'tasks': ['empty board', 'blocked squares', 'completion'],
-           'blocked': 'blocked square', 'given': 'piece given in the input', 'found': 'piece of the answer',
            'R': 'R', 'B': 'B', 'bishops': 'bishops', 'semi': 'semi-bishops',
            'xb': 'bishops $b$ (the other $n - b$ pieces are rooks)',
            'xsb': 'semi-bishops $b$ (the other $n - b$ pieces are rooks)',
@@ -152,47 +151,6 @@ def fig_pieces(lang):
     save(fig, 'fig1-pieces', lang)
 
 
-def is_placement(cells, n):
-    """Полуферзи: по одной фигуре в строке и столбце, все диагонали c − r различны."""
-    return (len(cells) == n and len({r for r, c in cells}) == n and len({c for r, c in cells}) == n
-            and len({c - r for r, c in cells}) == n)
-
-
-def fig_tasks(lang):
-    t = TXT[lang]
-    n = 6
-    sol_a = [(0, 1), (1, 3), (2, 5), (3, 0), (4, 2), (5, 4)]
-    sol_b = [(0, 2), (1, 5), (2, 3), (3, 1), (4, 4), (5, 0)]
-    blocked = {(0, 0), (0, 3), (0, 5), (1, 1), (1, 2), (1, 4), (2, 0), (2, 2), (2, 5), (3, 3), (3, 4), (3, 5),
-               (4, 0), (4, 1), (4, 3), (5, 2), (5, 3), (5, 5)}
-    given = [(0, 4), (3, 3)]
-    rest = [(1, 0), (2, 5), (4, 2), (5, 1)]
-    assert is_placement(sol_a, n) and is_placement(sol_b, n) and is_placement(given + rest, n)
-    assert not (set(sol_b) & blocked)
-    fig, axes = plt.subplots(1, 3, figsize=(5.2, 2.25))
-    for ax, title in zip(axes, t['tasks']):
-        board(ax, n)
-        ax.text(n / 2, -0.35, title, ha='center', va='bottom', fontsize=9.6, color=INK)
-    for r, c in sol_a:
-        piece(axes[0], r, c, hollow=True)
-    for r, c in blocked:
-        fill(axes[1], r, c, '#d9d9d9', hatch='////')
-    for r, c in sol_b:
-        piece(axes[1], r, c, hollow=True)
-    for r, c in given:
-        piece(axes[2], r, c)
-    for r, c in rest:
-        piece(axes[2], r, c, hollow=True)
-    dot = dict(marker='o', linestyle='none', markersize=6.5, markeredgecolor=INK, markeredgewidth=1.0)
-    fig.legend(handles=[Patch(facecolor='#d9d9d9', edgecolor='#8a8a8a', hatch='////', linewidth=0.4, label=t['blocked']),
-                        plt.Line2D([], [], markerfacecolor=INK, label=t['given'], **dot),
-                        plt.Line2D([], [], markerfacecolor='white', label=t['found'], **dot)],
-               loc='lower center', ncol=3, frameon=False, fontsize=9, labelcolor=INK, handlelength=1.1,
-               handleheight=1.0, columnspacing=1.5, handletextpad=0.5, bbox_to_anchor=(0.5, -0.03))
-    fig.subplots_adjust(left=0.02, right=0.98, top=0.9, bottom=0.13, wspace=0.14)
-    save(fig, 'fig2-tasks', lang)
-
-
 def style(ax):
     ax.set_facecolor('white')
     for s in ('top', 'right'):
@@ -223,7 +181,7 @@ def fig_counts(lang):
         ax.set_xlabel(t['x'], fontsize=8.5, color=INK)
     axes[0].set_ylabel(t['y1'], fontsize=8.5, color=INK)
     fig.tight_layout(pad=0.4, w_pad=1.2)
-    save(fig, 'fig3-counts', lang)
+    save(fig, 'figS1-counts', lang)
 
 
 def fig_share(lang):
@@ -257,7 +215,7 @@ def fig_share(lang):
     fig.legend(handles=handles, loc='lower center', ncol=11, frameon=False, fontsize=6.8, labelcolor=INK,
                handlelength=1.1, columnspacing=0.75, handletextpad=0.35)
     fig.tight_layout(pad=0.4, w_pad=1.2, rect=(0, 0.065, 1, 1))
-    save(fig, 'fig4-share', lang)
+    save(fig, 'fig2-share', lang)
 
 
 # ---------- армии из ладей и слонов (раздел 7) ----------
@@ -318,7 +276,7 @@ def fig_army_gadget(lang):
         ax.text((sq[0][1] + sq[-1][1]) / 2 + 0.5, -0.3, lab, ha='center', va='bottom', fontsize=8, color=INK)
     ax.text(cols / 2, rows + 0.45, t['ballast'], ha='center', va='top', fontsize=7.8, color=MUTED, style='italic')
     fig.subplots_adjust(left=0.005, right=0.995, top=0.995, bottom=0.005)
-    save(fig, 'fig5-army-gadget', lang)
+    save(fig, 'fig3-army-gadget', lang)
 
 
 def fig_army_counts(lang):
@@ -342,7 +300,7 @@ def fig_army_counts(lang):
         ax.set_xlabel(xl, fontsize=8.5, color=INK)
     axes[0].set_ylabel(t['yb'], fontsize=8.5, color=INK)
     fig.tight_layout(pad=0.4, w_pad=1.2)
-    save(fig, 'fig6-army-counts', lang)
+    save(fig, 'figS2-army-counts', lang)
 
 
 def fig_army_random(lang):
@@ -379,13 +337,12 @@ def fig_army_random(lang):
     fig.legend(handles=handles, loc='lower center', ncol=4, frameon=False, fontsize=7.5, labelcolor=INK,
                handlelength=1.3, columnspacing=1.4, handletextpad=0.4)
     fig.tight_layout(pad=0.4, w_pad=1.0, rect=(0, 0.075, 1, 1))
-    save(fig, 'fig7-army-random', lang)
+    save(fig, 'figS3-army-random', lang)
 
 
 if __name__ == '__main__':
     for lang in ('ru', 'en'):
         fig_pieces(lang)
-        fig_tasks(lang)
         fig_counts(lang)
         fig_share(lang)
         fig_army_gadget(lang)

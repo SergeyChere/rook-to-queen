@@ -236,9 +236,9 @@ def step_reduction():
     say('\nСведение 3-SAT (теорема 5), алгоритм утверждения 4, пример (x) ∧ (¬x)')
     log = os.path.join(OUT, 'army_verify.log')
     if need(log):
-        run([PY, os.path.join(ROOT, 'code', 'army_reduction.py'), 'verify', log], out=os.path.join(OUT, 'army_verify.stdout'))
+        run([PY, os.path.join(ROOT, 'worst_case', 'army_reduction.py'), 'verify', log], out=os.path.join(OUT, 'army_verify.stdout'))
     if os.path.exists(log):
-        ok, d = same_text(log, os.path.join(ROOT, 'code', 'army_verify.log'))
+        ok, d = same_text(log, os.path.join(ROOT, 'worst_case', 'army_verify.log'))
         note('ok' if ok else 'diff', 'журнал проверки сведения (таблица S3)', d)
     else:
         note('skip', 'журнал проверки сведения')

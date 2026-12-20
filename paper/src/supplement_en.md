@@ -25,8 +25,8 @@ abstract: |
 ## S1.1. Theorems 2–4 and Corollary 1
 
 All steps of the constructions are implemented and compared with exhaustive search or a SAT solver on
-small instances. Theorems 2 and 3: the program `code/reduction.py`, the log `code/verify.log`
-(Table S1). Theorem 4: the program `code/range_reduction.py`, the log `code/range_verify.log`
+small instances. Theorems 2 and 3: the program `worst_case/reduction.py`, the log `worst_case/verify.log`
+(Table S1). Theorem 4: the program `worst_case/range_reduction.py`, the log `worst_case/range_verify.log`
 (Table S2).
 
 | what was compared | instances | discrepancies |
@@ -52,8 +52,8 @@ Rows were placed in two ways: by Lemma 3 and by a greedily built Sidon set.
 
 ## S1.2. Theorem 5 and Proposition 4
 
-The construction of Theorem 5 is implemented in `code/army_reduction.py`, the log is
-`code/army_verify.log` (Table S3). The exact answer is given by the SAT solver CaDiCaL: variables
+The construction of Theorem 5 is implemented in `worst_case/army_reduction.py`, the log is
+`worst_case/army_verify.log` (Table S3). The exact answer is given by the SAT solver CaDiCaL: variables
 "a rook in the square" and "a bishop in the square", bans on attacks, the conditions "at least $r$
 rooks" and "at least $b$ bishops". The properties of Lemma 9 were checked on every constructed board
 by direct enumeration of pairs of squares.
@@ -73,14 +73,15 @@ by direct enumeration of pairs of squares.
 ## S1.3. How to recompute
 
 The programs and the data are in the archive of the paper, which is also an open repository. The
-constructions of Theorems 2–5 are checked by `python3 code/reduction.py verify`,
-`python3 code/range_reduction.py verify` and `python3 code/army_reduction.py verify`; their logs are
-`code/verify.log`, `code/range_verify.log` and `code/army_verify.log`. All numbers of Section 7 of
+constructions of Theorems 2–5 are checked by `python3 worst_case/reduction.py verify`,
+`python3 worst_case/range_reduction.py verify` and `python3 worst_case/army_reduction.py verify`; their logs are
+`worst_case/verify.log`, `worst_case/range_verify.log` and `worst_case/army_verify.log`. All numbers of Section 7 of
 the paper and of Sections S1.2 and S6 are recomputed by one command,
 `python3 armies/recompute.py all`, which compares every number with the archive (instructions in
-`armies/LOCAL_RUN.md`, in Russian). How to extend the counting of A099152 and of $T(n, h)$ is
-described in `count/LOCAL_RUN.md`; the commands of the measurements on random boards are in
-`queens/LADDER.md`.
+`armies/LOCAL_RUN.md`, in Russian). The new terms of A099152 and the numbers $T(n, h)$ are checked
+quickly by `python3 a099152/check.py` and `python3 range_counts/check.py` (under a minute each); how to
+extend the counting is described in `a099152/README.md` and `range_counts/README.md`. The commands of
+the measurements on random boards are in `random_boards/LADDER.md`.
 
 # S2. Completion with bounded range: exhaustive search on small boards
 
@@ -89,7 +90,7 @@ two directions). Here is how many are needed in fact on small boards.
 
 **Exhaustive search on small boards.** The constants were not optimised; the true bound is much
 lower. Exhaustive search over all admissible partial placements on small boards
-(`count/complete_range.c`) gives the largest number of free rows for which a non-completable
+(`worst_case/complete_range.c`) gives the largest number of free rows for which a non-completable
 placement still exists (Table S4).
 
 | range and number of diagonals | $n = 5$ | 6 | 7 | 8 | 9 | 10 | 11 |
@@ -114,7 +115,7 @@ compared with the range.
 
 The numbers of placements for all $n$ from 4 to 14 are shown in Fig. S1; the values for $n = 14$ are in Table 4 of the paper.
 
-![**Fig. S1.** The number of placements $T(n, h)$ on the empty board for $n = 4, \dots, 14$. Logarithmic scale; the left point of every line is the rooks ($n!$), the right point is the full range.](figures/fig3-counts-en.pdf){width=100%}
+![**Fig. S1.** The number of placements $T(n, h)$ on the empty board for $n = 4, \dots, 14$. Logarithmic scale; the left point of every line is the rooks ($n!$), the right point is the full range.](figures/figS1-counts-en.pdf){width=100%}
 
 ## S3.2. The limit, the convergence and the counting of pairs
 
@@ -200,25 +201,25 @@ $1.02$ and $1.00$, and with two diagonals by factors of $7.48$, $6.02$, $4.45$, 
 $3.07$, $2.64$, $2.22$, $2.00$, $1.62$, $1.32$, $1.11$ and $1.02$.
 
 **How the numbers were obtained and checked.** For $n \le 11$: exhaustive search
-(`count/counts_range.c`); for $n = 12$, 13 and 14: a row-by-row dynamic program
-(`count/counts_range_dp.c`) whose state is the set of occupied columns together with the columns of
+(`range_counts/counts_range.c`); for $n = 12$, 13 and 14: a row-by-row dynamic program
+(`range_counts/counts_range_dp.c`) whose state is the set of occupied columns together with the columns of
 the last $h$ rows. The dynamic program agrees with the exhaustive search for $n \le 11$; the values
 for $n = 12$, 13 and 14 are confirmed by a second, separately written exhaustive search
-(`count/time_range.c`). For $h = 1$ and for the full range the values agree with the known sequences,
+(`range_counts/time_range.c`). For $h = 1$ and for the full range the values agree with the known sequences,
 the row $h = 2$ for two diagonals agrees with A396796 for $n \le 23$, and the row $h = 2$ for one
 diagonal agrees with the table of Kotesovec (2013, p.\ 647) for $n \le 16$. The comparison with A396796
 exposed an error in the first version of the dynamic program for $n \ge 16$ (the number of column 15
 coincided with an internal marker); the error is fixed, and it did not affect the values for
-$n \le 14$. All the values are in `count/range_all.txt`.
+$n \le 14$. All the values are in `range_counts/range_all.txt`.
 
 **Extending the rows.** On the author's server the same dynamic program extended the rows $h = 2$ to
 $n = 23$, $h = 3$ to $n = 19$ and $h = 4$ to $n = 17$ for both numbers of diagonals
-(`count/results/range_droplet/`). The largest computation, $h = 2$ at $n = 23$, took 36 to 40 minutes
+(`range_counts/results/range_droplet/`). The largest computation, $h = 2$ at $n = 23$, took 36 to 40 minutes
 and about 12 GB of memory. For two diagonals and $h = 2$ all 9 new values agree with A396796.
 
 **A second check.** In the full recheck of the work (20 December 2026) all the values in
-`count/range_all.txt` were recomputed by newly written programs that do not use the earlier code
-(`count/recheck/`). For $n \le 14$ all 210 values agree (exact count: a row-by-row dynamic program for
+`range_counts/range_all.txt` were recomputed by newly written programs that do not use the earlier code
+(`range_counts/recheck/`). For $n \le 14$ all 210 values agree (exact count: a row-by-row dynamic program for
 $h \le 4$, an exhaustive search for $h \ge 5$), and for $n$ from 15 to 22 all 32 values agree (the
 dynamic program, compared modulo $2^{64}$). A third program, which keeps the states in dense arrays
 rather than in hash tables, recomputed exactly the whole row $h = 2$ for $n$ from 3 to 23, for one and
@@ -243,12 +244,12 @@ $1.14$ (one diagonal, $h = 2$), $1.37$ ($h = 3$) and $1.81$ ($h = 4$); for two d
 $1.10$, $1.55$ and $2.72$. It decreases as $n$ grows in all six rows, but slowly. For two diagonals
 and $h = 2$ the ratio $T(n, h)/n!$ equals $0.0222$ at $n = 14$ and $0.0201$ at $n = 24$ (from
 A396796), the limit being $e^{-4} = 0.0183$; extrapolating the exact terms of A396796 by a polynomial
-in $1/n$ gives between $0.0182$ and $0.0186$ (`count/pair_count.py`). A Monte Carlo count on
-$100 \times 100$ and $400 \times 400$ boards agrees with the limit (`count/mc_limit.py`): at
+in $1/n$ gives between $0.0182$ and $0.0186$ (`range_counts/pair_count.py`). A Monte Carlo count on
+$100 \times 100$ and $400 \times 400$ boards agrees with the limit (`range_counts/mc_limit.py`): at
 $n = 400$, $h = 2$ and one diagonal the share is $0.1355 \pm 0.0005$ against $e^{-2} = 0.1353$.
 
 **Work of backtracking.** As a reference point we measured the work of a plain backtracking search
-that counts all placements row by row (`count/time_range.c`; a node is a placed piece). The results
+that counts all placements row by row (`range_counts/time_range.c`; a node is a placed piece). The results
 are given in Table S8.
 
 | | rooks | $h = 1$ | $h = 2$ | $h = 4$ | full range |
@@ -308,7 +309,7 @@ of the diagonals is ensured by the order of the sweep, and the occupied diagonal
 The split into the parts above and below the main diagonal also gives a strong cut. The displacement
 sum $s = \sum C - \sum R$ of the upper part equals that of the lower part, and $m$ pieces on distinct
 lower diagonals give a sum of at least $m(m + 1)/2$. A state is discarded if no continuation reaches
-this bound. The structure of the program (`count/sqcount.c`) and a comparison with a direct transfer
+this bound. The structure of the program (`a099152/sqcount.c`) and a comparison with a direct transfer
 of ColorSplit are described in Section S4.5.
 
 ## S4.3. Results and checks
@@ -410,7 +411,7 @@ lies on disk, and memory holds one bucket or a part of it per thread. The reflec
 $(r, c) \to (n - 1 - c, n - 1 - r)$ preserves every diagonal; one representative of each pair of
 states is stored. The cut by the displacement sum is almost exact: at $n = 18$ it leaves $7.52$
 million states in the last layer, of which $7.27$ million are actually needed (experiment
-`count/experiments/dp2.c`). The program is `count/sqcount.c`.
+`a099152/experiments/dp2.c`). The program is `a099152/sqcount.c`.
 
 The number of states grows $9.0$–$9.6$ times per two steps of $n$ for $n$ from 16 to 24 (about 4 times
 when passing to odd $n$ and $2.3$ times when passing to even $n$), and so do the time and the disk
@@ -418,11 +419,11 @@ space. The counters are 64-bit
 with an overflow check; there was no overflow at $n = 23$ and $n = 24$. For $n = 23$ the buckets were
 split into 8 parts, for $n = 24$ into 16 (into 32 in the repeated run). The time for $n = 23$ was
 measured while other computations were running on the same machine. The partial sums for $n = 22$,
-23 and 24 and the log of rounds of the first computation for $n = 24$ are in `count/results/`.
+23 and 24 and the log of rounds of the first computation for $n = 24$ are in `a099152/results/`.
 
 For comparison we also made a direct transfer of ColorSplit to one diagonal: colouring by the parity
 of $c - r$, enumeration of the sets of one colour one by one, the parity law, no symmetries
-(`count/experiments/semi_cs.c`). Table S11 compares it with the working program.
+(`a099152/experiments/semi_cs.c`). Table S11 compares it with the working program.
 
 | $n$ | direct transfer: search steps | time, s | `sqcount`: states | time, s |
 |:----|:------------|:--------|:------------|:--------|
@@ -443,7 +444,7 @@ same prototype for queens (8 times at $n = 12$), and the ratio grows with $n$.
 1. All known terms $a(1), \dots, a(22)$ are reproduced.
 2. The partial sums over the triples "number of pieces above the main diagonal, sum of their
    displacements, whether there is a piece on the main diagonal" for $n \le 12$ coincide with an
-   independent enumeration of all placements (`count/brute_sums.c`).
+   independent enumeration of all placements (`a099152/brute_sums.c`).
 3. The first version of the program (without splitting buckets), the working version, and the working
    version with buckets split into 8 parts and a threshold of 2000 records give identical partial
    sums for $n \le 17$.
@@ -451,7 +452,7 @@ same prototype for queens (8 times at $n = 12$), and the ratio grows with $n$.
    and their product (which preserves every diagonal, so only the anti-diagonal is fixed by it).
    Hence $a(n) \equiv \mathrm{fix}_T + \mathrm{fix}_R - 1 \pmod 4$, where $\mathrm{fix}_T$ and
    $\mathrm{fix}_R$ are the numbers of placements symmetric under $T$ and under the rotation. They
-   are counted by a separate program (`count/sym_mod4.c`). The formula agrees with all known terms
+   are counted by a separate program (`a099152/sym_mod4.c`). The formula agrees with all known terms
    ($n$ from 1 to 22). For $n = 23$: $\mathrm{fix}_T = 4{,}815{,}002{,}197$,
    $\mathrm{fix}_R = 861{,}237{,}693$, hence $a(23) \equiv 1 \pmod 4$, as obtained; the symmetric
    placements were counted while the value of $a(23)$ was not yet known. For $n = 24$ (the author's
@@ -465,7 +466,7 @@ same prototype for queens (8 times at $n = 12$), and the ratio grows with $n$.
    and the same 290 partial sums: the result files agree line by line. This checks reproducibility on
    another machine; it is not an independent recount.
 7. *A separately written program.* At the author's request, an agent of Meta AI wrote its own program
-   of the same method (`count/recount_meta_ai/sqcount_indep.c`) and ran it on its own virtual machine
+   of the same method (`a099152/recount_meta_ai/sqcount_indep.c`) and ran it on its own virtual machine
    for $n = 21$, 22 and 23; the logs are in the same folder. The program is built differently: the
    states are kept in sorted arrays and merged rather than kept in hash tables; the symmetry is not
    used, so there are about twice as many states; the cut by the displacement sum and the checkpoints
@@ -474,14 +475,14 @@ same prototype for queens (8 times at $n = 12$), and the ratio grows with $n$.
    for $n \le 17$ it gives the known terms, our run for $n = 22$ reproduced its log in every number,
    and for $n = 23$ we reproduced the first 20 of the 22 layers (up to $935{,}587{,}281$ states). We
    did not repeat the last two layers and the final join for $n = 23$: they need about 75 GB of disk.
-   The comparison is `count/recount_meta_ai/compare.py`. On 20 December 2026 the Meta AI agent sent a
+   The comparison is `a099152/recount_meta_ai/compare.py`. On 20 December 2026 the Meta AI agent sent a
    computation of $a(24)$ with the same program (a variant with less memory and checkpoints per
-   bucket, `count/recount_meta_ai/a24/`): the same value, and all 328 partial sums agree with ours
+   bucket, `a099152/recount_meta_ai/a24/`): the same value, and all 328 partial sums agree with ours
    (`a24/compare24.py`). We checked this variant for $n = 12$, 16, 18 and 20; we did not repeat its run
    for $n = 24$.
 8. For $n = 24$ the first rounds ($s$ from 78 to 81) of the computation on the author's server and of
    the cloud run gave the same numbers of states and the same largest bucket.
-9. The forecast committed before the run (`count/PREDICTIONS.md`): the ratio
+9. The forecast committed before the run (`a099152/PREDICTIONS.md`): the ratio
    $a(23)/a(22) = 15.08 \pm 0.02$ (the ratios of consecutive terms grow almost linearly, in steps of
    about $0.655$). Obtained: $15.0824$. The step $0.655$ coincides with the rate $\rho$ of the
    preprint of Oakwood (2026), which we did not know of when the forecast was written.
@@ -494,7 +495,7 @@ same prototype for queens (8 times at $n = 12$), and the ratio grows with $n$.
    the same value, the same number of states
    (7,201,186,222) and the same largest bucket; the numbers of states per round agree with the log of
    the first computation, and the partial sums of the rounds $s$ from 78 to 81 agree with those saved
-   earlier. All 328 partial sums are in `count/results/result_24.txt`. This checks reproducibility on
+   earlier. All 328 partial sums are in `a099152/results/result_24.txt`. This checks reproducibility on
    another machine; it is not an independent recount.
 
 The value of $a(23)$ is supported by checks 1–7 and 9, and the value of $a(24)$ by checks 1–4, 8, 10
@@ -527,7 +528,7 @@ Table S12 is the full version of Table 2 of the paper.
 exhausted, backtracking, then CP-SAT), the local check (a line with no allowed square or with one),
 counting (a linear program), the check modulo 2, and the number of steps of backtracking without
 memory. Predictions were committed before the runs; those that failed are listed in
-`queens/LADDER.md`. There were 40–100 instances per point. Unlike the generators of Gent and
+`random_boards/LADDER.md`. There were 40–100 instances per point. Unlike the generators of Gent and
 co-authors (2017, Section 5), which keep at least four free squares in every row and column, ours do
 not reject empty or nearly empty lines: these are caught by the local check. CaDiCaL conflict counts
 depend on the encoding of the at-most-one constraints; we use the pairwise encoding (for every line,
@@ -548,8 +549,8 @@ planes refute it in polynomial time (Buss, Nordström, 2021). The criterion deri
 conjecture on binary X-rays was checked on 2400 instances at $n = 12$, 16 and 20.
 
 **On Table 3 of the paper.** The share of allowed squares $p$ varied from $0.10$ to $0.60$ in steps of $0.025$;
-100 instances per point, 142,800 in total (`queens/ladder3.py`; the predictions committed before the
-run are in `queens/PREDICTIONS3.md`, the full table in `queens/range_table.md`). All answers were
+100 instances per point, 142,800 in total (`random_boards/ladder3.py`; the predictions committed before the
+run are in `random_boards/PREDICTIONS3.md`, the full table in `random_boards/range_table.md`). All answers were
 obtained by CaDiCaL within its limit. The threshold is the share of allowed squares at which half of
 the instances are solvable; invisible instances are counted at the grid point nearest to the
 threshold. A median number of backtracking steps equal to $n$ means that a solution was found without
@@ -577,7 +578,7 @@ failed: at $n = 24$ the threshold for two diagonals rose by $0.103$ (at least $0
 and at $n = 20$ the midpoint of the rise fell at $h = 8$ (3–6 was expected); at $n = 12$ the shift of
 the threshold at the first step is $0.021$ (at most $0.02$ was expected); with one diagonal of full
 range at $n = 20$, 13% of the instances are invisible (at most 8% was expected). The comparison is in
-`queens/range_eval.txt`.
+`random_boards/range_eval.txt`.
 
 # S6. Armies of rooks and bishops: counts and random boards
 
@@ -624,7 +625,7 @@ The counting program enumerates the placements of the rooks and counts the bisho
 Most of the work goes into the compositions with about half rooks, and the least into the edges
 (Section S6.4): this method has the same hill as the worst case.
 
-![**Fig. S2.** The number of armies of $n$ pieces on the empty $n \times n$ board as a function of the number of bishops, divided by $n!$ (the number of placements of rooks only). Left: bishops; right: semi-bishops (Section S6.3). The scale is logarithmic.](figures/fig6-army-counts-en.pdf){width=100%}
+![**Fig. S2.** The number of armies of $n$ pieces on the empty $n \times n$ board as a function of the number of bishops, divided by $n!$ (the number of placements of rooks only). Left: bishops; right: semi-bishops (Section S6.3). The scale is logarithmic.](figures/figS2-army-counts-en.pdf){width=100%}
 
 ## S6.2. Random boards
 
@@ -665,7 +666,7 @@ These are measurements on small boards, not a statement about hardness: the boar
 are sparse (for $n = 24$ and the half-and-half composition about 46 squares of 576 are open), and the number
 of conflicts depends on the solver and on the encoding.
 
-![**Fig. S3.** Armies on random boards. Left: the threshold (the share of open squares at which half of the boards have an army); centre: the share of invisible boards among the unsolvable ones near the threshold; right: the median number of conflicts of the SAT solver on the boards that passed both checks (logarithmic scale; a zero median is shown as 1). Horizontal axis: the share of bishops in an army of $n$ pieces.](figures/fig7-army-random-en.pdf){width=100%}
+![**Fig. S3.** Armies on random boards. Left: the threshold (the share of open squares at which half of the boards have an army); centre: the share of invisible boards among the unsolvable ones near the threshold; right: the median number of conflicts of the SAT solver on the boards that passed both checks (logarithmic scale; a zero median is shown as 1). Horizontal axis: the share of bishops in an army of $n$ pieces.](figures/figS3-army-random-en.pdf){width=100%}
 
 ## S6.3. Semi-bishops and a short diagonal
 
@@ -1031,7 +1032,7 @@ These are the questions that did not go into Section 9 of the paper, and detaile
 5. **The numbers $T(n, h)$.** Is there a formula or a recurrence for a fixed $h \ge 2$, and what are
    the corrections to the limit of Proposition 3? A search for short recurrences with polynomial
    coefficients in the available terms for $h = 2$ and $h = 3$ found nothing
-   (`count/guess_recurrence.py`); there are not enough terms for long recurrences. For a range that
+   (`range_counts/guess_recurrence.py`); there are not enough terms for long recurrences. For a range that
    grows with the board: does the limit $\Phi(\alpha)$ of $\ln(n!/T(n, \alpha n))/n$ exist, and what
    is it? Only its values at $\alpha = 1$ are known: $0.944$ for queens (Simkin, 2023; the digits are
    from Nobel, Agrawal, Boyd, 2023) and, by the preprint of Oakwood (2026), $0.422$ for semi-queens. Counting pairs gives the approximation

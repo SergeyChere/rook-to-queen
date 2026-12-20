@@ -5,7 +5,7 @@
     python3 paper/tables.py          проверить, что таблицы в paper/src/{queens,supplement}_{ru,en}.md совпадают с данными
     python3 paper/tables.py print ru напечатать таблицы в разметке исходного текста (ru или en)
 
-Источники: count/range_all.txt (числа T(n, h)) и count/b099152.txt (члены A099152).
+Источники: range_counts/range_all.txt (числа T(n, h)) и a099152/b099152.txt (члены A099152).
 Таблица S10 считается с показателем роста из препринта Oakwood (2026), 26 знаков.
 Таблицы S14–S18 (армии из ладей и слонов): armies/count/results*, armies/random/summary*.csv.
 """
@@ -20,14 +20,14 @@ getcontext().prec = 60
 RHO = Decimal('0.65545318586834740913932260')
 
 T = {}
-for line in open(os.path.join(ROOT, 'count', 'range_all.txt')):
+for line in open(os.path.join(ROOT, 'range_counts', 'range_all.txt')):
     if line.startswith('#') or not line.strip():
         continue
     d, n, h, v = map(int, line.split()[:4])
     T[(d, n, h)] = v
 
 A = {}
-for line in open(os.path.join(ROOT, 'count', 'b099152.txt')):
+for line in open(os.path.join(ROOT, 'a099152', 'b099152.txt')):
     if line.strip() and not line.startswith('#'):
         n, v = line.split()[:2]
         A[int(n)] = int(v)
@@ -208,7 +208,7 @@ def check():
             bad += not ok
             print('%s, таблица %-3s %s' % (lang, name, 'совпадает с данными' if ok else 'НЕ СОВПАДАЕТ'))
     # те же пять строк в черновике для OEIS
-    draft = os.path.join(ROOT, 'count', 'OEIS_RANGE_DRAFT.md')
+    draft = os.path.join(ROOT, 'range_counts', 'OEIS_DRAFT.md')
     if os.path.exists(draft):
         text = re.sub(r'\s+', ' ', open(draft, encoding='utf-8').read())
         for d, h in ((1, 2), (1, 3), (1, 4), (2, 3), (2, 4)):
@@ -221,7 +221,7 @@ def check():
         for n in (22, 23, 24):
             ok = big(A[n], lang).strip('$') in text
             bad += not ok
-            print('%s, a(%d) в тексте: %s' % (lang, n, 'совпадает с count/b099152.txt' if ok else 'НЕ СОВПАДАЕТ'))
+            print('%s, a(%d) в тексте: %s' % (lang, n, 'совпадает с a099152/b099152.txt' if ok else 'НЕ СОВПАДАЕТ'))
     print('расхождений: %d' % bad)
     return bad
 

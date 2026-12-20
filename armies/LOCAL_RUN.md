@@ -90,7 +90,7 @@ Ctrl+C можно нажать когда угодно: готовые файл�
 | слоны дальности h | `gcc -O2 -o range_bin armies/count/brute_range.c && ./range_bin 7 2 3 1` (n, направлений, h, только срез) | `armies/count/results_range/range_n7_d2_h3.txt` |
 | проверки таблиц | `python3 armies/count/analyze.py ПАПКА` и `python3 armies/count/analyze_weak.py ПАПКА` | строка «Все проверки прошли.» |
 | один слон | `python3 armies/count/one_bishop.py` | `armies/count/results/one_bishop.txt` |
-| сведение теоремы 5 | `python3 code/army_reduction.py verify ЖУРНАЛ` | `code/army_verify.log` |
+| сведение теоремы 5 | `python3 worst_case/army_reduction.py verify ЖУРНАЛ` | `worst_case/army_verify.log` |
 | случайные доски | `python3 armies/random/run.py ПАПКА 2 12,16,20,24` (полуслоны — добавить `one_dir`), затем `python3 armies/random/summarize.py ПАПКА СВОДКА.csv` | `armies/random/data/`, `armies/random/summary.csv` |
 | CP-SAT на тех же досках | `python3 armies/random/cpsat_compare.py ПАПКА 12,16,20,24 ФАЙЛ` | `armies/random/cpsat_compare.txt` |
 | один слон против ладей | `python3 armies/random/compare_b0_b1.py ПАПКА` | `armies/random/compare_b0_b1.txt` |
@@ -107,8 +107,9 @@ Ctrl+C можно нажать когда угодно: готовые файл�
 
 ## 8. Остальная часть статьи (ферзи)
 
-- Сведения теорем 2–4: `python3 code/reduction.py verify` и `python3 code/range_reduction.py verify`
-  (секунды). Они переписывают журналы `code/verify.log` и `code/range_verify.log`; если после запуска
-  `git status` не показывает изменений, журналы совпали.
-- Счёт A099152 и чисел T(n, h): `count/LOCAL_RUN.md`.
-- Измерения на случайных досках (лестницы): команды в конце разделов `queens/LADDER.md`.
+- Сведения теорем 2–4: `python3 worst_case/reduction.py verify | diff - worst_case/verify.log` и то же для
+  `range_reduction.py` и `range_verify.log` (секунды); пустой вывод `diff` значит, что журналы совпали
+  (`worst_case/README.md`).
+- Счёт A099152 и чисел T(n, h): `a099152/README.md` и `range_counts/README.md` (быстрые проверки —
+  `python3 a099152/check.py` и `python3 range_counts/check.py`).
+- Измерения на случайных досках (лестницы): команды в конце разделов `random_boards/LADDER.md`.

@@ -7,7 +7,7 @@ Nordh 2008, 2017) и следствия из неё для задачи «иск
 
     python3 check_binary_xray_conjecture.py brute [N]          перебор при n <= N (по умолчанию 10)
     python3 check_binary_xray_conjecture.py data f1.csv ...    сверка критерия с ответами решателя
-                                                               (файлы queens/exdiag_*.csv, ступень 3)
+                                                               (файлы random_boards/exdiag_*.csv, ступень 3)
 
 Это собственная проверка, а не результат из литературы.
 """

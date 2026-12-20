@@ -1,0 +1,14 @@
+sqcount
+sqcount_nosym
+brute_sums
+sym_mod4
+experiments/semi_cs
+experiments/diag_dp
+experiments/diag_dp_t
+experiments/dp2
+experiments/sigcount
+recount_meta_ai/sqcount_indep
+recount_meta_ai/a24/sqcount_indep_lowmem
+work*/
+w2*/
+logs/

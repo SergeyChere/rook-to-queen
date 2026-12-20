@@ -383,7 +383,7 @@ $n$ from 17 to 23 are new. The rows $h = 3$ and 4 were found neither in the OEIS
 
 : **Table 4.** The number of placements $T(14, h)$ on the empty $14 \times 14$ board.
 
-![**Fig. 2.** Share of the effect of the diagonal reached by range $h$: the quantity $\ln(n!/T(n, h))$ as a percentage of its value at full range. The horizontal dashed line is 90%. The black dashed curve is the share of pairs of squares of the diagonal at distance at most $h$ for $n = 14$.](figures/fig4-share-en.pdf){width=100%}
+![**Fig. 2.** Share of the effect of the diagonal reached by range $h$: the quantity $\ln(n!/T(n, h))$ as a percentage of its value at full range. The horizontal dashed line is 90%. The black dashed curve is the share of pairs of squares of the diagonal at distance at most $h$ for $n = 14$.](figures/fig2-share-en.pdf){width=100%}
 
 The first square of the diagonal takes away the most: for $n = 14$ it reduces the number of
 placements by a factor of $2.54$ for one diagonal and $7.48$ for two. The whole diagonal reduces it by
@@ -443,7 +443,7 @@ $$a(n) = \sum_{R,\,C} F(R, C)\,\Bigl[F(\bar C, \bar R) + \sum_{r} F(\bar C \setm
 where the bar denotes the complement and the inner sum is over $r$ outside $R$ and $C$ (the piece
 $(r, r)$ on the main diagonal). The function $F$ is computed diagonal by diagonal from the farthest to
 the nearest, sets with the same $(R, C)$ are merged, and states from which the required sum of shifts
-cannot be reached are discarded. The program is `count/sqcount.c` (Supplement, S4).
+cannot be reached are discarded. The program is `a099152/sqcount.c` (Supplement, S4).
 
 ## 6.2. Results and checks
 
@@ -620,13 +620,13 @@ into the parts above and below the main diagonal. The programs and values of tha
 ## 10.2. Code and data
 
 The programs, the verification logs, the measurement data and the Supplement come with the paper as
-one archive, which is also an open repository. In `code/` are the reductions of Theorems 2–5 and their
-verification, in `count/` the counting of A099152 and of $T(n, h)$ (with the Meta AI recount in
-`count/recount_meta_ai/`), in `queens/` the measurements on random boards, in `armies/` the armies of
-rooks and bishops, in `literature/` the reports of the literature search, and in `paper/` the source
-text, the figures and the build script. All numbers of Section 7 are recomputed by one command,
-`python3 armies/recompute.py all`, which compares them with the archive. The working notes in the
-folders are in Russian.
+one archive, which is also an open repository. Its folders follow the sections of the paper:
+`worst_case/` (the reductions of Theorems 2–5 and the completion search for Proposition 2, with their
+verification), `random_boards/` (measurements), `range_counts/` ($T(n, h)$), `a099152/` (with the Meta AI
+recount in `a099152/recount_meta_ai/`) and `armies/`; `literature/` holds the reports of the literature
+search, and `paper/` the source text, the figures and the build script. All numbers of Section 7 are
+recomputed by `python3 armies/recompute.py all`, which compares them with the archive. The notes in
+`a099152/` and `range_counts/` are in English and Russian, the other working notes in Russian.
 
 ## 10.3. How the work was done: author contributions and use of AI
 
@@ -967,7 +967,7 @@ diagonally (every square lies in at most $D$ pairs). That theorem gives no expli
 applying the local lemma directly to the nearly complete graph gives the bounds $64h + 1$ and
 $128h + 1$.
 
-The constants were not optimised, and the true bound is much lower: the exhaustive search on small boards (`count/complete_range.c`) is given in the Supplement, S2.
+The constants were not optimised, and the true bound is much lower: the exhaustive search on small boards (`worst_case/complete_range.c`) is given in the Supplement, S2.
 
 # Appendix C. Proofs of Propositions 1 and 3
 ## C.1. The toroidal board
@@ -1045,7 +1045,7 @@ per direction. Numerical checks of the proposition are given in the Supplement, 
 
 ## D.1. Proof of Theorem 5
 
-![**Fig. 3.** The construction of Theorem 5 for the formula $(x_1 \vee x_2) \wedge (\neg x_1 \vee x_2) \wedge (x_1 \vee \neg x_2)$: the top four rows of the $121 \times 121$ board. Blue squares are variable squares, orange squares are clause squares. The rooks (R) set $x_1 = x_2 = 1$; each attacks the row of the literal that became false (lines). The squares of one clause lie on a common diagonal (dashed); the bishop (B) of a clause stands on the square of a true literal, and the squares attacked by the rooks are marked ×.](figures/fig5-army-gadget-en.pdf){width=100%}
+![**Fig. 3.** The construction of Theorem 5 for the formula $(x_1 \vee x_2) \wedge (\neg x_1 \vee x_2) \wedge (x_1 \vee \neg x_2)$: the top four rows of the $121 \times 121$ board. Blue squares are variable squares, orange squares are clause squares. The rooks (R) set $x_1 = x_2 = 1$; each attacks the row of the literal that became false (lines). The squares of one clause lie on a common diagonal (dashed); the bishop (B) of a clause stands on the square of a true literal, and the squares attacked by the rooks are marked ×.](figures/fig3-army-gadget-en.pdf){width=100%}
 
 Let a formula with variables $x_1, \dots, x_v$ and clauses $C_1, \dots, C_m$ be given; every clause
 has from one to three literals of different variables. Put $B = 4v$ and $H = G = B(m + 2)$.
