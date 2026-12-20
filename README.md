@@ -144,7 +144,7 @@ gcc -O3 -march=native -fopenmp -o armies armies.c
 python3 one_bishop.py                         # the formula for one bishop, about two minutes
 cd ../..
 
-python3 paper/tables.py                       # Table 2 and Tables S6, S7, S10, S14-S18 are checked against the data
+python3 paper/tables.py                       # Table 4 and Tables S6, S7, S10, S14-S18 are checked against the data
 python3 paper/figures/make_figures.py && python3 paper/build.py   # the figures and all four PDFs
 ```
 
@@ -208,7 +208,7 @@ day. Stages 3 and 4 were not carried out for this section.
 
 ColorSplit: counting n-queens solutions by splitting the board into colors,
 [doi:10.5281/zenodo.23901119](https://doi.org/10.5281/zenodo.23901119). The counting method of
-Section 5 is ColorSplit carried over from queens to one diagonal; the programs and values of that work
+Section 6 is ColorSplit carried over from queens to one diagonal; the programs and values of that work
 are not used here.
 
 ## Version history
@@ -223,7 +223,7 @@ are not used here.
   and the literature review moved to the Supplement. The statements and their numbers did not change;
   the old and the new numbers of sections, tables and figures are matched in `literature/README.md`.
 - 3.2: the book of Kotesovec, Non-attacking chess pieces (6th ed., 2013), checked in full. Proposition 3
-  is a special case of a general rule given there (Section 12.1 of the book), now cited in Section 4,
+  is a special case of a general rule given there (Section 12.1 of the book), now cited in Section 5,
   Section 1.3, Appendix C and Section S3.2; the row h = 2 for one diagonal is in the book up to n = 16
   (all 16 numbers agree with ours; the new terms are those for n from 17 to 23); the approximation for
   semi-queens in S4.4 is now cited from the book itself; two numbers of Table S16 are confirmed by the
@@ -231,12 +231,18 @@ are not used here.
 - 3.3 (20 December 2026): a full recheck of the repository, the computations, the text and the
   conclusion; the report is [`RECHECK.md`](RECHECK.md) (in Russian). All programs were rerun on a clean
   copy of the repository, the numbers T(n, h) were recomputed by newly written programs, and the
-  computation of a(24) was repeated on another machine (same value, same number of states).
-  Corrected: in Table 3 the row "part of the second diagonal" gave the share of invisible instances
+  computation of a(24) was repeated on another machine (same value, same number of states); a(24)
+  was also confirmed by the separately written program of Meta AI (all 328 partial sums agree).
+  Corrected: in Table 2 the row "part of the second diagonal" gave the share of invisible instances
   over the whole grid, not at the threshold as the other rows do (now 3–87% instead of 2–33%); the
   value 0.944 for queens was attributed to Simkin alone (the digits are from Nobel, Agrawal, Boyd);
   the matching problem had two different names in the English text; typos, outdated references to
-  sections, inexact rounding. The theorems and the computed numbers did not change.
+  sections, inexact rounding. The paper was also rearranged so that the argument runs without
+  interruption: the worst case (Section 3), random boards (Section 4), the counts on the empty board
+  (Sections 5 and 6), armies (Section 7); the introduction got a short guide to the paper, the
+  conclusion is written as a list of boundaries, and the reference list stands at the end. The
+  theorems and the computed numbers did not change. Section and table numbers in this history are
+  those of the current version.
 
 ## License
 

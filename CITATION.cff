@@ -39,9 +39,10 @@ abstract: >-
   in the book up to n = 16 (all values agree); the theorems and all numbers are unchanged. Version 3.3
   is the result of a full recheck (repository, computations, text): all programs were rerun on a clean
   copy, the numbers T(n, h) were recomputed by newly written programs, the computation of a(24) was
-  repeated on another machine with the same result, and inaccuracies in the
-  text were corrected (one row of Table 3, an attribution, naming, typos); the theorems and the
-  computed numbers are unchanged.
+  repeated on another machine with the same result, a(24) was confirmed by a second, separately
+  written program (Meta AI; all 328 partial sums agree), inaccuracies in the text were corrected (one
+  row of a table, an attribution, naming, typos), and the paper was rearranged (worst case, random
+  boards, counts, armies; references at the end); the theorems and the computed numbers are unchanged.
 preferred-citation:
   type: article
   title: "Queens between P and NP-completeness: where the hardness appears. New terms of the sequence A099152"

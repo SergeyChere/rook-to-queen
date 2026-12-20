@@ -35,9 +35,8 @@ abstract: |
 ## 1.1. The question
 
 A rook attacks along its row and column; a queen also attacks along the diagonals of two directions.
-There are intermediate pieces between them (Fig. 1): a rook may attack along a diagonal only $h$
-squares far, in one direction or in two. A *semi-queen* is a rook that attacks along the whole
-diagonal of one direction.
+In between are rooks that also attack $h$ squares along a diagonal, in one direction or in two
+(Fig. 1). A *semi-queen* is a rook that attacks along the whole diagonal of one direction.
 
 ![**Fig. 1.** From the rook to the queen. In the top row the piece attacks along the diagonal of one direction, in the bottom row along both; $h$ is the range along the diagonal. On the left the rook ($h = 0$), on the right the whole diagonal: the semi-queen and the queen.](figures/fig1-pieces-en.pdf){width=100%}
 
@@ -51,9 +50,8 @@ NP-complete (Gent, Jefferson, Nightingale, 2017). Hence the question of this wor
 rook and the queen does NP-completeness appear?**
 
 One can go from the rook to the queen in two ways: by adding diagonal directions (rook, semi-queen,
-queen) and by lengthening the diagonal ($h = 0, 1, \dots, n - 1$). There is also a third way: not to
-join the rook and the bishop in one piece, but to put them on one board as separate pieces
-(Section 7).
+queen) and by lengthening the diagonal ($h = 0, 1, \dots, n - 1$). There is also a third way: to keep
+the rook and the bishop as separate pieces on one board (Section 7).
 
 ## 1.2. The answer
 
@@ -74,21 +72,20 @@ direction nor a long diagonal is needed. Completion is hard for the whole diagon
 (Theorem 3) but solvable in polynomial time for every fixed range (Proposition 2), so for completion
 the hardness appears somewhere between these ranges. On random boards it is the other way round: one
 diagonal stays easy for solvers at every range, and hardness builds up only with the second diagonal,
-when the range becomes comparable with the side of the board (Section 6). Joining the rook and the
+when the range becomes comparable with the side of the board (Section 4). Joining the rook and the
 bishop in one piece is not needed for hardness: an army of rooks and bishops on a board with blocked
 squares is also an NP-complete problem (Theorem 5), although rooks alone and bishops alone are placed
 by a matching.
 
 Along the way we obtain exact numbers:
 
-- two new terms of the OEIS sequence A099152 (the number of placements of $n$ semi-queens; Section 5):
+- two new terms of OEIS A099152, the number of placements of $n$ semi-queens (Section 6):
   $$a(23) = 2{,}452{,}698{,}322{,}587{,}379{,}741, \qquad a(24) = 38{,}599{,}821{,}607{,}389{,}728{,}249;$$
-- the numbers of placements $T(n, h)$ of pieces of range $h$ (Section 4). For a fixed $h$ their share
+- the numbers of placements $T(n, h)$ of pieces of range $h$ (Section 5). For a fixed $h$ their share
   among the placements of rooks tends to $e^{-h}$ for one diagonal and to $e^{-2h}$ for two (a special
   case of a general rule of Kotesovec, 2013), and 90% of the effect of the whole diagonal is reached at
   a range between $0.54$ and $0.70$ of the side of the board;
-- the numbers of armies of rooks and bishops of all compositions on boards up to $11 \times 11$
-  (Section 7).
+- the numbers of armies of rooks and bishops of all compositions for $n \le 11$ (Section 7).
 
 ## 1.3. What is new and how reliable it is
 
@@ -98,23 +95,34 @@ source is given; sources read only as abstracts or through secondary sources are
 reference list. *Computed*: exact numbers with the list of checks. *Measured*: experiments on random
 boards.
 
-We regard as our contribution Theorems 2–5, the explicit constants in Proposition 2, the new terms of
-A099152, the numbers $T(n, h)$ (except for the rows known from the OEIS and from the book of
-Kotesovec, 2013) and the numbers of armies, the measurements on random boards and the observation
-about the 90%. For the semi-queen on a *sub-board* NP-completeness is known from discrete tomography
-(Brunetti, Del Lungo, Gritzmann, de Vries, 2008); Theorems 2 and 3 are the whole-board statements,
-which we did not find in the literature. The qualitative part of Proposition 2 follows from a theorem
-of Coulson and Perarnau (2017), and Propositions 3 and 5 are obtained by standard arguments, where
-Proposition 3 is a special case of a general rule of Kotesovec (2013); we do not claim their novelty.
-The values of $a(23)$ and $a(24)$ were confirmed by a second,
-separately written program of the same method. Section 7 was added last: its
+**Our contribution:** Theorems 2–5, the explicit constants in Proposition 2, the new terms of
+A099152, the numbers $T(n, h)$ (except the rows known from the OEIS and from Kotesovec, 2013), the
+numbers of armies, the measurements on random boards and the 90% observation.
+
+**What was known.** For the semi-queen on a *sub-board* NP-completeness is known from discrete
+tomography (Brunetti, Del Lungo, Gritzmann, de Vries, 2008); Theorems 2 and 3 are the whole-board
+statements, which we did not find in the literature. The qualitative part of Proposition 2 follows
+from a theorem of Coulson and Perarnau (2017), and Propositions 3 and 5 are obtained by standard
+arguments, where Proposition 3 is a special case of a general rule of Kotesovec (2013); we do not
+claim their novelty.
+
+**Caveats.** The values of $a(23)$ and $a(24)$ were confirmed by a second, separately written program
+of the same method, but not by a different method. Section 7 was added last: its
 numbers have not yet been recomputed by another AI system or by the author. A literature search does
 not prove that no results exist, and the proofs have not been independently refereed.
 
+## 1.4. How the paper is organised
+
+Section 2 introduces the pieces and the problems. Section 3 answers the question of the paper for the
+worst case, and Section 4 for random boards. Sections 5 and 6 give exact numbers of placements on the
+empty board: for pieces of bounded range and for semi-queens. Section 7 is devoted to the third way,
+rooks and bishops on one board. The conclusion is in Section 8 and the open questions are in Section 9;
+Section 10 describes the code, the data and the author's contribution. The proofs are collected in
+Appendices A–D.
+
 The checks by programs, the details of the counting and of the measurements, the full tables and the
-literature review are moved to the *Supplement*, a separate file in the archive of the paper;
-references to it look like "Supplement, S3". The programs and the data are in the same archive
-(Section 10.2).
+literature review are moved to the *Supplement*, a separate file in the archive of the paper (cited
+as "Supplement, S3"). The programs and the data are in the same archive (Section 10.2).
 
 # 2. Problems and notation
 
@@ -246,8 +254,8 @@ completed (Supplement, S2). The proofs are in Appendix B.
 ## 3.4. Neighbouring results and what the theorems do not give
 
 For queens both problems are NP-complete and \#P-complete (Gent, Jefferson, Nightingale, 2017,
-Theorem 37 and Corollary 38). Their reduction uses both diagonal directions; the authors do not ask
-whether the second direction is needed. The results closest to Theorem 4 are the puzzle "Parks", also
+Theorem 37 and Corollary 38). Their reduction uses both diagonal directions; whether the second
+is needed is not asked. The results closest to Theorem 4 are the puzzle "Parks", also
 known as Star Battle (Minevich, Cunningham, Karan, Gyllinsky, 2024), range-limited queens on a board
 with walls (Martin, 2007) and queens on polyominoes (Langlois-Rémillard, Müßig, 2026). There the
 hardness comes from coloured regions, walls or the shape of the board; the case "one piece in each row
@@ -258,17 +266,103 @@ problem of binary X-rays of permutations (Brunetti et al., 2008; Nordh, 2017). B
 Bebeacua, Mansour, Postnikov and Severini (2005), checked by exhaustive search for $n \le 20$
 (Nordh, 2008) and not yet proved (Li, Liu, Yao, 2026), it is solvable by dynamic programming, so
 NP-completeness should not be expected there. On the toroidal board with one obligatory diagonal there
-is no placement at all for even $n$, and the cheap checks do not always see this (Proposition 1,
-Appendix C); we found no complexity results for the problem on the torus. Finally, the theorems are
-about the worst case; random instances may be easy (Section 6).
+is no placement at all for even $n$, and the cheap checks of Section 4.1 do not always see this
+(Proposition 1, Appendix C); we found no complexity results for the problem on the torus. Finally, the theorems are
+about the worst case; random instances may be easy (Section 4).
 
-# 4. The number of placements on the empty board
+# 4. Random boards: where hardness appears in practice
+
+## 4.1. How we measured
+
+The theorems of Section 3 are about the worst case. To see the hardness in practice, we took random
+instances at the *threshold*, the share of allowed squares at which about half of the instances have a
+solution. For each instance the exact answer was found (the SAT solver CaDiCaL; if its limit was
+exhausted, exhaustive search and then CP-SAT), and three cheap checks that can prove that there is no
+solution were run: the *local* check (a line with no allowed square or with one), *counting* (a linear
+program in which pieces may be placed "in fractions") and the *check modulo 2*. An instance is
+*invisible* if it has no solution and all three checks let it pass. The share of invisible instances
+among the unsolvable ones and the number of steps of backtracking show how hard the instances are in
+practice. Predictions were recorded before the runs; the method, the failed predictions and all data
+are in the Supplement (S5).
+
+## 4.2. From the rook to the queen: directions
+
+First we vary the number of diagonal directions: rooks, one diagonal, both (queens), and pieces in
+between that respect only a share $q$ of the diagonals of the second direction. Besides blocked
+squares, we tested excluded diagonals on the whole board and the toroidal board (Table 2).
+
+| piece | input | worst case | invisible among unsolvable | median backtracking steps |
+|:----------------|:----------------|:--------------------------|:----------------------|:----------------------|
+| rooks | blocked squares | P | 0% | at most 35 |
+| one diagonal | blocked squares | NP-complete (Theorem 2) | 3–10% | does not grow up to $n = 40$ |
+| part of the second diagonal (share $q$) | blocked squares | NP-complete | for $n = 20$: from 3% ($q = 0$) to 87% ($q = 1$) | grows with $q$ |
+| queens | blocked squares | NP-complete (Gent et al.) | 90–93% for $n$ from 40 to 56 | $49{,}501$ for $n = 40$; $1{,}077{,}866$ for $n = 56$ |
+| one diagonal | excluded diagonals, whole board | open (Section 3.4) | 26–31% | $43{,}607$ for $n = 16$ |
+| queens | excluded diagonals, whole board | not known for the whole board | 61–78% | 6010 for $n = 16$; $193{,}943$ for $n = 20$ |
+| torus, one diagonal | blocked squares | open | 6–34% | from 11 to 85 |
+| torus, queens | blocked squares | open (Brunner et al., 2025) | 65–100% | up to $13{,}749$ |
+
+: **Table 2.** Random instances at the threshold: from the rook to the queen by diagonal directions.
+
+1. **The worst case and random instances diverge.** With one diagonal the problem is NP-complete, but
+   almost all unsolvable random instances are caught by the cheap checks, and backtracking does not
+   grow up to $n = 40$. The share of invisible instances grows with the share $q$ of the diagonals of
+   the second direction that are taken into account: for $n = 20$ it is 3, 13, 43, 46 and 87% for
+   $q = 0$, $0.25$, $0.5$, $0.75$ and 1.
+2. **With excluded diagonals one diagonal is hard for backtracking.** For $n = 16$ the median is
+   $43{,}607$ steps, more than for queens. This does not show that the problem itself is hard: the
+   criterion from the conjecture on binary X-rays (Section 3.4) answered all 2400 instances correctly.
+3. **Queens at the threshold are almost invisible to the cheap checks.** Backtracking grows on average
+   by a factor of $2.3$ per four squares of the side ($n$ from 24 to 56), roughly as $1.23^n$; this
+   agrees with the bounds $2^{\Omega(n)}$ under ETH and $O^*(8^n)$ (Brunner et al., 2025).
+
+## 4.3. From the rook to the queen: range
+
+Now the range is varied: the piece attacks $h$ squares along the diagonal, one diagonal or two;
+$n = 12$, 16, 20 and 24, $142{,}800$ instances in total. The data for $n = 24$ are in Table 3.
+
+| $h$ | one diagonal: threshold | one diagonal: invisible, % | two diagonals: threshold | two diagonals: invisible, % | two diagonals: median backtracking steps |
+|:---------|:------------|:-------------|:------------|:-------------|:--------------|
+| 0 | 0.168 | 0 | 0.168 | 0 | 24 |
+| 1 | 0.173 | 0 | 0.177 | 0 | 7 |
+| 2 | 0.173 | 0 | 0.177 | 0 | 8 |
+| 3 | 0.174 | 0 | 0.173 | 2 | 24 |
+| 4 | 0.173 | 0 | 0.188 | 3 | 24 |
+| 5 | 0.168 | 0 | 0.191 | 11 | 25 |
+| 6 | 0.182 | 0 | 0.195 | 17 | 31 |
+| 8 | 0.177 | 2 | 0.213 | 56 | 41 |
+| 23 (whole) | 0.195 | 7 | 0.271 | 89 | 961 |
+
+: **Table 3.** Random $24 \times 24$ boards: the threshold, the share of invisible instances among the unsolvable ones and the work of backtracking depending on the range $h$. A median below $n$ means that more than half of the instances are unsolvable and backtracking sees it at once.
+
+1. **One square of the diagonal is invisible on random boards.** For $h = 1$ the threshold moves by at
+   most $0.02$, and of 4466 unsolvable instances the three checks together let six pass, although in
+   the worst case the problem is already NP-complete (Theorem 4).
+2. **One diagonal stays easy at every range:** at most 14% of the instances are invisible, and
+   backtracking does not grow.
+3. **With two diagonals hardness builds up gradually.** The share of invisible instances passes 10% at
+   $h = 3$ on $12 \times 12$ and $16 \times 16$ boards and at $h = 5$ on $20 \times 20$ and
+   $24 \times 24$ boards, while backtracking grows only at full range: 961 steps against 24 for rooks
+   for $n = 24$. What matters is the range relative to the side of the board, not the number of
+   squares; the same scale is seen in the number of placements on the empty board (Section 5).
+
+# 5. The number of placements on the empty board
+
+How many placements remain on the empty board as the diagonal gets longer? There is no additional
+input here, but the scale is the same as in the measurements of Section 4.3: what matters is the range
+relative to the side of the board (an observation, not a proved connection).
 
 Let $T(n, h)$ be the number of placements of $n$ pieces of range $h$ on the empty $n \times n$ board;
 for one and for two diagonals these are different numbers. For $h = 0$ it is $n!$, for $h \ge n - 1$
 the number of placements of semi-queens (OEIS A099152) or of queens (A000170). The values for $n = 14$
-are given in Table 2; the numbers for all $n \le 14$, and for $h = 2$, 3 and 4 up to $n = 23$, 19 and
+are given in Table 4; the numbers for all $n \le 14$, and for $h = 2$, 3 and 4 up to $n = 23$, 19 and
 17, are in the Supplement (S3).
+
+**What is known.** The rows $T(n, h)$ for $h = 1$ and for full range are in the OEIS, and the row $h = 2$ for two
+diagonals is A396796; our numbers agreed with it for all $n \le 23$. Kotesovec (2013, p.\ 647) gives
+the row $h = 2$ for one diagonal up to $n = 16$; all 16 numbers agree with ours, so only its terms for
+$n$ from 17 to 23 are new. The rows $h = 3$ and 4 were found neither in the OEIS (search of
+18 December 2026) nor in the book of Kotesovec (Supplement, S3).
 
 | $h$ | one diagonal | two diagonals |
 |:------------------|-----------------:|-----------------:|
@@ -287,7 +381,9 @@ are given in Table 2; the numbers for all $n \le 14$, and for $h = 2$, 3 and 4 u
 | 12 | $369{,}158{,}166$ | $371{,}116$ |
 | 13 (whole diagonal) | $367{,}854{,}835$ | $365{,}596$ |
 
-: **Table 2.** The number of placements $T(14, h)$ on the empty $14 \times 14$ board.
+: **Table 4.** The number of placements $T(14, h)$ on the empty $14 \times 14$ board.
+
+![**Fig. 2.** Share of the effect of the diagonal reached by range $h$: the quantity $\ln(n!/T(n, h))$ as a percentage of its value at full range. The horizontal dashed line is 90%. The black dashed curve is the share of pairs of squares of the diagonal at distance at most $h$ for $n = 14$.](figures/fig4-share-en.pdf){width=100%}
 
 The first square of the diagonal takes away the most: for $n = 14$ it reduces the number of
 placements by a factor of $2.54$ for one diagonal and $7.48$ for two. The whole diagonal reduces it by
@@ -304,8 +400,10 @@ standard (Appendix C). Proposition 3 is a special case of a general rule given b
 Section 12.1): if leapers that together attack $m$ squares are added to the rook, the share of
 placements among the $n!$ tends to $e^{-m/2}$. The book derives the rule from the Poisson
 approximation and checks it by the Monte Carlo method; here $m = 2h$ for one diagonal and $m = 4h$ for
-two. For $h = 1$ the statement is classical: for one diagonal
-$T(n, 1) = D(n) + D(n - 1)$, where $D(n)$ is the number of derangements, and for two it is
+two.
+
+For $h = 1$ the statement is classical: for one diagonal $T(n, 1) = D(n) + D(n - 1)$, where $D(n)$
+is the number of derangements, and for two it is
 Hertzsprung's problem (OEIS A002464; Kaplansky, 1944). The convergence is slow: for $h = 4$ and
 $n = 17$ the ratio $T(n, h)/n!$ exceeds the limit by a factor of $1.81$ for one diagonal and $2.72$
 for two.
@@ -323,19 +421,12 @@ attacks. For one diagonal the range that gives 90% of the effect agreed with thi
 from 9 to 14; for two it was the same for $n = 9$ and one square larger for $n$ from 10 to 14. This is
 a heuristic, not a proof.
 
-![**Fig. 2.** Share of the effect of the diagonal reached by range $h$: the quantity $\ln(n!/T(n, h))$ as a percentage of its value at full range. The horizontal dashed line is 90%. The black dashed curve is the share of pairs of squares of the diagonal at distance at most $h$ for $n = 14$.](figures/fig4-share-en.pdf){width=100%}
+# 6. New terms of A099152
 
-The rows $T(n, h)$ for $h = 1$ and for full range are in the OEIS, and the row $h = 2$ for two
-diagonals is A396796; our numbers agreed with it for all $n \le 23$. Kotesovec (2013, p.\ 647) gives
-the row $h = 2$ for one diagonal up to $n = 16$; all 16 numbers agree with ours, so only its terms for
-$n$ from 17 to 23 are new. The rows $h = 3$ and 4 were found neither in the OEIS (search of
-18 December 2026) nor in the book of Kotesovec (Supplement, S3).
+## 6.1. What was known, and the method
 
-# 5. New terms of A099152
-
-## 5.1. What was known, and the method
-
-A099152($n$) is the number of placements of $n$ semi-queens on the empty board. On 20 December 2026
+For full range and one diagonal, $T(n, h)$ is A099152($n$), the number of placements of $n$
+semi-queens on the empty board; for this row we have a separate counting method. On 20 December 2026
 the OEIS has 23 terms, from $n = 0$ to $n = 22$; the last one,
 $a(22) = 162{,}620{,}408{,}199{,}641{,}115$, was added by V. Jovovic on 5 December 2026. A counting
 method has been published only for $n \le 18$ (Cavenagh, Wanless, 2010).
@@ -352,29 +443,34 @@ $$a(n) = \sum_{R,\,C} F(R, C)\,\Bigl[F(\bar C, \bar R) + \sum_{r} F(\bar C \setm
 where the bar denotes the complement and the inner sum is over $r$ outside $R$ and $C$ (the piece
 $(r, r)$ on the main diagonal). The function $F$ is computed diagonal by diagonal from the farthest to
 the nearest, sets with the same $(R, C)$ are merged, and states from which the required sum of shifts
-cannot be reached are discarded. The program (`count/sqcount.c`) is described in the Supplement (S4).
+cannot be reached are discarded. The program is `count/sqcount.c` (Supplement, S4).
 
-## 5.2. Results and checks
+## 6.2. Results and checks
 
 $$a(23) = 2{,}452{,}698{,}322{,}587{,}379{,}741, \qquad a(24) = 38{,}599{,}821{,}607{,}389{,}728{,}249.$$
 
 Computing $a(23)$ took 33 minutes on two cores ($3.11 \cdot 10^9$ states), $a(24)$ 93 minutes on the
-author's server ($7.20 \cdot 10^9$ states). Checks: the program reproduces all known terms; the
-partial sums for $n \le 12$ agreed with an independent exhaustive search; the residue modulo 4, which
-follows from the symmetries of the problem and is computed by a separate program, agreed for both new
-terms; a recount of $a(23)$ without the symmetry and a repeated run on the author's server gave the
-same 290 partial sums; a repeated run for $a(24)$ on another machine gave the same value and the same
-number of states. At the author's request the Meta AI agent wrote its own program of the same
-method, organised differently, and computed $a(21)$–$a(23)$ with it: all 290 partial sums for $n = 23$
-agreed with ours. The forecasts recorded before the computation held: for $a(23)/a(22)$ the forecast
-was $15.08 \pm 0.02$, the result $15.0824$; for $a(24)/a(23)$ between $15.7369$ and $15.7383$, the
-result $15.73770$. The full list of checks is in the Supplement (S4).
+author's server ($7.20 \cdot 10^9$ states). The main checks:
 
-**Caveat.** Agreement of two programs of one method checks the implementation but not the method
-itself. Both terms were computed by two separately written programs of one method, and neither has
-been recomputed by a different method.
+1. the program reproduces all known terms, and the partial sums for $n \le 12$ agreed with an
+   independent exhaustive search;
+2. the residue modulo 4, which follows from the symmetries of the problem and is computed by a
+   separate program, agreed for both new terms;
+3. a recount of $a(23)$ without the symmetry and a rerun on the author's server gave the same 290
+   partial sums; a rerun of $a(24)$ on another machine gave the same value and state count;
+4. at the author's request the Meta AI agent wrote its own program of the same method, organised
+   differently, and computed $a(21)$–$a(24)$ with it: all 290 partial sums for $n = 23$ and all 328
+   for $n = 24$ agreed with ours;
+5. the forecasts recorded before the computation held: for $a(23)/a(22)$ the forecast was
+   $15.08 \pm 0.02$, the result $15.0824$; for $a(24)/a(23)$ between $15.7369$ and $15.7383$, the
+   result $15.73770$.
 
-## 5.3. Growth of the sequence
+The full list of checks is in the Supplement (S4).
+
+**Caveat.** Both programs implement one method, so their agreement checks the implementation, not the
+method: neither new term has been recomputed by a different method.
+
+## 6.3. Growth of the sequence
 
 The preprint of Oakwood (certXiv:2612.00063, 12 December 2026) claims the theorem
 $a(n) = n! \cdot \exp(nV + o(n))$ with $\rho = e^V = 0.6554531858683474\ldots$ According to the
@@ -385,96 +481,24 @@ from 17 to 24, and the factor $a(n)/(n!\,\rho^n)$ grows slowly towards about $1.
 The same approach gives a forecast: $a(25)/a(24)$ lies between $16.3921$ and $16.3934$, that is,
 $a(25) \approx 6.3276 \cdot 10^{20}$.
 
-# 6. Measurements on random boards
-
-## 6.1. How we measured
-
-The theorems of Section 3 are about the worst case. To see the hardness in practice, we took random
-instances at the *threshold*, the share of allowed squares at which about half of the instances have a
-solution. For each instance the exact answer was found (the SAT solver CaDiCaL; if its limit was
-exhausted, exhaustive search and then CP-SAT), and three cheap checks that can prove that there is no
-solution were run: the *local* check (a line with no allowed square or with one), *counting* (a linear
-program in which pieces may be placed "in fractions") and the *check modulo 2*. An instance is
-*invisible* if it has no solution and all three checks let it pass. The share of invisible instances
-among the unsolvable ones and the number of steps of backtracking show how hard the instances are in
-practice. Predictions were recorded before the runs; the method, the failed predictions and all data
-are in the Supplement (S5).
-
-## 6.2. From the rook to the queen: directions
-
-| piece | input | worst case | invisible among unsolvable | median backtracking steps |
-|:----------------|:----------------|:--------------------------|:----------------------|:----------------------|
-| rooks | blocked squares | P | 0% | at most 35 |
-| one diagonal | blocked squares | NP-complete (Theorem 2) | 3–10% | does not grow up to $n = 40$ |
-| part of the second diagonal (share $q$) | blocked squares | NP-complete | for $n = 20$: from 3% ($q = 0$) to 87% ($q = 1$) | grows with $q$ |
-| queens | blocked squares | NP-complete (Gent et al.) | 90–93% for $n$ from 40 to 56 | $49{,}501$ for $n = 40$; $1{,}077{,}866$ for $n = 56$ |
-| one diagonal | excluded diagonals, whole board | open (Section 3.4) | 26–31% | $43{,}607$ for $n = 16$ |
-| queens | excluded diagonals, whole board | not known for the whole board | 61–78% | 6010 for $n = 16$; $193{,}943$ for $n = 20$ |
-| torus, one diagonal | blocked squares | open | 6–34% | from 11 to 85 |
-| torus, queens | blocked squares | open (Brunner et al., 2025) | 65–100% | up to $13{,}749$ |
-
-: **Table 3.** Random instances at the threshold: from the rook to the queen by diagonal directions.
-
-1. **The worst case and random instances diverge.** With one diagonal the problem is NP-complete, but
-   almost all unsolvable random instances are caught by the cheap checks, and backtracking does not
-   grow up to $n = 40$. The share of invisible instances grows with the share $q$ of the diagonals of
-   the second direction that are taken into account: for $n = 20$ it is 3, 13, 43, 46 and 87% for
-   $q = 0$, $0.25$, $0.5$, $0.75$ and 1.
-2. **With excluded diagonals one diagonal is hard for backtracking.** For $n = 16$ the median is
-   $43{,}607$ steps, more than for queens. This does not show hardness of the problem itself: the
-   criterion from the conjecture on binary X-rays (Section 3.4) gave the correct answer on all 2400
-   instances.
-3. **Queens at the threshold are almost invisible to the cheap checks.** Backtracking grows on average
-   by a factor of $2.3$ per four squares of the side ($n$ from 24 to 56), roughly as $1.23^n$; this
-   agrees with the bounds $2^{\Omega(n)}$ under ETH and $O^*(8^n)$ (Brunner et al., 2025).
-
-## 6.3. From the rook to the queen: range
-
-The third series: the piece attacks $h$ squares along the diagonal, one diagonal or two,
-$n = 12$, 16, 20 and 24, $142{,}800$ instances in total. The data for $n = 24$ are in Table 4.
-
-| $h$ | one diagonal: threshold | one diagonal: invisible, % | two diagonals: threshold | two diagonals: invisible, % | two diagonals: median backtracking steps |
-|:---------|:------------|:-------------|:------------|:-------------|:--------------|
-| 0 | 0.168 | 0 | 0.168 | 0 | 24 |
-| 1 | 0.173 | 0 | 0.177 | 0 | 7 |
-| 2 | 0.173 | 0 | 0.177 | 0 | 8 |
-| 3 | 0.174 | 0 | 0.173 | 2 | 24 |
-| 4 | 0.173 | 0 | 0.188 | 3 | 24 |
-| 5 | 0.168 | 0 | 0.191 | 11 | 25 |
-| 6 | 0.182 | 0 | 0.195 | 17 | 31 |
-| 8 | 0.177 | 2 | 0.213 | 56 | 41 |
-| 23 (whole) | 0.195 | 7 | 0.271 | 89 | 961 |
-
-: **Table 4.** Random $24 \times 24$ boards: the threshold, the share of invisible instances among the unsolvable ones and the work of backtracking depending on the range $h$. A median below $n$ means that more than half of the instances are unsolvable and backtracking sees it at once.
-
-1. **One square of the diagonal is invisible on random boards.** For $h = 1$ the threshold moves by at
-   most $0.02$, and of 4466 unsolvable instances the three checks together let six pass, although in
-   the worst case the problem is already NP-complete (Theorem 4).
-2. **One diagonal stays easy at every range:** at most 14% of the instances are invisible, and
-   backtracking does not grow.
-3. **With two diagonals hardness builds up gradually.** The share of invisible instances passes 10% at
-   $h = 3$ on $12 \times 12$ and $16 \times 16$ boards and at $h = 5$ on $20 \times 20$ and
-   $24 \times 24$ boards, while backtracking grows only at full range: 961 steps against 24 for rooks
-   for $n = 24$. What matters is the range relative to the side of the board, not the number of
-   squares — the same scale as in Section 4.
-
 # 7. The rook and the bishop as separate pieces: armies
 
 ## 7.1. Setting
 
+In Sections 3–6 the rook and the bishop were joined in one piece. The third way is to keep them as
+separate pieces on one board.
+
 An *army* is a set of $r$ rooks and $b$ bishops on the $n \times n$ board in which no piece attacks
 another. A piece cannot shield an attack (the piece nearest to a rook on its row is already attacked),
 so the condition is equivalent to three: two rooks stand in different rows and columns; two bishops
-stand on different diagonals of both directions; a rook and a bishop share neither a row, nor a column,
-nor a diagonal.
+stand on different diagonals of both directions; a rook and a bishop share no row, column or diagonal.
 
 ::: {.defn title="Problem A" note="an army on a board with blocked squares"}
 Given $n$, a set $A$ of allowed squares and numbers $r$ and $b$. Is there an army of $r$ rooks and $b$
 bishops all of whose pieces stand in $A$?
 :::
 
-For $b = 0$ this is the problem for rooks, for $r = 0$ for bishops; both are solved by a matching
-(Section 3.1).
+For $b = 0$ this is the problem for rooks, for $r = 0$ for bishops; both are in P (Section 3.1).
 
 ## 7.2. The worst case
 
@@ -490,31 +514,30 @@ at most $k$ pieces of one of the kinds remain to be added.
 :::
 
 The result is a hill: at the edges, where the pieces of one kind are few, the problem is in P, and when
-both numbers grow it is NP-complete. **Idea of the proof of Theorem 5** (Fig. 3): a reduction from
-3-SAT (Garey, Johnson, 1979). A rook in the column of a variable chooses its value and attacks the row
+both numbers grow it is NP-complete.
+
+**Idea of the proof of Theorem 5** (Fig. 3 in Appendix D): a reduction from 3-SAT (Garey, Johnson,
+1979). A rook in the column of a variable chooses its value and attacks the row
 of the literal that became false. The squares of one clause stand one in each row of its literals and
-lie on a common diagonal, so only one bishop can stand on them, and it can stand only in the row of a
-true literal. To keep the rooks off the squares of the bishops, three *ballast* squares, which also
+lie on a common diagonal, so only one bishop fits on them, and only in the row of a true literal. To keep the rooks off the squares of the bishops, three *ballast* squares, which also
 require bishops, are added under every clause square. The full proof is in Appendix D. The construction
 was checked by a program on 3000 random formulas; without the ballast it gives false solutions
 (Supplement, S1).
 
-## 7.3. Counts and random boards
+## 7.3. The number of armies
 
 Let $M(n, b)$ be the number of armies of $n - b$ rooks and $b$ bishops on the empty $n \times n$ board.
 We counted the armies of all compositions for $n \le 11$, split by the colours of the bishops; for
-$n \le 8$ the tables of two different programs agreed in full. For the $8 \times 8$ board:
-$$\begin{gathered} M(8, b) = 40{,}320,\ \ 88{,}488,\ \ 294{,}296,\ \ 1{,}001{,}736,\ \ 2{,}938{,}536, \\ 7{,}107{,}240,\ \ 14{,}086{,}608,\ \ 22{,}084{,}888,\ \ 22{,}522{,}960 \end{gathered}$$
-for $b = 0, 1, \dots, 8$.
+$n \le 8$ the tables of two different programs agreed in full. For the $8 \times 8$ board and
+$b = 0, 1, \dots, 8$:
+$$\begin{gathered} M(8, b) = 40{,}320,\ \ 88{,}488,\ \ 294{,}296,\ \ 1{,}001{,}736,\ \ 2{,}938{,}536, \\ 7{,}107{,}240,\ \ 14{,}086{,}608,\ \ 22{,}084{,}888,\ \ 22{,}522{,}960. \end{gathered}$$
 
 1. **Every bishop in place of a rook adds placements,** almost to the end. The most placements belong
-   to bishops only for $n \le 8$ and to the composition of one rook and $n - 1$ bishops for $n = 9$, 10
-   and 11.
+   to bishops alone for $n \le 8$ and to one rook with $n - 1$ bishops for $n = 9$, 10 and 11.
 2. **An army never has more than $2n - 2$ pieces** for $2 \le n \le 11$. Four rooks and nine bishops
    fit on the $8 \times 8$ board (56 armies), and the product $r \cdot b$ never exceeds 36. In the
    problem of Jelliss (2005) on the largest product of the numbers of pieces of two kinds, the result
-   given for rooks and bishops is $5 \times 7 = 35$, as the best one found; we do not claim that the
-   number 36 is new.
+   given for rooks and bishops is $5 \times 7 = 35$, as the best one found; we do not claim 36 as new.
 3. **One bishop.** An army of $n - 1$ rooks and one bishop is a placement of rooks in which one rook,
    free along its diagonals, has been replaced by a bishop.
 
@@ -528,11 +551,13 @@ squares of the board at distance $t$ from the square $(i, j)$ on its diagonal of
 the other. As $n \to \infty$, the share $M(n, 1)/(n \cdot n!)$ tends to $2/e^2 \approx 0.2707$.
 :::
 
-On random boards ($n$ from 12 to 24, nine compositions, $47{,}430$ boards; the experiment is arranged
-as in Section 6, with the checks being the separate check for rooks and for bishops and counting) the
-picture is the same as in Section 6. One bishop changes nothing: of 6060 common boards, the answers for
+## 7.4. Random boards
+
+The experiment is arranged as in Section 4 ($n$ from 12 to 24, nine compositions, $47{,}430$ boards;
+the checks are the separate check for rooks and for bishops and counting), and the picture is the
+same. One bishop changes nothing: of 6060 common boards, the answers for
 $b = 0$ and $b = 1$ differed on one. Invisible boards occur only for mixed compositions — up to 32% of
-the unsolvable ones, while for queens with blocked squares it is 90–93% (Table 3). The work of the
+the unsolvable ones, while for queens with blocked squares it is 90–93% (Table 2). The work of the
 solver CaDiCaL is largest for the half-and-half composition and grows with the size of the board, but
 the solver CP-SAT, which reasons with counting, solves the same boards in tens of conflicts: this is a
 difficulty for resolution, not for the problem. With bishops of one direction (semi-bishops) the hill
@@ -541,21 +566,26 @@ is lower. All numbers, semi-bishops and bishops of bounded range are in the Supp
 # 8. Conclusion
 
 The answer to the question where NP-completeness appears between the rook and the queen depends on
-which case is asked about. In the worst case it appears at once. For the blocked-squares problem one
-square of a diagonal of one direction suffices (Theorem 4), and joining the rook and the bishop in one
-piece is not needed for this: an army of rooks and bishops on one board is also an NP-complete
-problem, although each piece on its own is simple (Theorem 5). For completion the boundary runs along
-the length of the diagonal: for a fixed range the problem is polynomial (Proposition 2), for the whole
-diagonal NP-complete (Theorem 3); where exactly between them the hardness appears remains open. On
-random boards everything is shifted towards the queen: one diagonal stays easy at every range, and
-noticeable hardness appears only with the second direction and a range of the order of the side of the
-board.
+which case is asked about. **In the worst case it appears at once.** The boundary runs as follows.
+
+- *Blocked squares:* between the rook and the first square of the diagonal. One neighbouring square
+  of one direction suffices (Theorem 4): no second direction, no long diagonal.
+- *Completion:* along the length of the diagonal. For a fixed range the problem is polynomial
+  (Proposition 2), for the whole diagonal of one direction it is NP-complete (Theorem 3); where exactly
+  between them the hardness appears remains open.
+- *Rooks and bishops as separate pieces:* joining them in one piece is not needed. An army on a board
+  with blocked squares is NP-complete, although each piece on its own is simple (Theorem 5); with a
+  bounded number of pieces of one kind the problem is polynomial (Proposition 4).
+
+**On random boards it appears only near the queen.** One diagonal stays easy at every range;
+noticeable hardness needs the second direction and a range comparable with the side of the board.
 
 The worst-case picture resembles discrete tomography, where the boundary runs between two and three
 directions of lines (Gardner, Gritzmann, Prangenberg, 1999): the rook and the bishop have two directions
 each, while the semi-queen and an army of rooks and semi-bishops have three. The theorems are proved and
 checked by programs on small instances; the statements about random boards are measurements on boards
-up to $56 \times 56$, not theorems.
+up to $56 \times 56$, not theorems. Along the way we obtained two new terms of A099152 and exact numbers
+of placements for pieces of bounded range and for armies (Sections 5–7).
 
 # 9. Open questions
 
@@ -573,21 +603,19 @@ up to $56 \times 56$, not theorems.
    Agrawal, Boyd, 2023) and, by the preprint of Oakwood (2026), $0.422$ for semi-queens.
 5. **A099152.** An independent check of the growth rate from the preprint of Oakwood, an answer about
    the constant factor and a recount of the new terms by a different method are needed.
-6. **Armies.** What is the complexity of the completion of an army, and is the problem hard when the
-   bishops are few but their number is not bounded (in the construction of Theorem 5 the rooks are few
-   and the bishops are many)? Is it true for all $n \ge 2$ that an army has at most $2n - 2$ pieces?
-   Are there formulas for $M(n, b)$ with $b \ge 2$?
+6. **Armies.** How hard is the completion of an army? Is Problem A hard when the bishops are few but
+   not bounded in number (in Theorem 5 the rooks are few and the bishops many)? Does an army have at
+   most $2n - 2$ pieces for all $n \ge 2$? Are there formulas for $M(n, b)$, $b \ge 2$?
 
 # 10. Code, data and author contributions
 
 ## 10.1. Relation to previous work
 
-Problem CPM, on which the proofs of Theorems 2–4 are built, is classical (Itai, Rodeh, 1977); what is
+Problem CPM, on which Theorems 2–4 rest, is classical (Itai, Rodeh, 1977); what is
 new here is carrying it over to the board, where conflict pairs of edges become squares of one
-diagonal. The counting method of Section 5 is ColorSplit, the author's method for the number of
+diagonal. The counting method of Section 6 is ColorSplit, the author's method for the number of
 placements of queens (Cherepanov, 2026): there the board is divided into white and black squares, here
-into the parts above and below the main diagonal. The programs and values of ColorSplit are not used
-here.
+into the parts above and below the main diagonal. The programs and values of that work are not used.
 
 ## 10.2. Code and data
 
@@ -616,7 +644,7 @@ The work was done in December 2026 in four stages.
    the programs, computed $a(23)$ and $T(n, h)$ up to $n = 14$ on a cloud machine with two cores, recorded
    predictions before the runs and marked the ones that failed.
 3. **A separate check by another AI.** At the author's request the Meta AI agent wrote its own program of
-   the same method and recomputed $a(21)$–$a(23)$; all partial sums agreed. Claude checked this program
+   the same method and recomputed $a(21)$–$a(23)$ and, on 20 December, $a(24)$; all partial sums agreed. Claude checked this program
    and its logs.
 4. **The author's own check.** The author searched the OEIS for the rows $T(n, h)$ himself and himself
    found the preprint of Oakwood, which Claude's search had missed. On a rented server the author
@@ -635,7 +663,7 @@ On 20 December 2026, at the author's request, Claude rechecked the whole work: t
 rerun on a clean copy of the archive, the numbers $T(n, h)$ were recomputed by newly written
 programs (Supplement, S3.4), the computation of $a(24)$ was repeated on another machine (S4.6), and
 the numbers in the text were compared with the data. The
-inaccuracies found are corrected in version 3.3 (one row of Table 3 now uses the same definition of
+inaccuracies found are corrected in version 3.3 (one row of Table 2 now uses the same definition of
 the share as the other rows); the theorems and the computed numbers did not change.
 
 # Appendix A. Proofs of Theorems 2 and 3

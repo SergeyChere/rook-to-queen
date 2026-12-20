@@ -112,7 +112,7 @@ compared with the range.
 
 ## S3.1. Growth with the range
 
-The numbers of placements for all $n$ from 4 to 14 are shown in Fig. S1; the values for $n = 14$ are in Table 2 of the paper.
+The numbers of placements for all $n$ from 4 to 14 are shown in Fig. S1; the values for $n = 14$ are in Table 4 of the paper.
 
 ![**Fig. S1.** The number of placements $T(n, h)$ on the empty board for $n = 4, \dots, 14$. Logarithmic scale; the left point of every line is the rooks ($n!$), the right point is the full range.](figures/fig3-counts-en.pdf){width=100%}
 
@@ -143,7 +143,7 @@ gives $2n/3$; for semi-queens
 it is $0.422n$ by the preprint of Oakwood (2026) against $n/3$. Counting pairs is exact only for a
 fixed range (Proposition 3). The law by which the share of the effect depends on $h/n$ on large
 boards remains open (Section S8, question 5). The same scale — the range relative to the side of the
-board — is seen in the measurements of Section 6.3 of the paper; this is an observation, not a proved connection.
+board — is seen in the measurements of Section 4.3 of the paper; this is an observation, not a proved connection.
 
 ## S3.3. Which sequences are known
 
@@ -505,7 +505,7 @@ recount by another method yet.
 
 ## S5.1. From the rook to the queen by directions: the full table
 
-Table S12 is the full version of Table 3 of the paper.
+Table S12 is the full version of Table 2 of the paper.
 
 | piece | input | worst case | invisible among unsolvable | median backtracking steps |
 |:----------------|:----------------|:--------------------------|:----------------------|:----------------------|
@@ -547,7 +547,7 @@ counting arguments: the pigeonhole principle needs exponential resolution refuta
 planes refute it in polynomial time (Buss, Nordström, 2021). The criterion derived from the
 conjecture on binary X-rays was checked on 2400 instances at $n = 12$, 16 and 20.
 
-**On Table 4 of the paper.** The share of allowed squares $p$ varied from $0.10$ to $0.60$ in steps of $0.025$;
+**On Table 3 of the paper.** The share of allowed squares $p$ varied from $0.10$ to $0.60$ in steps of $0.025$;
 100 instances per point, 142,800 in total (`queens/ladder3.py`; the predictions committed before the
 run are in `queens/PREDICTIONS3.md`, the full table in `queens/range_table.md`). All answers were
 obtained by CaDiCaL within its limit. The threshold is the share of allowed squares at which half of
@@ -628,7 +628,7 @@ Most of the work goes into the compositions with about half rooks, and the least
 
 ## S6.2. Random boards
 
-The experiment is arranged as in Section 6 of the paper. A square of the board is open with probability $p$;
+The experiment is arranged as in Section 4 of the paper. A square of the board is open with probability $p$;
 $n - b$ rooks and $b$ bishops must be placed; $n = 12$, 16, 20 and 24, nine compositions from rooks
 only to bishops only, $47{,}430$ boards in total. For every board the exact answer was found and two
 cheap checks were applied. The *separate check* asks whether the rooks fit without the bishops and
@@ -679,7 +679,7 @@ There are more armies with semi-bishops than with bishops: for $n = 10$, twice a
 bishop and 49 times as many with nine. On random boards the hill for semi-bishops is lower: for the
 half-and-half composition $2.5$–$7.5$% of the unsolvable boards are invisible instead of 20–29%, and the
 median number of conflicts of CaDiCaL for $n = 24$ is 617 instead of 6574 (Section S6.5). As
-with queens (Section 6 of the paper), noticeable difficulty on random boards is tied to the second diagonal direction.
+with queens (Section 4 of the paper), noticeable difficulty on random boards is tied to the second diagonal direction.
 
 A **bishop of range $h$** attacks along a diagonal no farther than $h$ squares. For such bishops we
 counted the armies of $n$ pieces for $n \le 8$ (Section S6.4). On the $8 \times 8$ board there are 17
@@ -957,7 +957,7 @@ September 2026 as a counting problem (A396796); the entry has no formula, no asy
 about complexity. The generalisation of Hertzsprung's problem by Claesson (2022) concerns adjacent
 positions and does not extend to distances greater than one (according to the abstract). We did not
 find the observation about the range at which 90% of the effect of the diagonal is reached in the
-literature; its explanation by counting pairs (Section 4 of the paper) is elementary.
+literature; its explanation by counting pairs (Section 5 of the paper) is elementary.
 
 ## S7.6. The growth rate of A099152
 

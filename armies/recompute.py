@@ -353,7 +353,7 @@ def stage_quick():
         run([PY, os.path.join(ROOT, 'paper', 'tables.py')], out=t)
     if os.path.exists(t):
         ok = 'расхождений: 0' in open(t, encoding='utf-8').read()
-        note('ok' if ok else 'diff', 'таблица 2 статьи и таблицы S6, S7, S10, S14–S18 совпадают с данными', '' if ok else 'см. ' + rel(t))
+        note('ok' if ok else 'diff', 'таблица 4 статьи и таблицы S6, S7, S10, S14–S18 совпадают с данными', '' if ok else 'см. ' + rel(t))
 
 
 def stage_counts():
