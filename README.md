@@ -1,6 +1,6 @@
 # Queens between P and NP-completeness: where the hardness appears
 
-Paper, proofs, programs and data. Preprint, version 3.1 (19 December 2026).
+Paper, proofs, programs and data. Preprint, version 3.2 (19 December 2026).
 
 **Main conclusion: the worst case and typical boards diverge.** In the worst case NP-completeness
 appears at the first step away from the rook: blocked squares are NP-complete already for a rook that
@@ -10,7 +10,7 @@ diagonal stays easy at every range, and hardness becomes noticeable only near th
 rook and the bishop in one piece is not needed: rooks and bishops as separate pieces on one board are
 already NP-complete with blocked squares (Section 8 of the paper).
 
-The paper (24 pages) contains the setting, the results with the numbers, the full proofs and the
+The paper (24 pages in English, 25 in Russian) contains the setting, the results with the numbers, the full proofs and the
 conclusion. The checks by programs, the details of the counting and of the measurements, the full tables
 and the literature review are in a separate file, the Supplement (25 pages).
 
@@ -213,6 +213,12 @@ are not used here.
 - 3.1: shortened from 48 to 24 pages with a main conclusion (Section 8); the checks, details, full tables
   and the literature review moved to the Supplement. The statements and their numbers did not change;
   the old and the new numbers of sections, tables and figures are matched in `literature/README.md`.
+- 3.2: the book of Kotesovec, Non-attacking chess pieces (6th ed., 2013), checked in full. Proposition 3
+  is a special case of a general rule given there (Section 12.1 of the book), now cited in Section 4,
+  Section 1.3, Appendix C and Section S3.2; the row h = 2 for one diagonal is in the book up to n = 16
+  (all 16 numbers agree with ours; the new terms are those for n from 17 to 23); the approximation for
+  semi-queens in S4.4 is now cited from the book itself; two numbers of Table S16 are confirmed by the
+  book. The theorems and all numbers did not change.
 
 ## License
 

@@ -4,7 +4,7 @@ subtitle: "To the preprint “Queens between P and NP-completeness: where the ha
 author: "Sergii Cherepanov"
 affiliation: "Independent Researcher, Canada"
 email: "che.sergii@gmail.com"
-version: "Preprint, version 3.1 · 19 December 2026"
+version: "Preprint, version 3.2 · 19 December 2026"
 shorttitle: "Supplementary material"
 lang: en
 abstract-title: "Purpose"
@@ -122,9 +122,13 @@ For $h = 1$ the statement is classical. For one diagonal $T(n, 1) = D(n) + D(n -
 the number of derangements; we checked this identity for $n \le 14$. For two diagonals it is
 Hertzsprung's problem (OEIS A002464; Kaplansky, 1944, from secondary sources). For pieces that attack
 diagonally only at distance exactly $k$, the limits $n!/e$ and $n!/e^2$ with corrections are also
-known (Tauraso, 2006; OEIS entries A110128, A117574, A189281). We did not find the statement for all
-distances from 1 to $h$ at once in the literature. It follows by the same standard argument, and we
-do not claim novelty.
+known (Tauraso, 2006; OEIS entries A110128, A117574, A189281). The general rule is given by Kotesovec
+(2013, Section 12.1, pp.\ 622–624): if leapers that together attack $m$ squares are added to the rook,
+the share of placements among the $n!$ tends to $e^{-m/2}$. His examples include our piece with one
+diagonal of range 2 (the rook with a semi-fers and a semi-alfil, limit $e^{-2}$). The book derives
+the rule from the Poisson approximation and checks it by the Monte Carlo method for the rook with a
+knight for $n$ up to 1000. Proposition 3 is a special case of this rule ($m = 2h$ for one diagonal and
+$m = 4h$ for two); Appendix C of the paper proves it in full. We do not claim novelty.
 
 The convergence is slow. For $h = 2$ and $n = 23$ the ratio $T(n, h)/n!$ exceeds the limit by a
 factor of $1.14$ for one diagonal and $1.10$ for two; for $h = 4$ and $n = 17$ by factors of $1.81$
@@ -143,21 +147,23 @@ board — is seen in the measurements of Section 6.3 of the paper; this is an ob
 ## S3.3. Which sequences are known
 
 Every row $T(n, h)$ with $h$ fixed is a sequence in $n$. Table S5 shows which of them are in the
-OEIS.
+OEIS and in the book of Kotesovec (2013).
 
 | range | one diagonal | two diagonals |
 |:------------------|:--------------------------------------|:--------------------------------------------|
 | $h = 1$ | OEIS A000255 with the index shifted by one | OEIS A002464 (Hertzsprung's problem) |
-| $h = 2$ | not found | OEIS A396796 (D. Ngo, 2026; terms up to $n = 24$ by M. Fuller) |
+| $h = 2$ | not in the OEIS; Kotesovec (2013, p.\ 647) up to $n = 16$ | OEIS A396796 (D. Ngo, 2026; terms up to $n = 24$ by M. Fuller) |
 | $h = 3$ and $h = 4$ | not found | not found |
 | $h \ge n - 1$ | OEIS A099152 | OEIS A000170 |
 
-: **Table S5.** The rows $T(n, h)$ in the OEIS. The search by terms was done on 18 December 2026; the rows with $h \ge 5$ were not checked.
+: **Table S5.** The rows $T(n, h)$ in the OEIS and in the book of Kotesovec (2013). The search of the OEIS by terms was done on 18 December 2026 (the rows with $h \ge 5$ were not checked); the book was checked on 19 December 2026.
 
 Five rows were not found in the OEIS. We computed them up to $n = 23$ for $h = 2$, up to $n = 19$ for
 $h = 3$ and up to $n = 17$ for $h = 4$; their terms are given in Section S3.4. The row $h = 2$ for two
 diagonals agrees with A396796 for all $n \le 23$. The entry A396796 has neither a formula nor
-asymptotics.
+asymptotics. Kotesovec (2013, p.\ 647) gives the row $h = 2$ for one diagonal up to $n = 16$ as the
+number of placements of rooks with a semi-fers and a semi-alfil; all 16 numbers agree with ours, so
+only its terms for $n$ from 17 to 23 are new. The rows $h = 3$ and 4 are not in the book.
 
 The OEIS has related sequences in which only the distance exactly $k$ is forbidden: the triangle
 A333706 for two diagonals and A189281–A189284 for one ($k$ from 2 to 5). For a single forbidden
@@ -198,7 +204,8 @@ $3.07$, $2.64$, $2.22$, $2.00$, $1.62$, $1.32$, $1.11$ and $1.02$.
 the last $h$ rows. The dynamic program agrees with the exhaustive search for $n \le 11$; the values
 for $n = 12$, 13 and 14 are confirmed by a second, separately written exhaustive search
 (`count/time_range.c`). For $h = 1$ and for the full range the values agree with the known sequences,
-and the row $h = 2$ for two diagonals agrees with A396796 for $n \le 23$. The comparison with A396796
+the row $h = 2$ for two diagonals agrees with A396796 for $n \le 23$, and the row $h = 2$ for one
+diagonal agrees with the table of Kotesovec (2013, p.\ 647) for $n \le 16$. The comparison with A396796
 exposed an error in the first version of the dynamic program for $n \ge 16$ (the number of column 15
 coincided with an internal marker); the error is fixed, and it did not affect the values for
 $n \le 14$. All the values are in `count/range_all.txt`.
@@ -342,8 +349,9 @@ second program. The full list of checks with the numbers is given in Section S4.
 ## S4.4. Growth of the sequence
 
 Bowtell and Keevash (2021) remark that their method should give, for the ordinary board, the lower
-bound $((1 + o(1))\,n/e^2)^n$. Kotesovec (2013) fitted the approximation
-$1.55 \cdot n! \cdot 0.656^n$ to the known terms (from a secondary source). In October 2026 the site
+bound $((1 + o(1))\,n/e^2)^n$. Kotesovec (2013, p.\ 672) fitted the approximation
+$1.55013 \cdot n! \cdot 0.65588^n$ by least squares to the five largest terms known to him (up to
+$n = 21$); this is a fit, not a proof (the method is described on p.\ 621 of the book). In October 2026 the site
 Piece of DIY published the numerical estimate $1.59 \cdot n! \cdot 0.6555^n$; this is a measurement,
 not a proof. On 12 December 2026 the preprint of Oakwood (certXiv:2612.00063) appeared; it claims the
 theorem
@@ -711,7 +719,9 @@ are given in Table S15.
 
 **Bishops of bounded range.** The numbers of Table S16 were obtained by a square-by-square search
 (`armies/count/brute_range.c`); at full range they agree with Tables S14 and S15, and they do not
-increase as the range grows.
+increase as the range grows. For $h = 1$ and $b = 8$ there are no rooks, and a bishop of range 1 is a
+fers (a semi-bishop is a semi-fers); both numbers agree with the tables of Kotesovec (2013,
+pp.\ 422–423; OEIS A201861 and A244288).
 
 | | $h$ | number of armies for $b = 0, 1, \dots, 8$ |
 |:----------------|:---|:----------------------------------------------------------------------------|
@@ -912,7 +922,8 @@ completion problem has been studied separately (Glock, Munhá Correia, Sudakov, 
 ## S7.5. The numbers $T(n, h)$
 
 Numbers of placements on the empty board for a rook with an added short move are collected by
-Kotesovec (2013) and in the OEIS. The piece of range 2 with two diagonals appeared in the OEIS in
+Kotesovec (2013, Section 12.1, pp.\ 622–648) and in the OEIS; the book also gives the general rule for
+their limit (Section S3.2). The piece of range 2 with two diagonals appeared in the OEIS in
 September 2026 as a counting problem (A396796); the entry has no formula, no asymptotics and nothing
 about complexity. The generalisation of Hertzsprung's problem by Claesson (2022) concerns adjacent
 positions and does not extend to distances greater than one (according to the abstract). We did not
@@ -959,8 +970,9 @@ mathematics).
 - Counts for pieces of one kind: the number of placements of $k$ bishops (OEIS A378590; on white
   squares A274106; $n$ bishops A002465), of $n$ semi-bishops (A187235). Santos (2025) splits the board
   into white and black squares and reduces the bishops of each colour to rooks on a separate board —
-  the same split by colour as ours. The book of Kotesovec (2013), by the author's description, is
-  devoted to placements of pieces of one kind; we could not open the book itself. In the theory of
+  the same split by colour as ours. The book of Kotesovec (2013) places only pieces of one kind (a
+  composite piece also counts as one kind); it has no placements of different pieces on one board. In
+  the theory of
   Chaiken, Hanusa and Zaslavsky (2014), the number of placements of $q$ identical pieces for a fixed
   $q$ is a quasipolynomial in $n$; pieces with different moves are named as a direction for the
   future (Section 7.4 of the preprint).
@@ -1037,7 +1049,7 @@ These are the questions that did not go into Section 9 of the paper, and detaile
 - Hulett H., Will T. G., Woeginger G. J. Multigraph realizations of degree sequences: maximization is easy, minimization is hard. Operations Research Letters 36(5), 2008, 594–596 (after secondary sources).
 - Jelliss G. P. Chess-piece arrangement problems, part 4: Multiple unguard arrangements. The Games and Puzzles Journal 39, May–June 2005 (online, mayhematics.com/j/gpj39.htm).
 - Kaplansky I. Symbolic solution of certain problems in permutations. Bulletin of the American Mathematical Society 50, 1944, 906–914 (from secondary sources).
-- Kotesovec V. Non-attacking chess pieces, 6th ed., 2013 (electronic book).
+- Kotesovec V. Non-attacking chess pieces (chess and mathematics), 6th ed., 2013 (file revised in 2016), 795 pp. The author's electronic book, www.kotesovec.cz.
 - Kuhl, McGinn, Schroeder. Completing partial transversals of Cayley tables of Abelian groups. Electronic Journal of Combinatorics 28(3), 2021, #P3.60.
 - Langlois-Rémillard A., Müßig M. Maximum independent queen set on polyominoes is NP-complete. arXiv:2607.24668, 2026.
 - Manurangsi P., Segal-Halevi E., Suksompong W. On maximum bipartite matching with separation. arXiv:2303.02283, 2023 (according to the abstract).
@@ -1045,7 +1057,7 @@ These are the questions that did not go into Section 9 of the paper, and detaile
 - Minevich I., Cunningham G., Karan K. A., Gyllinsky J. V. Parks: a doubly infinite family of NP-complete puzzles and generalizations of A002464. arXiv:2411.02251, 2024.
 - Nagy G. Non attacking chess pieces. IBM Research, Ponder This Challenge, August 2003 (the page of the problem: research.ibm.com/blog/ponder-this-august-2003).
 - Oakwood J. The exponential growth rate of semi-queens on an ordinary board. certXiv:2612.00063, version 1, 12 December 2026 (a preprint produced with the help of AI; not refereed).
-- OEIS Foundation. The On-Line Encyclopedia of Integer Sequences, sequences A000170, A000255, A002464, A002465, A099152, A110128, A117574, A187235, A189281–A189284, A250000, A274106, A333706, A378590, A396796. oeis.org (accessed 18–19 December 2026).
+- OEIS Foundation. The On-Line Encyclopedia of Integer Sequences, sequences A000170, A000255, A002464, A002465, A099152, A110128, A117574, A187235, A189281–A189284, A201861, A244288, A250000, A274106, A333706, A378590, A396796. oeis.org (accessed 18–19 December 2026).
 - Pauls. Das Maximalproblem der Damen auf dem Schachbrete. Deutsche Schachzeitung 29, 1874, 129–134, 257–267 (cited after Bell, Stevens, 2009).
 - Piece of DIY. The semi-queen constant. pieceofdiy.com/queens/lab/semi_queen_constant.html, 3 October 2026, updated 16 October 2026 (a web page; a numerical estimate).
 - Pratt K. Closed-form expressions for the n-queens problem and related problems. arXiv:1609.09585, 2016.

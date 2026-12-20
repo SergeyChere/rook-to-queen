@@ -4,7 +4,7 @@ subtitle: "New terms of the sequence A099152"
 author: "Sergii Cherepanov"
 affiliation: "Independent Researcher, Canada"
 email: "che.sergii@gmail.com"
-version: "Preprint, version 3.1 · 19 December 2026"
+version: "Preprint, version 3.2 · 19 December 2026"
 shorttitle: "Queens between P and NP-completeness"
 lang: en
 abstract-title: "Abstract"
@@ -84,9 +84,9 @@ Along the way we obtain exact numbers:
 - two new terms of the OEIS sequence A099152 (the number of placements of $n$ semi-queens; Section 5):
   $$a(23) = 2{,}452{,}698{,}322{,}587{,}379{,}741, \qquad a(24) = 38{,}599{,}821{,}607{,}389{,}728{,}249;$$
 - the numbers of placements $T(n, h)$ of pieces of range $h$ (Section 4). For a fixed $h$ their share
-  among the placements of rooks tends to $e^{-h}$ for one diagonal and to $e^{-2h}$ for two, and 90% of
-  the effect of the whole diagonal is reached at a range between $0.54$ and $0.70$ of the side of the
-  board;
+  among the placements of rooks tends to $e^{-h}$ for one diagonal and to $e^{-2h}$ for two (a special
+  case of a general rule of Kotesovec, 2013), and 90% of the effect of the whole diagonal is reached at
+  a range between $0.54$ and $0.70$ of the side of the board;
 - the numbers of armies of rooks and bishops of all compositions on boards up to $11 \times 11$
   (Section 7).
 
@@ -99,12 +99,14 @@ reference list. *Computed*: exact numbers with the list of checks. *Measured*: e
 boards.
 
 We regard as our contribution Theorems 2–5, the explicit constants in Proposition 2, the new terms of
-A099152, the numbers $T(n, h)$ and the numbers of armies, the measurements on random boards and the
-observation about the 90%. For the semi-queen on a *sub-board* NP-completeness is known from discrete
-tomography (Brunetti, Del Lungo, Gritzmann, de Vries, 2008); Theorems 2 and 3 are the whole-board
-statements, which we did not find in the literature. The qualitative part of Proposition 2 follows
-from a theorem of Coulson and Perarnau (2017), and Propositions 3 and 5 are obtained by standard
-arguments; we do not claim their novelty. The value of $a(23)$ was confirmed by a second, separately
+A099152, the numbers $T(n, h)$ (except for the rows known from the OEIS and from the book of
+Kotesovec, 2013) and the numbers of armies, the measurements on random boards and the observation
+about the 90%. For the semi-queen on a *sub-board* NP-completeness is known from discrete tomography
+(Brunetti, Del Lungo, Gritzmann, de Vries, 2008); Theorems 2 and 3 are the whole-board statements,
+which we did not find in the literature. The qualitative part of Proposition 2 follows from a theorem
+of Coulson and Perarnau (2017), and Propositions 3 and 5 are obtained by standard arguments, where
+Proposition 3 is a special case of a general rule of Kotesovec (2013); we do not claim their novelty.
+The value of $a(23)$ was confirmed by a second, separately
 written program, while $a(24)$ has so far been computed by one program. Section 7 was added last: its
 numbers have not yet been recomputed by another AI system or by the author. A literature search does
 not prove that no results exist, and the proofs have not been independently refereed.
@@ -298,7 +300,11 @@ of the diagonal and to $e^{-2h}$ for two.
 
 In a random placement of rooks the number of pairs of pieces attacking each other along a diagonal at
 distance at most $h$ is in the limit Poisson with mean $h$ ($2h$ for two directions); the proof is
-standard (Appendix C). For $h = 1$ the statement is classical: for one diagonal
+standard (Appendix C). Proposition 3 is a special case of a general rule given by Kotesovec (2013,
+Section 12.1): if leapers that together attack $m$ squares are added to the rook, the share of
+placements among the $n!$ tends to $e^{-m/2}$. The book derives the rule from the Poisson
+approximation and checks it by the Monte Carlo method; here $m = 2h$ for one diagonal and $m = 4h$ for
+two. For $h = 1$ the statement is classical: for one diagonal
 $T(n, 1) = D(n) + D(n - 1)$, where $D(n)$ is the number of derangements, and for two it is
 Hertzsprung's problem (OEIS A002464; Kaplansky, 1944). The convergence is slow: for $h = 4$ and
 $n = 17$ the ratio $T(n, h)/n!$ exceeds the limit by a factor of $1.81$ for one diagonal and $2.72$
@@ -319,9 +325,10 @@ from 9 to 14; for two it was one square larger. This is a heuristic, not a proof
 ![**Fig. 2.** Share of the effect of the diagonal reached by range $h$: the quantity $\ln(n!/T(n, h))$ as a percentage of its value at full range. The horizontal dashed line is 90%. The black dashed curve is the share of pairs of squares of the diagonal at distance at most $h$ for $n = 14$.](figures/fig4-share-en.pdf){width=100%}
 
 The rows $T(n, h)$ for $h = 1$ and for full range are in the OEIS, and the row $h = 2$ for two
-diagonals is A396796; our numbers agreed with it for all $n \le 23$. The rows $h = 2$, 3, 4 for one
-diagonal and $h = 3$, 4 for two were not found in the OEIS in a search on 18 December 2026
-(Supplement, S3).
+diagonals is A396796; our numbers agreed with it for all $n \le 23$. Kotesovec (2013, p.\ 647) gives
+the row $h = 2$ for one diagonal up to $n = 16$; all 16 numbers agree with ours, so only its terms for
+$n$ from 17 to 23 are new. The rows $h = 3$ and 4 were found neither in the OEIS (search of
+18 December 2026) nor in the book of Kotesovec (Supplement, S3).
 
 # 5. New terms of A099152
 
@@ -649,6 +656,7 @@ author decided to release the work as a preprint and is responsible for its cont
 - Itai A., Rodeh M., Tanimoto S. L. Some matching problems for bipartite graphs. Journal of the ACM 25(4), 1978, 517–525.
 - Jelliss G. P. Chess-piece arrangement problems, part 4: Multiple unguard arrangements. The Games and Puzzles Journal 39, May–June 2005 (online, mayhematics.com/j/gpj39.htm).
 - Kaplansky I. Symbolic solution of certain problems in permutations. Bulletin of the American Mathematical Society 50, 1944, 906–914 (from secondary sources).
+- Kotesovec V. Non-attacking chess pieces (chess and mathematics), 6th ed., 2013 (file revised in 2016), 795 pp. The author's electronic book, www.kotesovec.cz.
 - Langlois-Rémillard A., Müßig M. Maximum independent queen set on polyominoes is NP-complete. arXiv:2607.24668, 2026.
 - Le V. B., Pfender F. Complexity results for rainbow matchings. Theoretical Computer Science 524, 2014, 27–33.
 - Li B., Liu Y., Yao Y. Binary X-rays of doubly stochastic matrices. arXiv:2608.01442, 2026.
@@ -1013,7 +1021,9 @@ by a program for even $n$ from 2 to 40.
 ## C.2. The limit for a fixed range
 
 ::: {.proof title="Proof of Proposition 3"}
-The argument is standard: sums over sets of events and the Bonferroni inequalities. Let $\sigma$ be a
+The argument is standard: sums over sets of events and the Bonferroni inequalities. Kotesovec (2013,
+Section 12.1) derives the general rule, of which Proposition 3 is a special case, from the Poisson
+approximation; here we prove our case in full. Let $\sigma$ be a
 uniformly random permutation, with pieces on the squares $(i, \sigma(i))$. An event is "the pieces in
 the rows $i$ and $i + t$ attack each other diagonally": $\sigma(i + t) = \sigma(i) + t$, and for the
 second direction $\sigma(i + t) = \sigma(i) - t$; here $1 \le t \le h$. For every $t$ and every
