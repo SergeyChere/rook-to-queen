@@ -638,59 +638,6 @@ the numbers in the text were compared with the data. The
 inaccuracies found are corrected in version 3.3 (one row of Table 3 now uses the same definition of
 the share as the other rows); the theorems and the computed numbers did not change.
 
-# References
-
-::: refs
-- Bebeacua C., Mansour T., Postnikov A., Severini S. On the X-rays of permutations. Electronic Notes in Discrete Mathematics 20, 2005, 193–203. arXiv:math/0506334.
-- Bernhardsson B. Explicit solutions to the N-queens problem for all N. ACM SIGART Bulletin 2(2), 1991, 7.
-- Bowtell C., Keevash P. The n-queens problem. arXiv:2109.08083, 2021.
-- Brunetti S., Del Lungo A., Gritzmann P., de Vries S. On the reconstruction of binary and permutation matrices under (binary) tomographic constraints. Theoretical Computer Science 406(1–2), 2008, 63–71.
-- Brunner J., Demaine E. D., Gomez T., Hecher M., Zhang M. (MIT Hardness Group). ETH lower bounds for n-queens: time waits for nobody. IWOCA 2025, LNCS 15885, 287–301.
-- Cameron K. Coloured matchings in bipartite graphs. Discrete Mathematics 169, 1997, 205–209.
-- Cavenagh N. J., Wanless I. M. On the number of transversals in Cayley tables of cyclic groups. Discrete Applied Mathematics 158, 2010, 136–146.
-- Cherepanov S. ColorSplit: counting n-queens solutions by splitting the board into colors. Zenodo, 2026. doi:10.5281/zenodo.23901119.
-- Colbourn C. J. The complexity of completing partial Latin squares. Discrete Applied Mathematics 8(1), 1984, 25–30.
-- Coulson M., Perarnau G. Rainbow matchings in Dirac bipartite graphs. arXiv:1711.02916, 2017.
-- Darmann A., Pferschy U., Schauer J., Woeginger G. J. Paths, trees and matchings under disjunctive constraints. Discrete Applied Mathematics 159(16), 2011, 1726–1735.
-- Eberhard S., Manners F., Mrazović R. Additive triples of bijections, or the toroidal semiqueens problem. Journal of the European Mathematical Society 21(2), 2019, 441–463.
-- Erdős P., Spencer J. Lopsided Lovász local lemma and Latin transversals. Discrete Applied Mathematics 30(2–3), 1991, 151–154.
-- Erdős P., Turán P. On a problem of Sidon in additive number theory, and on some related problems. Journal of the London Mathematical Society 16(4), 1941, 212–215.
-- Euler L. Recherches sur une nouvelle espèce de quarrés magiques. Verhandelingen Zeeuwsch Genootschap der Wetenschappen te Vlissingen 9, 1782, 85–239 (cited after Wanless, 2011).
-- Gardner R. J., Gritzmann P., Prangenberg D. On the computational complexity of reconstructing lattice sets from their X-rays. Discrete Mathematics 202, 1999, 45–71.
-- Garey M. R., Johnson D. S. Computers and Intractability: A Guide to the Theory of NP-Completeness. 1979 (problems GT55 and LO2).
-- Gent I. P., Jefferson C., Nightingale P. Complexity of n-Queens Completion. Journal of Artificial Intelligence Research 59, 2017, 815–848.
-- Hall M., Paige L. J. Complete mappings of finite groups. Pacific Journal of Mathematics 5(4), 1955, 541–549.
-- Hoffman E. J., Loessi J. C., Moore R. C. Constructions for the solution of the m queens problem. Mathematics Magazine 42(2), 1969, 66–72.
-- Hopcroft J. E., Karp R. M. An $n^{5/2}$ algorithm for maximum matchings in bipartite graphs. SIAM Journal on Computing 2(4), 1973, 225–231.
-- Hulett H., Will T. G., Woeginger G. J. Multigraph realizations of degree sequences: maximization is easy, minimization is hard. Operations Research Letters 36(5), 2008, 594–596 (after secondary sources).
-- Itai A., Rodeh M. Some matching problems. In: Automata, Languages and Programming (ICALP 1977), LNCS 52, 1977, 258–268.
-- Itai A., Rodeh M., Tanimoto S. L. Some matching problems for bipartite graphs. Journal of the ACM 25(4), 1978, 517–525.
-- Jelliss G. P. Chess-piece arrangement problems, part 4: Multiple unguard arrangements. The Games and Puzzles Journal 39, May–June 2005 (online, mayhematics.com/j/gpj39.htm).
-- Kaplansky I. Symbolic solution of certain problems in permutations. Bulletin of the American Mathematical Society 50, 1944, 906–914 (from secondary sources).
-- Kotesovec V. Non-attacking chess pieces (chess and mathematics), 6th ed., 2013 (file revised in 2016), 795 pp. The author's electronic book, www.kotesovec.cz.
-- Langlois-Rémillard A., Müßig M. Maximum independent queen set on polyominoes is NP-complete. arXiv:2607.24668, 2026.
-- Le V. B., Pfender F. Complexity results for rainbow matchings. Theoretical Computer Science 524, 2014, 27–33.
-- Li B., Liu Y., Yao Y. Binary X-rays of doubly stochastic matrices. arXiv:2608.01442, 2026.
-- Lu L., Székely L. Using Lovász local lemma in the space of random injections. Electronic Journal of Combinatorics 14, 2007, #R63.
-- Martin B. On the complexity of a derivative chess problem. arXiv:cs/0701049, 2007.
-- Minevich I., Cunningham G., Karan K. A., Gyllinsky J. V. Parks: a doubly infinite family of NP-complete puzzles and generalizations of A002464. arXiv:2411.02251, 2024.
-- MIT Hardness Group et al. Tetris with few piece types. arXiv:2404.10712, 2024.
-- Moorhouse G. E. Bruck nets, codes, and characters of loops. Designs, Codes and Cryptography 1, 1991, 7–29.
-- Nobel P., Agrawal A., Boyd S. Computing tighter bounds on the n-queens constant via Newton's method. Optimization Letters 17, 2023, 1229–1240. arXiv:2112.03336 (from the abstract and the introduction).
-- Nordh G. Perfect Skolem sets. Discrete Mathematics 308, 2008, 1653–1664. arXiv:math/0506155.
-- Nordh G. A note on X-rays of permutations and a problem of Brualdi and Fritscher. arXiv:1707.03928, 2017.
-- Oakwood J. The exponential growth rate of semi-queens on an ordinary board. certXiv:2612.00063, version 1, 12 December 2026 (a preprint produced with the help of AI; not refereed).
-- OEIS Foundation. The On-Line Encyclopedia of Integer Sequences, sequences A000170, A000255, A002464, A002465, A099152, A110128, A117574, A187235, A189281–A189284, A250000, A274106, A333706, A378590, A396796. oeis.org (accessed 18–20 December 2026).
-- Pauls. Das Maximalproblem der Damen auf dem Schachbrete. Deutsche Schachzeitung 29, 1874, 129–134, 257–267 (cited after Bell, Stevens, 2009).
-- Rusu I. Maximum weight edge-constrained matchings. Discrete Applied Mathematics 156(5), 2008, 662–672.
-- Simkin M. The number of n-queens configurations. Advances in Mathematics 427, 2023, article 109127.
-- Valiant L. G. The complexity of computing the permanent. Theoretical Computer Science 8(2), 1979, 189–201.
-- Wahid S. A. On the distribution of non-attacking bishops on a chessboard. Revista de Matemática: Teoría y Aplicaciones 8(1), 2001, 47–62.
-- Wanless I. M. Transversals in Latin squares. Quasigroups and Related Systems 15, 2007, 169–190.
-- Wanless I. M. Transversals in latin squares: a survey. In: Surveys in Combinatorics 2011, Cambridge University Press, 2011, 403–437.
-- Zaker M. Maximum transversal in partial Latin squares and rainbow matchings. Discrete Applied Mathematics 155(4), 2007, 558–565.
-:::
-
 # Appendix A. Proofs of Theorems 2 and 3
 ## A.1. Source problem: matching with conflict pairs
 
@@ -1207,3 +1154,56 @@ The formula agrees with the numbers of Table S14 of the Supplement for all $n \l
 next values are $M(12, 1) = 1{,}573{,}256{,}664$ and $M(13, 1) = 22{,}139{,}347{,}684$. The share
 $M(n, 1)/(n \cdot n!)$ equals $0.27377$ for $n = 11$, $0.27275$ for $n = 20$, $0.27114$ for $n = 100$,
 $0.27072$ for $n = 1000$ and $0.270695$ for $n = 2000$; $2/e^2 = 0.270671\ldots$
+
+# References
+
+::: refs
+- Bebeacua C., Mansour T., Postnikov A., Severini S. On the X-rays of permutations. Electronic Notes in Discrete Mathematics 20, 2005, 193–203. arXiv:math/0506334.
+- Bernhardsson B. Explicit solutions to the N-queens problem for all N. ACM SIGART Bulletin 2(2), 1991, 7.
+- Bowtell C., Keevash P. The n-queens problem. arXiv:2109.08083, 2021.
+- Brunetti S., Del Lungo A., Gritzmann P., de Vries S. On the reconstruction of binary and permutation matrices under (binary) tomographic constraints. Theoretical Computer Science 406(1–2), 2008, 63–71.
+- Brunner J., Demaine E. D., Gomez T., Hecher M., Zhang M. (MIT Hardness Group). ETH lower bounds for n-queens: time waits for nobody. IWOCA 2025, LNCS 15885, 287–301.
+- Cameron K. Coloured matchings in bipartite graphs. Discrete Mathematics 169, 1997, 205–209.
+- Cavenagh N. J., Wanless I. M. On the number of transversals in Cayley tables of cyclic groups. Discrete Applied Mathematics 158, 2010, 136–146.
+- Cherepanov S. ColorSplit: counting n-queens solutions by splitting the board into colors. Zenodo, 2026. doi:10.5281/zenodo.23901119.
+- Colbourn C. J. The complexity of completing partial Latin squares. Discrete Applied Mathematics 8(1), 1984, 25–30.
+- Coulson M., Perarnau G. Rainbow matchings in Dirac bipartite graphs. arXiv:1711.02916, 2017.
+- Darmann A., Pferschy U., Schauer J., Woeginger G. J. Paths, trees and matchings under disjunctive constraints. Discrete Applied Mathematics 159(16), 2011, 1726–1735.
+- Eberhard S., Manners F., Mrazović R. Additive triples of bijections, or the toroidal semiqueens problem. Journal of the European Mathematical Society 21(2), 2019, 441–463.
+- Erdős P., Spencer J. Lopsided Lovász local lemma and Latin transversals. Discrete Applied Mathematics 30(2–3), 1991, 151–154.
+- Erdős P., Turán P. On a problem of Sidon in additive number theory, and on some related problems. Journal of the London Mathematical Society 16(4), 1941, 212–215.
+- Euler L. Recherches sur une nouvelle espèce de quarrés magiques. Verhandelingen Zeeuwsch Genootschap der Wetenschappen te Vlissingen 9, 1782, 85–239 (cited after Wanless, 2011).
+- Gardner R. J., Gritzmann P., Prangenberg D. On the computational complexity of reconstructing lattice sets from their X-rays. Discrete Mathematics 202, 1999, 45–71.
+- Garey M. R., Johnson D. S. Computers and Intractability: A Guide to the Theory of NP-Completeness. 1979 (problems GT55 and LO2).
+- Gent I. P., Jefferson C., Nightingale P. Complexity of n-Queens Completion. Journal of Artificial Intelligence Research 59, 2017, 815–848.
+- Hall M., Paige L. J. Complete mappings of finite groups. Pacific Journal of Mathematics 5(4), 1955, 541–549.
+- Hoffman E. J., Loessi J. C., Moore R. C. Constructions for the solution of the m queens problem. Mathematics Magazine 42(2), 1969, 66–72.
+- Hopcroft J. E., Karp R. M. An $n^{5/2}$ algorithm for maximum matchings in bipartite graphs. SIAM Journal on Computing 2(4), 1973, 225–231.
+- Hulett H., Will T. G., Woeginger G. J. Multigraph realizations of degree sequences: maximization is easy, minimization is hard. Operations Research Letters 36(5), 2008, 594–596 (after secondary sources).
+- Itai A., Rodeh M. Some matching problems. In: Automata, Languages and Programming (ICALP 1977), LNCS 52, 1977, 258–268.
+- Itai A., Rodeh M., Tanimoto S. L. Some matching problems for bipartite graphs. Journal of the ACM 25(4), 1978, 517–525.
+- Jelliss G. P. Chess-piece arrangement problems, part 4: Multiple unguard arrangements. The Games and Puzzles Journal 39, May–June 2005 (online, mayhematics.com/j/gpj39.htm).
+- Kaplansky I. Symbolic solution of certain problems in permutations. Bulletin of the American Mathematical Society 50, 1944, 906–914 (from secondary sources).
+- Kotesovec V. Non-attacking chess pieces (chess and mathematics), 6th ed., 2013 (file revised in 2016), 795 pp. The author's electronic book, www.kotesovec.cz.
+- Langlois-Rémillard A., Müßig M. Maximum independent queen set on polyominoes is NP-complete. arXiv:2607.24668, 2026.
+- Le V. B., Pfender F. Complexity results for rainbow matchings. Theoretical Computer Science 524, 2014, 27–33.
+- Li B., Liu Y., Yao Y. Binary X-rays of doubly stochastic matrices. arXiv:2608.01442, 2026.
+- Lu L., Székely L. Using Lovász local lemma in the space of random injections. Electronic Journal of Combinatorics 14, 2007, #R63.
+- Martin B. On the complexity of a derivative chess problem. arXiv:cs/0701049, 2007.
+- Minevich I., Cunningham G., Karan K. A., Gyllinsky J. V. Parks: a doubly infinite family of NP-complete puzzles and generalizations of A002464. arXiv:2411.02251, 2024.
+- MIT Hardness Group et al. Tetris with few piece types. arXiv:2404.10712, 2024.
+- Moorhouse G. E. Bruck nets, codes, and characters of loops. Designs, Codes and Cryptography 1, 1991, 7–29.
+- Nobel P., Agrawal A., Boyd S. Computing tighter bounds on the n-queens constant via Newton's method. Optimization Letters 17, 2023, 1229–1240. arXiv:2112.03336 (from the abstract and the introduction).
+- Nordh G. Perfect Skolem sets. Discrete Mathematics 308, 2008, 1653–1664. arXiv:math/0506155.
+- Nordh G. A note on X-rays of permutations and a problem of Brualdi and Fritscher. arXiv:1707.03928, 2017.
+- Oakwood J. The exponential growth rate of semi-queens on an ordinary board. certXiv:2612.00063, version 1, 12 December 2026 (a preprint produced with the help of AI; not refereed).
+- OEIS Foundation. The On-Line Encyclopedia of Integer Sequences, sequences A000170, A000255, A002464, A002465, A099152, A110128, A117574, A187235, A189281–A189284, A250000, A274106, A333706, A378590, A396796. oeis.org (accessed 18–20 December 2026).
+- Pauls. Das Maximalproblem der Damen auf dem Schachbrete. Deutsche Schachzeitung 29, 1874, 129–134, 257–267 (cited after Bell, Stevens, 2009).
+- Rusu I. Maximum weight edge-constrained matchings. Discrete Applied Mathematics 156(5), 2008, 662–672.
+- Simkin M. The number of n-queens configurations. Advances in Mathematics 427, 2023, article 109127.
+- Valiant L. G. The complexity of computing the permanent. Theoretical Computer Science 8(2), 1979, 189–201.
+- Wahid S. A. On the distribution of non-attacking bishops on a chessboard. Revista de Matemática: Teoría y Aplicaciones 8(1), 2001, 47–62.
+- Wanless I. M. Transversals in Latin squares. Quasigroups and Related Systems 15, 2007, 169–190.
+- Wanless I. M. Transversals in latin squares: a survey. In: Surveys in Combinatorics 2011, Cambridge University Press, 2011, 403–437.
+- Zaker M. Maximum transversal in partial Latin squares and rainbow matchings. Discrete Applied Mathematics 155(4), 2007, 558–565.
+:::
