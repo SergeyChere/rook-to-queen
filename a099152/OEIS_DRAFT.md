@@ -23,12 +23,11 @@ a(22), добавлен 05.12.2026. Автор решил подать новы�
 a(23)-a(24) from _Sergii Cherepanov_, Dec 20 2026
 ```
 
-Поле LINKS — ссылка на папку репозитория. После переименования репозитория подставить новое имя вместо
-`test`; надёжнее ссылаться на конкретный коммит или метку (tag), чтобы ссылка всегда вела на ту версию,
+Поле LINKS — ссылка на папку репозитория. Репозиторий переименован 20.12.2026 (было `test`, стало `rook-to-queen`); надёжнее ссылаться на конкретный коммит или метку (tag), чтобы ссылка всегда вела на ту версию,
 по которой проверяли:
 
 ```
-Sergii Cherepanov, <a href="https://github.com/SergeyChere/test/tree/main/a099152">Program, partial sums and checks for a(23)-a(24)</a>, 2026.
+Sergii Cherepanov, <a href="https://github.com/SergeyChere/rook-to-queen/tree/main/a099152">Program, partial sums and checks for a(23)-a(24)</a>, 2026.
 ```
 
 Ключевое слово `more` остаётся. Таблица `b099152.txt` (n = 0…24 в формате b-файла) — по желанию: при 25

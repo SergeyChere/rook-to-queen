@@ -18,7 +18,7 @@ C, считает заново в отдельную папку `armies/recheck/
 ## 2. Установка
 
 ```
-git clone https://github.com/SergeyChere/test
+git clone https://github.com/SergeyChere/rook-to-queen
 cd test
 python3 -m venv .venv
 . .venv/bin/activate
