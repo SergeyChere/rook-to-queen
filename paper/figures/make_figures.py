@@ -1,4 +1,4 @@
-"""Рисунки статьи и дополнительных материалов. Запуск: python3 make_figures.py → PDF (-ru и -en) в этой папке.
+"""Рисунки статьи и дополнительных материалов. Запуск: python3 make_figures.py → PDF (-en) в этой папке.
 
 Имена файлов совпадают с номерами рисунков:
   fig1-pieces        рис. 1 статьи: фигуры от ладьи до ферзя — дальность h = 0, 1, 2 и вся диагональ,
@@ -341,7 +341,7 @@ def fig_army_random(lang):
 
 
 if __name__ == '__main__':
-    for lang in ('ru', 'en'):
+    for lang in ('en',):
         fig_pieces(lang)
         fig_counts(lang)
         fig_share(lang)

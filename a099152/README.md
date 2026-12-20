@@ -1,7 +1,5 @@
 # A099152: the new terms a(23) and a(24)
 
-[По-русски](README.ru.md)
-
 A099152(n) is the number of permutations p of {0, 1, …, n − 1} in which all differences p(i) − i are
 distinct. Equivalently, it is the number of ways to place n non-attacking *semi-queens* on an n × n
 board; a semi-queen attacks like a rook and also along the diagonals of one direction (c − r = const).

@@ -200,7 +200,7 @@ TABLES = (('4', table_2), ('S10', table_5), ('S6', table_11), ('S7', table_12), 
 
 def check():
     bad = 0
-    for lang in ('ru', 'en'):
+    for lang in ('en',):
         text = ''.join(open(os.path.join(ROOT, 'paper', 'src', '%s_%s.md' % (doc, lang)), encoding='utf-8').read()
                        for doc in ('queens', 'supplement'))
         for name, fn in TABLES:
@@ -216,7 +216,7 @@ def check():
             bad += not ok
             print('черновик OEIS, диагоналей %d, h = %d: %s' % (d, h, 'совпадает' if ok else 'НЕ СОВПАДАЕТ'))
     # значения, набранные в тексте вручную
-    for lang in ('ru', 'en'):
+    for lang in ('en',):
         text = open(os.path.join(ROOT, 'paper', 'src', 'queens_%s.md' % lang), encoding='utf-8').read()
         for n in (22, 23, 24):
             ok = big(A[n], lang).strip('$') in text

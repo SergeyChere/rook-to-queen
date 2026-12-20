@@ -22,7 +22,7 @@ abstract: >-
   neighbouring square along a diagonal of one direction; completion is NP-complete for the whole
   diagonal of one direction and polynomial for every fixed range; rooks and bishops on one board as
   separate pieces are NP-complete with blocked squares. On random boards one diagonal stays easy at
-  every range. The repository contains the paper and the Supplement (English and Russian), the
+  every range. The repository contains the paper and the Supplement (in English), the
   programs that check the reductions, the measurements on random boards, and the exact counts: the
   new terms a(23) = 2452698322587379741 and a(24) = 38599821607389728249 of OEIS A099152 and the
   numbers of placements T(n, h) of rooks with diagonal range h, with one-command checks

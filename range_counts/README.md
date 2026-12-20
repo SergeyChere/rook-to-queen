@@ -1,7 +1,5 @@
 # T(n, h): rooks whose diagonal attack reaches h squares
 
-[По-русски](README.ru.md)
-
 A *rook with a diagonal of range h* attacks along its row and its column and, along a diagonal, only the
 squares at distance at most h. T(n, h) is the number of ways to place n such pieces on the empty n × n
 board so that no two attack each other. With one diagonal direction (c − r = const) these are the

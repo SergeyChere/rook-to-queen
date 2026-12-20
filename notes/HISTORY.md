@@ -1,6 +1,6 @@
 # Version history
 
-*Changes between the versions of the paper and of the repository. По-русски: [HISTORY.ru.md](HISTORY.ru.md).*
+*Changes between the versions of the paper and of the repository.*
 
 - 1.x (18 December 2026): the first versions.
 - 2.0: restructured; a short main text with figures, the proofs, checks and literature in Appendices A–F.
@@ -39,3 +39,6 @@
   English descriptions and one-command checks (`a099152/check.py`, `range_counts/check.py`), and the
   figure files are named after the figure numbers. The paths in the paper and the Supplement were
   updated; their content did not change.
+
+  Later that day the Russian versions of the paper, the Supplement, the figures and the folder
+  descriptions were removed at the author's request; they remain in the git history.

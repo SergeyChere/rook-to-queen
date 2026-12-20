@@ -1,6 +1,6 @@
 # Queens between P and NP-completeness: where the hardness appears
 
-Sergii Cherepanov. Preprint, version 3.3, 20 December 2026. [По-русски](README.ru.md)
+Sergii Cherepanov. Preprint, version 3.3, 20 December 2026.
 
 A queen is a rook that also attacks along the diagonals of two directions. With additional input,
 blocked squares or a partial placement to complete, placing n rooks is easy, while placing n queens is
@@ -14,10 +14,10 @@ hardness becomes noticeable only near the queen.
 
 ## The paper
 
-| | English | Russian |
-|---|---|---|
-| Paper | [`paper/Queens_P_NP_EN.pdf`](paper/Queens_P_NP_EN.pdf) (24 pages) | [`paper/Queens_P_NP_RU.pdf`](paper/Queens_P_NP_RU.pdf) (25 pages) |
-| Supplement: checks, details, full tables, literature | [`paper/Queens_P_NP_Supplement_EN.pdf`](paper/Queens_P_NP_Supplement_EN.pdf) | [`paper/Queens_P_NP_Supplement_RU.pdf`](paper/Queens_P_NP_Supplement_RU.pdf) |
+| | PDF |
+|---|---|
+| Paper | [`paper/Queens_P_NP_EN.pdf`](paper/Queens_P_NP_EN.pdf) (24 pages) |
+| Supplement: checks, details, full tables, literature | [`paper/Queens_P_NP_Supplement_EN.pdf`](paper/Queens_P_NP_Supplement_EN.pdf) |
 
 ## Values for the OEIS
 
@@ -66,9 +66,8 @@ The folders follow the sections of the paper.
 | [`notes/`](notes/) | | version history, the report of the full recheck, working notes |
 | [`zenodo/`](zenodo/) | | what goes into the Zenodo record, and the script that builds the archive |
 
-The paper and the Supplement are in English and Russian; so are the descriptions of `a099152/` and
-`range_counts/`. The other working notes are in Russian; every folder README starts with a one-line
-summary in English.
+The paper, the Supplement and the descriptions of `a099152/` and `range_counts/` are in English. The other
+working notes are in Russian; every folder README starts with a one-line summary in English.
 
 ## How to check
 
@@ -126,6 +125,4 @@ work are not used here.
 Version history: [`notes/HISTORY.md`](notes/HISTORY.md).
 
 Code: MIT (see `LICENSE`). Text and figures of the paper: CC BY 4.0. Third-party files needed only to
-build the PDFs: the STIX Two fonts in `paper/fonts/` (SIL Open Font License 1.1, `paper/fonts/OFL.txt`) and
-the Russian hyphenation patterns `paper/tex/hyph/hyph-ru.tex` from the hyph-utf8 package (A. I. Lebedev,
-LPPL 1.2 or later).
+build the PDFs: the STIX Two fonts in `paper/fonts/` (SIL Open Font License 1.1, `paper/fonts/OFL.txt`).

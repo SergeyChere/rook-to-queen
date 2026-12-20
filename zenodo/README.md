@@ -13,9 +13,7 @@
 | файл | откуда |
 |---|---|
 | `Queens_P_NP_EN.pdf` | `paper/` |
-| `Queens_P_NP_RU.pdf` | `paper/` |
 | `Queens_P_NP_Supplement_EN.pdf` — дополнительные материалы | `paper/` |
-| `Queens_P_NP_Supplement_RU.pdf` | `paper/` |
 | `queens-p-np-3.3.zip` — код, журналы проверок, данные | собрать командой `zenodo/make_bundle.sh` (берётся последний коммит) |
 
 Всё это одна запись и один DOI: статья, дополнительные материалы к ней (как приложение у журнальной
@@ -33,7 +31,7 @@
 | Creators | Cherepanov, Sergii — Independent Researcher, Canada (ORCID, если есть) |
 | Publication date | день публикации |
 | Version | 3.3 |
-| Languages | English, Russian |
+| Languages | English |
 | License | Creative Commons Attribution 4.0 International (предложение: так обычно выкладывают препринты; код внутри архива — под MIT, как у ColorSplit) |
 | Keywords | n-queens; NP-completeness; #P-completeness; semi-queens; rooks with bounded diagonal range; rooks and bishops; non-attacking chess pieces; permutations with distinct differences; Hertzsprung's problem; exact counting; OEIS A099152; OEIS A396796; discrete tomography; Sidon sets; Lovász local lemma |
 | Related works | References → DOI 10.5281/zenodo.23901119 (ColorSplit); References → https://oeis.org/A099152; References → https://oeis.org/A396796 |
@@ -48,7 +46,7 @@ Description (английский текст; тот же текст лежит 
 >
 > The proofs were checked by programs on small instances but have not been independently refereed. Nothing is claimed about P versus NP.
 >
-> The record contains the paper (24 pages in English, 25 in Russian) and the Supplement (the checks by programs, the details of the counting and of the measurements, the full tables and the literature review), both in English and in Russian, and an archive with the programs, verification logs and measurement data; all numbers on armies are recomputed and compared with the archive by one command. The author worked out the hypotheses and the computations together with Claude, an AI model by Anthropic; the results on queens were then checked separately by another AI system (Meta AI) and by the author on his own server. See Section 10.3 of the paper.
+> The record contains the paper (24 pages) and the Supplement (the checks by programs, the details of the counting and of the measurements, the full tables and the literature review), and an archive with the programs, verification logs and measurement data; all numbers on armies are recomputed and compared with the archive by one command. The author worked out the hypotheses and the computations together with Claude, an AI model by Anthropic; the results on queens were then checked separately by another AI system (Meta AI) and by the author on his own server. See Section 10.3 of the paper.
 
 Если запись создаётся не вручную, а через выпуск на GitHub, Zenodo возьмёт поля из `.zenodo.json`
 в корне репозитория (файл `CITATION.cff` в этом случае не используется).
@@ -99,6 +97,6 @@ Description (английский текст; тот же текст лежит 
 
 ## 5. После публикации на Zenodo
 
-- Вписать DOI: значок в `README.md` и `README.ru.md`, поле `doi` в `CITATION.cff` (в корне и в
+- Вписать DOI: значок в `README.md`, поле `doi` в `CITATION.cff` (в корне и в
   `preferred-citation`).
 - По желанию — добавить DOI в записи OEIS вторым адресом в поле LINKS (это обычная правка записи).

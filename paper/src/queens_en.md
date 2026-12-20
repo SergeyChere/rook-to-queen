@@ -626,7 +626,7 @@ verification), `random_boards/` (measurements), `range_counts/` ($T(n, h)$), `a0
 recount in `a099152/recount_meta_ai/`) and `armies/`; `literature/` holds the reports of the literature
 search, and `paper/` the source text, the figures and the build script. All numbers of Section 7 are
 recomputed by `python3 armies/recompute.py all`, which compares them with the archive. The notes in
-`a099152/` and `range_counts/` are in English and Russian, the other working notes in Russian.
+`a099152/` and `range_counts/` are in English, the other working notes in Russian.
 
 ## 10.3. How the work was done: author contributions and use of AI
 
