@@ -1,158 +1,166 @@
-# Литература
+# Literature
 
-*Reports of the literature search (in Russian): what is known, what was not found, and how carefully
-each source was read.*
-
-| файл | что это |
+| file | what it is |
 |---|---|
-| `literature_check.md` | отчёт о полной проверке литературы (18.12.2026): что известно, что не найдено, с уровнем проверки каждого источника; в разделе 6 — правки, которые по нему внесены в статью |
-| `range_search.md` | отдельный поиск 19.12.2026 для главных утверждений о диагонали ограниченной дальности (теорема 4, утверждения 2 и 3, числа T(n, h)) и о росте A099152; в нём же — пропущенный 18.12 препринт о показателе роста и проверка согласия с ним |
-| `RESEARCH_1.md`, `RESEARCH_2.md` | первые два шага обзора (утро 18.12.2026) с поправками по полной проверке в конце каждого файла |
-| `notes/` | рабочие заметки пяти направлений проверки и небольшие проверочные программы |
+| `literature_check.md` | report of the full literature check (18 Dec 2026): what is known and what was not found, with the level of checking of every source; Section 6 lists the corrections made to the paper because of it |
+| `range_search.md` | a separate search on 19 Dec 2026 for the main statements on the diagonal of bounded range (Theorem 4, Propositions 2 and 3, the numbers T(n, h)) and on the growth of A099152; it also covers the preprint on the growth rate that was missed on 18 Dec and the check of agreement with it |
+| `RESEARCH_1.md`, `RESEARCH_2.md` | the first two steps of the review (morning of 18 Dec 2026), with corrections from the full check at the end of each file |
+| `kotesovec_check.md` | the check of the book of Kotesovec, page by page (see version 3.2 below) |
+| `notes/` | working notes of the five lines of the check and small checking programs |
 
-Это датированные документы: их текст не переписывался после перестроек репозитория (19.12.2026 и
-20.12.2026), поэтому пути в них старые. Соответствие:
+The reports are in Russian. They are dated documents: their text was not rewritten after the
+restructurings of the repository (19 and 20 Dec 2026), so the paths in them are old. Correspondence:
 
-| путь в тексте | где это теперь |
+| path in the text | where it is now |
 |---|---|
 | `queens_paper/src/…`, `queens_paper/build.py` | `paper/src/…`, `paper/build.py` |
 | `queens_paper/code/…`, `code/…` | `worst_case/…` |
-| `queens_paper/count/…`, `count/…` | `a099152/…` (счёт A099152) и `range_counts/…` (числа T(n, h)); перебор достройки `complete_range*` — в `worst_case/` |
-| `queens/…` | `random_boards/…`; графики пустой доски — `range_counts/plots/` |
-| `RECHECK.md`, `HANDOFF.md` в корне | `notes/RECHECK.md`, `notes/HANDOFF.md` |
+| `queens_paper/count/…`, `count/…` | `a099152/…` (counting A099152) and `range_counts/…` (the numbers T(n, h)); the completion search `complete_range*` is in `worst_case/` |
+| `queens/…` | `random_boards/…`; the plots for the empty board are in `range_counts/plots/` |
+| `RECHECK.md`, `HANDOFF.md` at the root | `notes/RECHECK.md`, `notes/HANDOFF.md` |
 | `reports/Проверка литературы по ферзям.md` | `literature/literature_check.md` |
 | `research_notes/Проверка литературы по ферзям/` | `literature/notes/` |
-| `chains/…`, `goals/…`, `archive/…` | прежняя работа автора, в этот репозиторий не входит |
+| `chains/…`, `goals/…`, `archive/…` | earlier work of the author, not part of this repository |
+| `…_ru.md`, `…_RU.pdf` | the Russian versions, removed on 20 Dec 2026 (they remain in the git history); the English versions are `…_en.md`, `…_EN.pdf` |
 
-Номера строк статьи в отчёте `literature_check.md` относятся к первой редакции текста (утро 18.12.2026).
-Сведения о последовательностях OEIS для фигур ограниченной дальности получены позже отчёта и описаны в
-разделе 5 статьи, разделах S3.3 и S3.4 дополнительных материалов и в `range_counts/README.md`. Отчёт `range_search.md` написан после
-перестройки репозитория, пути в нём текущие.
+The line numbers of the paper in `literature_check.md` refer to the first draft of the text (morning of
+18 Dec 2026). The information on the OEIS sequences for pieces of bounded range was obtained after the
+report and is described in Section 5 of the paper, in Sections S3.3 and S3.4 of the Supplement and in
+`range_counts/README.md`. The report `range_search.md` was written after the restructuring of the
+repository; its paths are current.
 
-Номера разделов статьи в этих отчётах — по версиям 1.x. В версии 2.0 (19.12.2026, вечер) статья
-перестроена: основной текст сокращён, доказательства и проверки вынесены в приложения. Соответствие
-разделов версии 1.2 и версии 2.0 (в первой редакции, на которую ссылается `literature_check.md`,
-нумерация отличалась ещё раз; там раздел проще найти по названию):
+The section numbers of the paper in these reports are those of versions 1.x. In version 2.0 (evening of
+19 Dec 2026) the paper was restructured: the main text was shortened, and the proofs and checks were moved
+to appendices. Correspondence between the sections of version 1.2 and version 2.0 (in the first draft,
+to which `literature_check.md` refers, the numbering differed once more; there a section is easier to
+find by its title):
 
-| версия 1.2 | версия 2.0 |
+| version 1.2 | version 2.0 |
 |---|---|
-| 1.1 «Что известно» | приложение F.1 (таблица 16) |
+| 1.1 "What is known" | Appendix F.1 (Table 16) |
 | 1.2, 1.3 | 1.2, 1.3; F.2 |
-| 2 «Задачи» | 2 |
-| 3 «Ладьи» | 3.1 |
-| 4.1 (теоремы 2, 3) | 3.2 |
-| 4.2–4.6 (леммы 1–5, доказательства) | приложение A |
-| 4.7, 5.5 (проверка кодом) | приложение D.1 |
-| 4.8 «Чего теоремы не дают» | 3.5 |
-| 5.1 (теорема 4, утверждение 2) | 3.3 |
-| 5.2, 5.3 (доказательства) | приложения B.1, B.2 |
-| 5.4 (числа T(n, h), утверждение 3) | раздел 4; приложения C.2, D.2 |
-| 5.6 «Что известно» | 3.4; приложения F.3, F.4 |
-| 6 «Ферзи» | 3.4; F.2 |
-| 7 «Тороидальная доска» | приложение C.1 (и 3.5) |
-| 8 (измерения) | раздел 6; приложение E |
-| 9 (новые члены A099152) | раздел 5; приложения D.3, D.4, F.5 |
-| 10 «Открытые вопросы» | 7 |
+| 2 "Problems" | 2 |
+| 3 "Rooks" | 3.1 |
+| 4.1 (Theorems 2, 3) | 3.2 |
+| 4.2–4.6 (Lemmas 1–5, proofs) | Appendix A |
+| 4.7, 5.5 (checks by code) | Appendix D.1 |
+| 4.8 "What the theorems do not give" | 3.5 |
+| 5.1 (Theorem 4, Proposition 2) | 3.3 |
+| 5.2, 5.3 (proofs) | Appendices B.1, B.2 |
+| 5.4 (the numbers T(n, h), Proposition 3) | Section 4; Appendices C.2, D.2 |
+| 5.6 "What is known" | 3.4; Appendices F.3, F.4 |
+| 6 "Queens" | 3.4; F.2 |
+| 7 "Toroidal board" | Appendix C.1 (and 3.5) |
+| 8 (measurements) | Section 6; Appendix E |
+| 9 (new terms of A099152) | Section 5; Appendices D.3, D.4, F.5 |
+| 10 "Open questions" | 7 |
 | 11, 12, 13 | 8.1, 8.2, 8.3 |
 
-В версии 3.0 (19.12.2026) в статью добавлены раздел 7 и приложение G об армиях из ладей и слонов.
-Прежние разделы 7 «Открытые вопросы» и 8 (8.1, 8.2, 8.3) стали разделами 8 и 9 (9.1, 9.2, 9.3);
-остальная нумерация не менялась. Литература об армиях — приложение G.7 статьи; отдельного отчёта в этой
-папке для неё нет.
+In version 3.0 (19 Dec 2026) Section 7 and Appendix G on armies of rooks and bishops were added. The
+former Sections 7 "Open questions" and 8 (8.1, 8.2, 8.3) became Sections 8 and 9 (9.1, 9.2, 9.3); the
+rest of the numbering did not change. The literature on armies is in Appendix G.7 of the paper; there is
+no separate report for it in this folder.
 
-## Версия 3.1: статья и дополнительные материалы
+## Version 3.1: the paper and the Supplement
 
-В версии 3.1 (19.12.2026, вечер) статья сокращена с 48 до 24 страниц. Проверки, детали, полные таблицы и
-обзор литературы вынесены в дополнительные материалы (`paper/Queens_P_NP_Supplement_{RU,EN}.pdf`,
-разделы S1–S8). Номера теорем, утверждений, лемм и задач не менялись. Соответствие номеров версии 3.0 и
-версии 3.1:
+In version 3.1 (evening of 19 Dec 2026) the paper was shortened from 48 to 24 pages. The checks, details,
+full tables and the literature review were moved to the Supplement (`paper/Queens_P_NP_Supplement_EN.pdf`,
+Sections S1–S8). The numbers of theorems, propositions, lemmas and problems did not change.
+Correspondence between versions 3.0 and 3.1:
 
-| версия 3.0 | версия 3.1 |
+| version 3.0 | version 3.1 |
 |---|---|
-| разделы 1.1–1.3, 2, 3.1–3.3 | те же, сокращены; 1.4 убран |
-| 3.4, 3.5 | 3.4; список соседних результатов — S7.1 |
-| 4.1–4.4 | 4; подробности — S3.1–S3.3 |
-| 5.1, 5.2 | 5.1; полный текст — S4.1, S4.2 |
-| 5.3, 5.4 | 5.2, 5.3; полный текст — S4.3, S4.4 |
+| Sections 1.1–1.3, 2, 3.1–3.3 | the same, shortened; 1.4 removed |
+| 3.4, 3.5 | 3.4; the list of neighbouring results is S7.1 |
+| 4.1–4.4 | 4; details in S3.1–S3.3 |
+| 5.1, 5.2 | 5.1; full text in S4.1, S4.2 |
+| 5.3, 5.4 | 5.2, 5.3; full text in S4.3, S4.4 |
 | 6.1–6.3 | 6.1–6.3 |
 | 7.1, 7.2 | 7.1, 7.2 |
-| 7.3–7.5 | 7.3; полный текст — S6.1–S6.3 |
-| — | 8 «Вывод» (новый) |
-| 8 «Открытые вопросы» | 9 (шесть вопросов); остальные и подробные — S8 |
+| 7.3–7.5 | 7.3; full text in S6.1–S6.3 |
+| — | 8 "Conclusion" (new) |
+| 8 "Open questions" | 9 (six questions); the others and the details in S8 |
 | 9.1–9.3 | 10.1–10.3 |
-| приложения A, B, C | те же; перебор малых досок из B.2 — S2 |
+| Appendices A, B, C | the same; the search over small boards from B.2 is S2 |
 | D.1, D.2, D.3, D.4 | S1.1, S3.4, S4.5, S4.6 |
 | E | S5.2 |
 | F.1–F.5 | S7.2–S7.6 |
-| G.1–G.3 | приложение D (D.1–D.3) |
+| G.1–G.3 | Appendix D (D.1–D.3) |
 | G.4, G.5, G.6, G.7 | S1.2, S6.4, S6.5, S7.7 |
-| таблицы 1, 2, 6, 7 | таблицы 1, 2, 3, 4 (полная версия таблицы 6 — S12) |
-| таблицы 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 | S5, S9, S10, S4, S1, S2, S6, S7, S8, S11, S13, S19, S3 |
-| таблицы 18–22 | S14–S18 |
-| рисунки 1, 4, 5 | рисунки 1, 2, 3 |
-| рисунки 3, 6, 7 | S1, S2, S3; рисунок 2 убран |
+| Tables 1, 2, 6, 7 | Tables 1, 2, 3, 4 (the full version of Table 6 is S12) |
+| Tables 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 | S5, S9, S10, S4, S1, S2, S6, S7, S8, S11, S13, S19, S3 |
+| Tables 18–22 | S14–S18 |
+| Figures 1, 4, 5 | Figures 1, 2, 3 |
+| Figures 3, 6, 7 | S1, S2, S3; Figure 2 removed |
 
-## Версия 3.2: книга Kotesovec
+## Version 3.2: the book of Kotesovec
 
-19.12.2026 автор прислал книгу Kotesovec V. «Non-attacking chess pieces» (6-е изд., 2013, файл с правкой
-2016 года, 795 с.), которую раньше открыть не удавалось. Книга проверена целиком: прочитаны оглавление
-и разделы 12.1, 13.1, 13.2 и 14, по всему тексту сделан поиск программой, а 67 страниц почти без
-текста (формулы и графики) просмотрены глазами. Отчёт со страницами — `kotesovec_check.md` в этой
-папке. Что изменилось в статье (номера разделов — версии 3.2; в окончательной версии 3.3 раздел 4 стал
-разделом 5):
+On 19 Dec 2026 the author sent the book V. Kotesovec, "Non-attacking chess pieces" (6th ed., 2013, file
+with a 2016 correction, 795 pp.), which could not be opened before. The book was checked in full: the
+table of contents and Sections 12.1, 13.1, 13.2 and 14 were read, the whole text was searched by a
+program, and 67 pages with almost no text (formulas and plots) were looked through by eye. The report
+with page numbers is `kotesovec_check.md` in this folder. What changed in the paper (section numbers of
+version 3.2; in the final version 3.3 Section 4 became Section 5):
 
-- утверждение 3 — частный случай общего правила книги (раздел 12.1, с. 622–624: ладья со скакунами,
-  бьющими вместе m полей, даёт предел e^(−m/2) среди n! перестановок; вывод из пуассоновского
-  приближения и проверка методом Монте-Карло). Ссылка добавлена в разделы 1.2, 1.3 и 4, приложение C и
-  раздел S3.2; новизну утверждения 3 статья и раньше не заявляла;
-- строка T(n, 2) для одной диагонали есть в книге до n = 16 (с. 647, ладья с полуферсом и
-  полуальфилом); все 16 чисел совпали с нашими. Новые в ней — члены при n от 17 до 23. Уточнены разделы
-  1.3 и 4, таблица S5 и раздел S3.4; строк h = 3 и 4 в книге нет;
-- приближение для полуферзей в S4.4 дано по самой книге (с. 672: 1,55013·n!·0,65588^n, подгонка
-  методом наименьших квадратов, описание метода — с. 621) вместо вторичного источника;
-- числа таблицы S16 при h = 1 и b = 8 (восемь ферсов и восемь полуферсов) совпали с таблицами книги
-  (с. 422–423; OEIS A201861 и A244288);
-- в разделе S7 фраза «саму книгу открыть не удалось» заменена: в книге только фигуры одного вида,
-  расстановок разных фигур на одной доске нет.
+- Proposition 3 is a special case of a general rule of the book (Section 12.1, pp. 622–624: a rook with
+  leapers that together attack m squares gives the limit e^(−m/2) among the n! permutations; derived from
+  a Poisson approximation and checked by Monte Carlo). The reference was added to Sections 1.2, 1.3 and 4,
+  Appendix C and Section S3.2; the paper never claimed Proposition 3 as new;
+- the row T(n, 2) for one diagonal is in the book up to n = 16 (p. 647, a rook with a semi-fers and a
+  semi-alfil); all 16 numbers agree with ours. New in it are the terms for n from 17 to 23. Sections 1.3
+  and 4, Table S5 and Section S3.4 were made more precise; the rows h = 3 and 4 are not in the book;
+- the approximation for semi-queens in S4.4 is now taken from the book itself (p. 672: 1.55013·n!·0.65588^n,
+  a least-squares fit; the method is described on p. 621) instead of a secondary source;
+- the numbers of Table S16 for h = 1 and b = 8 (eight ferses and eight semi-ferses) agree with the tables
+  of the book (pp. 422–423; OEIS A201861 and A244288);
+- in Section S7 the phrase "the book itself could not be opened" was replaced: the book has only pieces of
+  one kind, no placements of different pieces on one board.
 
-Теоремы, их номера и все числа статьи не изменились. О сложности, достройке, случайных досках и армиях
-в книге ничего нет.
+The theorems, their numbers and all numbers of the paper did not change. The book says nothing about
+complexity, completion, random boards or armies.
 
-## Версия 3.3: полная перепроверка
+## Version 3.3: the full recheck
 
-20.12.2026 по просьбе автора работа перепроверена целиком; отчёт — `notes/RECHECK.md`.
-Что сделано по литературе:
+On 20 Dec 2026, at the author's request, the work was rechecked in full; the report is
+`notes/RECHECK.md`. What was done on the literature:
 
-- значение 0,944 для ферзей приписывалось одному Simkin (2023). У него в аннотации стоит
-  α = 1,942 ± 0,003, а в теореме 1.1 — 1,94 < α < 1,9449; знаки 1,9440 получены в работе Nobel, Agrawal,
-  Boyd (2023). Она добавлена в списки литературы статьи и дополнительных материалов с пометкой «по
-  аннотации и введению», ссылка стоит в разделе 9 статьи и в разделах S3.2 и S8;
-- заново открыты страницы OEIS: в A099152 по-прежнему 23 члена, a(22) добавлен 05.12.2026; в A396796
-  25 членов, и все наши значения при n от 6 до 23 совпали с её b-файлом;
-- по тексту препринта Coulson и Perarnau сверена формулировка Theorem 4 (степени не меньше (1/2 + ε)n,
-  каждое ребро не более чем в μn конфликтах, n ≥ n₀) — она совпадает с изложенной в приложении B.2;
-- по странице статьи Brunner и соавторов сверены выходные данные (IWOCA 2025, LNCS 15885, с. 287–301) и
-  оценка 2^Θ(n) для доски с дырами; по странице arXiv — что Li, Liu и Yao (2026) доказывают ослабленный
-  вариант гипотезы о двоичных X-лучах (для дважды стохастических матриц), а не саму гипотезу;
-- у записи Kuhl, McGinn, Schroeder (2021) добавлены инициалы авторов.
+- the value 0.944 for queens had been attributed to Simkin (2023) alone. His abstract gives
+  α = 1.942 ± 0.003, and his Theorem 1.1 gives 1.94 < α < 1.9449; the digits 1.9440 come from the work of
+  Nobel, Agrawal and Boyd (2023). It was added to the reference lists of the paper and the Supplement,
+  marked "from the abstract and introduction", and is cited in Section 9 of the paper and in Sections
+  S3.2 and S8;
+- the OEIS pages were opened again: A099152 still had 23 terms, a(22) added on 5 Dec 2026; A396796 has
+  25 terms, and all our values for n from 6 to 23 agree with its b-file;
+- the statement of Theorem 4 of the preprint of Coulson and Perarnau (degrees at least (1/2 + ε)n, every
+  edge in at most μn conflicts, n ≥ n₀) was compared with its text; it agrees with Appendix B.2;
+- the bibliographic data of the paper of Brunner et al. (IWOCA 2025, LNCS 15885, pp. 287–301) and the
+  bound 2^Θ(n) for a board with holes were checked on its page; on the arXiv page, that Li, Liu and Yao
+  (2026) prove a weakened form of the binary X-ray conjecture (for doubly stochastic matrices), not the
+  conjecture itself;
+- the initials of the authors were added to the entry Kuhl, McGinn, Schroeder (2021).
 
-Остальные источники заново не открывались: уровень их проверки — тот, что записан в отчётах этой папки.
+The other sources were not opened again: their level of checking is the one recorded in the reports of
+this folder.
 
-В тот же день по просьбе автора в статье изменён порядок разделов, чтобы рассуждение шло подряд: худший
-случай, случайные доски, счёт на пустой доске, армии. Список литературы перенесён в конец, после
-приложений. Формулировки, номера теорем, утверждений, лемм и рисунков и дополнительные материалы
-(разделы S1–S8) не менялись. Соответствие номеров версии 3.2 и окончательной версии 3.3:
+The same day, at the author's request, the order of the sections of the paper was changed so that the
+argument runs without interruption: worst case, random boards, counts on the empty board, armies. The
+reference list was moved to the end, after the appendices. The statements, the numbers of theorems,
+propositions, lemmas and figures, and the Supplement (Sections S1–S8) did not change. Correspondence
+between version 3.2 and the final version 3.3:
 
-| версия 3.2 | версия 3.3 |
+| version 3.2 | version 3.3 |
 |---|---|
-| 1.1–1.3 | те же; добавлен 1.4 «Как устроена статья» |
-| 2, 3 | те же |
-| 4 (числа T(n, h)) | 5 |
-| 5.1, 5.2, 5.3 (новые члены A099152) | 6.1, 6.2, 6.3 |
-| 6.1, 6.2, 6.3 (случайные доски) | 4.1, 4.2, 4.3 |
-| 7.1, 7.2 | те же |
-| 7.3 | 7.3 «Число армий» и 7.4 «Случайные доски» |
-| 8, 9, 10; приложения A–D | те же |
-| таблицы 1, 2, 3, 4 | таблицы 1, 4, 2, 3 |
-| рисунки 1, 2, 3 | те же |
-| список литературы после раздела 10 | после приложения D |
+| 1.1–1.3 | the same; added 1.4 "How the paper is organised" |
+| 2, 3 | the same |
+| 4 (the numbers T(n, h)) | 5 |
+| 5.1, 5.2, 5.3 (new terms of A099152) | 6.1, 6.2, 6.3 |
+| 6.1, 6.2, 6.3 (random boards) | 4.1, 4.2, 4.3 |
+| 7.1, 7.2 | the same |
+| 7.3 | 7.3 "The number of armies" and 7.4 "Random boards" |
+| 8, 9, 10; Appendices A–D | the same |
+| Tables 1, 2, 3, 4 | Tables 1, 4, 2, 3 |
+| Figures 1, 2, 3 | the same |
+| reference list after Section 10 | after Appendix D |
+
+Later on 20 Dec 2026 the Russian versions of the paper and the Supplement were removed from the
+repository at the author's request.

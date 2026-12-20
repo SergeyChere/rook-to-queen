@@ -1,10 +1,7 @@
-# Общие модули
+# Shared modules
 
-*Shared code: the candidate–element form of the placement problems, the army helpers and an exact cover
-solver. Notes in Russian.*
-
-| файл | что это | где используется |
+| file | what it is | used by |
 |---|---|---|
-| `cform.py` | задачи о расстановке в единой форме «кандидаты–элементы»: построение, SAT-кодировка, дешёвые проверки | `worst_case/`, `random_boards/` |
-| `army.py` | армии из ладей и слонов: условия, кодировка для SAT-решателя, дешёвые проверки, алгоритм утверждения 4 | `worst_case/army_reduction.py`, `armies/random/` |
-| `xc.c` | перебор с возвратом для задачи о точном покрытии; `cform.py` собирает его сам при первом запуске | через `cform.py` |
+| `cform.py` | placement problems in the common candidate–element form: construction, SAT encoding, cheap checks | `worst_case/`, `random_boards/` |
+| `army.py` | armies of rooks and bishops: constraints, the encoding for the SAT solver, cheap checks, the algorithm of Proposition 4 | `worst_case/army_reduction.py`, `armies/random/` |
+| `xc.c` | backtracking for the exact cover problem; `cform.py` compiles it itself on first use | via `cform.py` |

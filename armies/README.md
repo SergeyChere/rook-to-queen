@@ -1,40 +1,40 @@
-# Армии из ладей и слонов
+# Armies of rooks and bishops
 
-*Rooks and bishops as separate pieces on one board (Section 7 of the paper): the counts on the empty
-board, the experiments on random boards and a one-command recomputation (`python3 armies/recompute.py
-quick`). Notes in Russian.*
+Materials for Section 7 and Appendix D of the paper and for Sections S1.2 and S6 of the Supplement. An
+army is a set of rooks and bishops on one board in which no piece attacks another. The section was added
+in version 3.0 (19 Dec 2026) and has been checked less than the rest of the paper: the second AI system
+and the author have not yet recomputed these numbers. The notes, reports and predictions in this folder
+are in Russian.
 
-Материалы к разделу 7 и приложению D статьи и к разделам S1.2 и S6 дополнительных материалов. Армия — набор ладей и слонов на одной доске, в котором
-никакая фигура не бьёт другую. Раздел добавлен в версии 3.0 (19.12.2026) и прошёл меньше проверок, чем
-остальная статья: вторая система ИИ и автор эти числа пока не пересчитывали.
-
-| файл или папка | что это |
+| file or folder | what it is |
 |---|---|
-| `RESULTS.md` | сводка результатов, сверка всех предсказаний, ряды для поиска в OEIS, что не сделано |
-| `RESULTS1.md` | подробный отчёт о первом шаге (счёт на пустой доске), записанный сразу после счёта |
-| `LOCAL_RUN.md` | как пересчитать всё самостоятельно |
-| `recompute.py` | пересчёт и сверка с архивом одной командой |
-| `PREDICTIONS1.md` | предсказания о счёте на пустой доске, записанные до счёта |
-| `PREDICTIONS2.md` | предсказания об остальном (случайные доски, полуслоны, один слон, худший случай), записанные до прогонов |
-| `count/` | счёт армий на пустой доске: программы, таблицы, проверки (свой `README.md`) |
-| `random/` | опыты на случайных досках: программа, данные по каждой доске, сводки |
-| `../worst_case/army_reduction.py` | сведение 3-SAT к задаче об армии (теорема 5) и все проверки; журнал — `../worst_case/army_verify.log` |
-| `../lib/army.py` | общий модуль: условия армии, кодировка для SAT-решателя, дешёвые проверки, алгоритм утверждения 4 |
+| `RESULTS.md` | summary of the results, comparison with all predictions, rows for an OEIS search, what is not done |
+| `RESULTS1.md` | detailed report on the first step (counts on the empty board), written right after the counts |
+| `LOCAL_RUN.md` | how to recompute everything yourself |
+| `recompute.py` | recomputation and comparison with the archive in one command |
+| `PREDICTIONS1.md` | predictions about the counts on the empty board, recorded before the counts |
+| `PREDICTIONS2.md` | predictions about the rest (random boards, semi-bishops, one bishop, worst case), recorded before the runs |
+| `count/` | counting armies on the empty board: programs, tables, checks (with its own `README.md`) |
+| `random/` | experiments on random boards: program, data for every board, summaries |
+| `../worst_case/army_reduction.py` | the reduction from 3-SAT to the army problem (Theorem 5) and all its checks; log in `../worst_case/army_verify.log` |
+| `../lib/army.py` | shared module: army constraints, the encoding for the SAT solver, cheap checks, the algorithm of Proposition 4 |
 
-## Как повторить
+## How to repeat
 
-Всё пересчитывается одной командой, которая сверяет каждое число с архивом:
+Everything is recomputed by one command, which compares every number with the archive:
 
-    python3 armies/recompute.py quick     # около минуты
-    python3 armies/recompute.py all       # всё, около 45 минут на 2 ядрах
+    python3 armies/recompute.py quick     # about a minute
+    python3 armies/recompute.py all       # everything, about 45 minutes on 2 cores
 
-Установка, ступени, время, как читать итог и как запускать программы по одной — в `LOCAL_RUN.md`.
-Пакеты Python с версиями — в `requirements.txt` в корне репозитория.
+Installation, the stages, the running times, how to read the result and how to run the programs one by
+one are in `LOCAL_RUN.md`. The Python packages with versions are in `requirements.txt` at the repository
+root.
 
-## Файлы данных
+## Data files
 
-`random/data/n{n}_b{b}.csv` — по строке на доску: размер, состав, фаза (грубая или точная сетка), доля
-открытых клеток p, номер доски, число открытых клеток, ответ, размеры паросочетаний для ладей и слонов,
-исход двух дешёвых проверок, число конфликтов и время решателя, признак исчерпанного лимита.
-`summary*.csv` — по строке на пару (n, b): порог, число досок в окне у порога, число неразрешимых и
-невидимых, медиана и наибольшее число конфликтов.
+`random/data/n{n}_b{b}.csv` has one line per board: size, composition, phase (coarse or fine grid), share
+of open squares p, board number, number of open squares, answer, the matching sizes for rooks and for
+bishops, the outcome of the two cheap checks, the number of conflicts and the solver time, and a flag for
+an exhausted limit. `summary*.csv` has one line per pair (n, b): the threshold, the number of boards in the
+window near the threshold, the numbers of unsolvable and invisible boards, the median and the largest
+number of conflicts.

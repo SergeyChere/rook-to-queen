@@ -66,8 +66,8 @@ The folders follow the sections of the paper.
 | [`notes/`](notes/) | | version history, the report of the full recheck, working notes |
 | [`zenodo/`](zenodo/) | | what goes into the Zenodo record, and the script that builds the archive |
 
-The paper, the Supplement and the descriptions of `a099152/` and `range_counts/` are in English. The other
-working notes are in Russian; every folder README starts with a one-line summary in English.
+All README files, the paper and the Supplement are in English. Some working notes, reports and program
+output are in Russian (for example the predictions recorded before the runs, which are kept as written).
 
 ## How to check
 

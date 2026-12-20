@@ -86,7 +86,7 @@ n = 23 in a minute with 3.2 GB, n = 24 with about 6.5 GB.
 | `results/range_droplet/` | the rows for n ≥ 15 from the author's server, with logs |
 | `results/range_d2_h2_n15-21.txt` | an earlier run of the row A396796 for n = 15–21 |
 | `range_tools.py` | compares output with the OEIS and with `range_all.txt`, collects `range_all.txt`, prints DATA lines and b-files |
-| `recheck/` | the second check by newly written programs, with logs (notes in Russian) |
+| `recheck/` | the second check by newly written programs, with logs |
 | `pair_count.py`, `pair_count.txt` | the effect of the diagonal and the count of pairs of squares behind the 90% observation |
 | `mc_limit.py`, `mc_limit.txt` | a Monte Carlo check of the limits T(n, h)/n! → e^(−h) and e^(−2h) (Proposition 3) |
 | `guess_recurrence.py`, `guess_recurrence.txt` | a search for linear recurrences; none found for h = 2, 3 with the available terms |

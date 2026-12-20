@@ -105,7 +105,7 @@ kept in 128 bits. By our estimate a(25) would need about four times as much: som
 | `results/result_24_partial.txt` | the first partial sums for n = 24 (rounds s = 78–81), kept from an early interrupted run |
 | `brute_sums.c` | exhaustive enumeration printing the same partial sums (n ≤ 13) |
 | `sym_mod4.c`, `sym_mod4.txt` | the residue mod 4 from symmetric placements, n ≤ 24 |
-| `recount_meta_ai/` | the second program (Meta AI): its source and logs as received, and our comparison (notes in Russian) |
+| `recount_meta_ai/` | the second program (Meta AI): its source and logs as received, and our comparison |
 | `PREDICTIONS.md` | the forecasts recorded before the runs (in Russian) |
 | `growth_check.py`, `growth_check.txt` | agreement with the growth rate claimed in the preprint of J. Oakwood (certXiv:2612.00063, December 2026, not refereed) |
 | `experiments/` | earlier experiments that led to the method |

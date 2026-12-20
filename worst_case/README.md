@@ -1,35 +1,33 @@
-# Худший случай: построения теорем, проверенные программами
+# Worst case: the constructions of the theorems, checked by programs
 
-*Programs that check the worst-case results of the paper on small instances: the reductions of
-Theorems 2–5, the algorithm of Proposition 4 and the exhaustive completion search behind Proposition 2.
-Notes in Russian; the commands are below and in the main [README](../README.md).*
+These are the programs for Section 3 and Section 7.2 of the paper (the proofs are in Appendices A, B
+and D). Each program builds instances exactly as the proof describes and compares the answer with an
+independent solution (exhaustive search or a SAT solver) on thousands of small instances.
 
-Здесь лежат программы к разделу 3 и к разделу 7.2 статьи (доказательства — в приложениях A, B и D).
-Каждая программа строит экземпляры так, как написано в доказательстве, и сверяет ответ с независимым
-решением (перебором или SAT-решателем) на тысячах малых экземпляров.
-
-| файл | к чему | что проверяет |
+| file | for | what it checks |
 |---|---|---|
-| `reduction.py`, журнал `verify.log` | теоремы 2 и 3, следствие 1 (приложение A) | цепочку «формула → паросочетание с конфликтными парами → доска»: 3000 гаджетов, 300 досок с заполнением и достройкой, 60 полных досок (до 9501 × 9501), 400 формул, 300 экземпляров для подсчёта; расхождений нет |
-| `range_reduction.py`, журнал `range_verify.log` | теорема 4 (приложение B.1) | строгую нормальную форму (2000 экземпляров) и доски для h = 1…4, одной и двух диагоналей (1800 досок), полные доски через CaDiCaL (240), формулы (240); расхождений нет |
-| `army_reduction.py`, журнал `army_verify.log` | теорема 5 и утверждение 4 (приложение D) | сведение 3-SAT к армии для слонов и полуслонов (по 1500 формул), роль балласта (таблица S3 дополнительных материалов), алгоритм утверждения 4 (1500 экземпляров); расхождений нет |
-| `complete_range.c`, таблицы `complete_range_h*_d*.txt` | утверждение 2 (приложение B.2, раздел S2) | полный перебор всех допустимых частичных расстановок на малых досках: при каком числе свободных строк ещё бывает недостраиваемая |
+| `reduction.py`, log `verify.log` | Theorems 2 and 3, Corollary 1 (Appendix A) | the chain "formula → matching with conflict pairs → board": 3000 gadgets, 300 boards with blocked squares and with completion, 60 full boards (up to 9501 × 9501), 400 formulas, 300 counting instances; no discrepancies |
+| `range_reduction.py`, log `range_verify.log` | Theorem 4 (Appendix B.1) | the strict normal form (2000 instances) and the boards for h = 1…4, one and two diagonals (1800 boards), full boards via CaDiCaL (240), formulas (240); no discrepancies |
+| `army_reduction.py`, log `army_verify.log` | Theorem 5 and Proposition 4 (Appendix D) | the reduction from 3-SAT to armies for bishops and semi-bishops (1500 formulas each), the role of the ballast (Table S3 of the Supplement), the algorithm of Proposition 4 (1500 instances); no discrepancies |
+| `complete_range.c`, tables `complete_range_h*_d*.txt` | Proposition 2 (Appendix B.2, Section S2) | exhaustive search over all admissible partial placements on small boards: up to which number of free rows a placement that cannot be completed still occurs |
 
-## Как запустить
+## How to run
 
-Из корня репозитория:
+From the repository root:
 
 ```
-python3 worst_case/reduction.py verify | diff - worst_case/verify.log              # теоремы 2 и 3, 10 секунд
-python3 worst_case/range_reduction.py verify | diff - worst_case/range_verify.log  # теорема 4, 2 секунды
-python3 worst_case/army_reduction.py verify      # теорема 5 и утверждение 4, сам переписывает army_verify.log
-python3 worst_case/range_reduction.py example    # наименьший пример: формула (x) ∧ (¬x), h = 1
+python3 worst_case/reduction.py verify | diff - worst_case/verify.log              # Theorems 2 and 3, 10 seconds
+python3 worst_case/range_reduction.py verify | diff - worst_case/range_verify.log  # Theorem 4, 2 seconds
+python3 worst_case/army_reduction.py verify      # Theorem 5 and Proposition 4, rewrites army_verify.log itself
+python3 worst_case/range_reduction.py example    # the smallest example: the formula (x) ∧ (¬x), h = 1
 gcc -O3 -march=native -o complete_range worst_case/complete_range.c && ./complete_range 7 1 1
 ```
 
-Случайные экземпляры порождаются с постоянным зерном, поэтому вывод совпадает с журналами построчно:
-пустой вывод `diff` значит, что всё сошлось; после `army_reduction.py` то же покажет `git diff`. Нужны пакеты из [`../requirements.txt`](../requirements.txt) (решатель CaDiCaL из
-python-sat, scipy). Общие модули лежат в [`../lib/`](../lib/).
+Random instances are generated with a fixed seed, so the output agrees with the logs line by line: an
+empty output of `diff` means that everything agrees; after `army_reduction.py` the same is shown by
+`git diff`. The packages from [`../requirements.txt`](../requirements.txt) are needed (the CaDiCaL solver
+from python-sat, scipy). The shared modules are in [`../lib/`](../lib/).
 
-Проверка на малых экземплярах не заменяет доказательства: она ловит ошибки построения, но не доказывает
-его правильность для всех размеров. Доказательства независимо не рецензировались.
+A check on small instances does not replace a proof: it catches errors in a construction but does not
+prove it correct for all sizes. The proofs have not been independently refereed. The program output
+and the logs are in Russian.

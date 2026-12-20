@@ -1,56 +1,55 @@
-# Вторая проверка чисел T(n, h) (20.12.2026)
+# The second check of the numbers T(n, h) (20 December 2026)
 
-*The second check of every value T(n, h) by newly written programs (20 December 2026): no discrepancies.
-Notes in Russian; the summary in English is in [`../README.md`](../README.md).*
+During the full recheck of the work, every value T(n, h) in `../range_all.txt` was recomputed by newly
+written programs. They do not use the code of the other programs in `range_counts/`.
 
-При полной перепроверке работы все числа T(n, h) из `../range_all.txt` пересчитаны программами,
-написанными заново. Код остальных программ папки `range_counts/` они не используют.
-
-| файл | что это |
+| file | what it is |
 |---|---|
-| `trange.c` | динамика по строкам: состояние — множество занятых столбцов и столбцы последних h строк; состояния лежат в хеш-таблицах, разложенных по потокам. Значения хранятся по модулю 2⁶⁴, с ключом `-DEXACT` — точно, в 128 битах |
-| `brute.c` | перебор с возвратом по строкам |
-| `trange_dense.c` | та же схема для h = 2, но без хеш-таблиц: слой лежит в плотном массиве, адрес состояния — номер множества занятых столбцов и места двух последних столбцов в нём. Считает по модулю 2⁶⁴ или по модулю 2⁶⁴ − 59; два остатка дают точное значение |
-| `check_range.py` | собирает `trange.c` и `brute.c`, пересчитывает значения из `../range_all.txt` и сравнивает |
-| `check_dense.py` | собирает `trange_dense.c`, пересчитывает строку h = 2 (одна и две диагонали) и сравнивает |
-| `check_small.log`, `check_big.log` | журналы `check_range.py` от 20.12.2026 (2 ядра, 8 ГБ памяти). Их писала первая версия скрипта: программы на C те же, а подписи в строках немного другие (`dp-exact` — динамика, точный счёт; `dp-mod2^64` — динамика по модулю 2⁶⁴; `brute` — перебор). В журнале `small` по строке на значение только при n ≥ 13, остальные входят в итог |
-| `check_dense.log` | журнал `check_dense.py` от 20.12.2026 |
+| `trange.c` | a dynamic program over rows: the state is the set of occupied columns together with the columns of the last h rows; the states are kept in hash tables split between threads. Values are kept modulo 2⁶⁴, or exactly in 128 bits with `-DEXACT` |
+| `brute.c` | backtracking over rows |
+| `trange_dense.c` | the same scheme for h = 2 without hash tables: a layer is a dense array, and the address of a state is the index of the set of occupied columns and the positions of the last two columns in it. It counts modulo 2⁶⁴ or modulo 2⁶⁴ − 59; the two residues give the exact value |
+| `check_range.py` | builds `trange.c` and `brute.c`, recomputes the values of `../range_all.txt` and compares them |
+| `check_dense.py` | builds `trange_dense.c`, recomputes the row h = 2 (one and two diagonals) and compares it |
+| `check_small.log`, `check_big.log` | logs of `check_range.py` from 20 Dec 2026 (2 cores, 8 GB of memory). They were written by the first version of the script: the C programs are the same, but the labels in the lines differ slightly (`dp-exact` is the dynamic program with exact counting, `dp-mod2^64` the dynamic program modulo 2⁶⁴, `brute` the backtracking). The `small` log has one line per value only for n ≥ 13; the others are in the total |
+| `check_dense.log` | log of `check_dense.py` from 20 Dec 2026 |
 
-## Что получилось
+The scripts print their output in Russian.
 
-- **n ≤ 14, все дальности, одна и две диагонали: 210 значений, расхождений нет** (`check_range.py small`;
-  точный счёт: динамика при h ≤ 4, перебор при h ≥ 5; 9 минут).
-- **n от 15 до 22: 32 значения, расхождений нет** (`check_range.py big`; динамика, сравнение по модулю
-  2⁶⁴; 40 минут). Это строки h = 2 при n = 15…22, h = 3 при n = 15…19 и h = 4 при n = 15, 16, 17, для
-  одной и для двух диагоналей. Сравнение по модулю 2⁶⁴ не заметило бы только ошибку, кратную 2⁶⁴; сами
-  значения при n ≤ 21 меньше 2⁶⁴.
-- **Строка h = 2 целиком, n от 3 до 23, одна и две диагонали: 42 значения, расхождений нет**
-  (`check_dense.py`; точные значения; 3,5 минуты на одном ядре, до 3,2 ГБ памяти). Сюда входят оба
-  значения при n = 23, для которых программе `trange.c` на машине с 8 ГБ не хватает памяти:
-  T(23, 2) = 3980526409884799058207 для одной диагонали и 523066451213871050872 для двух (второе
-  совпадает и с OEIS A396796).
+## Results
 
-Итого каждое из 244 значений `../range_all.txt` пересчитано хотя бы одной заново написанной программой.
+- **n ≤ 14, every range, one and two diagonals: 210 values, no discrepancies** (`check_range.py small`;
+  exact counting: the dynamic program for h ≤ 4, backtracking for h ≥ 5; 9 minutes).
+- **n from 15 to 22: 32 values, no discrepancies** (`check_range.py big`; the dynamic program, compared
+  modulo 2⁶⁴; 40 minutes). These are the rows h = 2 for n = 15…22, h = 3 for n = 15…19 and h = 4 for
+  n = 15, 16, 17, for one and for two diagonals. A comparison modulo 2⁶⁴ would miss only an error that is
+  a multiple of 2⁶⁴; the values themselves are below 2⁶⁴ for n ≤ 21.
+- **The whole row h = 2, n from 3 to 23, one and two diagonals: 42 values, no discrepancies**
+  (`check_dense.py`; exact values; 3.5 minutes on one core, up to 3.2 GB of memory). This includes both
+  values for n = 23, for which `trange.c` runs out of memory on a machine with 8 GB:
+  T(23, 2) = 3980526409884799058207 for one diagonal and 523066451213871050872 for two (the latter also
+  agrees with OEIS A396796).
 
-## Что это проверяет и чего не проверяет
+So each of the 244 values of `../range_all.txt` was recomputed by at least one newly written program.
 
-Все программы — прежняя `../counts_range_dp.c`, `trange.c` и `trange_dense.c` — считают одной схемой:
-динамика по строкам с состоянием «занятые столбцы и столбцы последних h строк». Написаны они отдельно
-и устроены по-разному (у прежней программы — отсортированные массивы со слиянием и объединением
-состояний, у `trange.c` — хеш-таблицы, у `trange_dense.c` — плотные массивы, где адрес состояния
-вычисляется по номеру сочетания), поэтому совпадение проверяет реализацию — например,
-ошибку первой версии с номером столбца 15, описанную в `../README.md`, — но не саму схему. Другим
-способом числа подтверждены только там, где это было и раньше: перебором при n ≤ 14, записью OEIS
-A396796 для двух диагоналей при h = 2 и книгой Kotesovec (2013, с. 647) для одной диагонали при h = 2 и
-n ≤ 16.
+## What this checks and what it does not
 
-## Как повторить
+All the programs — the earlier `../counts_range_dp.c`, `trange.c` and `trange_dense.c` — use one
+scheme: a dynamic program over rows whose state is "occupied columns and the columns of the last h
+rows". They were written separately and are organised differently (sorted arrays with merging and
+combining of states in the earlier program, hash tables in `trange.c`, dense arrays addressed by the
+index of a combination in `trange_dense.c`), so their agreement checks the implementation — for example,
+it would catch the bug of the first version with column number 15 described in `../README.md` — but not
+the scheme itself. The numbers are confirmed by a different method only where they were before:
+exhaustive search for n ≤ 14, the OEIS entry A396796 for two diagonals with h = 2, and the book of
+Kotesovec (2013, p. 647) for one diagonal with h = 2 and n ≤ 16.
+
+## How to repeat
 
 ```
-python3 check_range.py small      # n <= 14: около 9 минут на двух ядрах
-python3 check_range.py big        # n = 15..22: около 40 минут, до 4,5 ГБ памяти
-python3 check_range.py big 23     # вместе с n = 23: нужно больше 8 ГБ памяти
-python3 check_dense.py            # строка h = 2 до n = 23: около 4 минут, до 3,2 ГБ памяти
+python3 check_range.py small      # n <= 14: about 9 minutes on two cores
+python3 check_range.py big        # n = 15..22: about 40 minutes, up to 4.5 GB of memory
+python3 check_range.py big 23     # including n = 23: needs more than 8 GB of memory
+python3 check_dense.py            # the row h = 2 up to n = 23: about 4 minutes, up to 3.2 GB of memory
 ```
 
-Код выхода 0 означает, что расхождений нет.
+Exit code 0 means no discrepancies.

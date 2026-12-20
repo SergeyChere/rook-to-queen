@@ -1,10 +1,7 @@
-# Записи о работе
+# Notes about the work
 
-*Notes about the work: version history (in English), the report of the full recheck of
-20 December 2026 and the working notes for continuing the work (both in Russian).*
-
-| файл | что это |
+| file | what it is |
 |---|---|
-| [`HISTORY.md`](HISTORY.md) | история версий статьи и репозитория |
-| [`RECHECK.md`](RECHECK.md) | отчёт о полной перепроверке 20.12.2026: что проверено и как, что исправлено, что осталось непроверенным |
-| [`HANDOFF.md`](HANDOFF.md) | памятка для продолжения работы: правила, состояние, что ждёт решения автора, как устроены статья и репозиторий; в архив для Zenodo не входит |
+| [`HISTORY.md`](HISTORY.md) | version history of the paper and the repository |
+| [`RECHECK.md`](RECHECK.md) | report of the full recheck of 20 December 2026: what was checked and how, what was corrected, what remains unchecked (in Russian) |
+| [`HANDOFF.md`](HANDOFF.md) | notes for continuing the work: rules, current state, decisions pending with the author, how the paper and the repository are organised (in Russian); not included in the Zenodo archive |

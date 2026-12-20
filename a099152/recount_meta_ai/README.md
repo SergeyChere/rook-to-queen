@@ -1,77 +1,76 @@
-# Пересчёт a(21)–a(23) отдельно написанной программой (Meta AI, 19.12.2026)
+# Recount of a(21)–a(23) by a separately written program (Meta AI, 19 December 2026)
 
-*The second program of the same method, written and run by the Meta AI agent: its source and logs as
-received, unchanged, and our comparison with our partial sums (`compare.py`, `a24/compare24.py`). Notes in
-Russian; the summary in English is in [`../README.md`](../README.md), check 6.*
+At the author's request, the Meta AI agent (called Muse in its report `README-evidence.txt`) wrote its own
+program for A099152 and ran it on its virtual machine for n = 21, 22 and 23. The author passed on the
+archive with the program and the logs on 19 Dec 2026 (`a23-recomputation-evidence.zip`, SHA-256
+75d4ec32a1426d4c3c60680179c080c31744232d1d63a1a6252222916bc6bb54). The Meta AI files are kept here
+unchanged (its report `README-evidence.txt` is in Russian). The recount of a(24) is in `a24/`.
 
-По просьбе автора агент Meta AI (в его отчёте `README-evidence.txt` он назван Muse) написал свою
-программу счёта A099152 и запустил её на своей виртуальной машине для n = 21, 22 и 23. Архив с
-программой и журналами автор передал 19.12.2026 (`a23-recomputation-evidence.zip`, SHA-256
-75d4ec32a1426d4c3c60680179c080c31744232d1d63a1a6252222916bc6bb54). Файлы Meta AI лежат здесь без
-изменений.
-
-| файл | что это |
+| file | what it is |
 |---|---|
-| `sqcount_indep.c` | программа Meta AI (C, OpenMP) |
-| `log_n21.txt`, `log_n22.txt`, `log_n23.txt` | журналы её счёта; при перезапусках машины счёт продолжался с контрольных точек, строки дописывались в тот же журнал |
-| `restarts.txt` | журнал перезапусков |
-| `README-evidence.txt` | описание, которое приложил Meta AI |
-| `compare.py`, `compare.txt` | наша сверка: журналы против наших частичных сумм и наши прогоны против журналов |
-| `check_small.txt` | наш прогон программы при n = 2…17 |
-| `check_n22_full.log` | наш прогон при n = 22 целиком (облачная машина, 2 ядра, 308 с) |
-| `check_n23_first_layers.log` | первые 200 секунд нашего прогона при n = 23 |
+| `sqcount_indep.c` | the Meta AI program (C, OpenMP) |
+| `log_n21.txt`, `log_n22.txt`, `log_n23.txt` | the logs of its runs; after restarts of the machine the run continued from checkpoints and lines were appended to the same log |
+| `restarts.txt` | the log of restarts |
+| `README-evidence.txt` | the description attached by Meta AI |
+| `compare.py`, `compare.txt` | our comparison: the logs against our partial sums, and our runs against the logs |
+| `check_small.txt` | our run of the program for n = 2…17 |
+| `check_n22_full.log` | our full run for n = 22 (cloud machine, 2 cores, 308 s) |
+| `check_n23_first_layers.log` | the first 200 seconds of our run for n = 23 |
 
-## Что это за программа
+## What the program is
 
-Метод тот же, что в `../sqcount.c` и в разделе 6.1 статьи: диагонали делятся на верхние, главную и
-нижние, функция F(R, C) считается по верхним диагоналям от дальней к ближней, итог собирается по той же
-формуле. Код написан отдельно и устроен иначе:
+The method is the same as in `../sqcount.c` and in Section 6.1 of the paper: the diagonals are split into
+the upper ones, the main one and the lower ones, the function F(R, C) is computed over the upper diagonals
+from the farthest to the nearest, and the total is assembled by the same formula. The code was written
+separately and is organised differently:
 
-- состояния хранятся в отсортированных массивах (поразрядная сортировка) и объединяются слиянием, а не
-  в хеш-таблицах;
-- приём с симметрией (r, c) → (n − 1 − c, n − 1 − r) не используется, поэтому состояний примерно вдвое
-  больше: последний слой при n = 23 — 2 844 198 102 записи, около 43 ГБ;
-- отсечение по сумме смещений, контрольные точки и сборка частичных сумм свои.
+- the states are kept in sorted arrays (radix sort) and combined by merging, not in hash tables;
+- the symmetry (r, c) → (n − 1 − c, n − 1 − r) is not used, so there are about twice as many states: the
+  last layer for n = 23 has 2,844,198,102 records, about 43 GB;
+- the pruning by the sum of offsets, the checkpoints and the assembly of the partial sums are its own.
 
-Поэтому совпадение проверяет реализацию (симметрию, хеширование, работу с диском, переполнение), но не
-сам метод: ошибка в формуле была бы общей для обеих программ. Метод доказан в статье и проверен на всех
-известных членах.
+So the agreement checks the implementation (symmetry, hashing, disk handling, overflow), but not the
+method itself: an error in the formula would be shared by both programs. The method is proved in the
+paper and checked on all known terms.
 
-Ограничения:
+Limitations:
 
-- ключ состояния занимает 2n бит, а сортировка обрабатывает 48 бит; программа годится для n ≤ 24, для
-  n ≥ 25 её нужно исправить;
-- программа не проверяет, удалась ли запись на диск (результаты `fwrite` и `fclose` не проверяются):
-  если место кончится, она не остановится, а запишет неполные файлы корзин, и итог будет неверным.
-  Перед запуском нужно проверить свободное место: при n = 23 — около 75 ГБ, при n = 24 — около 200 ГБ
-  (оценка по журналу n = 23: пик слоёв около 170 ГБ плюс временные файлы сборки). При n = 23 этого не
-  случилось: все 290 частичных сумм совпали с нашими.
+- the state key takes 2n bits and the sort handles 48 bits; the program works for n ≤ 24 and must be
+  changed for n ≥ 25;
+- the program does not check whether writing to disk succeeded (the results of `fwrite` and `fclose` are
+  not checked): if the disk fills up it does not stop but writes incomplete bucket files, and the total
+  is wrong. Check the free space before a run: about 75 GB for n = 23 and about 200 GB for n = 24
+  (estimate from the n = 23 log: peak layers of about 170 GB plus temporary files of the assembly). This
+  did not happen for n = 23: all 290 partial sums agree with ours.
 
-## Что мы проверили (`compare.txt`)
+## What we checked (`compare.txt`)
 
-1. Код прочитан целиком: программа пишет только в рабочую папку, сеть и внешние команды не использует.
-2. При n = 2…17 программа даёт известные члены A099152 (`check_small.txt`).
-3. Журналы Meta AI внутренне согласованы: повторы строк после перезапусков дают те же значения, сумма
-   частичных сумм равна итогу: a(21), a(22) и a(23) совпали с известными и нашими значениями.
-4. Все 252 частичные суммы при n = 22 и все 290 при n = 23 совпали с нашими
-   (`../results/result_22.txt`, `../results/result_23.txt`).
-5. Журналы выдала эта программа: наш прогон при n = 22 повторил журнал Meta AI во всех числах (21 строка
-   слоёв, 137 крупных корзин, 252 частичные суммы); при n = 23 мы повторили первые 20 слоёв из 22 (до
-   слоя d = 3, 935 587 281 состояние) и 147 строк крупных корзин.
+1. The code was read in full: the program writes only to its work folder and uses no network and no
+   external commands.
+2. For n = 2…17 the program gives the known terms of A099152 (`check_small.txt`).
+3. The Meta AI logs are internally consistent: lines repeated after restarts give the same values, and the
+   partial sums add up to the total; a(21), a(22) and a(23) agree with the known values and with ours.
+4. All 252 partial sums for n = 22 and all 290 for n = 23 agree with ours (`../results/result_22.txt`,
+   `../results/result_23.txt`).
+5. The logs were produced by this program: our run for n = 22 reproduced the Meta AI log in every number
+   (21 layer lines, 137 large buckets, 252 partial sums); for n = 23 we reproduced the first 20 layers of
+   22 (down to layer d = 3, 935,587,281 states) and 147 lines of large buckets.
 
-Чего мы не повторяли: последние два слоя (d = 2 и d = 1) и сборку при n = 23. Программе нужно около
-75 ГБ диска, а на нашей машине свободно 60 ГБ. Эту часть счёта подтверждает совпадение всех 290
-частичных сумм с нашими.
+What we did not repeat: the last two layers (d = 2 and d = 1) and the assembly for n = 23. The program
+needs about 75 GB of disk, and our machine has 60 GB free. That part of the run is confirmed by the
+agreement of all 290 partial sums with ours.
 
-Замечание: в архиве время изменения `sqcount_indep.c` совпадает со временем последней записи в
-`restarts.txt` (перезапуск № 5 при n = 23), то есть программу, возможно, правили по ходу счёта. Нынешняя
-версия воспроизводит журналы везде, где мы проверяли.
+Remark: in the archive, the modification time of `sqcount_indep.c` coincides with the last entry in
+`restarts.txt` (restart no. 5 for n = 23), so the program may have been edited during the run. The current
+version reproduces the logs everywhere we checked.
 
-## Как повторить
+## How to repeat
 
 ```
 gcc -O3 -march=native -fopenmp -o sqcount_indep a099152/recount_meta_ai/sqcount_indep.c
-./sqcount_indep 22 work_indep22          # около 5 минут на двух ядрах, около 20 ГБ диска
-./sqcount_indep 23 work_indep23          # около 75 ГБ диска
+./sqcount_indep 22 work_indep22          # about 5 minutes on two cores, about 20 GB of disk
+./sqcount_indep 23 work_indep23          # about 75 GB of disk
 python3 a099152/recount_meta_ai/compare.py
 ```
+
+The comparison scripts print their output in Russian.

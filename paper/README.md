@@ -1,19 +1,17 @@
-# Статья и дополнительные материалы
+# The paper and the Supplement
 
-*The paper and the Supplement (PDF, in English), their source text, the figures and the build
-script. Notes in Russian.*
-
-| файл или папка | что это |
+| file or folder | what it is |
 |---|---|
-| `Queens_P_NP_EN.pdf` | статья |
-| `Queens_P_NP_Supplement_EN.pdf` | дополнительные материалы: проверки программами, подробности счёта и измерений, полные таблицы, обзор литературы |
-| `src/` | исходный текст: `queens_en.md` (статья) и `supplement_en.md` (дополнительные материалы), pandoc markdown с формулами LaTeX |
-| `figures/` | рисунки (PDF) и сценарий `make_figures.py`, который строит их из данных; имена файлов — по номерам рисунков (`fig2-share` — рис. 2 статьи, `figS1-counts` — рис. S1) |
-| `tables.py` | сверяет таблицы, набранные в тексте, с файлами данных (`python3 paper/tables.py`; `python3 paper/tables.py print ru` печатает их) |
-| `build.py` | сборка обоих PDF |
-| `tex/` | шаблон LaTeX, фильтр pandoc и русские шаблоны переносов |
-| `fonts/` | шрифты STIX Two (SIL Open Font License 1.1) |
+| `Queens_P_NP_EN.pdf` | the paper |
+| `Queens_P_NP_Supplement_EN.pdf` | the Supplement: checks by programs, details of the counts and measurements, full tables, literature review |
+| `src/` | source text: `queens_en.md` (paper) and `supplement_en.md` (Supplement), pandoc markdown with LaTeX formulas |
+| `figures/` | the figures (PDF) and the script `make_figures.py` that builds them from the data; file names follow the figure numbers (`fig2-share` is Fig. 2 of the paper, `figS1-counts` is Fig. S1) |
+| `tables.py` | compares the tables typed in the text with the data files (`python3 paper/tables.py`; `python3 paper/tables.py print en` prints them) |
+| `build.py` | builds both PDFs |
+| `tex/` | the LaTeX template and the pandoc filter |
+| `fonts/` | the STIX Two fonts (SIL Open Font License 1.1) |
 
-Сборка: pandoc с шаблоном `tex/template.tex` и фильтром `tex/filter.lua`, затем XeLaTeX в три прохода;
-промежуточные файлы — в `build/` (в репозиторий не входит). Нужны pandoc и XeLaTeX из TeX Live; шрифты и
-русские переносы лежат здесь же. Правки текста вносятся в обе версии, русскую и английскую.
+Build: pandoc with the template `tex/template.tex` and the filter `tex/filter.lua`, then XeLaTeX in three
+passes; intermediate files go to `build/` (not part of the repository). Requires pandoc and XeLaTeX from
+TeX Live; the fonts are included here. Corrections to the text go into `src/queens_en.md` and
+`src/supplement_en.md`.
