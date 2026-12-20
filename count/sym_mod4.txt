@@ -21,3 +21,4 @@ n=20 fixT=11639417 fixR=40238479  a(n) mod 4 = 3
 n=21 fixT=318792709 fixR=59324643  a(n) mod 4 = 3
 n=22 fixT=160699437 fixR=579704087  a(n) mod 4 = 3
 n=23 fixT=4815002197 fixR=861237693  a(n) mod 4 = 1
+n=24 fixT=2430145085 fixR=9106121793  a(n) mod 4 = 1

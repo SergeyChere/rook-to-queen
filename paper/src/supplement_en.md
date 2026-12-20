@@ -457,7 +457,8 @@ same prototype for queens (8 times at $n = 12$), and the ratio grows with $n$.
    $\mathrm{fix}_R = 861{,}237{,}693$, hence $a(23) \equiv 1 \pmod 4$, as obtained; the symmetric
    placements were counted while the value of $a(23)$ was not yet known. For $n = 24$ (the author's
    server): $\mathrm{fix}_T = 2{,}430{,}145{,}085$, $\mathrm{fix}_R = 9{,}106{,}121{,}793$, hence
-   $a(24) \equiv 1 \pmod 4$, as obtained.
+   $a(24) \equiv 1 \pmod 4$, as obtained. In the recheck of 20 December 2026 both counts, for $n = 23$
+   and for $n = 24$, were repeated and gave the same numbers.
 5. A recount of $a(23)$ with the build that does not use the symmetry (all states are stored, twice
    as many; the `-DNOSYM` switch) gave the same value and the same 290 partial sums.
 6. A recount of $a(23)$ with the same program on the author's server (8 threads, 16 bucket parts)
