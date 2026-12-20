@@ -4,7 +4,7 @@ subtitle: "New terms of the sequence A099152"
 author: "Sergii Cherepanov"
 affiliation: "Independent Researcher, Canada"
 email: "che.sergii@gmail.com"
-version: "Preprint, version 3.2 · 19 December 2026"
+version: "Preprint, version 3.3 · 20 December 2026"
 shorttitle: "Queens between P and NP-completeness"
 lang: en
 abstract-title: "Abstract"
@@ -107,7 +107,8 @@ which we did not find in the literature. The qualitative part of Proposition 2 f
 of Coulson and Perarnau (2017), and Propositions 3 and 5 are obtained by standard arguments, where
 Proposition 3 is a special case of a general rule of Kotesovec (2013); we do not claim their novelty.
 The value of $a(23)$ was confirmed by a second, separately
-written program, while $a(24)$ has so far been computed by one program. Section 7 was added last: its
+written program, while $a(24)$ has so far been computed by one program (two runs of it on different
+machines agree). Section 7 was added last: its
 numbers have not yet been recomputed by another AI system or by the author. A literature search does
 not prove that no results exist, and the proofs have not been independently refereed.
 
@@ -191,7 +192,7 @@ Counting the solutions of Problems B, C and E for semi-queens is \#P-complete.
 Theorem 2 follows from Theorem 3 (completion is a special case of the blocked-squares problem), but it
 has a shorter proof.
 
-**Idea of the proof.** The source problem is *matching with conflict pairs* (Problem MC): given a
+**Idea of the proof.** The source problem is *matching with conflict pairs* (Problem CPM): given a
 bipartite graph and a set of pairs of its edges, is there a perfect matching that contains at most one
 edge of each pair? It is NP-complete (Itai, Rodeh, 1977; Itai, Rodeh, Tanimoto, 1978). The vertices of
 one part become rows, those of the other part columns, and the edges allowed squares. The rows and
@@ -209,7 +210,7 @@ numbers (Hulett, Will, Woeginger, 2008). The boundary "two directions — P, thr
 been known since 1999 (Gardner, Gritzmann, Prangenberg, 1999). For the whole board one needs in
 addition the filling of the rest of the board and pieces that exclude what is not needed; for queens
 the same device is used by Gent and co-authors (2017). The published proofs go from three-dimensional
-binary tables and problems of the 3-PARTITION type, ours through Problem MC and a Sidon set. The
+binary tables and problems of the 3-PARTITION type, ours through Problem CPM and a Sidon set. The
 hardness of counting for Problem E also follows from the reductions of the MIT Hardness Group (2024,
 Theorem 3.3); \#P-completeness in Corollary 1 is understood with respect to Turing reductions, as in
 Valiant (1979).
@@ -227,7 +228,7 @@ directions, $m \ge 128h + 1$), then $P$ can be completed to a placement. Hence f
 Problem $\mathrm{C}_h$ is solvable in polynomial time.
 :::
 
-**Idea of the proof of Theorem 4**: the same reduction from Problem MC, arranged more simply. The two
+**Idea of the proof of Theorem 4**: the same reduction from Problem CPM, arranged more simply. The two
 edges of a conflict pair are put on neighbouring squares of one diagonal, and the other rows and columns
 of the graph are spread apart by more than $h$; the rest of the board is filled with "forced" squares.
 For the formula $(x) \wedge (\neg x)$ with $h = 1$ this gives a $28 \times 28$ board with 32 allowed
@@ -320,7 +321,8 @@ $$\lambda(n, h) = \sum_{t=1}^{h} \frac{(n - t)^2}{n(n - 1)}$$
 for one direction. The share $\lambda(n, h)/\lambda(n, n - 1)$ is close to $1 - (1 - h/n)^3$ and
 reaches 90% at $h \approx 0.54n$: the far half of the diagonal carries a small part of the possible
 attacks. For one diagonal the range that gives 90% of the effect agreed with this estimate for all $n$
-from 9 to 14; for two it was one square larger. This is a heuristic, not a proof.
+from 9 to 14; for two it was the same for $n = 9$ and one square larger for $n$ from 10 to 14. This is
+a heuristic, not a proof.
 
 ![**Fig. 2.** Share of the effect of the diagonal reached by range $h$: the quantity $\ln(n!/T(n, h))$ as a percentage of its value at full range. The horizontal dashed line is 90%. The black dashed curve is the share of pairs of squares of the diagonal at distance at most $h$ for $n = 14$.](figures/fig4-share-en.pdf){width=100%}
 
@@ -334,8 +336,8 @@ $n$ from 17 to 23 are new. The rows $h = 3$ and 4 were found neither in the OEIS
 
 ## 5.1. What was known, and the method
 
-A099152($n$) is the number of placements of $n$ semi-queens on the empty board. On 18 December 2026
-the OEIS had 23 terms, from $n = 0$ to $n = 22$; the last one,
+A099152($n$) is the number of placements of $n$ semi-queens on the empty board. On 20 December 2026
+the OEIS has 23 terms, from $n = 0$ to $n = 22$; the last one,
 $a(22) = 162{,}620{,}408{,}199{,}641{,}115$, was added by V. Jovovic on 5 December 2026. A counting
 method has been published only for $n \le 18$ (Cavenagh, Wanless, 2010).
 
@@ -362,15 +364,16 @@ author's server ($7.20 \cdot 10^9$ states). Checks: the program reproduces all k
 partial sums for $n \le 12$ agreed with an independent exhaustive search; the residue modulo 4, which
 follows from the symmetries of the problem and is computed by a separate program, agreed for both new
 terms; a recount of $a(23)$ without the symmetry and a repeated run on the author's server gave the
-same 290 partial sums. At the author's request the Meta AI agent wrote its own program of the same
+same 290 partial sums; a repeated run for $a(24)$ on another machine gave the same value and the same
+number of states. At the author's request the Meta AI agent wrote its own program of the same
 method, organised differently, and computed $a(21)$–$a(23)$ with it: all 290 partial sums for $n = 23$
 agreed with ours. The forecasts recorded before the computation held: for $a(23)/a(22)$ the forecast
 was $15.08 \pm 0.02$, the result $15.0824$; for $a(24)/a(23)$ between $15.7369$ and $15.7383$, the
 result $15.73770$. The full list of checks is in the Supplement (S4).
 
 **Caveat.** Agreement of two programs of one method checks the implementation but not the method
-itself. The value of $a(24)$ has so far been computed by one program, and neither term has been
-recomputed by a different method.
+itself. The value of $a(24)$ has so far been computed by one program (twice, on different machines),
+and neither term has been recomputed by a different method.
 
 ## 5.3. Growth of the sequence
 
@@ -404,7 +407,7 @@ are in the Supplement (S5).
 |:----------------|:----------------|:--------------------------|:----------------------|:----------------------|
 | rooks | blocked squares | P | 0% | at most 35 |
 | one diagonal | blocked squares | NP-complete (Theorem 2) | 3–10% | does not grow up to $n = 40$ |
-| part of the second diagonal (share $q$) | blocked squares | NP-complete | for $n = 20$: from 2% ($q = 0$) to 33% ($q = 1$) | grows with $q$ |
+| part of the second diagonal (share $q$) | blocked squares | NP-complete | for $n = 20$: from 3% ($q = 0$) to 87% ($q = 1$) | grows with $q$ |
 | queens | blocked squares | NP-complete (Gent et al.) | 90–93% for $n$ from 40 to 56 | $49{,}501$ for $n = 40$; $1{,}077{,}866$ for $n = 56$ |
 | one diagonal | excluded diagonals, whole board | open (Section 3.4) | 26–31% | $43{,}607$ for $n = 16$ |
 | queens | excluded diagonals, whole board | not known for the whole board | 61–78% | 6010 for $n = 16$; $193{,}943$ for $n = 20$ |
@@ -415,8 +418,9 @@ are in the Supplement (S5).
 
 1. **The worst case and random instances diverge.** With one diagonal the problem is NP-complete, but
    almost all unsolvable random instances are caught by the cheap checks, and backtracking does not
-   grow up to $n = 40$. The share of invisible instances grows smoothly with the share of the diagonals
-   of the second direction that are taken into account.
+   grow up to $n = 40$. The share of invisible instances grows with the share $q$ of the diagonals of
+   the second direction that are taken into account: for $n = 20$ it is 3, 13, 43, 46 and 87% for
+   $q = 0$, $0.25$, $0.5$, $0.75$ and 1.
 2. **With excluded diagonals one diagonal is hard for backtracking.** For $n = 16$ the median is
    $43{,}607$ steps, more than for queens. This does not show hardness of the problem itself: the
    criterion from the conjecture on binary X-rays (Section 3.4) gave the correct answer on all 2400
@@ -440,7 +444,7 @@ $n = 12$, 16, 20 and 24, $142{,}800$ instances in total. The data for $n = 24$ a
 | 5 | 0.168 | 0 | 0.191 | 11 | 25 |
 | 6 | 0.182 | 0 | 0.195 | 17 | 31 |
 | 8 | 0.177 | 2 | 0.213 | 56 | 41 |
-| 23 (whole) | 0.195 | 7 | 0.271 | 89 | 960 |
+| 23 (whole) | 0.195 | 7 | 0.271 | 89 | 961 |
 
 : **Table 4.** Random $24 \times 24$ boards: the threshold, the share of invisible instances among the unsolvable ones and the work of backtracking depending on the range $h$. A median below $n$ means that more than half of the instances are unsolvable and backtracking sees it at once.
 
@@ -451,7 +455,7 @@ $n = 12$, 16, 20 and 24, $142{,}800$ instances in total. The data for $n = 24$ a
    backtracking does not grow.
 3. **With two diagonals hardness builds up gradually.** The share of invisible instances passes 10% at
    $h = 3$ on $12 \times 12$ and $16 \times 16$ boards and at $h = 5$ on $20 \times 20$ and
-   $24 \times 24$ boards, while backtracking grows only at full range: 960 steps against 24 for rooks
+   $24 \times 24$ boards, while backtracking grows only at full range: 961 steps against 24 for rooks
    for $n = 24$. What matters is the range relative to the side of the board, not the number of
    squares — the same scale as in Section 4.
 
@@ -566,19 +570,20 @@ up to $56 \times 56$, not theorems.
    there an algorithm that is polynomial on average?
 4. **The numbers $T(n, h)$.** Is there a formula or a recurrence for a fixed $h \ge 2$? For a range that
    grows with the board: does the limit $\Phi(\alpha)$ of $\ln(n!/T(n, \alpha n))/n$ exist? Only the
-   values at $\alpha = 1$ are known: $0.944$ for queens (Simkin, 2023) and, by the preprint of Oakwood
-   (2026), $0.422$ for semi-queens.
+   values at $\alpha = 1$ are known: $0.944$ for queens (Simkin, 2023; the digits are from Nobel,
+   Agrawal, Boyd, 2023) and, by the preprint of Oakwood (2026), $0.422$ for semi-queens.
 5. **A099152.** An independent check of the growth rate from the preprint of Oakwood, an answer about
    the constant factor and a recount of the new terms by a different method are needed.
 6. **Armies.** What is the complexity of the completion of an army, and is the problem hard when the
-   bishops are few? Is it true for all $n \ge 2$ that an army has at most $2n - 2$ pieces? Are there
-   formulas for $M(n, b)$ with $b \ge 2$?
+   bishops are few but their number is not bounded (in the construction of Theorem 5 the rooks are few
+   and the bishops are many)? Is it true for all $n \ge 2$ that an army has at most $2n - 2$ pieces?
+   Are there formulas for $M(n, b)$ with $b \ge 2$?
 
 # 10. Code, data and author contributions
 
 ## 10.1. Relation to previous work
 
-Problem MC, on which the proofs of Theorems 2–4 are built, is classical (Itai, Rodeh, 1977); what is
+Problem CPM, on which the proofs of Theorems 2–4 are built, is classical (Itai, Rodeh, 1977); what is
 new here is carrying it over to the board, where conflict pairs of edges become squares of one
 diagonal. The counting method of Section 5 is ColorSplit, the author's method for the number of
 placements of queens (Cherepanov, 2026): there the board is divided into white and black squares, here
@@ -627,6 +632,13 @@ particular, the statement that Claude proposed the counting method was removed (
 author's ColorSplit), as was a description of computations as finished before they had finished. The
 author decided to release the work as a preprint and is responsible for its content.
 
+On 20 December 2026, at the author's request, Claude rechecked the whole work: the programs were
+rerun on a clean copy of the archive, the numbers $T(n, h)$ were recomputed by newly written
+programs (Supplement, S3.4), the computation of $a(24)$ was repeated on another machine (S4.6), and
+the numbers in the text were compared with the data. The
+inaccuracies found are corrected in version 3.3 (one row of Table 3 now uses the same definition of
+the share as the other rows); the theorems and the computed numbers did not change.
+
 # References
 
 ::: refs
@@ -665,10 +677,11 @@ author decided to release the work as a preprint and is responsible for its cont
 - Minevich I., Cunningham G., Karan K. A., Gyllinsky J. V. Parks: a doubly infinite family of NP-complete puzzles and generalizations of A002464. arXiv:2411.02251, 2024.
 - MIT Hardness Group et al. Tetris with few piece types. arXiv:2404.10712, 2024.
 - Moorhouse G. E. Bruck nets, codes, and characters of loops. Designs, Codes and Cryptography 1, 1991, 7–29.
+- Nobel P., Agrawal A., Boyd S. Computing tighter bounds on the n-queens constant via Newton's method. Optimization Letters 17, 2023, 1229–1240. arXiv:2112.03336 (from the abstract and the introduction).
 - Nordh G. Perfect Skolem sets. Discrete Mathematics 308, 2008, 1653–1664. arXiv:math/0506155.
 - Nordh G. A note on X-rays of permutations and a problem of Brualdi and Fritscher. arXiv:1707.03928, 2017.
 - Oakwood J. The exponential growth rate of semi-queens on an ordinary board. certXiv:2612.00063, version 1, 12 December 2026 (a preprint produced with the help of AI; not refereed).
-- OEIS Foundation. The On-Line Encyclopedia of Integer Sequences, sequences A000170, A000255, A002464, A002465, A099152, A110128, A117574, A187235, A189281–A189284, A250000, A274106, A333706, A378590, A396796. oeis.org (accessed 18–19 December 2026).
+- OEIS Foundation. The On-Line Encyclopedia of Integer Sequences, sequences A000170, A000255, A002464, A002465, A099152, A110128, A117574, A187235, A189281–A189284, A250000, A274106, A333706, A378590, A396796. oeis.org (accessed 18–20 December 2026).
 - Pauls. Das Maximalproblem der Damen auf dem Schachbrete. Deutsche Schachzeitung 29, 1874, 129–134, 257–267 (cited after Bell, Stevens, 2009).
 - Rusu I. Maximum weight edge-constrained matchings. Discrete Applied Mathematics 156(5), 2008, 662–672.
 - Simkin M. The number of n-queens configurations. Advances in Mathematics 427, 2023, article 109127.
@@ -680,7 +693,7 @@ author decided to release the work as a preprint and is responsible for its cont
 :::
 
 # Appendix A. Proofs of Theorems 2 and 3
-## A.1. Source problem: matching with conflicting pairs
+## A.1. Source problem: matching with conflict pairs
 
 ::: {.defn title="Problem CPM"}
 Given a bipartite graph $H$ with parts $X$ and $Y$ of equal size $k$ and a set $\Pi$ of pairs of
@@ -763,7 +776,7 @@ $i + j = k + l$ this gives $2(k - j) \equiv 0$, that is, $k = j$ and $i = l$.
 ::: {.thm title="Lemma 4" note="layout"}
 Let $(H', \Pi')$ be as in Lemma 2 and let $s$ be the number of rows. There are even numbers
 $\rho(x)$ for the rows and $\gamma(y)$ for the columns, computable in polynomial time, distinct
-within each kind and smaller than $W = O(s^3)$, such that:
+within each kind and smaller than an even number $W = O(s^3)$, such that:
 
 1. two different edges $(x, y)$ and $(x', y')$ of the graph $H'$ lie on the same diagonal, that is,
    $\gamma(y) - \rho(x) = \gamma(y') - \rho(x')$, if and only if they form a pair of $\Pi'$;
@@ -844,8 +857,8 @@ square. So the completions of $P$ are the valid matchings of $H'$.
 :::
 
 ::: {.proof title="Proof of Corollary 1"}
-Take $\Pi$ empty. Then $H' = H$, and in the construction of Theorem 3 placements correspond
-one-to-one to perfect matchings of an arbitrary bipartite graph $H$; counting them is \#P-complete
+Take $\Pi$ empty. Then $H' = H$, and in the constructions of Theorems 2 and 3 the solutions
+correspond one-to-one to perfect matchings of an arbitrary bipartite graph $H$; counting them is \#P-complete
 (Valiant, 1979). Membership in \#P is clear.
 :::
 
@@ -966,7 +979,7 @@ holds if $(1 - 8D/m)(1 - 8D/(m - 1)) \ge 1/2$, in particular for $m - 1 \ge 32D$
 an event of the first kind is weaker. For $D = 2h$ this is $m \ge 64h + 1$, for $D = 4h$ it is
 $m \ge 128h + 1$. Then with positive probability no bad event occurs, that is, a completion exists.
 If $m$ is below this bound, the number of free rows is bounded by a constant, and a completion can be
-found by exhaustive search in time independent of $n$.
+found by exhaustive search over at most $m!$ bijections, a number that does not depend on $n$.
 :::
 
 **Relation to a known theorem.** That a completion exists when there are enough free rows also

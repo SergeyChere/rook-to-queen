@@ -4,7 +4,7 @@ subtitle: "To the preprint “Queens between P and NP-completeness: where the ha
 author: "Sergii Cherepanov"
 affiliation: "Independent Researcher, Canada"
 email: "che.sergii@gmail.com"
-version: "Preprint, version 3.2 · 19 December 2026"
+version: "Preprint, version 3.3 · 20 December 2026"
 shorttitle: "Supplementary material"
 lang: en
 abstract-title: "Purpose"
@@ -138,7 +138,8 @@ a Monte Carlo count on boards up to $400 \times 400$ agree with the limit (Secti
 Counting pairs is a heuristic, not a proof. The effect itself is larger than the mean number of
 pairs: at $n = 14$ the ratio $\ln(n!/T(n, h))/\lambda(n, h)$ grows from $1.00$ at $h = 1$ to $1.22$
 at full range for one diagonal and from $1.08$ to $1.38$ for two. In the limit at full range the
-effect equals $0.944n$ for queens (Simkin, 2023), while counting pairs gives $2n/3$; for semi-queens
+effect equals $0.944n$ for queens (Simkin, 2023; Nobel, Agrawal, Boyd, 2023), while counting pairs
+gives $2n/3$; for semi-queens
 it is $0.422n$ by the preprint of Oakwood (2026) against $n/3$. Counting pairs is exact only for a
 fixed range (Proposition 3). The law by which the share of the effect depends on $h/n$ on large
 boards remains open (Section S8, question 5). The same scale — the range relative to the side of the
@@ -213,9 +214,19 @@ $n \le 14$. All the values are in `count/range_all.txt`.
 **Extending the rows.** On the author's server the same dynamic program extended the rows $h = 2$ to
 $n = 23$, $h = 3$ to $n = 19$ and $h = 4$ to $n = 17$ for both numbers of diagonals
 (`count/results/range_droplet/`). The largest computation, $h = 2$ at $n = 23$, took 36 to 40 minutes
-and about 12 GB of memory. For two diagonals and $h = 2$ all 9 new values agree with A396796. For the
-other rows there is no check by another method for $n \ge 15$, apart from internal consistency ($T$
-decreases as $h$ grows). The terms of the five rows not found in the OEIS are given in Table S7.
+and about 12 GB of memory. For two diagonals and $h = 2$ all 9 new values agree with A396796.
+
+**A second check.** In the full recheck of the work (20 December 2026) all the values in
+`count/range_all.txt` were recomputed by newly written programs that do not use the earlier code
+(`count/recheck/`). For $n \le 14$ all 210 values agree (exact count: a row-by-row dynamic program for
+$h \le 4$, an exhaustive search for $h \ge 5$), and for $n$ from 15 to 22 all 32 values agree (the
+dynamic program, compared modulo $2^{64}$). A third program, which keeps the states in dense arrays
+rather than in hash tables, recomputed exactly the whole row $h = 2$ for $n$ from 3 to 23, for one and
+for two diagonals (42 values), including both values at $n = 23$; there are no discrepancies. All these
+programs use one scheme, a row-by-row dynamic program, so the agreement checks the programs, not the
+scheme. Independently of our programs, only the rows $h = 2$ are confirmed for $n \ge 15$: for two
+diagonals by the entry A396796, and for one diagonal by the table of Kotesovec for $n \le 16$. The
+terms of the five rows not found in the OEIS are given in Table S7.
 
 | piece | terms, starting from $n = 0$ |
 |:------------------|:------------------------------------------------------------------------------|
@@ -263,7 +274,7 @@ a statement about the complexity of the problems of Section 3 of the paper.
 ## S4.1. What was known
 
 A099152($n$) is the number of placements of $n$ semi-queens on the empty board, that is, the number
-of permutations with pairwise distinct $\sigma(i) - i$. On 18 December 2026 the OEIS entry had 23
+of permutations with pairwise distinct $\sigma(i) - i$. On 20 December 2026 the OEIS entry has 23
 terms, $n$ from 0 to 22. The terms $a(14)$–$a(18)$ were added by Wanless (2010), $a(19)$–$a(21)$ by
 W. Schubert (2011–2012), and $a(22) = 162{,}620{,}408{,}199{,}641{,}115$ by V. Jovovic (5 December
 2026). A counting method is published only for $n \le 18$: transversals were enumerated and grouped
@@ -311,7 +322,7 @@ Table S9 shows the size of the computation for the last terms.
 | 21 | $11{,}271{,}715{,}349{,}614{,}463$ | $3.25 \cdot 10^{8}$ | 174 s (first version of the program) | 1.1 GB | 2.5 GB |
 | 22 | $162{,}620{,}408{,}199{,}641{,}115$ | $7.51 \cdot 10^{8}$ | 266 s | 3.0 GB | 2.3 GB |
 | 23 | $\mathbf{2{,}452{,}698{,}322{,}587{,}379{,}741}$ | $3.11 \cdot 10^{9}$ | 33 min | 1.1 GB | 9.3 GB |
-| 24 | $\mathbf{38{,}599{,}821{,}607{,}389{,}728{,}249}$ | $7.20 \cdot 10^{9}$ | 93 min (author's server) | up to 2.2 GB | 20.9 GB |
+| 24 | $\mathbf{38{,}599{,}821{,}607{,}389{,}728{,}249}$ | $7.20 \cdot 10^{9}$ | 93 min (author's server); 87 min (repeated run) | up to 2.2 GB | 20.9 GB |
 
 : **Table S9.** Computation of the last terms of A099152 on two cores. The new terms are in bold.
 
@@ -337,9 +348,13 @@ Checks:
 7. *Forecasts committed before the computation.* For the ratio $a(23)/a(22)$ the forecast was
    $15.08 \pm 0.02$; obtained: $15.0824$. For $a(24)/a(23)$ the forecast was between $15.7369$ and
    $15.7383$; obtained: $15.73770$.
+8. *A repeated run for $a(24)$.* In the recheck of the work on 20 December 2026, $a(24)$ was computed
+   once more with the same program on another machine and with a different split of the data: the
+   same value, the same number of states and the same largest bucket. This checks reproducibility; it
+   is not an independent recount.
 
 **Caveat.** The value of $a(23)$ was computed by two separately written programs of one method, and
-$a(24)$ by one. Agreement of two programs checks the implementation but not the method itself: an
+$a(24)$ by one (twice, on different machines). Agreement of two programs checks the implementation but not the method itself: an
 error in the method would be common to both. The method is justified in Section S4.2 and checked on all
 known terms. There is no recount by another method yet. A natural way is a direct transfer of
 ColorSplit to one diagonal on a GPU: it is a different algorithm and different code, but it is much
@@ -360,7 +375,7 @@ The status of this result must be stated. By the preprint's own account, the arg
 and the formalisation were produced with the help of AI, and there was no human refereeing. The
 preprint's page shows a verification tier lower than the one declared by the author: the automatic
 replay of the formalisation ended with an error. We did not verify the theorem; details about the
-preprint are in Section S7.
+preprint are in Section S7.6.
 
 The known terms and the new terms agree with this rate (Table S10). The ratio $a(n)/a(n - 1)$ exceeds
 $n\rho$ by a few thousandths, and the quantity $k(n) = n^2\bigl(a(n)/(n\rho\,a(n - 1)) - 1\bigr)$ lies
@@ -398,12 +413,13 @@ states is stored. The cut by the displacement sum is almost exact: at $n = 18$ i
 million states in the last layer, of which $7.27$ million are actually needed (experiment
 `count/experiments/dp2.c`). The program is `count/sqcount.c`.
 
-The number of states grows about 9 times per two steps of $n$ (4 times when passing to odd $n$ and
-$2.3$ times when passing to even $n$), and so do the time and the disk space. The counters are 64-bit
+The number of states grows $9.0$–$9.6$ times per two steps of $n$ for $n$ from 16 to 24 (about 4 times
+when passing to odd $n$ and $2.3$ times when passing to even $n$), and so do the time and the disk
+space. The counters are 64-bit
 with an overflow check; there was no overflow at $n = 23$ and $n = 24$. For $n = 23$ the buckets were
-split into 8 parts, for $n = 24$ into 16. The time for $n = 23$ was measured while other computations
-were running on the same machine. The partial sums for $n = 22$ and 23 and the log of rounds for
-$n = 24$ are in `count/results/`.
+split into 8 parts, for $n = 24$ into 16 (into 32 in the repeated run). The time for $n = 23$ was
+measured while other computations were running on the same machine. The partial sums for $n = 22$,
+23 and 24 and the log of rounds of the first computation for $n = 24$ are in `count/results/`.
 
 For comparison we also made a direct transfer of ColorSplit to one diagonal: colouring by the parity
 of $c - r$, enumeration of the sets of one colour one by one, the parity law, no symmetries
@@ -468,10 +484,18 @@ same prototype for queens (8 times at $n = 12$), and the ratio grows with $n$.
 10. The forecasts for $a(24)$ committed before the result was obtained: the ratio
    $a(24)/a(23) = 15.74 \pm 0.04$ (18 December 2026) and, from the rate $\rho$, between $15.7369$
    and $15.7383$ (19 December 2026). Obtained: $15.73770$; both forecasts held.
+11. A repeated run for $a(24)$ with the same program (20 December 2026) on the cloud machine where the
+   recheck of the work was done: the program was built from a clean copy of the archive, 2 threads, 32
+   bucket parts instead of 16; the run took 87 min (other checks were running on the machine). It gave
+   the same value, the same number of states
+   (7,201,186,222) and the same largest bucket; the numbers of states per round agree with the log of
+   the first computation, and the partial sums of the rounds $s$ from 78 to 81 agree with those saved
+   earlier. All 328 partial sums are in `count/results/result_24.txt`. This checks reproducibility on
+   another machine; it is not an independent recount.
 
-The value of $a(23)$ is supported by checks 1–7 and 9, and the value of $a(24)$ by checks 1–4, 8 and
-10; there was no recount of $a(24)$ without the symmetry or by a second program. There is no recount by
-another method yet.
+The value of $a(23)$ is supported by checks 1–7 and 9, and the value of $a(24)$ by checks 1–4, 8, 10
+and 11; there was no recount of $a(24)$ without the symmetry or by a second program. There is no
+recount by another method yet.
 
 # S5. Measurements on random boards: details
 
@@ -483,7 +507,7 @@ Table S12 is the full version of Table 3 of the paper.
 |:----------------|:----------------|:--------------------------|:----------------------|:----------------------|
 | rooks | blocked squares | P | 0% | at most 35 (maximum) |
 | one diagonal | blocked squares | NP-complete (Theorem 2) | 3–10% | no growth up to $n = 40$ |
-| part of the second diagonal (share $q$) | blocked squares | NP-complete | at $n = 20$: 2, 7, 14, 18 and 33% for $q$ from 0 to 1 | grows with $q$ |
+| part of the second diagonal (share $q$) | blocked squares | NP-complete | at $n = 20$: 3, 13, 43, 46 and 87% for $q = 0$, $0.25$, $0.5$, $0.75$ and 1 (over the whole grid of $p$: 2, 7, 14, 18 and 33%) | grows with $q$ |
 | queens | blocked squares | NP-complete (Gent et al.) | 90–93% for $n$ from 40 to 56 | 49,501 at $n = 40$; 1,077,866 at $n = 56$ |
 | one diagonal | excluded diagonals, whole board | open; in P if the conjecture of Section 3.4 of the paper holds | 26–31% | 43,607 at $n = 16$ |
 | queens | excluded diagonals, whole board | NP-complete with prescribed sets of rows and columns (Gent et al.); the whole board is not addressed in the source | 61–78% | 393 at $n = 12$; 6010 at $n = 16$; 193,943 at $n = 20$ |
@@ -509,7 +533,8 @@ For rooks the counting check is exact: this is a classical fact — all vertices
 perfect matching polytope are integral (the constraint matrix is totally unimodular). The
 implementation was checked against this fact on 3300 instances, with no discrepancy.
 
-**On Table S12.** The position of the threshold for queens is known: in Gent and co-authors (2017,
+**On Table S12.** The share of invisible instances is counted over the two grid points nearest to the
+threshold. The position of the threshold for queens is known: in Gent and co-authors (2017,
 Section 5.2) the transition lies at $\kappa \approx 0.97$, that is, at about $6.5 \cdot n^{0.03}$
 free squares per row ($n$ up to 60). With excluded diagonals and one diagonal, CaDiCaL needs up to
 775 thousand conflicts on some instances, while counting refutes most unsolvable instances at once
@@ -633,7 +658,7 @@ are shown in Fig. S3, the numbers are in Section S6.5.
    (Section S5.2).
 
 These are measurements on small boards, not a statement about hardness: the boards near the threshold
-are sparse (for $n = 24$ and the half-and-half composition about 46 squares are open), and the number
+are sparse (for $n = 24$ and the half-and-half composition about 46 squares of 576 are open), and the number
 of conflicts depends on the solver and on the encoding.
 
 ![**Fig. S3.** Armies on random boards. Left: the threshold (the share of open squares at which half of the boards have an army); centre: the share of invisible boards among the unsolvable ones near the threshold; right: the median number of conflicts of the SAT solver on the boards that passed both checks (logarithmic scale; a zero median is shown as 1). Horizontal axis: the share of bishops in an army of $n$ pieces.](figures/fig7-army-random-en.pdf){width=100%}
@@ -648,7 +673,7 @@ for $n \le 10$ (Fig. S2, right; Section S6.4). At the edge $b = n$ this gives th
 (the number of placements of $n$ semi-bishops), and all its terms up to $n = 10$ agree with ours.
 There are more armies with semi-bishops than with bishops: for $n = 10$, twice as many with one
 bishop and 49 times as many with nine. On random boards the hill for semi-bishops is lower: for the
-half-and-half composition 3–8% of the unsolvable boards are invisible instead of 20–29%, and the
+half-and-half composition $2.5$–$7.5$% of the unsolvable boards are invisible instead of 20–29%, and the
 median number of conflicts of CaDiCaL for $n = 24$ is 617 instead of 6574 (Section S6.5). As
 with queens (Section 6 of the paper), noticeable difficulty on random boards is tied to the second diagonal direction.
 
@@ -838,12 +863,12 @@ We did not find Theorem 4 in the literature. The closest results we found are th
   NP-complete (Langlois-Rémillard, Müßig, 2026); for rooks the search is polynomial (Alpert, Roldán,
   2021). There the hardness comes from the shape of the board.
 - *Tomography with a non-adjacency condition* and *matchings with a proximity constraint*
-  (Section S7).
+  (Section S7.4).
 
 The settings of these papers differ from ours: they have regions, walls, holes or arbitrary line
 sums. The case "one piece in every row and column, some squares blocked, a short diagonal" is not
 singled out in them. A detailed comparison and the level at which each source was checked are in
-Section S7.
+Section S7.4.
 
 ## S7.2. What is known about problems on the board
 
@@ -1004,8 +1029,8 @@ These are the questions that did not go into Section 9 of the paper, and detaile
    coefficients in the available terms for $h = 2$ and $h = 3$ found nothing
    (`count/guess_recurrence.py`); there are not enough terms for long recurrences. For a range that
    grows with the board: does the limit $\Phi(\alpha)$ of $\ln(n!/T(n, \alpha n))/n$ exist, and what
-   is it? Only its values at $\alpha = 1$ are known: $0.944$ for queens (Simkin, 2023) and, by the
-   preprint of Oakwood (2026), $0.422$ for semi-queens. Counting pairs gives the approximation
+   is it? Only its values at $\alpha = 1$ are known: $0.944$ for queens (Simkin, 2023; the digits are
+   from Nobel, Agrawal, Boyd, 2023) and, by the preprint of Oakwood (2026), $0.422$ for semi-queens. Counting pairs gives the approximation
    $(1 - (1 - \alpha)^3)/3$ per direction; for $n$ from 9 to 14 it correctly predicts the range that
    gives 90% of the effect of one diagonal.
 6. **Armies: the worst case.** What is the complexity of the completion of an army? In the
@@ -1050,14 +1075,15 @@ These are the questions that did not go into Section 9 of the paper, and detaile
 - Jelliss G. P. Chess-piece arrangement problems, part 4: Multiple unguard arrangements. The Games and Puzzles Journal 39, May–June 2005 (online, mayhematics.com/j/gpj39.htm).
 - Kaplansky I. Symbolic solution of certain problems in permutations. Bulletin of the American Mathematical Society 50, 1944, 906–914 (from secondary sources).
 - Kotesovec V. Non-attacking chess pieces (chess and mathematics), 6th ed., 2013 (file revised in 2016), 795 pp. The author's electronic book, www.kotesovec.cz.
-- Kuhl, McGinn, Schroeder. Completing partial transversals of Cayley tables of Abelian groups. Electronic Journal of Combinatorics 28(3), 2021, #P3.60.
+- Kuhl J., McGinn D., Schroeder M. W. Completing partial transversals of Cayley tables of Abelian groups. Electronic Journal of Combinatorics 28(3), 2021, #P3.60.
 - Langlois-Rémillard A., Müßig M. Maximum independent queen set on polyominoes is NP-complete. arXiv:2607.24668, 2026.
 - Manurangsi P., Segal-Halevi E., Suksompong W. On maximum bipartite matching with separation. arXiv:2303.02283, 2023 (according to the abstract).
 - Martin B. On the complexity of a derivative chess problem. arXiv:cs/0701049, 2007.
 - Minevich I., Cunningham G., Karan K. A., Gyllinsky J. V. Parks: a doubly infinite family of NP-complete puzzles and generalizations of A002464. arXiv:2411.02251, 2024.
 - Nagy G. Non attacking chess pieces. IBM Research, Ponder This Challenge, August 2003 (the page of the problem: research.ibm.com/blog/ponder-this-august-2003).
+- Nobel P., Agrawal A., Boyd S. Computing tighter bounds on the n-queens constant via Newton's method. Optimization Letters 17, 2023, 1229–1240. arXiv:2112.03336 (from the abstract and the introduction).
 - Oakwood J. The exponential growth rate of semi-queens on an ordinary board. certXiv:2612.00063, version 1, 12 December 2026 (a preprint produced with the help of AI; not refereed).
-- OEIS Foundation. The On-Line Encyclopedia of Integer Sequences, sequences A000170, A000255, A002464, A002465, A099152, A110128, A117574, A187235, A189281–A189284, A201861, A244288, A250000, A274106, A333706, A378590, A396796. oeis.org (accessed 18–19 December 2026).
+- OEIS Foundation. The On-Line Encyclopedia of Integer Sequences, sequences A000170, A000255, A002464, A002465, A099152, A110128, A117574, A187235, A189281–A189284, A201861, A244288, A250000, A274106, A333706, A378590, A396796. oeis.org (accessed 18–20 December 2026).
 - Pauls. Das Maximalproblem der Damen auf dem Schachbrete. Deutsche Schachzeitung 29, 1874, 129–134, 257–267 (cited after Bell, Stevens, 2009).
 - Piece of DIY. The semi-queen constant. pieceofdiy.com/queens/lab/semi_queen_constant.html, 3 October 2026, updated 16 October 2026 (a web page; a numerical estimate).
 - Pratt K. Closed-form expressions for the n-queens problem and related problems. arXiv:1609.09585, 2016.

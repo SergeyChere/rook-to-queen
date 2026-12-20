@@ -10,7 +10,7 @@
 | `Queens_P_NP_RU.pdf` | `paper/` |
 | `Queens_P_NP_Supplement_EN.pdf` — дополнительные материалы | `paper/` |
 | `Queens_P_NP_Supplement_RU.pdf` | `paper/` |
-| `queens-p-np-3.2.zip` — код, журналы проверок, данные | собрать командой `zenodo/make_bundle.sh` (берётся последний коммит) |
+| `queens-p-np-3.3.zip` — код, журналы проверок, данные | собрать командой `zenodo/make_bundle.sh` (берётся последний коммит) |
 
 Всё это одна запись и один DOI: статья, дополнительные материалы к ней (как приложение у журнальной
 статьи), русский перевод обоих и архив кода. Какой файл показывать на странице записи, выбирают
@@ -26,7 +26,7 @@
 | Title | Queens between P and NP-completeness: where the hardness appears. New terms of the sequence A099152 |
 | Creators | Cherepanov, Sergii — Independent Researcher, Canada (ORCID, если есть) |
 | Publication date | день публикации |
-| Version | 3.2 |
+| Version | 3.3 |
 | Languages | English, Russian |
 | License | Creative Commons Attribution 4.0 International (предложение: так обычно выкладывают препринты; код внутри архива — под MIT, как у ColorSplit) |
 | Keywords | n-queens; NP-completeness; #P-completeness; semi-queens; rooks with bounded diagonal range; rooks and bishops; non-attacking chess pieces; permutations with distinct differences; Hertzsprung's problem; exact counting; OEIS A099152; OEIS A396796; discrete tomography; Sidon sets; Lovász local lemma |
@@ -38,7 +38,7 @@ Description (английский текст; тот же текст лежит 
 >
 > Main conclusion: the worst case and typical boards diverge. In the worst case NP-completeness appears at the first step away from the rook: the blocked-squares problem is NP-complete already for a rook that attacks one neighbouring square along a diagonal of one direction, while completion is NP-complete for the whole diagonal of one direction (the semi-queen) and polynomial for every fixed range. On random boards, by contrast, one diagonal stays easy for solvers at every range, and hardness becomes noticeable only near the queen. Joining the rook and the bishop in one piece is not needed for hardness: if rooks and bishops are put on one board as separate pieces, the blocked-squares problem is NP-complete too, although for rooks alone and for bishops alone it is solved by a matching.
 >
-> We also give two new terms of the OEIS sequence A099152 (placements of n semi-queens on the empty board), a(23) = 2,452,698,322,587,379,741 and a(24) = 38,599,821,607,389,728,249, computed with the author's ColorSplit method carried over to one diagonal. a(23) was also recomputed by a separately written program of the same method (written and run by Meta AI) and by a repeated run on the author's server; all 290 partial sums agree. a(24) has so far been computed by one program, and neither term has been recomputed by a different method yet. The new terms agree with the growth rate 0.65545... claimed in the unrefereed preprint of Oakwood (certXiv:2612.00063, December 2026). We also give exact numbers of placements for pieces of bounded range (five of these sequences were not found in the OEIS; one of them is given up to n = 16 in the book of Kotesovec, Non-attacking chess pieces, 2013, and all its values there agree with ours) and for armies of rooks and bishops of all compositions on boards up to 11 x 11.
+> We also give two new terms of the OEIS sequence A099152 (placements of n semi-queens on the empty board), a(23) = 2,452,698,322,587,379,741 and a(24) = 38,599,821,607,389,728,249, computed with the author's ColorSplit method carried over to one diagonal. a(23) was also recomputed by a separately written program of the same method (written and run by Meta AI) and by a repeated run on the author's server; all 290 partial sums agree. a(24) has so far been computed by one program (two runs on different machines agree), and neither term has been recomputed by a different method yet. The new terms agree with the growth rate 0.65545... claimed in the unrefereed preprint of Oakwood (certXiv:2612.00063, December 2026). We also give exact numbers of placements for pieces of bounded range (five of these sequences were not found in the OEIS; one of them is given up to n = 16 in the book of Kotesovec, Non-attacking chess pieces, 2013, and all its values there agree with ours) and for armies of rooks and bishops of all compositions on boards up to 11 x 11.
 >
 > The proofs were checked by programs on small instances but have not been independently refereed. Nothing is claimed about P versus NP.
 >
@@ -54,7 +54,8 @@ Description (английский текст; тот же текст лежит 
    подтвердить автор.
 2. **Лицензии**: MIT для кода (`LICENSE`), CC BY 4.0 для текста — предложение, а не решение.
 3. **a(23)** подтверждён второй, отдельно написанной программой того же метода (Meta AI) и повторным
-   счётом на сервере автора; **a(24)** пока посчитан одной программой; другим методом не пересчитан ни
+   счётом на сервере автора; **a(24)** пока посчитан одной программой (два прогона на разных машинах
+   совпали); другим методом не пересчитан ни
    один из них. В статье это сказано прямо (раздел 5.2; дополнительные материалы, S4.6). Если до
    выкладки появится пересчёт a(24) второй программой или пересчёт другим методом, поправить: раздел 1.3,
    раздел 5.2 и раздел 10.3 статьи, разделы S4.3 и S4.6 дополнительных материалов (оба языка),
@@ -76,7 +77,7 @@ Description (английский текст; тот же текст лежит 
    одной командой (`armies/LOCAL_RUN.md`). До выкладки стоит сделать вручную поиск в OEIS по членам —
    ряды выписаны в `armies/RESULTS.md`, раздел 4 — и, если что-то найдётся, поправить раздел 7.3 статьи,
    раздел S7.7 дополнительных материалов и открытый вопрос 6. По
-   желанию — пересчитать таблицы 18 и 19 отдельной программой при n = 9–11 (сейчас две программы
+   желанию — пересчитать таблицы S14 и S15 отдельной программой при n = 9–11 (сейчас две программы
    сходятся при n ≤ 8) и посчитать n = 12 (`armies/count/armies.c`, около 2,5 часа на двух ядрах).
    Если автор решит выложить статью без этого раздела, версия 2.2 лежит в коммите 2c1136e.
 

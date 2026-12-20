@@ -1,6 +1,6 @@
 # Queens between P and NP-completeness: where the hardness appears
 
-Paper, proofs, programs and data. Preprint, version 3.2 (19 December 2026).
+Paper, proofs, programs and data. Preprint, version 3.3 (20 December 2026).
 
 **Main conclusion: the worst case and typical boards diverge.** In the worst case NP-completeness
 appears at the first step away from the rook: blocked squares are NP-complete already for a rook that
@@ -12,7 +12,7 @@ already NP-complete with blocked squares (Section 8 of the paper).
 
 The paper (24 pages in English, 25 in Russian) contains the setting, the results with the numbers, the full proofs and the
 conclusion. The checks by programs, the details of the counting and of the measurements, the full tables
-and the literature review are in a separate file, the Supplement (25 pages).
+and the literature review are in a separate file, the Supplement (25 pages in English, 26 in Russian).
 
 - English: [`paper/Queens_P_NP_EN.pdf`](paper/Queens_P_NP_EN.pdf), Supplement: [`paper/Queens_P_NP_Supplement_EN.pdf`](paper/Queens_P_NP_Supplement_EN.pdf)
 - Russian: [`paper/Queens_P_NP_RU.pdf`](paper/Queens_P_NP_RU.pdf), Supplement: [`paper/Queens_P_NP_Supplement_RU.pdf`](paper/Queens_P_NP_Supplement_RU.pdf)
@@ -53,15 +53,17 @@ boards.
   program of the same method, written and run by Meta AI (`count/recount_meta_ai/`): all 290 partial
   sums agree with ours. The same 290 partial sums came out of the repeated computation of a(23) on the
   author's server and of a recount without the symmetry trick; a check modulo 4 by a separate program
-  agrees for both terms. a(24) has so far been computed by one program, and neither value has been
-  recomputed by a different method yet. The values agree with the growth rate 0.65545… claimed in
+  agrees for both terms. a(24) has so far been computed by one program (two runs on different machines
+  agree; all partial sums of the second run are in `count/results/result_24.txt`), and neither value
+  has been recomputed by a different method yet. The values agree with the growth rate 0.65545… claimed in
   the preprint of Oakwood (certXiv:2612.00063, December 2026; not refereed): `count/growth_check.txt`.
 - T(n, h), the number of placements of n rooks whose diagonal attack reaches h squares, for all
   n ≤ 14, and for h = 2, 3, 4 up to n = 23, 19, 17 (`count/range_all.txt`). The rows h = 1 and h = n − 1 are known sequences, the row h = 2 with
   two diagonals is [A396796](https://oeis.org/A396796); the rows h = 2, 3, 4 with one diagonal and
-  h = 3, 4 with two were not found in the OEIS on 18 December 2026.
+  h = 3, 4 with two were not found in the OEIS on 18 December 2026. The row h = 2 with one diagonal is in the
+  book of Kotesovec (2013) up to n = 16; its new terms are those for n from 17 to 23.
 - For a fixed range h the share T(n, h)/n! tends to e^(−h) with one diagonal and to e^(−2h) with two
-  (Proposition 3; a standard argument). 90% of the effect of the whole diagonal is reached at a range
+  (Proposition 3; a standard argument, a special case of a general rule in the book of Kotesovec, 2013). 90% of the effect of the whole diagonal is reached at a range
   of 0.54–0.70 of the side of the board; this is explained by counting pairs of squares: 90% of the
   pairs of squares of one diagonal lie at a distance of at most 0.54 of the side
   (`count/pair_count.txt`).
@@ -99,12 +101,13 @@ An army is a set of rooks and bishops on one board in which no piece attacks ano
 |---|---|
 | `paper/` | the paper and the Supplement (PDF, English and Russian), their source text `src/`, the typesetting template `tex/`, the fonts `fonts/`, the figures `figures/`, the build script `build.py` and the check of the tables against the data `tables.py` |
 | `code/` | the reductions of Theorems 2–5 and their verification, with logs |
-| `count/` | counting: A099152 (`sqcount.c`, results, partial sums, the forecast recorded before the run; the Meta AI recount in `recount_meta_ai/`) and T(n, h) (`counts_range*.c`, `range_all.txt`); drafts of the OEIS entries; `LOCAL_RUN.md` — how to extend the computations |
+| `count/` | counting: A099152 (`sqcount.c`, results, partial sums, the forecast recorded before the run; the Meta AI recount in `recount_meta_ai/`) and T(n, h) (`counts_range*.c`, `range_all.txt`; the second check by newly written programs in `recheck/`); drafts of the OEIS entries; `LOCAL_RUN.md` — how to extend the computations |
 | `queens/` | the measurement ladders: programs, data (CSV), predictions and the report `LADDER.md` |
 | `armies/` | armies of rooks and bishops: the counts on the empty board (`count/`), the experiments on random boards (`random/`), the predictions recorded before the runs and the report `RESULTS.md` |
 | `literature/` | literature reviews, the report of the full literature check (18 December) and the separate search for the bounded-range diagonal and the growth of A099152 (`range_search.md`, 19 December) |
 | `lib/` | shared modules `cform.py` and `army.py`, and the exact cover solver `xc.c` |
 | `zenodo/` | metadata for the Zenodo record and the script that builds the archive |
+| `RECHECK.md` | report on the full recheck of the work of 20 December 2026 (in Russian): what was checked, what was corrected, what remains unverified |
 
 The paper is in English and in Russian. The working notes inside the folders (`README.md`,
 `RESULTS.md`, `LADDER.md`, the literature reports) are in Russian.
@@ -131,6 +134,8 @@ gcc -O3 -march=native -fopenmp -o sqcount sqcount.c
 ./sqcount 23 work23 2 8                       # a(23): about half an hour, 1.1 GB of memory, 10 GB of disk
 gcc -O3 -march=native -o counts_range_dp counts_range_dp.c
 ./counts_range_dp 4 14 2 2 2                  # T(n, 2) with two diagonals, compare with A396796
+python3 recheck/check_range.py small          # all T(n, h) for n <= 14 by two other programs, about 9 minutes
+python3 recheck/check_dense.py                # the row h = 2 up to n = 23 by a third program, about 4 minutes, 3.2 GB of memory
 cd ..
 
 cd armies/count
@@ -157,8 +162,12 @@ Details: `count/README.md`, `count/RESULTS.md`, `count/LOCAL_RUN.md`, `queens/LA
   Monte Carlo count on boards up to 400 × 400 (`count/pair_count.txt`, `count/mc_limit.txt`).
 - a(23), a(24): see above; `count/RESULTS.md` lists every check and its outcome.
 - T(n, h): exhaustive search for n ≤ 11, a dynamic program for n = 12–14, cross-checked by a second
-  exhaustive search; the row h = 2 with two diagonals agrees with A396796 up to n = 23; the other rows
-  have no check by another method for n ≥ 15 (Supplement S3.4).
+  exhaustive search; the row h = 2 with two diagonals agrees with A396796 up to n = 23, and with one
+  diagonal with the book of Kotesovec (2013) up to n = 16. In the recheck of 20 December 2026 all values
+  were recomputed by newly written programs (`count/recheck/`): exactly for n ≤ 14, for n from 15 to 22
+  by a second program of the same dynamic programming scheme, modulo 2⁶⁴, and the whole row h = 2 up to
+  n = 23 also by a third program, exactly; no discrepancies. All these programs use one scheme; there
+  is no other independent confirmation for n ≥ 15 (Supplement S3.4).
 - Literature: part of the sources was read only as abstracts or through secondary sources; the level
   of verification of every source is marked in `literature/`.
 - Armies (Section 7): the reduction of Theorem 5 and the algorithm of Proposition 4 are compared with
@@ -219,6 +228,15 @@ are not used here.
   (all 16 numbers agree with ours; the new terms are those for n from 17 to 23); the approximation for
   semi-queens in S4.4 is now cited from the book itself; two numbers of Table S16 are confirmed by the
   book. The theorems and all numbers did not change.
+- 3.3 (20 December 2026): a full recheck of the repository, the computations, the text and the
+  conclusion; the report is [`RECHECK.md`](RECHECK.md) (in Russian). All programs were rerun on a clean
+  copy of the repository, the numbers T(n, h) were recomputed by newly written programs, and the
+  computation of a(24) was repeated on another machine (same value, same number of states).
+  Corrected: in Table 3 the row "part of the second diagonal" gave the share of invisible instances
+  over the whole grid, not at the threshold as the other rows do (now 3–87% instead of 2–33%); the
+  value 0.944 for queens was attributed to Simkin alone (the digits are from Nobel, Agrawal, Boyd);
+  the matching problem had two different names in the English text; typos, outdated references to
+  sections, inexact rounding. The theorems and the computed numbers did not change.
 
 ## License
 

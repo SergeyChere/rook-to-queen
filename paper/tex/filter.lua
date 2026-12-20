@@ -177,6 +177,8 @@ function Inlines(inl)
         inl[i + 1] = nbsp
       elseif c.t == 'Str' and a.text:match('^%d[%d%.,]*$') and is_unit(c.text) then
         inl[i + 1] = nbsp                                -- единица не отрывается от числа
+      elseif c.t == 'Str' and c.text:sub(1, 1) == '%' and a.text:match('%d$') then
+        inl[i + 1] = nbsp                                -- знак процента не отрывается от числа («14 %»)
       end
     end
   end
