@@ -106,9 +106,8 @@ about the 90%. For the semi-queen on a *sub-board* NP-completeness is known from
 which we did not find in the literature. The qualitative part of Proposition 2 follows from a theorem
 of Coulson and Perarnau (2017), and Propositions 3 and 5 are obtained by standard arguments, where
 Proposition 3 is a special case of a general rule of Kotesovec (2013); we do not claim their novelty.
-The value of $a(23)$ was confirmed by a second, separately
-written program, while $a(24)$ has so far been computed by one program (two runs of it on different
-machines agree). Section 7 was added last: its
+The values of $a(23)$ and $a(24)$ were confirmed by a second,
+separately written program of the same method. Section 7 was added last: its
 numbers have not yet been recomputed by another AI system or by the author. A literature search does
 not prove that no results exist, and the proofs have not been independently refereed.
 
@@ -372,8 +371,8 @@ was $15.08 \pm 0.02$, the result $15.0824$; for $a(24)/a(23)$ between $15.7369$ 
 result $15.73770$. The full list of checks is in the Supplement (S4).
 
 **Caveat.** Agreement of two programs of one method checks the implementation but not the method
-itself. The value of $a(24)$ has so far been computed by one program (twice, on different machines),
-and neither term has been recomputed by a different method.
+itself. Both terms were computed by two separately written programs of one method, and neither has
+been recomputed by a different method.
 
 ## 5.3. Growth of the sequence
 

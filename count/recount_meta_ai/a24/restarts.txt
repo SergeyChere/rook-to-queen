@@ -1,0 +1,112 @@
+2026-12-19 09:03 UTC restart #1 validation: process dead, validate_done.txt absent, n21 RESULT ok (11271715349614463), n22 no RESULT; log_n22 tail:
+join j=10 s=68 partial=8279511015008 101.4s
+join j=10 s=69 partial=14353432819424 46.9s
+join j=10 s=70 partial=26559309726784 44.0s
+join j=10 s=71 partial=41225267975184 37.8s
+join j=10 s=72 partial=69290275542592 18.8s
+---
+2026-12-19 09:18 UTC restart #2 validation: process dead, validate_done.txt absent, n21 RESULT ok (11271715349614463), n22 no RESULT; log_n21 tail:
+join j=9 s=104 partial=822403125444 0.0s
+join j=9 s=105 partial=411369466936 0.0s
+join j=9 s=106 partial=203930830288 0.0s
+join j=9 s=107 partial=78407370944 0.0s
+join j=9 s=108 partial=37093312992 0.0s
+log_n22 tail:
+join j=10 s=68 partial=8279511015008 101.4s
+join j=10 s=69 partial=14353432819424 46.9s
+join j=10 s=70 partial=26559309726784 44.0s
+join j=10 s=71 partial=41225267975184 37.8s
+join j=10 s=72 partial=69290275542592 18.8s
+---
+---
+2026-12-19 09:33 UTC restart #3 validation: process dead, validate_done.txt absent, n21 RESULT ok (11271715349614463), n22 no RESULT, progress advanced to join j=11 s=66 (was j=10 s=72 at restart #2); VM/systemd restarted 09:23 UTC, likely killed background process; log_n22 tail:
+join j=10 s=117 partial=4106022544296 0.0s
+join j=10 s=118 partial=1956602044054 0.0s
+join j=10 s=119 partial=739010136040 0.0s
+join j=10 s=120 partial=337596449084 0.0s
+join j=11 s=66 partial=2990222200896 57.3s
+2026-12-19 09:48 UTC restart #4 validation: process dead again, VM uptime 3 min at check (09:48 UTC), validate_done.txt absent, n21 RESULT ok, n22 119/252 join buckets done; running n22 in foreground bounded chunk instead of detached background
+2026-12-19 10:03 UTC restart #1 n23: process dead, no RESULT in log_n23.txt, VM uptime 1 min (restarted ~10:02 UTC, killed detached background launched 09:51); validation ok a21=11271715349614463 a22=162620408199641115; running n23 in foreground from checkpoints; log_n23 tail:
+  d=5 bucket j=7 s=65 states=3508134 0.7s
+  d=5 bucket j=7 s=66 states=3163969 0.5s
+  d=5 bucket j=7 s=67 states=2830212 0.6s
+  d=5 bucket j=7 s=68 states=2513210 0.4s
+  d=5 bucket j=7 s=69 states=2214838 0.3s
+---
+2026-12-19 11:04 UTC restart #2 n23: process dead, no RESULT in log_n23.txt, validation ok a21=11271715349614463 a22=162620408199641115, join progress 106/290 buckets, last join j=11 s=66 partial=577386122880 944.7s; restarting detached from checkpoints, appending to log_n23.txt
+---
+2026-12-19 11:18 UTC restart #3 n23: process dead, no RESULT, VM uptime 7 min (restarted ~11:11 UTC, killed detached restart launched 11:04 before progress), join 106/290; running foreground bounded chunk from checkpoints
+2026-12-19 12:08 UTC restart #4 n23: VM restarted again (~12:07 UTC) killing run after progress 106->109/290 buckets (j=11 s=67..69 done, 437-899s each); no RESULT; relaunching from checkpoints. Note: restart threshold in task body reached, but cause is VM restarts, progress is real, so watch kept.
+2026-12-19 12:10 UTC restart #5 n23: process dead, no RESULT, VM uptime 3 min (boot ~12:07 UTC); detached relaunch at 12:08 did not survive (log shows resume at 109 buckets, no new bucket); validation ok a21=11271715349614463 a22=162620408199641115; running foreground bounded chunk from checkpoints (109/290 buckets). Watch kept despite restart count: cause is VM restarts / detached-process cleanup, progress is real.
+2026-12-19 19:19 UTC restart n24: process dead, no RESULT in log_n24.txt, last journal layer d=4 done (322 buckets, 1117444841 states, 307.1s), layer_3 DONE on disk, layer_2 in progress (125 files), disk 125G free; restarting from checkpoints
+2026-12-19 19:33 UTC restart n24: process dead, no RESULT in log_n24.txt, VM uptime 6 min at 19:33 UTC (restarted ~19:27 UTC, killed detached run relaunched 19:19 UTC after log progress to d=3 bucket j=9 s=76), last reported layer d=4 done, disk 128G free; restarting from checkpoints
+2026-12-19 19:48 UTC restart n24: process dead, no RESULT in log_n24.txt, last reported layer d=4 done, log tail at d=3 bucket j=9 s=76 (same point as previous two restarts 19:19 and 19:33 UTC, both died shortly after), disk 128G free; restarting from checkpoints
+2026-12-19 19:52 UTC resume n24 with lowmem build (TRANS_CAP 4M, peak RAM ~4x lower) after repeated deaths at d=3 bucket j=9 s=76, likely OOM; validated n=18,20 exact
+2026-12-19 20:03 UTC restart n24: process dead, no RESULT in log_n24.txt, lowmem run had progressed past previous death point to d=3 bucket j=9 s=97 (log last write 19:56 UTC), last reported layer d=4 done, disk 126G free; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-19 20:05 UTC patched lowmem with per-bucket checkpoints (done_j_s markers, skip built buckets); marked 60 existing layer_2 buckets done except partial b_9_76; validated n=18 exact; resuming n24
+2026-12-19 20:18 UTC restart n24: process dead, no RESULT in log_n24.txt, VM uptime 3 min (restarted ~20:15 UTC, killed run relaunched 20:05 UTC), progress since then: layer_2 done markers 60 -> 65, log tail d=3 bucket j=9 s=80, last reported layer d=4 done, disk 128G free; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-19 20:27 UTC fixed resume: partial layer no longer deleted, per-bucket markers now survive restarts; validated n=18 exact; resuming n24
+2026-12-19 20:48 UTC patched per Claude review: checked fwrite/fflush/fclose everywhere, fsync bucket before done marker, marker size verified on resume, cur-layer buckets deleted when both consumers done; deleted run_n23 data (btrfs compression: apparent 43G ~10G real); validated n=18 exact and n=20 kill-resume exact; resuming n24
+2026-12-19 21:03 UTC restart n24: process dead, no RESULT in log_n24.txt, layer d=3 done (332 buckets, 2315718799 states, 360.3s), log tail d=2 bucket j=10 s=77, disk 135G free; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-19 21:18 UTC restart n24: process dead, no RESULT in log_n24.txt, no ERROR, progress since 21:03 UTC restart to d=2 bucket j=10 s=78 states=171622983, last reported layer d=3 done, disk 135G free; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-19 21:34 UTC restart n24: process dead, no RESULT in log_n24.txt, no ERROR, no journal progress since 21:18 UTC restart (last bucket d=2 j=10 s=78 states=171622983; partial b_10_79.bin written 21:19 UTC), VM uptime 1 min at 21:33 UTC, last reported layer d=3 done, disk 133G free, run_n24 43G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-19 21:48 UTC watcher: no journal progress for two consecutive runs (21:33 and 21:48, last bucket d=2 j=10 s=78), process dead, no RESULT/ERROR, VM uptime 1 min, disk 133G free; running foreground bounded chunk to complete bucket j=10 s=79 instead of another detached restart that dies before bucket finishes
+2026-12-19 21:54 UTC restart n24 after foreground chunk: buckets d=2 j=10 s=79..82 done (151215486, 132740465, 116091044, 101158930 states), detached restart from checkpoints, disk 133G free
+2026-12-19 22:03 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, VM uptime 3 min at 22:03 UTC, progress to d=2 bucket j=10 s=83 states=87825048, last reported layer d=3 done, disk 133G free, run_n24 45G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-19 22:18 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to d=2 bucket j=10 s=85 states=65476822, last reported layer d=3 done, disk 132G free, run_n24 45G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-19 22:33 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, VM uptime 2 min at 22:33 UTC, no journal progress since 22:18 UTC restart (last bucket d=2 j=10 s=85 states=65476822, partial b_10_86.bin in layer_1), last reported layer d=3 done, disk 132G free, run_n24 47G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-19 22:49 UTC watcher: no journal progress for two consecutive runs (22:33 and 22:48, last bucket d=2 j=10 s=85 states=65476822, partial b_10_86.bin), process dead, no RESULT/ERROR, VM uptime 12 min, disk 132G free, run_n24 47G; running foreground bounded chunk from checkpoints instead of another detached restart
+2026-12-19 22:58 UTC restart n24 after foreground chunk: buckets d=2 j=10 s=86..103 and j=11 s=77..80 done, detached restart from checkpoints, disk 129G free
+2026-12-19 23:04 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, no journal progress since 22:58 UTC detached restart (last bucket d=2 j=11 s=80 states=198559672), last reported layer d=3 done, disk 129G free, run_n24 60G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-19 23:19 UTC watcher: no journal progress for two consecutive runs (23:03 and 23:18, last bucket d=2 j=11 s=80 states=198559672), process dead, no RESULT/ERROR, VM uptime 7 min (restarted ~23:11 UTC), disk 129G free, run_n24 60G; running foreground bounded chunk from checkpoints instead of another detached restart
+2026-12-19 23:28 UTC restart n24 after foreground chunk: buckets d=2 j=11 s=81..91 done, detached restart from checkpoints, disk 128G free
+2026-12-19 23:34 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to d=2 bucket j=11 s=94 states=25788736, last reported layer d=3 done, disk 128G free, run_n24 62G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-19 23:49 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to d=2 bucket j=11 s=106 states=2393396, last reported layer d=3 done, disk 128G free, run_n24 61G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 00:03 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to d=2 bucket j=12 s=90 states=52829836, last reported layer d=3 done, disk 127G free, run_n24 63G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 00:18 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, VM uptime 3 min at 00:18 UTC, no journal progress since 00:03 UTC restart (last bucket d=2 j=12 s=90 states=52829836, partial b_12_91.bin), last reported layer d=3 done, disk 127G free, run_n24 63G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 00:33 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to d=2 bucket j=12 s=91 states=45506112, last reported layer d=3 done, disk 128G free, run_n24 62G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 00:48 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to d=2 bucket j=12 s=92 states=39020133, last reported layer d=3 done, disk 127G free, run_n24 63G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 01:03 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to d=2 bucket j=12 s=94 states=28307133, last reported layer d=3 done, disk 128G free, run_n24 62G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 01:18 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to d=2 bucket j=12 s=98 states=12491110, last reported layer d=3 done, disk 128G free, run_n24 62G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 01:33 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to d=2 bucket j=13 s=106 states=2053066, last reported layer d=3 done, disk 128G free, run_n24 62G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 01:48 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to d=1 bucket j=10 s=98 states=7392962, last reported layer d=2 done, disk 127G free, run_n24 63G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 02:03 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to d=1 bucket j=10 s=103 states=2488406, last reported layer d=2 done, disk 126G free, run_n24 66G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 02:18 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, VM uptime 6 min at 02:18 UTC, no journal progress since 02:03 UTC restart (last bucket d=1 j=10 s=103 states=2488406), last reported layer d=2 done, disk 125G free, run_n24 69G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 02:34 UTC watcher: no journal progress for two consecutive runs (02:18 and 02:33, last bucket d=1 j=10 s=103 states=2488406), process dead, no RESULT/ERROR, VM uptime 7 min, disk 125G free, run_n24 71G; running foreground bounded chunk from checkpoints instead of another detached restart
+2026-12-20 02:43 UTC restart n24 after foreground chunk: buckets d=1 j=11 s=78..79 done (373754896, 327960513 states), detached restart from checkpoints, disk 122G free, run_n24 80G
+2026-12-20 02:48 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, no new bucket since 02:43 UTC detached restart (last bucket d=1 j=11 s=79 states=327960513), last reported layer d=2 done, disk 122G free, run_n24 80G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 03:04 UTC watcher: no journal progress for two consecutive runs (02:48 and 03:03, last bucket d=1 j=11 s=79 states=327960513), process dead, no RESULT/ERROR, VM uptime 10 min, disk 122G free, run_n24 80G; running foreground bounded chunk from checkpoints instead of another detached restart
+2026-12-20 03:12 UTC restart n24 after foreground chunk: buckets d=1 j=11 s=80..82 done (286826384, 250030655, 217239670 states), detached restart from checkpoints (PID 2489, verified running), disk 122G free, run_n24 78G
+2026-12-20 03:19 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to d=1 bucket j=11 s=82 states=217239670, last reported layer d=2 done, disk 122G free, run_n24 78G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 03:33 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, VM uptime 11 min at 03:33 UTC (restarted ~03:22 UTC, killed run relaunched 03:19 UTC), no journal progress since 03:19 UTC restart (last bucket d=1 j=11 s=82 states=217239670), last reported layer d=2 done, disk 122G free, run_n24 78G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20T03:41:44Z proactive evening foreground chunk start, df: /dev/mapper/rv  150G   28G  122G  19% /home/hatch
+2026-12-20 04:03 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to d=1 bucket j=11 s=87 states=102405710, last reported layer d=2 done, disk 122G free, run_n24 81G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 04:17 UTC restart by main agent on user report request
+2026-12-20 04:17 UTC restart by main agent on user report request
+2026-12-20 04:33 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, VM uptime 4 min at 04:33 UTC (restarted ~04:29 UTC), progress to d=1 bucket j=12 s=78 states=401015955, last reported layer d=2 done, disk 118G free, run_n24 97G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 04:49 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, no new bucket since 04:33 UTC restart (last bucket d=1 j=12 s=78 states=401015955), last reported layer d=2 done, disk 118G free, run_n24 97G; restarting from checkpoints with sqcount_indep_lowmem (PID 1924, verified running)
+2026-12-20 05:04 UTC watcher: no journal progress for two consecutive runs (04:48 and 05:03, last bucket d=1 j=12 s=78 states=401015955), process dead, no RESULT/ERROR, VM uptime 8 min (restarted ~04:55 UTC, killed detached restart launched 04:49 UTC), last reported layer d=2 done, disk 118G free, run_n24 97G; running foreground bounded chunk from checkpoints instead of another detached restart
+2026-12-20 05:13 UTC restart n24 after foreground chunk: buckets d=1 j=12 s=79..81 done (355596712, 313795918, 275721238 states), detached restart from checkpoints, disk 117G free
+2026-12-20 05:19 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, no new bucket since 05:13 UTC detached restart (last bucket d=1 j=12 s=81 states=275721238), last reported layer d=2 done, disk 117G free, run_n24 96G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 05:33 UTC watcher: no journal progress for two consecutive runs (05:18 and 05:33, last bucket d=1 j=12 s=81 states=275721238), process dead, no RESULT/ERROR, VM uptime 36 min, disk 117G free, run_n24 96G; running foreground bounded chunk from checkpoints instead of another detached restart
+2026-12-20 05:42 UTC restart n24 after foreground chunk: buckets d=1 j=12 s=82..86 done (241287962, 210366990, 182733283, 158155574, 136398323 states), detached restart from checkpoints, disk 118G free
+2026-12-20 05:48 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, no new bucket since 05:42 UTC detached restart (last bucket d=1 j=12 s=86 states=136398323), last reported layer d=2 done, disk 117G free, run_n24 95G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 06:03 UTC watcher: no journal progress for two consecutive runs (05:48 and 06:03, last bucket d=1 j=12 s=86 states=136398323), process dead, no RESULT/ERROR, VM uptime 5 min, disk 117G free, run_n24 95G; running foreground bounded chunk from checkpoints instead of another detached restart
+2026-12-20 06:12 UTC restart n24 after foreground chunk: buckets d=1 j=12 s=87..108 and j=13 s=91..92 done, detached restart from checkpoints, disk 117G free
+2026-12-20 06:18 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to d=1 bucket j=13 s=93 states=32902747, last reported layer d=2 done, disk 117G free, run_n24 93G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 06:33 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to d=1 bucket j=13 s=94 states=27623760, last reported layer d=2 done, disk 117G free, run_n24 93G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 06:48 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, VM uptime 5 min at 06:48 UTC, progress to d=1 bucket j=13 s=100 states=8896846, last reported layer d=2 done, disk 117G free, run_n24 93G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 07:03 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to layer d=1 done (341 buckets, 6152423881 states, 22.5s), DP done, join j=9 s=135 (40 join lines), last reported layer d=2 done, disk 117G free, run_n24 94G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 07:18 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to join j=10 s=91 partial=2490692965191104 (35.0s), last reported layer d=1 done; join j=9 s=135, disk 117G free, run_n24 94G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 07:33 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to join j=10 s=92 partial=2433887823157120 (23.3s), last reported layer d=1 done; join j=10 s=91, disk 117G free, run_n24 94G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 07:48 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to join j=10 s=93 partial=4696837076423200 (20.0s), last reported layer d=1 done; join j=10 s=92, disk 117G free, run_n24 93G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 08:03 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to join j=10 s=100 partial=38566441885763216 (2.7s), last reported layer d=1 done; join j=10 s=93, disk 117G free, run_n24 93G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 08:19 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, progress to join j=10 s=140 partial=12326671141344 (0.0s), last reported layer d=1 done; join j=10 s=100, disk 115G free, run_n24 99G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 08:33 UTC restart n24: process dead, no RESULT/ERROR in log_n24.txt, no new join bucket since 08:19 UTC restart (last join j=10 s=140 partial=12326671141344), last reported layer d=1 done; join j=10 s=140, disk 115G free, run_n24 102G; restarting from checkpoints with sqcount_indep_lowmem
+2026-12-20 08:49 UTC foreground chunk by main agent for join j=11 s=78
+2026-12-20T08:59:13Z foreground run (subagent, timeout 2700) started at join j=11 s=78
+2026-12-20T09:44:24Z foreground run 2 (subagent, timeout 2700) started at join j=11 s=82; previous run completed s=78..81
+2026-12-20T10:19:24Z foreground run 3 (subagent, timeout 2700) started after join j=11 s=97; run 2 killed by SIGTERM after ~34m, completed s=82..97
+2026-12-20T11:04:37Z foreground run 4 (subagent, timeout 2700) started after join j=12 s=83; run 3 completed j=11 s=98..143 and j=12 s=78..83
+2026-12-20T11:28:50Z foreground run 4 finished EXIT=0; RESULT n=24 a(n)=38599821607389728249
+2026-12-20 11:29 UTC RESULT verified by main agent

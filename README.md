@@ -53,9 +53,9 @@ boards.
   program of the same method, written and run by Meta AI (`count/recount_meta_ai/`): all 290 partial
   sums agree with ours. The same 290 partial sums came out of the repeated computation of a(23) on the
   author's server and of a recount without the symmetry trick; a check modulo 4 by a separate program
-  agrees for both terms. a(24) has so far been computed by one program (two runs on different machines
-  agree; all partial sums of the second run are in `count/results/result_24.txt`), and neither value
-  has been recomputed by a different method yet. The values agree with the growth rate 0.65545… claimed in
+  agrees for both terms. a(24) was confirmed by the same separately written program of Meta AI (all 328 partial sums agree,
+  `count/recount_meta_ai/a24/`) and by a repeated run on another machine; neither value has been
+  recomputed by a different method yet. The values agree with the growth rate 0.65545… claimed in
   the preprint of Oakwood (certXiv:2612.00063, December 2026; not refereed): `count/growth_check.txt`.
 - T(n, h), the number of placements of n rooks whose diagonal attack reaches h squares, for all
   n ≤ 14, and for h = 2, 3, 4 up to n = 23, 19, 17 (`count/range_all.txt`). The rows h = 1 and h = n − 1 are known sequences, the row h = 2 with

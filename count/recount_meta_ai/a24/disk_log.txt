@@ -1,0 +1,258 @@
+=== 2026-12-19 20:48 UTC before resuming layer d=3 (patched build)
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   15G  135G  10% /home/hatch
+39G	run_n24
+=== 2026-12-19 21:03:18 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   16G  135G  11% /home/hatch
+39G	run_n24
+=== 2026-12-19 21:18:07 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   16G  135G  11% /home/hatch
+39G	run_n24
+=== 2026-12-19 21:33:22 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   17G  133G  12% /home/hatch
+43G	run_n24
+=== 2026-12-19 21:48:09 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   17G  133G  11% /home/hatch
+43G	run_n24
+=== 2026-12-19 22:03:12 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   18G  133G  12% /home/hatch
+45G	run_n24
+=== 2026-12-19 22:18:20 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   18G  132G  12% /home/hatch
+45G	run_n24
+2026-12-19 22:33:23 UTC
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   18G  132G  12% /home/hatch
+47G	run_n24
+---
+=== 2026-12-19 22:48:12 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   18G  132G  12% /home/hatch
+47G	run_n24
+2026-12-19 23:03:26 UTC
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   21G  129G  15% /home/hatch
+60G	run_n24
+---
+=== 2026-12-19 23:18:12 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   21G  129G  15% /home/hatch
+60G	run_n24
+2026-12-19T23:33:26Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   23G  128G  15% /home/hatch
+62G	run_n24
+=== 2026-12-19 23:48:13 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   23G  128G  15% /home/hatch
+61G	run_n24
+=== 2026-12-20 00:03:14 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   23G  127G  16% /home/hatch
+63G	run_n24
+2026-12-20 00:18:08 UTC
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   23G  127G  16% /home/hatch
+63G	run_n24
+---
+2026-12-20T00:33:10Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   23G  128G  15% /home/hatch
+62G	run_n24
+---
+=== 2026-12-20 00:48:06 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   23G  127G  16% /home/hatch
+63G	run_n24
+2026-12-20 01:03:10 UTC
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   23G  128G  15% /home/hatch
+62G	run_n24
+---
+=== 2026-12-20 01:18:13 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   23G  128G  15% /home/hatch
+62G	run_n24
+=== 2026-12-20 01:33:28 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   23G  128G  15% /home/hatch
+62G	run_n24
+2026-12-20 01:48:11 UTC
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   23G  127G  16% /home/hatch
+63G	run_n24
+---
+2026-12-20 02:03:09 UTC
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   24G  126G  16% /home/hatch
+66G	run_n24
+---
+2026-12-20 02:18:23 UTC
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   25G  125G  17% /home/hatch
+69G	run_n24
+---
+2026-12-20 02:33:17 UTC | Filesystem      Size  Used Avail Use% Mounted on;/dev/mapper/rv  150G   25G  125G  17% /home/hatch; | 71G	run_n24 
+=== 2026-12-20 02:48:23 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   28G  122G  19% /home/hatch
+80G	run_n24
+=== 2026-12-20 03:03:13 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   28G  122G  19% /home/hatch
+80G	run_n24
+2026-12-20T03:18:23Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   28G  122G  19% /home/hatch
+78G	run_n24
+---
+=== 2026-12-20 03:33:09 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   28G  122G  19% /home/hatch
+78G	run_n24
+2026-12-20 03:48:24 UTC
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   28G  122G  19% /home/hatch
+79G	run_n24
+---
+2026-12-20T04:03:22Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   29G  122G  19% /home/hatch
+81G	run_n24
+---
+2026-12-20 04:18:26 UTC
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   29G  122G  19% /home/hatch
+81G	run_n24
+---
+=== 2026-12-20 04:33:23 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   32G  118G  22% /home/hatch
+97G	run_n24
+2026-12-20 04:48:25 UTC
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   32G  118G  22% /home/hatch
+97G	run_n24
+---
+=== 2026-12-20T05:03:23Z UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   32G  118G  22% /home/hatch
+97G	run_n24
+2026-12-20 05:18:26 UTC
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   33G  117G  22% /home/hatch
+96G	run_n24
+---
+=== 2026-12-20 05:33:14 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   33G  117G  22% /home/hatch
+96G	run_n24
+=== 2026-12-20 05:48:30 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   34G  117G  23% /home/hatch
+95G	run_n24
+2026-12-20T06:03:20Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   34G  117G  23% /home/hatch
+95G	run_n24
+---
+2026-12-20 06:18:11 UTC
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   33G  117G  22% /home/hatch
+93G	run_n24
+---
+2026-12-20T06:33:48Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   33G  117G  22% /home/hatch
+93G	run_n24
+2026-12-20T06:48:13Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   33G  117G  22% /home/hatch
+93G	run_n24
+---
+2026-12-20 07:03:23 UTC
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   33G  117G  23% /home/hatch
+94G	run_n24
+---
+=== 2026-12-20 07:18:24 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   34G  117G  23% /home/hatch
+94G	run_n24
+=== 2026-12-20 07:33:21 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   34G  117G  23% /home/hatch
+94G	run_n24
+
+=== 2026-12-20 07:48:12 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   33G  117G  22% /home/hatch
+93G	run_n24
+=== 2026-12-20 08:03:12 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   33G  117G  22% /home/hatch
+93G	run_n24
+=== 2026-12-20 08:18:36 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   35G  115G  24% /home/hatch
+99G	run_n24
+=== 2026-12-20 08:33:13 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   36G  115G  24% /home/hatch
+102G	run_n24
+=== 2026-12-20 08:48:21 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   36G  115G  24% /home/hatch
+102G	run_n24
+=== 2026-12-20 09:03:18 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   42G  109G  28% /home/hatch
+124G	run_n24
+=== 2026-12-20T09:18:20Z ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   41G  109G  28% /home/hatch
+120G	run_n24
+=== 2026-12-20 09:33:29 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   35G  115G  24% /home/hatch
+100G	run_n24
+2026-12-20T09:48:22Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   38G  112G  26% /home/hatch
+111G	run_n24
+---
+=== 2026-12-20 10:03:22 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   36G  114G  24% /home/hatch
+103G	run_n24
+=== 2026-12-20 10:18:21 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   33G  117G  22% /home/hatch
+94G	run_n24
+=== 2026-12-20 10:33:33 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   37G  113G  25% /home/hatch
+113G	run_n24
+=== 2026-12-20 10:48:27 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   36G  114G  24% /home/hatch
+104G	run_n24
+=== 2026-12-20 11:03:24 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   33G  117G  23% /home/hatch
+95G	run_n24
+=== 2026-12-20 11:18:29 UTC ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   33G  117G  22% /home/hatch
+94G	run_n24
+final df after RESULT:
+Sun Dec 20 11:29:05 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   33G  117G  22% /home/hatch
+92G	run_n24

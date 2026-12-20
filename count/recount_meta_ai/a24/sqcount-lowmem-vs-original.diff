@@ -1,0 +1,256 @@
+--- sqcount_indep.c	2026-12-19 12:10:55.777089896 +0000
++++ sqcount_indep_lowmem.c	2026-12-19 20:45:01.823463688 +0000
+@@ -10,6 +10,8 @@
+ #include <stdint.h>
+ #include <sys/stat.h>
+ #include <dirent.h>
++#include <unistd.h>
++#include <errno.h>
+ #include <time.h>
+ #include <omp.h>
+ 
+@@ -20,7 +22,21 @@
+ static char BASE[512];
+ 
+ static double now_s(){ struct timespec ts; clock_gettime(CLOCK_MONOTONIC,&ts); return ts.tv_sec+ts.tv_nsec*1e-9; }
+-static void die(const char*m){ fprintf(stderr,"ERROR: %s\n",m); exit(1); }
++static void die(const char*m){ fprintf(stderr,"ERROR: %s (errno=%d %s)\n",m,errno,strerror(errno)); exit(1); }
++// checked write: any short write / flush / close failure is fatal,
++// so a full disk can never silently corrupt the count.
++static void xwrite(FILE*f,const void*buf,size_t nrec){
++  if(nrec&&fwrite(buf,sizeof(Rec),nrec,f)!=nrec) die("fwrite failed (disk full?)");
++}
++static void xclose_sync(FILE*f){
++  if(fflush(f)!=0) die("fflush failed (disk full?)");
++  if(fsync(fileno(f))!=0) die("fsync failed");
++  if(fclose(f)!=0) die("fclose failed (disk full?)");
++}
++static void xclose(FILE*f){
++  if(fflush(f)!=0) die("fflush failed (disk full?)");
++  if(fclose(f)!=0) die("fclose failed (disk full?)");
++}
+ static void* xmalloc(size_t sz){ void*p=malloc(sz?sz:16); if(!p) die("malloc"); return p; }
+ 
+ // ---------- feasibility pruning ----------
+@@ -115,15 +131,15 @@
+ typedef struct{ FILE*f; Rec*buf; size_t len,cap; long long total; } Writer;
+ static void wr_open(Writer*w,const char*path){
+   w->f=fopen(path,"wb"); if(!w->f) die("fopen write");
+-  w->cap=1<<20; w->buf=xmalloc(w->cap*sizeof(Rec)); w->len=0; w->total=0;
++  w->cap=1<<18; w->buf=xmalloc(w->cap*sizeof(Rec)); w->len=0; w->total=0;
+ }
+ static void wr_push(Writer*w,Rec r){
+   w->buf[w->len++]=r; w->total++;
+-  if(w->len==w->cap){ fwrite(w->buf,sizeof(Rec),w->len,w->f); w->len=0; }
++  if(w->len==w->cap){ xwrite(w->f,w->buf,w->len); w->len=0; }
+ }
+ static void wr_close(Writer*w){
+-  if(w->len) fwrite(w->buf,sizeof(Rec),w->len,w->f);
+-  fclose(w->f); free(w->buf);
++  if(w->len) xwrite(w->f,w->buf,w->len);
++  xclose_sync(w->f); free(w->buf); // fsync before any done marker is written
+ }
+ 
+ // stream reader over a slice of a bucket file with key in [klo,khi)
+@@ -146,13 +162,13 @@
+   if(end<=start){ fclose(f); return; }
+   fseeko(f,start*sizeof(Rec),SEEK_SET);
+   r->f=f; r->remain=end-start; r->done=0;
+-  r->buf=xmalloc((1<<20)*sizeof(Rec)); r->len=r->pos=0;
++  r->buf=xmalloc((1<<18)*sizeof(Rec)); r->len=r->pos=0;
+ }
+ static int rd_next(Reader*r,Rec*out){
+   if(r->done) return 0;
+   if(r->pos>=r->len){
+     if(r->remain<=0){ r->done=1; fclose(r->f); free(r->buf); return 0; }
+-    size_t want=r->remain<(1<<20)?(size_t)r->remain:(1<<20);
++    size_t want=r->remain<(1<<18)?(size_t)r->remain:(1<<18);
+     r->len=fread(r->buf,sizeof(Rec),want,r->f);
+     if(r->len==0) die("fread stream");
+     r->remain-=r->len; r->pos=0;
+@@ -203,7 +219,7 @@
+   }
+ }
+ 
+-#define TRANS_CAP 16000000ull   // 16M records = 256MB (+ radix tmp 256MB); peak ~650MB
++#define TRANS_CAP 4000000ull   // low-memory build: 4M records = 64MB
+ #define SRC_LOAD_CAP 24000000ull
+ 
+ // k-way merge of sorted unique-key streams (temp files + skip bucket) into Writer.
+@@ -258,10 +274,10 @@
+   }
+   // generate transitions in flushes
+   char (*tmp_paths)[640]=NULL; int ntmp=0,tmpcap=0;
+-  Vec v={0}; v.hardcap=TRANS_CAP+(8<<20);
++  Vec v={0}; v.hardcap=TRANS_CAP+(2<<20);
+   FILE*f=fopen(src_path,"rb"); if(!f) die("fopen src");
+   size_t chunk=1<<18; Rec*buf=xmalloc(chunk*sizeof(Rec)); size_t got;
+-  Rec*tmp=xmalloc((TRANS_CAP+(8<<20))*sizeof(Rec));
++  Rec*tmp=xmalloc((TRANS_CAP+(2<<20))*sizeof(Rec));
+   while((got=fread(buf,sizeof(Rec),chunk,f))>0){
+     gen_transitions(buf,got,d,-1,0,&v);
+     if(v.overflow) die("transition overflow in build_bucket (chunk too large)");
+@@ -271,7 +287,7 @@
+       if(ntmp==tmpcap){ tmpcap=tmpcap?tmpcap*2:16; tmp_paths=realloc(tmp_paths,tmpcap*sizeof(*tmp_paths)); }
+       snprintf(tmp_paths[ntmp],640,"%s/tmp_build_%d.bin",BASE,ntmp);
+       FILE*tf=fopen(tmp_paths[ntmp],"wb"); if(!tf) die("fopen tmp");
+-      fwrite(v.a,sizeof(Rec),m,tf); fclose(tf); ntmp++;
++      xwrite(tf,v.a,m); xclose(tf); ntmp++;
+       v.len=0; v.overflow=0;
+     }
+   }
+@@ -290,7 +306,7 @@
+       if(ntmp==tmpcap){ tmpcap=tmpcap?tmpcap*2:16; tmp_paths=realloc(tmp_paths,tmpcap*sizeof(*tmp_paths)); }
+       snprintf(tmp_paths[ntmp],640,"%s/tmp_build_%d.bin",BASE,ntmp);
+       FILE*tf=fopen(tmp_paths[ntmp],"wb"); if(!tf) die("fopen tmp");
+-      fwrite(v.a,sizeof(Rec),m,tf); fclose(tf); ntmp++;
++      xwrite(tf,v.a,m); xclose(tf); ntmp++;
+     }
+     int nms=ntmp+1;
+     MStream*ms=xmalloc(sizeof(MStream)*nms);
+@@ -347,33 +363,79 @@
+ 
+ static void process_layer(int d){ // cur layer_d -> layer_{d-1}, diagonal d
+   double t0=now_s();
++  char dir[640]; snprintf(dir,sizeof dir,"%s/layer_%d",BASE,d-1); ensure_dir(dir);
+   JS*cur=NULL; int ncur=list_buckets(d,&cur);
+-  // target buckets
++  // target buckets: candidates from cur buckets still present, plus every
++  // bucket already finished in an earlier run (done marker), whose parents
++  // may already have been deleted.
+   int cap=1024,cnt=0; JS*tg=xmalloc(cap*sizeof(JS));
++  #define ADD_TG(J,S) do{ if(cnt==cap){cap*=2;tg=realloc(tg,cap*sizeof(JS));} tg[cnt].j=(J);tg[cnt].s=(S);cnt++; }while(0)
+   for(int i=0;i<ncur;i++){
+     JS cand[2]={{cur[i].j,cur[i].s},{cur[i].j+1,cur[i].s+d}};
+-    for(int k=0;k<2;k++){
+-      if(!feasible(cand[k].j,cand[k].s,d-1)) continue;
+-      if(cnt==cap){ cap*=2; tg=realloc(tg,cap*sizeof(JS)); }
+-      tg[cnt++]=cand[k];
+-    }
++    for(int k=0;k<2;k++) if(feasible(cand[k].j,cand[k].s,d-1)) ADD_TG(cand[k].j,cand[k].s);
+   }
++  { DIR*dp=opendir(dir);
++    if(dp){ struct dirent*e; int j,sv;
++      while((e=readdir(dp))) if(sscanf(e->d_name,"done_%d_%d",&j,&sv)==2) ADD_TG(j,sv);
++      closedir(dp); } }
+   qsort(tg,cnt,sizeof(JS),cmp_js);
+   int uniq=0;
+   for(int i=0;i<cnt;i++) if(i==0||tg[i].j!=tg[i-1].j||tg[i].s!=tg[i-1].s) tg[uniq++]=tg[i];
+   cnt=uniq;
+-  char dir[640]; snprintf(dir,sizeof dir,"%s/layer_%d",BASE,d-1); ensure_dir(dir);
++  // done state per target, verified against bucket file size on resume
++  long long *tnb=xmalloc(sizeof(long long)*cnt);
++  char *tdone=xmalloc(cnt);
++  for(int i=0;i<cnt;i++){
++    char mp[700]; snprintf(mp,sizeof mp,"%s/done_%d_%d",dir,tg[i].j,tg[i].s);
++    long long nb=-1; FILE*mf=fopen(mp,"r");
++    if(mf){ if(fscanf(mf,"%lld",&nb)!=1) nb=-1; fclose(mf); }
++    if(nb>=0){
++      char bp[700]; bucket_path(bp,sizeof bp,d-1,tg[i].j,tg[i].s);
++      long long nr=file_records(bp); if(nr<0) nr=0;
++      if(nr!=nb){ printf("  d=%d bucket j=%d s=%d marker=%lld file=%lld MISMATCH, rebuilding\n",d,tg[i].j,tg[i].s,nb,nr); fflush(stdout); nb=-1; }
++    }
++    tnb[i]=nb; tdone[i]=(nb>=0);
++  }
++  // remaining uses of each cur bucket: consumers (j,s) skip and (j+1,s+d) take,
++  // counting only targets not yet done. Delete cur bucket file at zero uses,
++  // so the two layers never fully coexist on disk.
++  int *uses=xmalloc(sizeof(int)*(ncur?ncur:1));
++  for(int i=0;i<ncur;i++){
++    uses[i]=0;
++    JS cons[2]={{cur[i].j,cur[i].s},{cur[i].j+1,cur[i].s+d}};
++    for(int k=0;k<2;k++)
++      for(int t=0;t<cnt;t++)
++        if(tg[t].j==cons[k].j&&tg[t].s==cons[k].s&&!tdone[t]) uses[i]++;
++  }
++  for(int i=0;i<ncur;i++) if(uses[i]==0){
++    char bp[700]; bucket_path(bp,sizeof bp,d,cur[i].j,cur[i].s); remove(bp);
++  }
+   long long total=0;
+   for(int i=0;i<cnt;i++){
+-    double tb=now_s();
+-    long long nb=build_bucket(d,d,tg[i].j,tg[i].s);
+-    total+=nb;
+-    if(nb>2000000) printf("  d=%d bucket j=%d s=%d states=%lld %.1fs\n",d,tg[i].j,tg[i].s,nb,now_s()-tb),fflush(stdout);
++    if(!tdone[i]){
++      double tb=now_s();
++      long long nb=build_bucket(d,d,tg[i].j,tg[i].s); // bucket file fsynced inside
++      char mp[700]; snprintf(mp,sizeof mp,"%s/done_%d_%d",dir,tg[i].j,tg[i].s);
++      FILE*mf=fopen(mp,"w"); if(!mf) die("fopen marker");
++      if(fprintf(mf,"%lld\n",nb)<0) die("write marker");
++      xclose_sync(mf);
++      tnb[i]=nb; tdone[i]=1;
++      if(nb>2000000) printf("  d=%d bucket j=%d s=%d states=%lld %.1fs\n",d,tg[i].j,tg[i].s,nb,now_s()-tb),fflush(stdout);
++      // this target consumed parents cur(j,s) and cur(j-1,s-d)
++      JS par[2]={{tg[i].j,tg[i].s},{tg[i].j-1,tg[i].s-d}};
++      for(int k=0;k<2;k++)
++        for(int c=0;c<ncur;c++)
++          if(cur[c].j==par[k].j&&cur[c].s==par[k].s&&uses[c]>0&&--uses[c]==0){
++            char bp[700]; bucket_path(bp,sizeof bp,d,cur[c].j,cur[c].s); remove(bp);
++          }
++    }
++    total+=tnb[i];
+   }
+   mark_done(d-1);
+   printf("layer d=%d done: %d buckets, %lld states, %.1fs\n",d,cnt,total,now_s()-t0);
+   fflush(stdout);
+-  free(cur); free(tg);
++  free(cur); free(tg); free(tnb); free(tdone); free(uses);
++  #undef ADD_TG
+ }
+ 
+ // ---------- final join ----------
+@@ -384,7 +446,7 @@
+   char apath[640]; bucket_path(apath,sizeof apath,0,j,s);
+   long long na=file_records(apath); if(na<=0) return 0;
+   unsigned __int128 total=0;
+-  Rec*tmp=xmalloc((TRANS_CAP+(8<<20))*sizeof(Rec));
++  Rec*tmp=xmalloc((TRANS_CAP+(2<<20))*sizeof(Rec));
+   for(int part=0;part<2;part++){
+     int tj=N-j-part;
+     if(tj<0) continue;
+@@ -392,7 +454,7 @@
+     long long nt=file_records(tpath); if(nt<=0) continue;
+     // generate queries to sorted temp files
+     char (*tmp_paths)[640]=NULL; int ntmp=0,tmpcap=0;
+-    Vec v={0}; v.hardcap=TRANS_CAP+(8<<20);
++    Vec v={0}; v.hardcap=TRANS_CAP+(2<<20);
+     FILE*f=fopen(apath,"rb"); if(!f) die("fopen A");
+     size_t chunk=1<<18; Rec*buf=xmalloc(chunk*sizeof(Rec)); size_t got;
+     while((got=fread(buf,sizeof(Rec),chunk,f))>0){
+@@ -417,7 +479,7 @@
+         if(ntmp==tmpcap){ tmpcap=tmpcap?tmpcap*2:16; tmp_paths=realloc(tmp_paths,tmpcap*sizeof(*tmp_paths)); }
+         snprintf(tmp_paths[ntmp],640,"%s/tmp_join_%d.bin",BASE,ntmp);
+         FILE*tf=fopen(tmp_paths[ntmp],"wb"); if(!tf) die("fopen tmp join");
+-        fwrite(v.a,sizeof(Rec),v.len,tf); fclose(tf); ntmp++;
++        xwrite(tf,v.a,v.len); xclose(tf); ntmp++;
+         v.len=0; v.overflow=0;
+       }
+     }
+@@ -427,7 +489,7 @@
+       if(ntmp==tmpcap){ tmpcap=tmpcap?tmpcap*2:16; tmp_paths=realloc(tmp_paths,tmpcap*sizeof(*tmp_paths)); }
+       snprintf(tmp_paths[ntmp],640,"%s/tmp_join_%d.bin",BASE,ntmp);
+       FILE*tf=fopen(tmp_paths[ntmp],"wb"); if(!tf) die("fopen tmp join");
+-      fwrite(v.a,sizeof(Rec),v.len,tf); fclose(tf); ntmp++;
++      xwrite(tf,v.a,v.len); xclose(tf); ntmp++;
+       v.len=0;
+     }
+     free(v.a);
+@@ -503,13 +565,14 @@
+   if(cur<0){
+     char dir[640]; snprintf(dir,sizeof dir,"%s/layer_%d",BASE,N-1); ensure_dir(dir);
+     char p[640]; bucket_path(p,sizeof p,N-1,0,0);
+-    FILE*f=fopen(p,"wb"); Rec r={0,1}; fwrite(&r,sizeof(Rec),1,f); fclose(f);
++    FILE*f=fopen(p,"wb"); if(!f) die("fopen init"); Rec r={0,1}; xwrite(f,&r,1); xclose_sync(f);
+     mark_done(N-1); cur=N-1;
+     printf("initialized layer_%d\n",cur);
+   } else {
+     printf("resuming from layer_%d\n",cur);
+-    // remove partial next layer if present without DONE
+-    if(cur>0&&!layer_done(cur-1)) delete_layer(cur-1);
++    // partial next layer is kept: per-bucket done_j_s markers let
++    // process_layer skip finished buckets; unfinished bucket files
++    // (no marker) are overwritten by build_bucket.
+   }
+   for(int d=cur;d>=1;d--){
+     process_layer(d);

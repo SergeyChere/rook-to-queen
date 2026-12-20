@@ -353,13 +353,12 @@ Checks:
    same value, the same number of states and the same largest bucket. This checks reproducibility; it
    is not an independent recount.
 
-**Caveat.** The value of $a(23)$ was computed by two separately written programs of one method, and
-$a(24)$ by one (twice, on different machines). Agreement of two programs checks the implementation but not the method itself: an
+**Caveat.** The values of $a(23)$ and $a(24)$ were computed by two separately written programs of one
+method. Agreement of two programs checks the implementation but not the method itself: an
 error in the method would be common to both. The method is justified in Section S4.2 and checked on all
 known terms. There is no recount by another method yet. A natural way is a direct transfer of
 ColorSplit to one diagonal on a GPU: it is a different algorithm and different code, but it is much
-more expensive (Section S4.5). Before a submission to the OEIS, $a(24)$ should be recomputed by a
-second program. The full list of checks with the numbers is given in Section S4.6.
+more expensive (Section S4.5). The full list of checks with the numbers is given in Section S4.6.
 
 ## S4.4. Growth of the sequence
 
@@ -475,7 +474,11 @@ same prototype for queens (8 times at $n = 12$), and the ratio grows with $n$.
    for $n \le 17$ it gives the known terms, our run for $n = 22$ reproduced its log in every number,
    and for $n = 23$ we reproduced the first 20 of the 22 layers (up to $935{,}587{,}281$ states). We
    did not repeat the last two layers and the final join for $n = 23$: they need about 75 GB of disk.
-   The comparison is `count/recount_meta_ai/compare.py`.
+   The comparison is `count/recount_meta_ai/compare.py`. On 20 December 2026 the Meta AI agent sent a
+   computation of $a(24)$ with the same program (a variant with less memory and checkpoints per
+   bucket, `count/recount_meta_ai/a24/`): the same value, and all 328 partial sums agree with ours
+   (`a24/compare24.py`). We checked this variant for $n = 12$, 16, 18 and 20; we did not repeat its run
+   for $n = 24$.
 8. For $n = 24$ the first rounds ($s$ from 78 to 81) of the computation on the author's server and of
    the cloud run gave the same numbers of states and the same largest bucket.
 9. The forecast committed before the run (`count/PREDICTIONS.md`): the ratio
@@ -495,7 +498,7 @@ same prototype for queens (8 times at $n = 12$), and the ratio grows with $n$.
    another machine; it is not an independent recount.
 
 The value of $a(23)$ is supported by checks 1–7 and 9, and the value of $a(24)$ by checks 1–4, 8, 10
-and 11; there was no recount of $a(24)$ without the symmetry or by a second program. There is no
+and 11 and also by check 7; there was no recount of $a(24)$ without the symmetry. There is no
 recount by another method yet.
 
 # S5. Measurements on random boards: details

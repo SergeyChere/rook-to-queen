@@ -1,0 +1,19 @@
+Prediction for a(24), OEIS A099152 (semi-queens), recorded BEFORE the result
+Recorded: 2026-12-19T19:11Z (count for n=24 running, layer d=3 in progress, no RESULT yet)
+
+Basis: Oakwood's proven rate rho = 0.655453185868347409...
+a(n) = C(n) * n! * rho^n, with C(20)=1.570499, C(21)=1.571342,
+C(22)=1.572141, C(23)=1.572864 (increments shrinking: .000844, .000799, .000723).
+Extrapolating the next increment ~.00065 gives C(24) ~ 1.57351.
+
+Predicted ratio a(24)/a(23) = 24*rho*C(24)/C(23) = 15.737 +/- 0.003
+Predicted a(24) ~ 3.860e19 (central 3.8599e19), from a(23)=2452698322587379741.
+
+Cross-check: observed ratio/((n+1)*rho) = 1.000537 (20->21),
+1.000508 (21->22), 1.000460 (22->23); extrapolating ~1.00040
+gives the same ratio 15.737.
+
+CORRECTION 2026-12-19: a(24) had already been computed on the author's
+server that morning and stood in the manuscript before this prediction was
+recorded, so this is NOT a blind prediction and must not be cited as one.
+Oakwood's rate rho is from an unreviewed preprint; do not call it proven.
