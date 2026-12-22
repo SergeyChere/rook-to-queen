@@ -359,3 +359,45 @@ participant; a(23) and a(24) were not recomputed by a different method; the rows
 only by the same scheme (independent brute force only for n ≤ 12, and A396796 and the book of Kotesovec for the
 row h = 2); the experiments on random boards were not rerun in full; novelty is claimed only within the searches
 that were done.
+
+## 6. Third look, 22 December 2026: the OEIS side
+
+On 22 Dec 2026 the author asked to check everything once more, to give each candidate OEIS sequence its own folder
+with a README, and to write the code for a search of the OEIS by terms that he would run at home. The paper, the
+theorems and the computed numbers did not change.
+
+**What was read on the OEIS that day** (pages fetched; the search by terms is not reachable from the working
+computer): A099152 still had 23 terms (a(0)–a(22)), the status "approved", a b-file for n = 0–22 and no visible
+pending change; the author's edit of 20 Dec was a draft in the status "editing" ("not yet proposed for review"),
+which the editors cannot see until the button "These changes are ready for review by an OEIS Editor" is pressed.
+A396796 had 25 terms (n = 0–24, a(17)–a(24) added by Martin Fuller on 6 Sep 2026) and agrees with our table for
+n ≤ 23. A189281 and A000255 are the conditions for t = 2 and t = 1 alone. The OEIS pages on drafts, editing slots,
+the policy on AI (last edited 5 Dec 2026), the Style Sheet (DATA of about 260 characters, extra terms in a
+b-file), b-files and `robots.txt` (a delay of 10 seconds, `/search` disallowed for crawlers) were read; what
+follows from them is in [`../oeis/README.md`](../oeis/README.md).
+
+**What was added**
+
+- [`../oeis/`](../oeis/): a folder and README for each of the five rows (definition, the permutations for n = 4,
+  the fields as they would be typed, what was checked, what is missing), `data.txt` for each and a b-file for the
+  row of one diagonal with h = 2, whose 24 terms do not fit into DATA (23 do).
+- [`../oeis/check_sequences.py`](../oeis/check_sequences.py): 100 checks, a few seconds, no network. Each row is
+  recounted from the definition by two differently built programs (n ≤ 9 and n ≤ 8), compared with A099152 or
+  A000170 where the range covers the diagonal, with the next smaller range, and with its README (DATA line,
+  length, the list for n = 4, the ratio to the limit, a program that gives the table); A099152 and the series of
+  armies are compared with their sources. A test of the check itself on a copy of the repository (nine changes:
+  a digit in a DATA line, a term in a data file or in the b-file, a permutation in a list, the program in a README,
+  a(24) in the b-file, a series of armies, a value of the table, and one change that keeps the meaning): the
+  eight real changes were found, the one that keeps the meaning was not flagged.
+- [`../oeis/search_by_terms.py`](../oeis/search_by_terms.py) and its 29 offline tests: the search by terms for the
+  candidates, for the edit of A099152 and for the series of armies, with three positive controls (A000255, A002464,
+  A396796) and one negative control, so that "nothing found" is reported only if the program is known to find what
+  exists. **It could be tested only against a stand-in for the OEIS:** the real answers of the server have not been
+  seen, and the shape of the JSON was taken from the OEIS wiki.
+- `zenodo/make_bundle.sh` refuses an uncommitted tree and `zenodo/check_bundle.py` checks the archive (the commit
+  id inside it, no Cyrillic, no `.pyc`, the key files). The local archive `queens-p-np-3.3.zip`, built on 20 Dec
+  at 12:45, before the Russian files were removed and the text translated, held 156 text files with Cyrillic
+  letters (401 files in all); it was rebuilt from the last commit.
+
+**What remains open:** the search by terms has to be run on the author's computer; the five rows are still not
+submitted; the proofs and the rows T(n, h) for n ≥ 15 have no independent check beyond what Section 3 says.

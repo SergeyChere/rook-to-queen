@@ -24,15 +24,22 @@ hardness becomes noticeable only near the queen.
 | sequence | values | folder |
 |---|---|---|
 | [A099152](https://oeis.org/A099152): placements of n semi-queens | a(23) = 2452698322587379741<br>a(24) = 38599821607389728249 | [`a099152/`](a099152/) |
-| T(n, h): rooks whose diagonal attack reaches h squares | five rows not found in the OEIS: one diagonal with h = 2, 3, 4 and two diagonals with h = 3, 4, up to n = 23, 19, 17 | [`range_counts/`](range_counts/) |
+| T(n, h): rooks whose diagonal attack reaches h squares | five rows not found in the OEIS by a search by hand on 18 Dec 2026: one diagonal with h = 2, 3, 4 and two diagonals with h = 3, 4, up to n = 23, 19, 17 | [`range_counts/`](range_counts/) (computation and checks), [`oeis/`](oeis/) (a folder and a README for each row) |
 
-Each of the two folders explains in English how the values were computed and checked. A one-command check
-of each takes under a minute:
+Each of the folders explains in English how the values were computed and checked. A one-command check of
+each takes under a minute:
 
 ```
 python3 a099152/check.py
 python3 range_counts/check.py
+python3 oeis/check_sequences.py
 ```
+
+Nothing has been submitted to the OEIS yet. [`oeis/`](oeis/) holds one folder with a README for each of the
+five new rows (definition, an example, the fields of the entry, what was checked), a check that needs no
+network, and a program that searches the OEIS by terms, to be run on the author's computer. Its README also
+lists the OEIS rules that matter before submitting: sending a draft for review, the number of editing slots,
+and the policy on the use of AI.
 
 ## Results
 
@@ -60,6 +67,7 @@ The folders follow the sections of the paper.
 | [`random_boards/`](random_boards/) | Section 4 | measurements near the threshold: programs, data, predictions recorded before the runs |
 | [`range_counts/`](range_counts/) | Section 5 | the numbers T(n, h) |
 | [`a099152/`](a099152/) | Section 6 | the new terms of A099152 |
+| [`oeis/`](oeis/) | Sections 5, 6 | the candidate OEIS entries, one folder with a README for each row; the checks and the search of the OEIS by terms |
 | [`armies/`](armies/) | Section 7, Appendix D | rooks and bishops as separate pieces: counts on the empty board and random boards |
 | [`independent_checks/`](independent_checks/) | Appendices A, B, D, Sections 1.2, 5, 6 | the second recheck (21–22 Dec 2026): programs written from the text of the paper only, with their logs |
 | [`literature/`](literature/) | | reports of the literature search |
@@ -83,6 +91,8 @@ Requirements: gcc with OpenMP and Python 3 with the packages of `requirements.tx
 ```
 python3 a099152/check.py                                    # A099152: 40 seconds
 python3 range_counts/check.py                               # T(n, h): half a minute
+python3 oeis/check_sequences.py                             # the candidate OEIS entries: a few seconds
+python3 oeis/test_search_by_terms.py                        # offline tests of the search program: a few seconds
 python3 worst_case/reduction.py verify | diff - worst_case/verify.log               # Theorems 2, 3: 10 s
 python3 worst_case/range_reduction.py verify | diff - worst_case/range_verify.log   # Theorem 4: 2 s
 python3 worst_case/army_reduction.py verify                 # Theorem 5, Proposition 4: rewrites its log

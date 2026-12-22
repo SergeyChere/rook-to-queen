@@ -47,3 +47,11 @@
   program messages, logs, reports, predictions and literature notes (details in
   [`RECHECK.md`](RECHECK.md)). In the paper (Section 10.2) and the Supplement (Section S1.3) only the
   sentences on the language of the notes changed; the theorems and all numbers did not change.
+
+  On 21–22 December 2026 a second recheck was made with newly written programs
+  ([`independent_checks/`](../independent_checks/), [`RECHECK.md`](RECHECK.md), Section 5); two wording fixes in
+  Sections 3.4 and 5 of the paper came out of it, and the PDFs were rebuilt. On 22 December the folder
+  [`oeis/`](../oeis/) was added: one folder with a README for each candidate OEIS entry (the five rows T(n, h)),
+  a check that needs no network, and a program that searches the OEIS by terms, to be run on the author's
+  computer; the Zenodo archive builder now refuses an uncommitted tree, writes the commit id into the archive
+  and checks it (`zenodo/check_bundle.py`). The paper, the theorems and all numbers did not change.

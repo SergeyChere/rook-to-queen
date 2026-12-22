@@ -1,0 +1,5 @@
+$Format:%H$
+This line is the id of the commit from which a code archive of the repository was built. In a checkout of the
+repository it reads literally "$Format:%H$"; `git archive` (zenodo/make_bundle.sh) replaces it with the 40-digit
+id (the attribute export-subst of this file is set in .gitattributes). zenodo/check_bundle.py compares that id
+with the repository's current commit, so that an archive made before the last commit is recognised as old.

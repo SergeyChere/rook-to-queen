@@ -4,14 +4,16 @@ A099152(n) is the number of permutations p of {0, 1, …, n − 1} in which all 
 distinct. Equivalently, it is the number of ways to place n non-attacking *semi-queens* on an n × n
 board; a semi-queen attacks like a rook and also along the diagonals of one direction (c − r = const).
 
-On 20 December 2026 the OEIS entry had the terms a(0), …, a(22). This folder gives the next two:
+On 20 December 2026 the OEIS entry had the terms a(0), …, a(22) (it still had them on 22 December). This folder
+gives the next two:
 
 | n | a(n) |
 |---|---|
 | 23 | 2452698322587379741 |
 | 24 | 38599821607389728249 |
 
-`b099152.txt` lists n and a(n) for n = 0, …, 24 in the format of an OEIS b-file.
+`b099152.txt` lists n and a(n) for n = 0, …, 24 in the format of an OEIS b-file. The entry already has a b-file
+for n = 0–22; how to extend it, and what to press for the edit to reach the editors, is in `OEIS_DRAFT.md`.
 
 ## Quick check
 
@@ -111,7 +113,7 @@ kept in 128 bits. By our estimate a(25) would need about four times as much: som
 | `experiments/` | earlier experiments that led to the method |
 | `droplet_run.sh` | the script that ran a(24), its residue mod 4 and the rows T(n, h) on the author's server |
 | `RESULTS.md` | the full record of results, costs and checks |
-| `OEIS_DRAFT.md` | the draft of the OEIS edit: notes for the author and the text for the editors |
+| `OEIS_DRAFT.md` | the draft of the OEIS edit: its status, what to press, the lines to add, facts for the note to the editors |
 
 Paper: Section 6 of [`../paper/Queens_P_NP_EN.pdf`](../paper/Queens_P_NP_EN.pdf); details in Section S4 of
 [`../paper/Queens_P_NP_Supplement_EN.pdf`](../paper/Queens_P_NP_Supplement_EN.pdf).

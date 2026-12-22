@@ -1,5 +1,14 @@
 # Draft of new OEIS entries: a rook with a diagonal of bounded range (not submitted)
 
+**Status on 22 Dec 2026.** The version of each entry that is meant for submission is in [`../oeis/`](../oeis/): one
+folder with a README for each row, with ASCII NAME lines, the DATA field cut to the 260 characters that the
+OEIS Style Sheet asks for (for the first row that is 23 terms; a(23) goes into a b-file), `data.txt`, `bfile.txt`,
+and the rules of the OEIS that matter (sending a draft for review, editing slots, the policy on the use of AI).
+This file is the earlier combined draft; its term lists are still checked against `range_all.txt` by
+`check.py`, and so they give all the terms of each row, also where they do not fit into DATA. The wording here was
+drafted with the help of an AI assistant: the OEIS policy on AI asks the submitter to write comments himself and
+to understand every line, so treat it as notes.
+
 The model for the layout is A396796 ("Number of ways to place n nonattacking rook-plus-range-2-diagonal pieces on
 an n X n chessboard with rotations and reflections counted separately", offset 0). The DATA terms for n ≥ 15
 were computed on 19 Dec 2026 on the author's server by the same program (`results/range_droplet/`); the row
@@ -20,7 +29,8 @@ whole diagonal, so a(n) equals A099152(n) or A000170(n).
 NAME: Number of permutations p of [n] such that p(i+t) − p(i) <> t for t = 1, 2 (nonattacking rooks that
 also attack up to 2 squares along one diagonal direction).
 
-DATA (n = 0..23): 1, 1, 1, 3, 8, 30, 157, 1048, 7929, 68251, 660232, 7069407, 82948157, 1058074881,
+Terms (n = 0..23; the DATA field takes the first 23 of them, see [`../oeis/one_diagonal_h2/`](../oeis/one_diagonal_h2/)):
+1, 1, 1, 3, 8, 30, 157, 1048, 7929, 68251, 660232, 7069407, 82948157, 1058074881,
 14574813942, 215575225911, 3407132220806, 57297666954631, 1021483869401190, 19241858439177545,
 381867237059332778, 7963188457134665417, 174076897218450173977, 3980526409884799058207
 

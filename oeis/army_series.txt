@@ -1,0 +1,9 @@
+# Series of armies of rooks and bishops, for the search of the OEIS by terms (not drafts of entries).
+# Source: armies/RESULTS.md, Section 4 (the numbers are counted by armies/count/armies.c and checked by
+# armies/recompute.py; for n >= 12 the series "one_bishop" continues by the formula of Proposition 5).
+# Format of a line:  label | what it counts | terms
+all_compositions | armies of any composition on the n x n board, n = 1..11 | 3, 15, 127, 1545, 22959, 422075, 9492207, 252606925, 7834286935, 278133225667, 11228736281327
+one_bishop | one bishop and n-1 rooks, non-attacking, n = 1..20 | 1, 0, 4, 24, 168, 1184, 9668, 88488, 894964, 9944400, 120208564, 1573256664, 22139347684, 333689248832, 5359506228852, 91440571682568, 1650806463898980, 31453423252269488, 630551718303142964, 13271353470135063480
+two_bishops | two bishops and n-2 rooks, n = 2..11 | 4, 4, 36, 340, 2860, 27860, 294296, 3362084, 41552364, 552565644
+one_semi_bishop | one semi-bishop and n-1 rooks, n = 1..10 | 1, 2, 11, 54, 337, 2398, 19455, 176942, 1784261, 19760358
+row_n8 | the row n = 8 of the main slice: b bishops and 8-b rooks, b = 0..8 | 40320, 88488, 294296, 1001736, 2938536, 7107240, 14086608, 22084888, 22522960

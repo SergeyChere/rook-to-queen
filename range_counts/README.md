@@ -23,7 +23,9 @@ n ≤ 14 and the rows h = 2, 3, 4 up to n = 23, 19 and 17, 244 values in all.
 | one diagonal, h = 4 | n ≤ 17 | not found |
 | two diagonals, h = 4 | n ≤ 17 | not found |
 
-Rows with h ≥ 5 were not looked up. The drafts of the five new entries are in `OEIS_DRAFT.md`.
+Rows with h ≥ 5 were not looked up. The folder and README of each of the five new entries, the checks, and the
+program that repeats the search by terms (to be run on the author's computer) are in [`../oeis/`](../oeis/);
+`OEIS_DRAFT.md` is the earlier combined draft.
 
 ## Quick check
 
@@ -78,7 +80,7 @@ n = 23 in a minute with 3.2 GB, n = 24 with about 6.5 GB.
 |---|---|
 | `check.py` | the quick check described above |
 | `range_all.txt` | all values T(n, h) |
-| `OEIS_DRAFT.md` | drafts of the five new OEIS entries (not submitted) |
+| `OEIS_DRAFT.md` | the earlier combined draft of the five new OEIS entries (not submitted); the entries meant for submission are in [`../oeis/`](../oeis/) |
 | `counts_range.c`, `counts_range_1.txt`, `counts_range_2.txt` | exhaustive search, n ≤ 11, one and two diagonals |
 | `counts_range_dp.c`, `counts_range_dp_1.txt`, `counts_range_dp_2.txt` | the dynamic program, n ≤ 14 |
 | `time_range.c`, `time_range.txt`, `time_range_n14.txt` | a second backtracking count: solutions, nodes and time for every h |

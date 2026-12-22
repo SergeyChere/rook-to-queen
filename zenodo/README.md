@@ -13,7 +13,17 @@ paper.
 |---|---|
 | `Queens_P_NP_EN.pdf` | `paper/` |
 | `Queens_P_NP_Supplement_EN.pdf` — the Supplement | `paper/` |
-| `queens-p-np-3.3.zip` — code, verification logs, data | build with `zenodo/make_bundle.sh` (takes the last commit) |
+| `queens-p-np-3.3.zip` — code, verification logs, data | build with `zenodo/make_bundle.sh` (takes the last commit, refuses a tree with uncommitted changes, and checks the archive) |
+
+The archive is built from the last commit, and the id of that commit is written into it
+(`zenodo/BUNDLE_COMMIT.txt`, filled in by `git archive`). `zenodo/make_bundle.sh` refuses to build while
+the working tree has changes that are not committed (they would be missing from the archive), and then runs
+`python3 zenodo/check_bundle.py zenodo/queens-p-np-3.3.zip`: the zip is whole, every file is under one folder,
+the commit in it is the current commit (an archive made before the last commit is called old), there is no
+Cyrillic in file names, text files and PDFs, no `.pyc`, none of the `export-ignore` files, and the key files are
+there; it prints the size and the SHA-256. The old local archives `queens-p-np-2.1.zip` … `3.2.zip` are not
+tracked and are not for upload. Build the archive again after every commit that is meant to go into the
+record.
 
 All of this is one record with one DOI: the paper, its Supplement (like the appendix of a journal paper)
 and the code archive. The file shown on the record page is chosen with the tick in the Preview column —
@@ -90,12 +100,21 @@ If the record is created through a GitHub release instead of by hand, Zenodo tak
 
 ## 4. OEIS — before Zenodo
 
-- The edit of A099152 is in `a099152/OEIS_DRAFT.md` (entered by the author in the OEIS on 20 Dec 2026);
-  the new entries for the rows T(n, h) are in `range_counts/OEIS_DRAFT.md` (planned after Zenodo). The
-  LINKS field points to the repository folder; editors can check the values with the `README.md` of these
-  folders and the commands `python3 a099152/check.py` and `python3 range_counts/check.py`.
-- Before submitting the new entries, search the OEIS by terms once more (the last search was on 18 Dec
-  2026).
+- The edit of A099152 is in `a099152/OEIS_DRAFT.md` (entered by the author in the OEIS on 20 Dec 2026; on
+  22 Dec 2026 it was still a draft in the status "editing": it has to be sent with the button "These changes
+  are ready for review by an OEIS Editor", see that file). The new entries for the rows T(n, h) are in `oeis/`,
+  one folder with a README for each (the earlier combined draft is `range_counts/OEIS_DRAFT.md`). The LINKS
+  field points to a repository folder; editors can check the values with the `README.md` of these folders and
+  the commands `python3 a099152/check.py`, `python3 range_counts/check.py` and `python3 oeis/check_sequences.py`.
+- Before submitting the new entries, search the OEIS by terms once more (the last search by hand was on
+  18 Dec 2026): `python3 oeis/search_by_terms.py` does it, to be run on the author's computer; its README says
+  what it does and what the OEIS asks of automated clients.
+- The rules of the OEIS that matter are collected in `oeis/README.md`: a draft stays invisible until it is sent
+  for review; the number of drafts in "editing" is limited (the author's page showed "(1/3)"), so five new entries
+  go one after another or after a question to the editors; the policy on the use of AI requires the author to
+  write the comments himself and to understand everything he submits, and asks for permission before serial
+  submissions made by an automated process. The texts in the repository were drafted with the help of an AI
+  assistant; they are notes, not text to paste.
 - What is missing, and worth telling the editors: a recount by a different method (both terms of A099152
   were computed by two separately written programs of the same method); for the rows T(n, h) with
   n ≥ 15, programs of a different scheme.
