@@ -29,14 +29,17 @@ def main(argv):
             want['bfile.txt'] = seqdata.bfile_text(terms)
         for name in ('data.txt', 'bfile.txt'):
             path = os.path.join(seqdata.HERE, folder, name)
-            have = open(path).read() if os.path.exists(path) else None
+            have = None
+            if os.path.exists(path):
+                with open(path, encoding='ascii') as f:
+                    have = f.read()          # a checkout with Windows line ends reads the same way
             if check_only:
                 if have != want.get(name):
                     print('DIFFERS: %s' % os.path.relpath(path, seqdata.ROOT))
                     bad += 1
             elif name in want:
                 os.makedirs(os.path.dirname(path), exist_ok=True)
-                with open(path, 'w') as f:
+                with open(path, 'w', encoding='ascii', newline='\n') as f:     # the OEIS wants LF, also on Windows
                     f.write(want[name])
             elif have is not None:
                 os.remove(path)
@@ -50,4 +53,5 @@ def main(argv):
 
 
 if __name__ == '__main__':
+    seqdata.console_safe()
     sys.exit(main(sys.argv[1:]))

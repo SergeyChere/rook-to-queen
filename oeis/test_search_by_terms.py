@@ -8,6 +8,8 @@ to have been used (and an unknown shape is an error, never "nothing found"), the
 they fail, and the verdicts and the exit status are right. What they cannot show is that the real OEIS answers in
 one of those shapes: that is what the controls are for, at the first real run.
 """
+import contextlib
+import io
 import json
 import os
 import sys
@@ -175,6 +177,19 @@ class RunTests(unittest.TestCase):
         self.assertIn('FOUND: A999999 (19 terms agree)', text)
         self.assertIn('A999999', report_text(self.out))
 
+    def test_names_with_accents_are_written_as_utf8(self):
+        table = seqdata.load_table()
+        terms = seqdata.row_terms(table, 1, 3)
+        name = 'Table by Kote\u0161ovec \u2014 permutations with n \u2264 19'
+        fake = FakeOEIS(extra={'A999999': (name, terms[1:])})
+        code, lines = run(['--only', 'one_diagonal_h3'], fake, self.out)
+        self.assertEqual(code, 0)
+        self.assertIn(name, report_text(self.out))
+        raw = [n for n in os.listdir(self.out) if n.endswith('_raw.json')]
+        self.assertEqual(len(raw), 1)
+        with open(os.path.join(self.out, raw[0]), 'rb') as f:
+            json.loads(f.read().decode('utf-8'))                     # the raw answers are valid UTF-8 JSON
+
     def test_a_run_of_large_terms_is_a_match_even_if_short(self):
         table = seqdata.load_table()
         terms = seqdata.row_terms(table, 1, 3)
@@ -340,6 +355,68 @@ class RunTests(unittest.TestCase):
                log=lambda s: None)
         self.assertEqual(len(pauses), len(fake.requests) - 1)
         self.assertTrue(all(p == 10 for p in pauses))
+
+
+class PortabilityTests(unittest.TestCase):
+    """The programs are meant to be run at home, on any system: an 8-bit console, a Windows checkout."""
+
+    def test_console_safe_survives_an_8_bit_console(self):
+        raw = io.BytesIO()
+        stream = io.TextIOWrapper(raw, encoding='ascii', errors='strict')
+        saved = sys.stdout, sys.stderr
+        sys.stdout = sys.stderr = stream
+        try:
+            seqdata.console_safe()
+            print('Kote\u0161ovec \u2264 n')
+            sys.stderr.write('Kote\u0161ovec\n')
+            stream.flush()
+        finally:
+            sys.stdout, sys.stderr = saved
+        self.assertEqual(raw.getvalue(), b'Kote?ovec ? n\nKote?ovec\n')
+
+    def test_regenerated_files_are_the_committed_ones_with_unix_line_ends(self):
+        import make_files
+        here = seqdata.HERE
+        with tempfile.TemporaryDirectory() as tmp:
+            seqdata.HERE = tmp
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(make_files.main([]), 0)
+            finally:
+                seqdata.HERE = here
+            made = 0
+            for folder in seqdata.CANDIDATES:
+                for name in ('data.txt', 'bfile.txt'):
+                    mine = os.path.join(tmp, folder, name)
+                    theirs = os.path.join(here, folder, name)
+                    self.assertEqual(os.path.exists(mine), os.path.exists(theirs), (folder, name))
+                    if os.path.exists(mine):
+                        with open(mine, 'rb') as f1, open(theirs, 'rb') as f2:
+                            a, b = f1.read(), f2.read()
+                        self.assertNotIn(b'\r', a, (folder, name))
+                        self.assertEqual(a, b.replace(b'\r\n', b'\n'), (folder, name))   # a Windows checkout may have CRLF
+                        made += 1
+            self.assertEqual(made, 6)                                 # five data.txt and the one bfile.txt
+
+    def test_the_check_reads_files_with_windows_line_ends(self):
+        import make_files
+        here = seqdata.HERE
+        with tempfile.TemporaryDirectory() as tmp:
+            seqdata.HERE = tmp
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    make_files.main([])
+                    for folder in seqdata.CANDIDATES:                  # turn every file into CRLF, as a checkout may
+                        for name in ('data.txt', 'bfile.txt'):
+                            p = os.path.join(tmp, folder, name)
+                            if os.path.exists(p):
+                                with open(p, 'rb') as f:
+                                    data = f.read()
+                                with open(p, 'wb') as f:
+                                    f.write(data.replace(b'\n', b'\r\n'))
+                    self.assertEqual(make_files.main(['--check']), 0)
+            finally:
+                seqdata.HERE = here
 
 
 if __name__ == '__main__':

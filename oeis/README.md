@@ -91,8 +91,9 @@ Read on 22 December 2026 from the OEIS wiki and site; they can change, so look a
   that button is pressed.
 - **Slots.** The number of drafts an author may keep in "editing" at the same time depends on the age and history of
   the account; most new accounts have one, and rejections reduce it. The author's page showed "(1/3)" on
-  22 December. Five new entries therefore cannot all wait at once; one has to be accepted or rejected before the
-  next can be sent.
+  22 December; the wiki does not explain this display, and it is read here as one slot used out of three (it is
+  also not clear whether an edit of an existing entry such as A099152 uses a slot like a new entry does). On that
+  reading five new entries cannot all wait at once: one has to be accepted or rejected before the next can be sent.
 - **AI.** The policy "Use of AI for OEIS Submissions" (last edited 5 December 2026) says in short: a sequence needs
   a human author who answers for everything in it; AI must not be named as an author, must not write the text of
   comments, and its programs may not be submitted unless the submitter understands them; bulk or serial submissions
@@ -105,8 +106,8 @@ Read on 22 December 2026 from the OEIS wiki and site; they can change, so look a
 - **Length of DATA.** About 260 characters including the commas and the spaces. What does not fit goes into a
   b-file, which is uploaded in the Links section of the edit page (<https://oeis.org/SubmitB.html>) under the name
   `bNNNNNN.txt` with the number the OEIS assigns. A099152 already has a b-file for n = 0–22; see `../a099152/`.
-- **Literature.** Terms that are in a book may be entered if the entry says where they come from; for h = 2 with
-  one diagonal that is the book of Kotesovec, n ≤ 16.
+- **Literature.** For h = 2 with one diagonal the terms n ≤ 16 are in the book of Kotesovec; the entry should cite
+  the book and say that they agree with it (see the README of that row).
 
 ## A cautious order
 

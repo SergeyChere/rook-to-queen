@@ -5,6 +5,7 @@ Everything else in this folder (data.txt and bfile.txt of every sequence, the ch
 OEIS) is derived from it, so that a value is stored in one place only.
 """
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -31,10 +32,23 @@ KNOWN_ROWS = {
 DATA_LIMIT = 260
 
 
+def console_safe():
+    """Make the program print a character that the console cannot show as "?" instead of stopping.
+
+    A Windows console, a redirected output (python3 script.py > log.txt) or a terminal with the C locale can be
+    an 8-bit one, and the answer of the OEIS holds names with accents. The messages of our own programs are ASCII.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors='replace')
+        except Exception:
+            pass
+
+
 def load_table(path=RANGE_ALL):
     """{(dirs, n, h): T(n, h)} from range_all.txt."""
     table = {}
-    with open(path) as f:
+    with open(path, encoding='utf-8') as f:
         for line in f:
             if line.startswith('#') or not line.strip():
                 continue
@@ -78,7 +92,7 @@ def data_prefix(terms, limit=DATA_LIMIT):
 
 def read_terms_file(path):
     """The terms of a data.txt: one line, comma separated."""
-    with open(path) as f:
+    with open(path, encoding='ascii') as f:
         text = f.read().strip()
     return [int(x) for x in text.split(',') if x.strip()]
 
@@ -86,7 +100,7 @@ def read_terms_file(path):
 def read_bfile(path):
     """[(n, a(n))] from a b-file: lines "n a(n)"; lines starting with # are ignored."""
     out = []
-    with open(path) as f:
+    with open(path, encoding='ascii') as f:
         for line in f:
             line = line.strip()
             if not line or line.startswith('#'):

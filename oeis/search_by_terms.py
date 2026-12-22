@@ -547,8 +547,5 @@ def main(argv, fetch=None, sleep=time.sleep, now=None, log=print):
 
 
 if __name__ == '__main__':
-    try:
-        sys.stdout.reconfigure(errors='replace')
-    except Exception:
-        pass
+    seqdata.console_safe()      # titles and names in the answers of the OEIS have accents
     sys.exit(main(sys.argv[1:]))

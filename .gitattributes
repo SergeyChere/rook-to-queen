@@ -2,3 +2,7 @@ notes/HANDOFF.md export-ignore
 .gitattributes export-ignore
 .gitignore export-ignore
 zenodo/BUNDLE_COMMIT.txt export-subst
+*.sh text eol=lf
+oeis/*/data.txt text eol=lf
+oeis/*/bfile.txt text eol=lf
+a099152/b099152.txt text eol=lf

@@ -389,11 +389,14 @@ follows from them is in [`../oeis/README.md`](../oeis/README.md).
   a digit in a DATA line, a term in a data file or in the b-file, a permutation in a list, the program in a README,
   a(24) in the b-file, a series of armies, a value of the table, and one change that keeps the meaning): the
   eight real changes were found, the one that keeps the meaning was not flagged.
-- [`../oeis/search_by_terms.py`](../oeis/search_by_terms.py) and its 29 offline tests: the search by terms for the
+- [`../oeis/search_by_terms.py`](../oeis/search_by_terms.py) and its 33 offline tests: the search by terms for the
   candidates, for the edit of A099152 and for the series of armies, with three positive controls (A000255, A002464,
   A396796) and one negative control, so that "nothing found" is reported only if the program is known to find what
   exists. **It could be tested only against a stand-in for the OEIS:** the real answers of the server have not been
-  seen, and the shape of the JSON was taken from the OEIS wiki.
+  seen, and the shape of the JSON was taken from the OEIS wiki. Four of the 33 tests are about running it on another
+  system: a name with accents in an answer, a console that knows only ASCII, files with Windows line ends, and the
+  line ends of the files that are written. The programs of `oeis/` were also run with an ASCII-only locale; the line
+  ends of `data.txt`, `bfile.txt` and the shell scripts are fixed in `.gitattributes`.
 - `zenodo/make_bundle.sh` refuses an uncommitted tree and `zenodo/check_bundle.py` checks the archive (the commit
   id inside it, no Cyrillic, no `.pyc`, the key files). The local archive `queens-p-np-3.3.zip`, built on 20 Dec
   at 12:45, before the Russian files were removed and the text translated, held 156 text files with Cyrillic

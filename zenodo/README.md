@@ -110,11 +110,11 @@ If the record is created through a GitHub release instead of by hand, Zenodo tak
   18 Dec 2026): `python3 oeis/search_by_terms.py` does it, to be run on the author's computer; its README says
   what it does and what the OEIS asks of automated clients.
 - The rules of the OEIS that matter are collected in `oeis/README.md`: a draft stays invisible until it is sent
-  for review; the number of drafts in "editing" is limited (the author's page showed "(1/3)"), so five new entries
-  go one after another or after a question to the editors; the policy on the use of AI requires the author to
-  write the comments himself and to understand everything he submits, and asks for permission before serial
-  submissions made by an automated process. The texts in the repository were drafted with the help of an AI
-  assistant; they are notes, not text to paste.
+  for review; the number of drafts in "editing" is limited (the author's page showed "(1/3)", read as one slot
+  used of three), so five new entries go one after another or after a question to the editors; the policy on
+  the use of AI requires the author to write the comments himself and to understand everything he submits, and
+  asks for permission before serial submissions made by an automated process. The texts in the repository were
+  drafted with the help of an AI assistant; they are notes, not text to paste.
 - What is missing, and worth telling the editors: a recount by a different method (both terms of A099152
   were computed by two separately written programs of the same method); for the rows T(n, h) with
   n ≥ 15, programs of a different scheme.
