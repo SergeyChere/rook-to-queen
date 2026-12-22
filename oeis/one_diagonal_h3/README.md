@@ -87,4 +87,10 @@ def a(n, h=3):
 1. Run `python3 oeis/search_by_terms.py --only one_diagonal_h3` at home, or search the three windows listed by
    `--print-queries` by hand. Search on 18 December 2026 (by hand): not found. Fresh search: not done yet.
 2. Check that the terms in the form are those of `data.txt` (a mistake in one digit is the commonest error).
-3. Write NAME and COMMENTS in your own words; decide which of the new entries you submit first (see the index).
+3. Write NAME, COMMENTS and every note to the editors in your own words: the OEIS policy forbids an AI-written full
+   text of comments and AI text in the editors' boxes, and for a translation into English it recommends a
+   translation tool, not an AI. Decide which of the new entries you submit first (see the index): the five rows
+   come from one program, so send one and ask before sending more.
+4. Run the program of the PROG section yourself and be able to say what it does and where it stops: it tries all
+   n! permutations (seconds at n = 10, minutes at n = 12), so it reproduces only the first terms. The policy does
+   not accept programs that the submitter does not understand, their limits included.

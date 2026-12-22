@@ -13,8 +13,9 @@ uploaded to Zenodo, with a link to the repository.
   The date "last modified" at the bottom of an entry is the time of the last change anywhere in the database, not
   of this entry.
 - To send the edit for review, open the draft from that page and press **"These changes are ready for review by an
-  OEIS Editor"**. The status then becomes "proposed". The OEIS wiki ("Overview of the contribution process") names
-  forgetting this button as a common mistake and asks not to leave a draft in "editing" for more than a week.
+  OEIS Editor"**. The status then becomes "proposed". The OEIS wiki ("Overview of the contribution process") asks
+  the author not to let more than a week pass without activity in a draft, and says that pressing the button too
+  early does no harm: saving another change brings the status back to "editing".
 - Before pressing it, read the four added and two removed lines once more: the DATA line (the old one removed, the
   new one added), the EXTENSIONS line and the LINKS line should be the ones listed below, nothing else should
   have changed, and any comment must be in your own words (see "Wording").
@@ -63,9 +64,11 @@ sentence about it (`growth_check.txt`).
 
 The OEIS policy "Use of AI for OEIS Submissions" (last edited 5 Dec 2026, read on 22 Dec 2026) requires the
 submitter to understand and verify everything he submits, does not allow AI-generated text of comments, and does
-not allow answers to the editors to be pasted from an AI. The notes in this folder were drafted with the help of
-an AI assistant (Claude). The DATA line, the EXTENSIONS line and the link above are mechanical; any comment or
-note to the editors should be written by the author in his own words from the facts below.
+not allow answers to the editors to be pasted from an AI; for a translation into English it recommends a
+dedicated translation tool rather than an AI (the full list is in `../oeis/README.md`). The notes in this folder
+were drafted with the help of an AI assistant (Claude). The DATA line, the EXTENSIONS line and the link above are
+mechanical; any comment or note to the editors should be written by the author in his own words from the facts
+below.
 
 What to say plainly: both terms were computed by two separately written programs of one method, and all
 partial sums agree; there is no recount by another method. The OEIS asks how terms were obtained, and a

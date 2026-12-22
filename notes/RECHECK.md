@@ -404,3 +404,13 @@ follows from them is in [`../oeis/README.md`](../oeis/README.md).
 
 **What remains open:** the search by terms has to be run on the author's computer; the five rows are still not
 submitted; the proofs and the rows T(n, h) for n ≥ 15 have no independent check beyond what Section 3 says.
+
+**Update, later on 22 December.** The three OEIS pages (the policy on AI, the page on the limit of submissions, the
+overview of the contribution process) were read again. The rules section of `oeis/README.md` now says what the
+policy forbids (including AI text in the boxes for the editors and programs that the submitter does not
+understand, their limits included), that it recommends a translation tool rather than an AI for English text, that
+it sets no duty to announce the use of AI and names no one to ask for permission for serial submissions, and that
+the page on the limit does not say what counts toward it. The sentence "that costs no new slot" about the A099152
+button was removed because the pages do not support it, and the wording about the one-week rule now follows the
+wiki. The README of each row has two more items under "Before submitting" (own words; run the program and know its
+limits: 3.6 s at n = 10, minutes at n = 12).

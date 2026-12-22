@@ -82,36 +82,54 @@ only to see whether they are known, not proposed as entries.
 
 ## What the OEIS rules mean here
 
-Read on 22 December 2026 from the OEIS wiki and site; they can change, so look again before submitting.
+Read on 22 December 2026 from the OEIS wiki and site (the pages are listed at the end of this section); they can
+change, so look again before submitting.
 
 - **A draft must be sent for review.** After "Save changes" an edit has the status "editing" and is not seen by the
   editors. The author has to click **"These changes are ready for review by an OEIS Editor"**; then the status is
-  "proposed". A draft that stays in "editing" for more than a week without activity is a known mistake. The
-  A099152 edit of 20 December 2026 (a(23), a(24); "editing", +4 −2 lines on 22 December) is in this state until
-  that button is pressed.
-- **Slots.** The number of drafts an author may keep in "editing" at the same time depends on the age and history of
-  the account; most new accounts have one, and rejections reduce it. The author's page showed "(1/3)" on
-  22 December; the wiki does not explain this display, and it is read here as one slot used out of three (it is
-  also not clear whether an edit of an existing entry such as A099152 uses a slot like a new entry does). On that
-  reading five new entries cannot all wait at once: one has to be accepted or rejected before the next can be sent.
-- **AI.** The policy "Use of AI for OEIS Submissions" (last edited 5 December 2026) says in short: a sequence needs
-  a human author who answers for everything in it; AI must not be named as an author, must not write the text of
-  comments, and its programs may not be submitted unless the submitter understands them; bulk or serial submissions
-  produced by AI or by any automated process need prior permission; the submitter has to verify the name, the terms,
-  the formulas, the programs and the comments. Wrong AI-assisted work found later can lead to the reversal of all
-  contributions and to a block. So: write the NAME and COMMENTS in your own words, and check every term against
-  `data.txt`. Five entries from one program, sent one after another, are the kind of serial submission the policy
-  speaks about; a smaller number of entries, or one triangle T(n, h), is safer, and a question to the editors
-  before sending is cheap.
+  "proposed". The wiki asks the author not to let more than a week pass without activity in a draft, and says that
+  pressing the button too early does no harm: saving another change brings the status back to "editing". The
+  A099152 edit of 20 December 2026 (a(23), a(24); "editing", +4 −2 lines on 22 December) stays in the status
+  "editing" until that button is pressed.
+- **Slots.** The wiki page about the limit of submissions says that the number of slots depends on the age and the
+  editing history of the account (most new accounts start with one), that repeated rejections and submissions that
+  cost the editors much time lower it, and that a raise can be asked for by e-mail (usually granted when the
+  submissions need little editing, are interesting and the account is more than a year old). It does not say what
+  counts toward the limit, when a slot is freed, or how the count is shown. The author's page showed "(1/3)" on
+  22 December; that is read here as one slot used out of three, which is a guess. On that reading five new entries
+  cannot all wait at once, and it is not known whether the A099152 edit keeps its slot after the button is pressed.
+- **AI.** The policy page "Use of AI for OEIS Submissions" (last edited 5 December 2026; the old title "… is
+  Forbidden" leads to it) says: every sequence needs a human author who answers for everything that an AI produced,
+  and the submitter has to check the name, the terms, the formulas, the programs and the comments. Forbidden are:
+  listing an AI as an author or co-author; using an AI to write the full text of comments; pasting AI-written text
+  into the boxes in which the editors are answered; submitting AI-written programs that the submitter does not
+  understand, their limits included; and bulk or serial submissions of AI-generated or otherwise automated sequences
+  without prior permission. For a translation into English the page recommends a dedicated translation tool rather
+  than an AI. It sets no duty to announce the use of AI, names no one to ask for permission, and warns that
+  erroneous AI-assisted contributions can lead to all of an author's contributions being reverted and to a block.
+  So here: write the NAME, the comments and every note to the editors in your own words (in English, or in Russian
+  and then through a translation tool, not through an assistant); run the program of the entry yourself and know
+  where it stops; check every term against `data.txt`. The five rows are computed by one program from one table, and
+  "serial submissions of automated sequences" can be read as covering them: send one (or a single triangle
+  T(n, h)) and ask before sending more. The question is yours to word; the facts for it are in the README of each
+  row.
 - **Length of DATA.** About 260 characters including the commas and the spaces. What does not fit goes into a
   b-file, which is uploaded in the Links section of the edit page (<https://oeis.org/SubmitB.html>) under the name
   `bNNNNNN.txt` with the number the OEIS assigns. A099152 already has a b-file for n = 0–22; see `../a099152/`.
 - **Literature.** For h = 2 with one diagonal the terms n ≤ 16 are in the book of Kotesovec; the entry should cite
   the book and say that they agree with it (see the README of that row).
 
+Pages read on 22 December 2026:
+<https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions_is_Forbidden> (the policy on AI),
+<https://oeis.org/wiki/Why_am_I_limited_to_3_submissions> (the limit of submissions),
+<https://oeis.org/wiki/Overview_of_the_contribution_process> (the stages and the button) and
+<https://oeis.org/SubmitB.html> (b-files).
+
 ## A cautious order
 
-1. Press the button on the A099152 edit (after reading the +4 −2 lines once more); that costs no new slot.
+1. Press the button on the A099152 edit (after reading the +4 −2 lines once more). The draft already holds the slot
+   shown as "(1/3)"; whether it still counts after the button is pressed is not documented, so look at the number
+   on the page afterwards.
 2. Run `search_by_terms.py` and look at the report. Anything marked FOUND is read by hand before anything is sent.
 3. Send one new entry first, for example `one_diagonal_h2` (the twin of A396796 and the only row with independent
    confirmation), wait for the decision, then the next, or ask the editors whether the rows may be sent together.
