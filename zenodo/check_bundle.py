@@ -123,4 +123,8 @@ def main(argv):
 
 
 if __name__ == '__main__':
+    try:
+        sys.stdout.reconfigure(errors='replace')     # a Windows console may not know every character
+    except Exception:
+        pass
     sys.exit(main(sys.argv[1:]))
