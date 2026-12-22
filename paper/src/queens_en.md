@@ -263,8 +263,8 @@ and column, some squares blocked, a short diagonal" is not singled out (Suppleme
 
 If Problem E is taken on the whole board with exactly $n$ allowed diagonals, one gets the known open
 problem of binary X-rays of permutations (Brunetti et al., 2008; Nordh, 2017). By the conjecture of
-Bebeacua, Mansour, Postnikov and Severini (2005), checked by exhaustive search for $n \le 20$
-(Nordh, 2008) and not yet proved (Li, Liu, Yao, 2026), it is solvable by dynamic programming, so
+Bebeacua, Mansour, Postnikov and Severini (2005), checked by computer for $n \le 20$ as a special
+case of a conjecture on perfect Skolem sets (Nordh, 2008) and not yet proved (Li, Liu, Yao, 2026), it is solvable by dynamic programming, so
 NP-completeness should not be expected there. On the toroidal board with one obligatory diagonal there
 is no placement at all for even $n$, and the cheap checks of Section 4.1 do not always see this
 (Proposition 1, Appendix C); we found no complexity results for the problem on the torus. Finally, the theorems are
@@ -387,7 +387,7 @@ $n$ from 17 to 23 are new. The rows $h = 3$ and 4 were found neither in the OEIS
 
 The first square of the diagonal takes away the most: for $n = 14$ it reduces the number of
 placements by a factor of $2.54$ for one diagonal and $7.48$ for two. The whole diagonal reduces it by
-a factor of 237 and 238 thousand.
+a factor of $237$ for one diagonal and of $238$ thousand for two.
 
 ::: {.thm title="Proposition 3"}
 For a fixed $h \ge 0$ and $n \to \infty$ the ratio $T(n, h)/n!$ tends to $e^{-h}$ for one direction
