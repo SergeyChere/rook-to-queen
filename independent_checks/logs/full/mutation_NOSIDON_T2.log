@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/claude/test/independent_checks/reductions/indep_reductions.py", line 524, in <module>
+    bad, stats, biggest = run_t2(count, seed, what)
+                          ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/test/independent_checks/reductions/indep_reductions.py", line 473, in run_t2
+    N, allowed, info = board_t2(k, edges, pairs)
+                       ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/claude/test/independent_checks/reductions/indep_reductions.py", line 307, in board_t2
+    check_lemma4(s, E2, P2, rho, gam, W)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/test/independent_checks/reductions/indep_reductions.py", line 270, in check_lemma4
+    assert frozenset((e1, e2)) in pair_set, ('edges share a diagonal but are not a pair', e1, e2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('edges share a diagonal but are not a pair', (2, 2), (3, 3))

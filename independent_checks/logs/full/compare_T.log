@@ -1,0 +1,4 @@
+T(n,h): 156 values compared (n <= 12), 0 differences, 0 repository entries with n <= 12 that I did not compute
+A099152 b-file, n = 2..12: all agree
+queens A000170, n = 1..12: all agree
+Hertzsprung A002464 (two diagonals, h = 1), n = 1..11: all agree

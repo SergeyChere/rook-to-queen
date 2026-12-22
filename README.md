@@ -61,6 +61,7 @@ The folders follow the sections of the paper.
 | [`range_counts/`](range_counts/) | Section 5 | the numbers T(n, h) |
 | [`a099152/`](a099152/) | Section 6 | the new terms of A099152 |
 | [`armies/`](armies/) | Section 7, Appendix D | rooks and bishops as separate pieces: counts on the empty board and random boards |
+| [`independent_checks/`](independent_checks/) | Appendices A, B, D, Sections 1.2, 5, 6 | the second recheck (21–22 Dec 2026): programs written from the text of the paper only, with their logs |
 | [`literature/`](literature/) | | reports of the literature search |
 | [`lib/`](lib/) | | shared modules and the exact cover solver |
 | [`notes/`](notes/) | | version history, the report of the full recheck, working notes |
@@ -86,6 +87,7 @@ python3 worst_case/reduction.py verify | diff - worst_case/verify.log           
 python3 worst_case/range_reduction.py verify | diff - worst_case/range_verify.log   # Theorem 4: 2 s
 python3 worst_case/army_reduction.py verify                 # Theorem 5, Proposition 4: rewrites its log
 python3 armies/recompute.py quick                           # armies: a minute; "all" takes 45 minutes
+independent_checks/run_all.sh quick                         # programs written from the text of the paper: 10 seconds
 python3 paper/tables.py                                     # the tables of the paper against the data
 python3 paper/figures/make_figures.py && python3 paper/build.py   # the figures and the two PDFs
 ```

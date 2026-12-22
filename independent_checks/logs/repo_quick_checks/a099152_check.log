@@ -1,0 +1,14 @@
+PASS  sqcount.c reproduces a(1)..a(20) of b099152.txt
+PASS  partial sums agree with exhaustive enumeration (brute_sums.c), n = 4..11
+PASS  a(n) mod 4 from symmetric placements (sym_mod4.c) agrees, n = 1..20
+PASS  stored table sym_mod4.txt agrees with b099152.txt, n = 1..24
+PASS  results/result_22.txt: 252 partial sums add up to a(22) = 162620408199641115
+PASS  results/result_23.txt: 290 partial sums add up to a(23) = 2452698322587379741
+PASS  results/result_24.txt: 328 partial sums add up to a(24) = 38599821607389728249
+PASS  Meta AI logs, n = 21..23: same partial sums (recount_meta_ai/compare.py)
+PASS  Meta AI log, n = 24: same 328 partial sums (recount_meta_ai/a24/compare24.py)
+9 of 9 checks passed
+
+real	1m12.023s
+user	1m3.591s
+sys	0m8.560s

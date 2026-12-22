@@ -1,0 +1,82 @@
+== Appendices A and B: the reductions of Theorems 2, 3, 4 (random CPM instances -> boards -> generic solver)
+lemmas: exit status 0, 0 s
+  ok: Lemma 3: Sidon property verified for all primes 3 <= p < 60
+  ok: Lemma 5: all claims verified on 300 random parameter sets
+T4_seed1: exit status 0, 2 s
+  ok: T4: 3000 CPM instances x h in {1,2,3} x {one-sided, two-sided}; discrepancies: 0
+T2_seed1: exit status 0, 1 s
+  ok: T2: 300 CPM instances; discrepancies: 0 ; answers (True/False): {False: 91, True: 209} ; largest board side: 70503
+T3E_seed1: exit status 0, 0 s
+  ok: T3E: 800 CPM instances; discrepancies: 0 ; answers (True/False): {False: 274, True: 526} ; largest board side: 23506
+T3C_seed1: exit status 0, 2 s
+  ok: T3C: 200 CPM instances; discrepancies: 0 ; answers (True/False): {False: 51, True: 149} ; largest board side: 164583
+T4_seed2: exit status 0, 2 s
+  ok: T4: 3000 CPM instances x h in {1,2,3} x {one-sided, two-sided}; discrepancies: 0
+T2_seed2: exit status 0, 2 s
+  ok: T2: 300 CPM instances; discrepancies: 0 ; answers (True/False): {False: 78, True: 222} ; largest board side: 70509
+T3E_seed2: exit status 0, 0 s
+  ok: T3E: 800 CPM instances; discrepancies: 0 ; answers (True/False): {False: 221, True: 579} ; largest board side: 23506
+T3C_seed2: exit status 0, 2 s
+  ok: T3C: 200 CPM instances; discrepancies: 0 ; answers (True/False): {False: 56, True: 144} ; largest board side: 55754
+T4_seed3: exit status 0, 2 s
+  ok: T4: 3000 CPM instances x h in {1,2,3} x {one-sided, two-sided}; discrepancies: 0
+T2_seed3: exit status 0, 1 s
+  ok: T2: 300 CPM instances; discrepancies: 0 ; answers (True/False): {True: 214, False: 86} ; largest board side: 70365
+T3E_seed3: exit status 0, 0 s
+  ok: T3E: 800 CPM instances; discrepancies: 0 ; answers (True/False): {True: 552, False: 248} ; largest board side: 23504
+T3C_seed3: exit status 0, 3 s
+  ok: T3C: 200 CPM instances; discrepancies: 0 ; answers (True/False): {True: 141, False: 59} ; largest board side: 163339
+== Sensitivity: deliberately broken constructions (see the header of reductions/indep_reductions.py)
+mutation_M1_T4_seed1: exit status 0, 0 s
+  ok: T4: 400 CPM instances x h in {1,2,3} x {one-sided, two-sided}; discrepancies: 18
+mutation_M1_T4_seed2: exit status 0, 0 s
+  ok: T4: 400 CPM instances x h in {1,2,3} x {one-sided, two-sided}; discrepancies: 42
+mutation_M1_T4_seed3: exit status 0, 1 s
+  ok: T4: 400 CPM instances x h in {1,2,3} x {one-sided, two-sided}; discrepancies: 54
+mutation_PATH1_T4: exit status 1, 0 s
+  ok: AssertionError
+explain_PATH1: exit status 0, 0 s
+  400 instances, seed 1: the layout stops on its assertion in 28; edges of different pairs share a row or a column in 76; 28 of the 28 stopped instances are among them
+mutation_NOSIDON_T2: exit status 1, 0 s
+  ok: AssertionError: ('edges share a diagonal but are not a pair', (2, 2), (3, 3))
+mutation_SQUARE_T2: exit status 0, 2 s
+  (informational, no pass/fail: T2: 300 CPM instances; discrepancies: 0 ; answers (True/False): {False: 91, True: 209} ; largest board side: 69909)
+== Appendix D: Theorem 5, armies (generic CP-SAT model of the rules)
+army_ballast3_dirs1: exit status 0, 1 s
+  ok: Theorem 5, ballast 3 per clause square, bishops with 1 direction(s): 400 formulas (282 satisfiable, 118 not); false "yes": 0, false "no": 0; largest board side 217
+army_ballast2_dirs1: exit status 0, 2 s
+  ok: Theorem 5, ballast 2 per clause square, bishops with 1 direction(s): 400 formulas (282 satisfiable, 118 not); false "yes": 0, false "no": 0; largest board side 217
+army_ballast1_dirs1: exit status 0, 1 s
+  ok: Theorem 5, ballast 1 per clause square, bishops with 1 direction(s): 400 formulas (282 satisfiable, 118 not); false "yes": 23, false "no": 0; largest board side 217
+army_ballast0_dirs1: exit status 0, 2 s
+  ok: Theorem 5, ballast 0 per clause square, bishops with 1 direction(s): 400 formulas (282 satisfiable, 118 not); false "yes": 103, false "no": 0; largest board side 217
+army_ballast3_dirs2: exit status 0, 2 s
+  ok: Theorem 5, ballast 3 per clause square, bishops with 2 direction(s): 400 formulas (282 satisfiable, 118 not); false "yes": 0, false "no": 0; largest board side 217
+army_ballast2_dirs2: exit status 0, 1 s
+  ok: Theorem 5, ballast 2 per clause square, bishops with 2 direction(s): 400 formulas (282 satisfiable, 118 not); false "yes": 0, false "no": 0; largest board side 217
+army_ballast1_dirs2: exit status 0, 2 s
+  ok: Theorem 5, ballast 1 per clause square, bishops with 2 direction(s): 400 formulas (282 satisfiable, 118 not); false "yes": 23, false "no": 0; largest board side 217
+army_ballast0_dirs2: exit status 0, 1 s
+  ok: Theorem 5, ballast 0 per clause square, bishops with 2 direction(s): 400 formulas (282 satisfiable, 118 not); false "yes": 103, false "no": 0; largest board side 217
+== Counts of armies M(n, b) from the rules, against the rows stored in the repository
+army_count_2: exit status 0, 0 s
+army_count_3: exit status 0, 0 s
+army_count_4: exit status 0, 0 s
+army_count_5: exit status 0, 0 s
+army_count_6: exit status 0, 0 s
+army_count_7: exit status 0, 1 s
+army_count_8: exit status 0, 13 s
+army_count_9: exit status 0, 388 s
+army_count_compare: exit status 0, 0 s
+  ok: 8 rows identical (n = 2..9)
+== T(n, h) by brute force, n <= 12, against range_counts/range_all.txt and the OEIS b-file of A099152
+brute_T: exit status 0, 56 s
+compare_T: exit status 0, 0 s
+  ok: T(n,h): 156 values compared (n <= 12), 0 differences, 0 repository entries with n <= 12 that I did not compute
+  ok: A099152 b-file, n = 2..12: all agree
+  ok: queens A000170, n = 1..12: all agree
+  ok: Hertzsprung A002464 (two diagonals, h = 1), n = 1..11: all agree
+== Numerical statements of Sections 1.2, 5 and 6, recomputed from the data files
+check_numbers: exit status 0, 0 s
+  (the output is compared with the text of the paper by eye: see check_numbers.log)
+ALL STEPS ENDED AS EXPECTED

@@ -1,0 +1,2 @@
+T4: 3000 CPM instances x h in {1,2,3} x {one-sided, two-sided}; discrepancies: 0
+   (h, two-sided, answer) -> number of boards: {(1, False, False): 1024, (1, False, True): 1976, (1, True, False): 1024, (1, True, True): 1976, (2, False, False): 1024, (2, False, True): 1976, (2, True, False): 1024, (2, True, True): 1976, (3, False, False): 1024, (3, False, True): 1976, (3, True, False): 1024, (3, True, True): 1976}

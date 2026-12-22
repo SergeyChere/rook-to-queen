@@ -1,0 +1,7 @@
+1. Numbers of placements on the full board (n = 4..7; range 1 and full; one and two directions) agree with the known ones
+2. Random boards: 400, the number of placements of the solver and of the search agree
+3. Full range: 100 boards, agreement with the builder of the second pass
+
+real	0m1.795s
+user	0m1.369s
+sys	0m0.192s

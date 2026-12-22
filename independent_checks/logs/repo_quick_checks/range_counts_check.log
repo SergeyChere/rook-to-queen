@@ -1,0 +1,16 @@
+PASS  range_all.txt agrees with the OEIS where the row is known: 98 values (A000170, A000255, A002464, A099152, A396796, n!)
+PASS  exhaustive search (counts_range.c) gives the same 132 values, n <= 11
+PASS  dynamic program (counts_range_dp.c) gives the same 24 values, n = 12..14, h = 1..4
+PASS  OEIS_DRAFT.md: one diagonal, h = 2: terms n = 0..23 as in range_all.txt
+PASS  OEIS_DRAFT.md: one diagonal, h = 3: terms n = 0..19 as in range_all.txt
+PASS  OEIS_DRAFT.md: one diagonal, h = 4: terms n = 0..17 as in range_all.txt
+PASS  OEIS_DRAFT.md: two diagonals, h = 3: terms n = 0..19 as in range_all.txt
+PASS  OEIS_DRAFT.md: two diagonals, h = 4: terms n = 0..17 as in range_all.txt
+PASS  recheck/check_small.log: 210 values agree, 0 discrepancies
+PASS  recheck/check_big.log: 32 values agree, 0 discrepancies
+PASS  recheck/check_dense.log: 42 values agree, 0 discrepancies
+11 of 11 checks passed
+
+real	0m35.250s
+user	0m33.788s
+sys	0m1.313s

@@ -1,0 +1,25 @@
+--- Section 5, n = 14
+first square reduces the number by 2.5371 (one diagonal) and 7.4757 (two)  [text: 2.54 and 7.48]
+whole diagonal reduces it by a factor 236.99 (one) and 238455 (two)  [text: "237 for one diagonal and of 238 thousand for two"; before 22 Dec 2026 the sentence said "237 and 238 thousand"]
+--- ratio to the limit, n = 17, h = 4
+dirs 1: T/n! / e^-1h = 1.812
+dirs 2: T/n! / e^-2h = 2.717
+[text: 1.81 (one diagonal) and 2.72 (two)]
+--- the 90% range: smallest h with ln(n!/T(n,h)) >= 0.9 * ln(n!/T(n,n-1))
+dirs 1 (n, h90, h90/n, h90 by the counting-pairs heuristic): [(9, 5, 0.56, 5), (10, 6, 0.6, 6), (11, 6, 0.55, 6), (12, 7, 0.58, 7), (13, 7, 0.54, 7), (14, 8, 0.57, 8)]
+dirs 2 (n, h90, h90/n, h90 by the counting-pairs heuristic): [(9, 5, 0.56, 5), (10, 7, 0.7, 6), (11, 7, 0.64, 6), (12, 8, 0.67, 7), (13, 8, 0.62, 7), (14, 9, 0.64, 8)]
+[text: 90% reached between 0.54n and 0.70n for n = 9..14; for one diagonal it agrees with the heuristic for all n; for two: same for n = 9 and one larger for n = 10..14]
+--- Section 6.2: ratios
+a(23)/a(22) = 15.0824   [text: 15.0824; forecast 15.08 +- 0.02]
+a(24)/a(23) = 15.73770   [text: 15.73770; forecast 15.7369 .. 15.7383]
+--- Section 6.3: growth against rho = 0.6554531858683474
+k(n) for n = 17..24: min 0.224 max 0.258   [text: between 0.22 and 0.26]
+a(n)/(n! rho^n) at n = 20: 1.5705
+a(n)/(n! rho^n) at n = 22: 1.5721
+a(n)/(n! rho^n) at n = 24: 1.5735
+[text: grows slowly towards about 1.59]
+a(24)/a(23) * 16.3927 -> a(25) ~ 6.3276e+20   [text: a(25)/a(24) in 16.3921..16.3934, a(25) ~ 6.3276e20]
+a(25) range: 6.3273e+20 .. 6.3278e+20
+--- the two new terms: digit count and parity/sign sanity
+a(23) = 2452698322587379741  a(24) = 38599821607389728249
+a(n) mod 4 for n = 20..24: [(20, 3), (21, 3), (22, 3), (23, 1), (24, 1)]

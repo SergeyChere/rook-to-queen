@@ -8,4 +8,6 @@ armies/count/armies
 armies/count/brute
 armies/count/semi
 armies/count/brute_range
+independent_checks/build/
+independent_checks/logs/quick/
 .venv/

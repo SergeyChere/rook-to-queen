@@ -1,0 +1,16 @@
+A. Strict normal form: 2000 instances (1249 with conflict pairs, 1280 solvable), discrepancies in the number of solutions: 0
+B. directions 1, range 1: 300 boards (166 solvable, 75 with several solutions), largest side 66, discrepancies: 0
+B. directions 1, range 2: 300 boards (191 solvable, 87 with several solutions), largest side 96, discrepancies: 0
+B. directions 1, range 3: 150 boards (83 solvable, 41 with several solutions), largest side 122, discrepancies: 0
+B. directions 1, range 4: 150 boards (86 solvable, 39 with several solutions), largest side 150, discrepancies: 0
+B. directions 2, range 1: 300 boards (179 solvable, 75 with several solutions), largest side 66, discrepancies: 0
+B. directions 2, range 2: 300 boards (169 solvable, 81 with several solutions), largest side 96, discrepancies: 0
+B. directions 2, range 3: 150 boards (92 solvable, 36 with several solutions), largest side 122, discrepancies: 0
+B. directions 2, range 4: 150 boards (96 solvable, 48 with several solutions), largest side 150, discrepancies: 0
+C. Full board through CaDiCaL: 240 boards, discrepancies with the search of the original instance: 0
+D. Formula -> board: 240 formulas (210 satisfiable), discrepancies: 0
+TOTAL: all checks agree
+
+real	0m2.838s
+user	0m2.818s
+sys	0m0.020s

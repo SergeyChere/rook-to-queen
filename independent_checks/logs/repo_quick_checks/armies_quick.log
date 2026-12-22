@@ -1,0 +1,94 @@
+Output folder: armies/recheck; cores: 2; Python: 3.13.18; compiler: gcc
+=== quick: the quick check ===
+
+The reduction from 3-SAT (Theorem 5), the algorithm of Proposition 4, the example (x) ∧ (¬x)
+  $ python3 worst_case/army_reduction.py verify armies/recheck/army_verify.log > armies/recheck/army_verify.stdout
+    (0.7 min)
+  [agree] log of the check of the reduction (Table S3)
+  $ gcc -O3 -march=native -fopenmp -o armies/recheck/bin/armies armies/count/armies.c
+  $ gcc -O3 -march=native -fopenmp -o armies/recheck/bin/semi armies/count/semi.c
+  $ gcc -O2 -o armies/recheck/bin/brute armies/count/brute.c
+  $ gcc -O2 -o armies/recheck/bin/brute_range armies/count/brute_range.c
+
+The empty board: all compositions of rooks and bishops for n ≤ 9 (armies.c)
+  $ armies/recheck/bin/armies 1 > armies/recheck/count/results/armies_1.txt
+  $ armies/recheck/bin/armies 2 > armies/recheck/count/results/armies_2.txt
+  $ armies/recheck/bin/armies 3 > armies/recheck/count/results/armies_3.txt
+  $ armies/recheck/bin/armies 4 > armies/recheck/count/results/armies_4.txt
+  $ armies/recheck/bin/armies 5 > armies/recheck/count/results/armies_5.txt
+  $ armies/recheck/bin/armies 6 > armies/recheck/count/results/armies_6.txt
+  $ armies/recheck/bin/armies 7 > armies/recheck/count/results/armies_7.txt
+  $ armies/recheck/bin/armies 8 > armies/recheck/count/results/armies_8.txt
+  $ armies/recheck/bin/armies 9 > armies/recheck/count/results/armies_9.txt
+  [agree] tables of armies.c (1 … 9; tables: 9)
+
+The second program: search over squares for n ≤ 7 (brute.c)
+  $ armies/recheck/bin/brute 1 > armies/recheck/count/results/brute_1.txt
+  $ armies/recheck/bin/brute 2 > armies/recheck/count/results/brute_2.txt
+  $ armies/recheck/bin/brute 3 > armies/recheck/count/results/brute_3.txt
+  $ armies/recheck/bin/brute 4 > armies/recheck/count/results/brute_4.txt
+  $ armies/recheck/bin/brute 5 > armies/recheck/count/results/brute_5.txt
+  $ armies/recheck/bin/brute 6 > armies/recheck/count/results/brute_6.txt
+  $ armies/recheck/bin/brute 7 > armies/recheck/count/results/brute_7.txt
+  [agree] tables of brute.c (1 … 7; tables: 7)
+  [agree] brute.c against armies.c, n = 1 … 7
+
+Semi-bishops for n ≤ 8 (semi.c)
+  $ armies/recheck/bin/semi 1 > armies/recheck/count/results_semi/semi_1.txt
+  $ armies/recheck/bin/semi 2 > armies/recheck/count/results_semi/semi_2.txt
+  $ armies/recheck/bin/semi 3 > armies/recheck/count/results_semi/semi_3.txt
+  $ armies/recheck/bin/semi 4 > armies/recheck/count/results_semi/semi_4.txt
+  $ armies/recheck/bin/semi 5 > armies/recheck/count/results_semi/semi_5.txt
+  $ armies/recheck/bin/semi 6 > armies/recheck/count/results_semi/semi_6.txt
+  $ armies/recheck/bin/semi 7 > armies/recheck/count/results_semi/semi_7.txt
+  $ armies/recheck/bin/semi 8 > armies/recheck/count/results_semi/semi_8.txt
+  [agree] tables of semi.c (1 … 8; tables: 8)
+
+Bishops of range h, the main slice for n = 6 (brute_range.c)
+  $ armies/recheck/bin/brute_range 6 1 1 1 > armies/recheck/count/results_range/range_n6_d1_h1.txt
+  $ armies/recheck/bin/brute_range 6 1 2 1 > armies/recheck/count/results_range/range_n6_d1_h2.txt
+  $ armies/recheck/bin/brute_range 6 1 3 1 > armies/recheck/count/results_range/range_n6_d1_h3.txt
+  $ armies/recheck/bin/brute_range 6 1 4 1 > armies/recheck/count/results_range/range_n6_d1_h4.txt
+  $ armies/recheck/bin/brute_range 6 1 5 1 > armies/recheck/count/results_range/range_n6_d1_h5.txt
+  $ armies/recheck/bin/brute_range 6 2 1 1 > armies/recheck/count/results_range/range_n6_d2_h1.txt
+  $ armies/recheck/bin/brute_range 6 2 2 1 > armies/recheck/count/results_range/range_n6_d2_h2.txt
+  $ armies/recheck/bin/brute_range 6 2 3 1 > armies/recheck/count/results_range/range_n6_d2_h3.txt
+  $ armies/recheck/bin/brute_range 6 2 4 1 > armies/recheck/count/results_range/range_n6_d2_h4.txt
+  $ armies/recheck/bin/brute_range 6 2 5 1 > armies/recheck/count/results_range/range_n6_d2_h5.txt
+  [agree] tables of brute_range.c (n6 d1 h1 … n6 d2 h5; tables: 10)
+
+Random boards: one series, n = 12, compositions b = 0, 6, 12
+  $ python3 armies/random/run.py armies/recheck/random/data 2 12
+n=12 b=0: 1650 boards, 11 s, centre 0.285
+n=12 b=6: 1320 boards, 11 s, centre 0.155
+n=12 b=12: 1410 boards, 4 s, centre 0.15
+done
+  [agree] random boards, data: answers and outcomes of the checks (boards: 4380, files: 3)
+  [agree] random boards, data: number of CaDiCaL conflicts on the boards that pass both checks (boards: 2332)
+  $ python3 armies/random/summarize.py armies/recheck/random/data armies/recheck/random/summary.csv > armies/recheck/random/summary.csv.md
+  [agree] summary summary.csv: thresholds and invisible boards (pairs (n, b): 3)
+  [agree] summary summary.csv: medians of the number of conflicts
+  $ python3 armies/random/cpsat_compare.py armies/recheck/random/data 12 armies/recheck/random/cpsat_compare.txt > armies/recheck/random/cpsat_compare.txt.stdout
+  [agree] CP-SAT on the same boards, ignoring time (lines: 1)
+
+Tables of the paper against the data of the repository (paper/tables.py)
+  $ python3 paper/tables.py > armies/recheck/paper_tables.txt
+  [agree] Table 4 of the paper and Tables S6, S7, S10, S14–S18 agree with the data
+
+Result (quick, 2026-12-21 23:44, 1.1 min): agree 12, discrepancies 0, solver work differs 0, not computed 0
+  [agree] log of the check of the reduction (Table S3)
+  [agree] tables of armies.c (1 … 9; tables: 9)
+  [agree] tables of brute.c (1 … 7; tables: 7)
+  [agree] brute.c against armies.c, n = 1 … 7
+  [agree] tables of semi.c (1 … 8; tables: 8)
+  [agree] tables of brute_range.c (n6 d1 h1 … n6 d2 h5; tables: 10)
+  [agree] random boards, data: answers and outcomes of the checks (boards: 4380, files: 3)
+  [agree] random boards, data: number of CaDiCaL conflicts on the boards that pass both checks (boards: 2332)
+  [agree] summary summary.csv: thresholds and invisible boards (pairs (n, b): 3)
+  [agree] summary summary.csv: medians of the number of conflicts
+  [agree] CP-SAT on the same boards, ignoring time (lines: 1)
+  [agree] Table 4 of the paper and Tables S6, S7, S10, S14–S18 agree with the data
+
+real	1m7.567s
+user	1m0.483s
+sys	0m0.605s

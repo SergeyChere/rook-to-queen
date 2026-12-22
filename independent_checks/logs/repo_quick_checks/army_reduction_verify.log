@@ -1,0 +1,15 @@
+Check of the reduction 3-SAT -> army of rooks and bishops (Theorem 5), 19 Dec 2026
+1. The solver (SAT) against an independent search on random boards 3×3…5×5: 3000 instances, discrepancies 0
+2. Reduction, bishops: 1500 random formulas (up to 4 variables and 9 clauses): 810 satisfiable, 690 unsatisfiable, discrepancies 0; board side up to 529, allowed squares up to 104
+2. Reduction, semi-bishops (one diagonal direction): 1500 random formulas (up to 4 variables and 9 clauses): 836 satisfiable, 664 unsatisfiable, discrepancies 0; board side up to 529, allowed squares up to 106
+3. Ballast W = 0: 692 unsatisfiable formulas, of which with an army (a false "yes") 495; satisfiable without an army 0
+3. Ballast W = 1: 697 unsatisfiable formulas, of which with an army (a false "yes") 279; satisfiable without an army 0
+3. Ballast W = 2: 656 unsatisfiable formulas, of which with an army (a false "yes") 0; satisfiable without an army 0
+4. The algorithm of Proposition 4 (at most two pieces of one kind) against the solver: 1500 instances, discrepancies 0
+5. Example (x) ∧ (¬x): board 49×49, allowed squares 10, rooks 1, bishops 8; army exists: False
+   without ballast: rooks 1, bishops 2; army exists: True; rooks [(0, 8)], bishops [(1, 0), (1, 5)]
+All checks passed.
+
+real	0m28.233s
+user	0m28.061s
+sys	0m0.052s

@@ -281,3 +281,81 @@ python3 paper/tables.py && python3 paper/build.py
 
 The commands for A099152 are in `a099152/README.md`; the quick checks of the values for the OEIS are
 `python3 a099152/check.py` and `python3 range_counts/check.py`.
+
+## 5. Second recheck, 21–22 December 2026
+
+On 21 Dec 2026 the author asked to recheck the queens project once more: the paper, the repository and the
+numbers. Again the check was done by Claude, the same participant that took part in the work, so it is not an
+independent review. It started from a fresh clone of the public repository (commit `b69794e`, 392 tracked files);
+the working copy was identical to it.
+
+**What was checked, and the result**
+
+1. *Repository.* No Cyrillic in the tracked text files, in the file names and in the eight tracked PDFs. The
+   author's contact address occurs only in the header of the two paper sources.
+2. *Stored results reproduced on the clean clone:* `a099152/check.py` (9 of 9), `range_counts/check.py` (11 of 11),
+   `worst_case/reduction.py verify` and `worst_case/range_reduction.py verify` (output identical to the stored
+   logs), `worst_case/army_reduction.py verify`, `random_boards/ladder3.py check` (3 checks), `paper/tables.py`
+   (0 discrepancies, including a(22), a(23), a(24) against the b-file and the draft rows) and
+   `armies/recompute.py quick` (12 agree, 0 discrepancies).
+3. *Proofs.* Lemmas 1–10, Theorems 2–5 and Propositions 1–5 (main text and Appendices A–D) were re-derived by hand:
+   no error found.
+4. *Reductions, with new code written only from the text of Appendices A and B* (now in
+   [`independent_checks/`](../independent_checks/), with the logs of the runs).
+   Random instances of the matching problem with conflict pairs were solved by brute force, turned into boards by
+   the described constructions, and the boards were solved by a generic solver that knows nothing of the
+   construction; the answers were compared. Lemma 3 (the Sidon set) for all primes 3 ≤ p < 60; Lemma 5 on 300
+   random parameter sets; Theorem 4 for h = 1, 2, 3, with one and with two directions: 3000 instances with each of
+   3 seeds; Theorem 2: 300 instances with each of 3 seeds (board side up to 70,509); Theorem 3, Problem E: 800
+   instances with each of 3 seeds; Theorem 3, Problem C: 200 instances with each of 3 seeds (board side up to
+   164,583). No discrepancy. (Earlier ad-hoc runs of the same programs with other seeds and numbers of instances
+   also showed none; their output was not saved, and the numbers here are those of `independent_checks/logs/full/`.)
+   Sensitivity: a deliberately changed layout (M = h + 1 instead of h + 2 in Theorem 4) gives wrong answers (18, 42
+   and 54 discrepancies on 400 instances with seeds 1, 2, 3). A path of half the length (Lemma 2 instead of
+   Lemma 6) and rows 2x instead of a Sidon set stop on assertions of the layout; rows 2x² are not detected on these
+   tiny instances, so the tests do not show that every detail of the construction is necessary. This is not an
+   error of the paper.
+5. *Theorem 5 (armies).* A generic constraint model of the army rules (new code, from the text) was compared with
+   the described board on 400 random formulas (282 satisfiable, 118 not). With three ballast squares per clause
+   square, as in the paper, and with two there was no discrepancy, for one and for two directions of the bishop.
+   With one ballast square the board gave 23 false "yes" answers, and without ballast 103.
+6. *The numbers T(n, h).* A new brute-force program for n ≤ 12, both diagonals: all 156 values equal those of
+   `range_counts/range_all.txt`. The values of A099152 and A000170 for n ≤ 12 and of A002464 for n = 2, …, 11 agree
+   with the same program. The row h = 2 for two diagonals equals A396796 for n = 3, …, 23 (the entry also has
+   n = 24; the table of the repository ends at n = 23).
+7. *Armies.* A new counter of M(n, b), written from the rules, gives numbers identical to the repository for
+   n = 2, …, 9 (n = 8 equals the table of the paper). A first run for n = 9 was interrupted after seven of the
+   ten values; the whole row was then recomputed (5 minutes 27 seconds on one core) and is identical to the
+   repository. The same count is repeated, with the log, in `independent_checks/logs/full/`.
+8. *Numbers in the text.* Every numerical claim of Sections 1.2, 5 and 6 was recomputed from the raw data
+   (`range_all.txt`, the b-file of A099152): all agree, except for one ambiguous sentence in Section 5 (below).
+   The extrapolation "towards about 1.59" (Supplement S4) was not re-derived.
+9. *Literature and OEIS.* Reopened: Gent, Jefferson and Nightingale 2017 (Theorem 37, Corollary 38, Problems 4 and
+   7, and the remark on page 820 about the input size); Langlois-Rémillard and Müßig 2026; Li, Liu and Yao 2026;
+   Simkin; Bowtell and Keevash (the definition of semi-queens); Nordh 2008 (Section 2: Conjecture 8 on perfect
+   Skolem sets checked by computer for every set of size at most 20; Section 6: the conjecture of Bebeacua et al.
+   is a reformulation of the special case, Conjecture 10) and Nordh 2017; the certXiv entry of Oakwood (12 Dec 2026,
+   the growth rate of semi-queens, generated with AI assistance and not refereed); OEIS A000170 (a(28) credited to
+   Cherepanov, 2 Nov 2026), A099152 (on 21 Dec 2026: 23 terms, a(0) to a(22); no a(23), a(24) yet) and A396796.
+   Fresh searches (complexity of rooks and queens with a diagonal of bounded range or with blocked squares; new
+   terms of A099152) found no new work that bears on the claims. The OEIS search by terms was again not possible.
+
+**What was found and changed**
+
+- Section 5: "The whole diagonal reduces it by a factor of 237 and 238 thousand" could be read as 237 thousand
+  and 238 thousand. The values for n = 14 are 236.99 for one diagonal and 238,455 for two. The sentence now says
+  "of 237 for one diagonal and of 238 thousand for two". (The same phrase in Section 1.3 of this file, in the list
+  of 20 Dec, means these two factors.)
+- Section 3.4: "checked by exhaustive search for n ≤ 20 (Nordh, 2008)" now says that the check was made on a more
+  general conjecture on perfect Skolem sets, of which the conjecture of Bebeacua et al. is a special case.
+
+- The new programs of items 4–8 and the logs of their runs are added to the repository as
+  [`independent_checks/`](../independent_checks/) (one command: `independent_checks/run_all.sh quick`).
+
+The theorems, the proofs and all computed numbers did not change.
+
+**What remains unchecked** (in addition to Section 3): the proofs and the new test code were written by the same
+participant; a(23) and a(24) were not recomputed by a different method; the rows T(n, h) for n ≥ 15 were checked
+only by the same scheme (independent brute force only for n ≤ 12, and A396796 and the book of Kotesovec for the
+row h = 2); the experiments on random boards were not rerun in full; novelty is claimed only within the searches
+that were done.

@@ -1,0 +1,22 @@
+en, table 4   agrees with the data
+en, table S10 agrees with the data
+en, table S6  agrees with the data
+en, table S7  agrees with the data
+en, table S14 agrees with the data
+en, table S15 agrees with the data
+en, table S16 agrees with the data
+en, table S17 agrees with the data
+en, table S18 agrees with the data
+OEIS draft, diagonals 1, h = 2: agrees
+OEIS draft, diagonals 1, h = 3: agrees
+OEIS draft, diagonals 1, h = 4: agrees
+OEIS draft, diagonals 2, h = 3: agrees
+OEIS draft, diagonals 2, h = 4: agrees
+en, a(22) in the text: agrees with a099152/b099152.txt
+en, a(23) in the text: agrees with a099152/b099152.txt
+en, a(24) in the text: agrees with a099152/b099152.txt
+discrepancies: 0
+
+real	0m0.048s
+user	0m0.039s
+sys	0m0.004s

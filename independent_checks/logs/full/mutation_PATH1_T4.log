@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/claude/test/independent_checks/reductions/indep_reductions.py", line 520, in <module>
+    bad, stats = run_t4(count, seed)
+                 ~~~~~~^^^^^^^^^^^^^
+  File "/home/claude/test/independent_checks/reductions/indep_reductions.py", line 438, in run_t4
+    N, allowed, info = board_t4(k, edges, pairs, h)
+                       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/test/independent_checks/reductions/indep_reductions.py", line 162, in board_t4
+    assert len(ur) == g and len(uc) == g
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

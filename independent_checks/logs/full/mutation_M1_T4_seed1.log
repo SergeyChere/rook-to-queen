@@ -1,0 +1,20 @@
+DISCREPANCY T4 {'k': 3, 'edges': [(0, 0), (0, 2), (1, 1), (1, 2), (2, 0), (2, 2)], 'pairs': [((0, 2), (1, 1))], 'h': 1, 'two': False, 'truth': True, 'ans': False}
+DISCREPANCY T4 {'k': 3, 'edges': [(0, 0), (0, 2), (1, 1), (1, 2), (2, 0), (2, 2)], 'pairs': [((0, 2), (1, 1))], 'h': 1, 'two': True, 'truth': True, 'ans': False}
+DISCREPANCY T4 {'k': 3, 'edges': [(0, 0), (0, 2), (1, 1), (1, 2), (2, 0), (2, 2)], 'pairs': [((0, 2), (1, 1))], 'h': 2, 'two': False, 'truth': True, 'ans': False}
+DISCREPANCY T4 {'k': 3, 'edges': [(0, 0), (0, 2), (1, 1), (1, 2), (2, 0), (2, 2)], 'pairs': [((0, 2), (1, 1))], 'h': 2, 'two': True, 'truth': True, 'ans': False}
+DISCREPANCY T4 {'k': 3, 'edges': [(0, 0), (0, 2), (1, 1), (1, 2), (2, 0), (2, 2)], 'pairs': [((0, 2), (1, 1))], 'h': 3, 'two': False, 'truth': True, 'ans': False}
+DISCREPANCY T4 {'k': 3, 'edges': [(0, 0), (0, 2), (1, 1), (1, 2), (2, 0), (2, 2)], 'pairs': [((0, 2), (1, 1))], 'h': 3, 'two': True, 'truth': True, 'ans': False}
+DISCREPANCY T4 {'k': 4, 'edges': [(0, 0), (0, 1), (1, 1), (2, 0), (2, 1), (2, 3), (3, 0), (3, 2)], 'pairs': [((2, 0), (3, 2))], 'h': 1, 'two': False, 'truth': True, 'ans': False}
+DISCREPANCY T4 {'k': 4, 'edges': [(0, 0), (0, 1), (1, 1), (2, 0), (2, 1), (2, 3), (3, 0), (3, 2)], 'pairs': [((2, 0), (3, 2))], 'h': 1, 'two': True, 'truth': True, 'ans': False}
+DISCREPANCY T4 {'k': 4, 'edges': [(0, 0), (0, 1), (1, 1), (2, 0), (2, 1), (2, 3), (3, 0), (3, 2)], 'pairs': [((2, 0), (3, 2))], 'h': 2, 'two': False, 'truth': True, 'ans': False}
+DISCREPANCY T4 {'k': 4, 'edges': [(0, 0), (0, 1), (1, 1), (2, 0), (2, 1), (2, 3), (3, 0), (3, 2)], 'pairs': [((2, 0), (3, 2))], 'h': 2, 'two': True, 'truth': True, 'ans': False}
+DISCREPANCY T4 {'k': 4, 'edges': [(0, 0), (0, 1), (1, 1), (2, 0), (2, 1), (2, 3), (3, 0), (3, 2)], 'pairs': [((2, 0), (3, 2))], 'h': 3, 'two': False, 'truth': True, 'ans': False}
+DISCREPANCY T4 {'k': 4, 'edges': [(0, 0), (0, 1), (1, 1), (2, 0), (2, 1), (2, 3), (3, 0), (3, 2)], 'pairs': [((2, 0), (3, 2))], 'h': 3, 'two': True, 'truth': True, 'ans': False}
+DISCREPANCY T4 {'k': 3, 'edges': [(0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1)], 'pairs': [((0, 1), (1, 1)), ((0, 1), (1, 2)), ((0, 1), (2, 0)), ((0, 2), (1, 0)), ((1, 2), (2, 0))], 'h': 1, 'two': False, 'truth': True, 'ans': False}
+DISCREPANCY T4 {'k': 3, 'edges': [(0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1)], 'pairs': [((0, 1), (1, 1)), ((0, 1), (1, 2)), ((0, 1), (2, 0)), ((0, 2), (1, 0)), ((1, 2), (2, 0))], 'h': 1, 'two': True, 'truth': True, 'ans': False}
+DISCREPANCY T4 {'k': 3, 'edges': [(0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1)], 'pairs': [((0, 1), (1, 1)), ((0, 1), (1, 2)), ((0, 1), (2, 0)), ((0, 2), (1, 0)), ((1, 2), (2, 0))], 'h': 2, 'two': False, 'truth': True, 'ans': False}
+DISCREPANCY T4 {'k': 3, 'edges': [(0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1)], 'pairs': [((0, 1), (1, 1)), ((0, 1), (1, 2)), ((0, 1), (2, 0)), ((0, 2), (1, 0)), ((1, 2), (2, 0))], 'h': 2, 'two': True, 'truth': True, 'ans': False}
+DISCREPANCY T4 {'k': 3, 'edges': [(0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1)], 'pairs': [((0, 1), (1, 1)), ((0, 1), (1, 2)), ((0, 1), (2, 0)), ((0, 2), (1, 0)), ((1, 2), (2, 0))], 'h': 3, 'two': False, 'truth': True, 'ans': False}
+DISCREPANCY T4 {'k': 3, 'edges': [(0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1)], 'pairs': [((0, 1), (1, 1)), ((0, 1), (1, 2)), ((0, 1), (2, 0)), ((0, 2), (1, 0)), ((1, 2), (2, 0))], 'h': 3, 'two': True, 'truth': True, 'ans': False}
+T4: 400 CPM instances x h in {1,2,3} x {one-sided, two-sided}; discrepancies: 18
+   (h, two-sided, answer) -> number of boards: {(1, False, False): 148, (1, False, True): 252, (1, True, False): 148, (1, True, True): 252, (2, False, False): 148, (2, False, True): 252, (2, True, False): 148, (2, True, True): 252, (3, False, False): 148, (3, False, True): 252, (3, True, False): 148, (3, True, True): 252}
